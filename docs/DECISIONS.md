@@ -42,3 +42,8 @@ Le cahier des charges du module collectif (docs/cahier-des-charges-module-collec
 Raison : les données et les tournées de l'association ne doivent dépendre ni d'un seul service ni d'une seule personne (leçon du départ des deux cadres).
 Tranché par : François (28/11/2026, accord sur la liste des exigences ; chiffres à confirmer).
 Complément du 28/11/2026 : François ajoute sept mesures renforcées (E6) : serveur de bascule dans une autre ville, sauvegarde horaire ou continue, clés de sécurité physiques pour le bureau et l'administrateur, audit externe avant mise en service puis chaque année, exercice de panne deux fois par an, copie hors ligne tournante chez un membre du bureau, 4G de secours au bâtiment. Le serveur de bascule et l'audit restent **à valider par le bureau (budget)**. Objectifs chiffrés relevés : perte maximale 1 h, quelques minutes si sauvegarde continue.
+
+## D-011 — Pistes de sécurité supplémentaires notées mais non retenues (28/11/2026)
+Les pistes « pour aller plus loin » (trois serveurs dans trois villes, hébergeur SecNumCloud, surveillance 24 h sur 24, test d'intrusion, chiffrement de bout en bout, chiffrement des sauvegardes avec une clé de l'association, assurance cyber, plan de continuité signé) sont consignées dans la section 1.8 du cahier des charges du module, **sans être des exigences**. Estimations de mémoire, sans devis, à vérifier. Elles ne s'ajoutent que sur décision du bureau.
+Raison : au-delà des mesures déjà retenues (D-010), le coût et l'entretien montent vite pour un risque restant déjà faible.
+Tranché par : François (28/11/2026).

@@ -5,7 +5,7 @@ Statut : **brouillon, en construction** (étape 9 de la ROADMAP). Cette premièr
 Règles qui s'appliquent à tout ce document : le dépôt est public, donc aucune donnée réelle, aucun nom, aucun secret. Les coûts sont des **estimations à vérifier** par devis avant tout engagement. Le module est conçu pour l'association et tous ses adhérents, jamais pour une seule ferme.
 
 ## Sommaire
-1. Fiabilité, sécurité et reprise après panne (cette version)
+1. Fiabilité, sécurité et reprise après panne (cette version), dont 1.8 « Pistes pour aller plus loin (non retenues) »
 2. Planification collective (à rédiger)
 3. Stock collectif (à rédiger)
 4. Liens avec OTF et accès API (à rédiger, voir ROADMAP étape 10)
@@ -126,3 +126,19 @@ Ces coûts s'ajoutent à OTF Gestion (120 € par an HT) et aux comptes Claude d
 5. Faire relire par une personne compétente en sécurité avant la mise en service.
 6. Décider du deuxième serveur de bascule (E6.1) et de l'audit externe (E6.4) : budget à valider.
 7. Désigner qui garde le disque hors ligne et qui l'échange chaque mois (E6.6).
+
+### 1.8 Pistes pour aller plus loin (non retenues pour l'instant)
+François a demandé (28/11/2026) de **noter** ces pistes sans les inclure dans les exigences. Elles ne font **pas** partie du cahier des charges tant que le bureau ne les décide pas. Toutes les estimations sont faites de mémoire, sans devis : **à vérifier**. Au-delà du socle et des mesures E6, le coût monte vite, le risque restant est déjà faible pour une association de notre taille, et plus un système est complexe, plus il demande d'entretien, ce qui pose problème quand les personnes changent.
+
+| Piste | Ce que cela apporte | Coût et limites (estimations) |
+|---|---|---|
+| Trois serveurs dans trois villes qui se surveillent et se remplacent sans perdre une saisie | Aucune perte de saisie, même si un serveur tombe | Environ 50 à 150 € par mois, soit 600 à 1 800 € par an, plus plusieurs jours de mise en place et un entretien compétent (quelques centaines d'euros par an si payé). Le serveur de bascule E6.1 apporte déjà l'essentiel. |
+| Hébergeur certifié « SecNumCloud » (label de sécurité de l'État français) | Niveau de sécurité administratif | Environ 5 000 à 15 000 € par an ou plus, souvent avec contrat ou minimum de commande : plus que nos logiciels actuels (8 000 à 9 000 € par an). |
+| Surveillance de sécurité 24 h sur 24 par une société spécialisée | Détection d'intrusion et réaction la nuit | Coût non estimé, à demander en devis. |
+| Test d'intrusion (professionnels payés pour essayer de pirater le logiciel) | Failles trouvées avant les pirates | Coût non estimé ; complète l'audit E6.4. |
+| Chiffrement de bout en bout (même l'hébergeur ne peut pas lire les données) | Confidentialité maximale | Peu d'hébergement en plus, mais 2 à 4 semaines de développement. Le serveur ne pourrait plus calculer mercuriale, rapports, factures ni alertes de rupture ; la perte de la clé entraînerait la perte définitive de toutes les données ; l'échange avec OTF serait plus compliqué. |
+| **Chiffrement des sauvegardes avec une clé de l'association**, gardée en deux exemplaires par deux membres du bureau | Une sauvegarde volée est illisible ; le logiciel fonctionne normalement | Coût proche de zéro. Déjà couvert en principe par E1.4 et E5 ; à confirmer s'il faut le préciser. |
+| Assurance cyber | Couvre des pertes et donne accès à des experts en cas d'attaque | Quelques centaines d'euros par an. |
+| Plan de continuité écrit et signé par le bureau (qui décide quoi en cas de crise) | Décisions claires en crise | Du temps seulement. |
+
+Si le bureau veut retenir une piste, elle passe dans les exigences (section 1.3) et une décision est consignée dans DECISIONS.md.

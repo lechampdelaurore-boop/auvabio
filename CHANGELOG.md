@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-11-28
+- Décision D-011 : pistes de sécurité supplémentaires notées dans le cahier des charges (section 1.8), non retenues pour l'instant.
 - Ajout de docs/cahier-des-charges-module-collectif.md (brouillon, section 1 « Fiabilité, sécurité et reprise après panne » : exigences, objectifs chiffrés proposés, scénarios de panne, coût estimé, critères de recette). Aucune donnée réelle.
 - Décision D-010 : exigences de fiabilité de très haut niveau pour le module, complétée par sept mesures renforcées (E6) : bascule, sauvegarde horaire, clés physiques, audit, exercices de panne, copie hors ligne, 4G.
 
