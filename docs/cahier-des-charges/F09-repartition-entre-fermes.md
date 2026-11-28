@@ -1,0 +1,93 @@
+# F09 — Répartition des commandes entre les fermes
+
+Statut : **brouillon à valider**. C'est la fonction centrale du module. Marques de source : [README](README.md) § 1.2. Procédures actuelles : docs/procedures/repartition-du-matin.md et repartition-du-soir.md (reconstituées d'après une vidéo, à vérifier).
+
+## 1. Objectif
+Pour chaque ligne de commande, décider **qui la sert** : un lot du stock, une ferme en livraison pour le jour même (transit), ou une ferme en livraison directe ; le faire selon des règles écrites et justes entre les fermes ; repérer tôt les manques et prévenir les clients ; préparer les bons de commande des fermes (F10).
+
+## 2. Utilisateurs
+Coordination (répartit et valide) ; commercial (prévenu pour les clients sensibles) ; bureau (fixe les règles, lit les écarts) ; fermes (voient leurs attributions).
+
+## 3. Ce qui se fait aujourd'hui [C] (vidéos), recoupé avec l'aide de Socleo [D]
+- **Matin, vers 9 h** (pré-répartition) : écran des commandes de Socleo en vue produit, date de livraison client ; sorties de stock d'abord, lot le plus ancien d'abord ; consultation des offres de Zandoly ; si une seule ferme a offert, attribution directe ; sinon rapport de répartition de Zandoly et calcul au prorata ; produit pas encore réparti laissé au « compte de régulation » ; aléas et commandes passées en avance mis à zéro avec motif ; clients prévenus ; précommandes vers midi.
+- **Soir, à partir de 17 h** : vérifier qui a commandé ; sorties de stock ; transit avec la date réelle de livraison de la ferme ; calcul au prorata sur le **type de produit** (produit planifiable), en semaine : ventes de la semaine ÷ planification totale, multiplié par la planification de chaque ferme, plafonné par ce qu'elle a réellement offert, en commençant par les plus petites fermes ; « modifier le fournisseur » ligne par ligne ; mise en « producteur principal » ; écarts à la règle possibles mais non formalisés ; bons plans répartis ; contrôle final « point vert » ; organisation de la livraison du lendemain.
+- Cinq onglets ouverts, deux outils, une feuille de brouillon ; environ une demi-heure le soir (plus en été) [C].
+- Erreurs connues : répartir avant 17 h ; répartir sur une variété au lieu du type ; oublier de décompter l'entrée de stock quand on passe en transit ; oublier d'envoyer un bon de commande (salades) [C].
+
+## 4. Règles métier
+### 4.1 Ordre de traitement
+| N° | Règle | Source |
+|---|---|---|
+| F09-R01 | Le module calcule une **proposition** de répartition ; un humain la contrôle et la valide. Aucune attribution définitive ni aucun envoi sans validation humaine | [S] ; règle de prudence du projet |
+| F09-R02 | **Avant la fermeture des commandes** (17 h la veille, F03-R05) : attributions **provisoires** seulement (pré-répartition) ; elles ne partent pas aux fermes, sauf précommande validée (F10-R04) | [C] |
+| F09-R03 | Ordre : 1) sorties de stock, 2) transit (lot qui arrive le jour même), 3) produits offerts par une seule ferme, 4) produits offerts par plusieurs fermes (prorata), 5) manques | [C] |
+| F09-R04 | **Sortie de stock** : lot dont la DLC ou DDM est la plus proche d'abord, puis le plus ancien ; jamais un lot à DLC dépassée ni un lot bloqué ; DDM dépassée : alerte | [C] « lot le plus ancien d'abord » ; [D] rapprochement des lots de Socleo |
+| F09-R05 | **Transit** : quand le stock est épuisé et qu'une ferme livre le jour même, la ligne est attribuée à cette livraison avec la **date réelle de livraison de la ferme** ; l'entrée en stock correspondante est **diminuée automatiquement** d'autant (fini l'oubli de décompte) | [C] procédure du soir, étape 3 ; [S] pour l'automatisme |
+| F09-R06 | **Une seule ferme a offert** : attribution directe, plafonnée par son offre | [C] |
+
+### 4.2 Plusieurs fermes : la règle du prorata
+| N° | Règle | Source |
+|---|---|---|
+| F09-R07 | Le calcul se fait sur le **produit planifiable**, jamais sur une variante, pour la **semaine** en cours (tous débouchés, tous circuits) | [C] ; Q-006 |
+| F09-R08 | Rapport de la semaine = ventes de la semaine (y compris celles du jour) ÷ planification totale de la semaine pour ce produit planifiable | [C] « 120 vendus ÷ 100 planifiés = 1,2 » |
+| F09-R09 | Cible de chaque ferme = rapport × planification de la ferme pour la semaine ; attribution du jour = cible − ce qui lui a déjà été attribué dans la semaine | [C] pour la cible ; [S] pour la déduction du déjà attribué ; Q-006 |
+| F09-R10 | Une ferme ne reçoit **jamais plus que son offre** ; ce qui dépasse est redistribué entre les fermes qui ont encore de l'offre, au prorata de leur planification, en commençant par les plus petites | [C] « on ne peut pas attribuer plus que l'offre », « commencer par les plus petits » ; [S] pour la redistribution |
+| F09-R11 | Une ferme qui a offert sans avoir planifié ne reçoit que ce qui reste après les fermes qui ont planifié (règle à confirmer) | [S] ; Q-006 |
+| F09-R12 | Arrondi au colis entier ; le reste d'arrondi va à la ferme la plus en retard sur sa cible | [S] |
+| F09-R13 | On évite de couper une ligne de client entre deux fermes ; si c'est inévitable, la ligne garde plusieurs attributions (pas de duplication de commande) | [C] ; F08-R06 |
+| F09-R14 | **Ferme principale** : après une répartition, la ferme retenue peut être marquée « principale » pour ce produit et cette date ; les commandes qui arrivent ensuite lui vont d'office, dans la limite de son offre | [C] « producteur principal » |
+| F09-R15 | **Écart à la règle** (par exemple rentabiliser le déplacement d'une ferme qui a dépanné) : permis, avec un **motif obligatoire** choisi dans une liste ; tous les écarts sont listés pour le bureau chaque mois | [C] « choix personnel, non formalisé » ; [S] ; Q-006 |
+| F09-R16 | **Bons plans** : répartis entre fermes ; en cas de choix, à celle qui a le plus de stock ; éviter deux fermes sur un même client | [C] ; Q-024 |
+| F09-R17 | **Produit voisin** (par exemple autre conditionnement ou produit en conversion) : une ligne peut être servie par un produit voisin du même produit planifiable ; on choisit ce qui est recalculé (poids, nombre, désignation) et ce qui est gardé (prix client) | [C] « changer la référence produit » |
+
+### 4.3 Manques et arbitrage entre clients
+| N° | Règle | Source |
+|---|---|---|
+| F09-R18 | Une ligne non servie garde sa quantité commandée ; la quantité attribuée est 0 et un **motif** est obligatoire : aléa, commandé en avance, rupture de stock, erreur de saisie | [C] ; [D] quantités commandée et livrée distinctes |
+| F09-R19 | Les lignes en attente de répartition sont dans un état « à répartir », visible de tous, au lieu d'un faux client « compte de régulation » | [C] défaut ; [S] ; Q-008 |
+| F09-R20 | Priorité en cas de manque : 1) clients conventionnés et appels d'offres, 2) répartition des annulations pour ne pas toujours pénaliser le même client (le module montre combien de manques chaque client a eu sur 4 semaines), 3) mieux vaut refuser entièrement une ligne que livrer une fraction infime (seuil proposé : moins d'un quart de la ligne) | [C] ; [S] pour le compteur et le seuil ; Q-007 |
+| F09-R21 | Un manque sur une ligne d'un client sous appel d'offres déclenche un avis au commercial, qui prévient le client | [C] |
+| F09-R22 | Le client n'apprend jamais quelle ferme a manqué | [C] |
+
+### 4.4 Contrôles de fin
+| N° | Règle | Source |
+|---|---|---|
+| F09-R23 | Avant de terminer : liste des clients habituels sans commande ; toutes les lignes sont attribuées ou motivées ; tous les bons de commande des fermes concernées sont prêts (F10) ; les produits jamais envoyés d'avance (par exemple les salades) sont signalés s'ils n'ont pas de bon de commande | [C] « point vert », « drames des salades » |
+| F09-R24 | Pendant la répartition, les produits dont le stock passe sous le seuil sont notés pour la commande de stock (F12) | [C] étape 4 du soir |
+| F09-R25 | Après la répartition : poids total et nombre de clients par tournée, pour décider de l'organisation de la livraison (F15) | [C] étape 16 du soir |
+
+## 5. Données
+Crée et modifie : *Attribution*, états des *Lignes de commande*. Lit : *Commande*, *Ligne d'offre*, *Planification*, *Lot*, *Client*, *Remise*. Prépare : *Bon de commande ferme* (F10), *Message* (F10).
+
+## 6. Écrans
+1. **Ce matin** (pré-répartition) : par produit planifiable, une carte : demande du jour, stock vendable, offres par ferme, proposition ; alertes (quantité d'offre suspecte, client sans tournée, manque) ; bouton « Accepter la proposition » par carte ou pour tout.
+2. **Ce soir** (répartition finale) : même écran, déverrouillé après la fermeture ; colonne « cible de la semaine » par ferme ; écarts à la règle avec motif ; compteur de manques par client.
+3. **Manques** : liste des lignes non servies, motif, client, priorité ; bouton « Préparer les messages » (F10).
+4. **Contrôle final** : liste de ce qui manque encore (lignes, bons de commande, salades) ; le contrôle est vert seulement quand tout est traité.
+5. Côté ferme : « Mes attributions » par date (provisoires et définitives).
+
+## 7. Cas d'erreur et garde-fous
+- Validation définitive avant la fermeture : refusée (sauf précommande).
+- Attribution au-delà de l'offre : refusée.
+- Attribution sur une variante sans lien avec le produit planifiable : refusée.
+- Lot à DLC dépassée : refusé ; DDM dépassée : alerte.
+- Deux personnes répartissent le même produit en même temps : verrou par produit planifiable, avec le nom de la personne qui le tient.
+- Commande arrivée après la validation (cas exceptionnel accepté par la coordination) : la carte du produit se rouvre et le changement est signalé.
+
+## 8. Critères de recette (données fictives)
+- F09-T01 (stock d'abord) : stock de P : lot L1 (DLC J+2, 3 colis), lot L2 (DLC J+6, 5 colis) ; demande 4 colis : L1 3 colis, L2 1 colis.
+- F09-T02 (transit) : stock épuisé, la ferme A livre 10 colis le jour même ; 6 colis commandés en transit : l'entrée en stock prévue de la ferme A passe de 10 à 4.
+- F09-T03 (prorata) : semaine, produit planifiable P : planification A 50, B 30, C 20 (total 100) ; ventes de la semaine 120 ; offres A 50, B 40, C 30 ; rien d'attribué avant. Cibles : A 60, B 36, C 24 ; A plafonnée à 50 ; les 10 restants vont à B (+4) et C (+6), dans la limite de leur offre. Résultat : A 50, B 40, C 30.
+- F09-T04 (déjà attribué) : même cas, mais A a déjà reçu 20 en début de semaine : l'attribution du jour pour A est sa cible moins 20, plafonnée par son offre du jour.
+- F09-T05 (écart) : la coordination donne 5 colis de plus à C : motif obligatoire ; l'écart figure dans la liste mensuelle du bureau.
+- F09-T06 (manque) : demande 20, disponible 14 ; deux clients : un conventionné (10) et un autre (10) ; le conventionné est servi entièrement ; l'autre reçoit 4, soit 40 % (au-dessus du seuil d'un quart), et son compteur de manques passe à 1.
+- F09-T07 (fraction infime) : même cas avec un disponible de 12 : l'autre client recevrait 2 (20 %) : le module propose de refuser la ligne entière, motif « aléa ».
+- F09-T08 (avant 17 h) : la validation définitive est refusée à 16 h 30.
+- F09-T09 (contrôle final) : une ligne de salade attribuée à la ferme B sans bon de commande prêt : le contrôle final reste rouge.
+- F09-T10 (ferme principale) : B est marquée principale pour P le jour D ; une nouvelle commande de 2 colis de P lui est attribuée d'office.
+
+## 9. Questions ouvertes
+Q-006 (règle de prorata, écarts, ferme sans planification), Q-007 (priorités et seuil), Q-008 (comptes techniques), Q-024 (bons plans).
+
+## 10. Ce qui est mieux qu'aujourd'hui
+Un seul écran au lieu de cinq onglets dans deux outils ; le calcul au prorata est fait par le module et expliqué ligne par ligne ; plus de brouillon papier ; plus d'oubli de décompte en transit ; écarts motivés et visibles du bureau ; contrôle final qui empêche d'oublier un bon de commande.

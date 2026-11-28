@@ -1,0 +1,59 @@
+# F06 — Mercuriale et disponibilités publiées aux clients
+
+Statut : **brouillon à valider**. Marques de source : [README](README.md) § 1.2. Procédure actuelle : docs/procedures/mise-a-jour-de-la-mercuriale.md (très incertaine).
+
+## 1. Objectif
+Calculer automatiquement, pour chaque date de vente et chaque débouché, **ce qui peut être vendu** (offres validées des fermes + stock du bâtiment − ce qui est déjà réservé), au prix client, et le publier là où les clients commandent. C'est la fonction qui fait disparaître la recopie de Zandoly vers Socleo, trois fois par semaine.
+
+## 2. Utilisateurs
+Coordination (calcule, contrôle, publie) ; commercial (lit, ajuste les mises en avant) ; clients (voient la liste publiée) ; fermes (lisent selon Q-034).
+
+## 3. Ce qui se fait aujourd'hui
+- Zandoly : rapport « Mercuriale » par date, famille et débouché : produit, prix, quantité, unité, total [C].
+- Socleo : la coordination lit le stock (Approvisionnement, colonne « Aujourd'hui »), additionne à la main offres + stock, puis saisit produit par produit la nouvelle quantité disponible et le tarif fournisseur dans la fenêtre « Disponibilité des produits » (boutons Calcul automatique, Exporter, Appliquer, Valider, Annuler) [C] vidéo du 8/09 (images seules) ; recoupé avec l'aide [D].
+- Le tarif fournisseur sert ensuite à calculer le prix de vente (règle tarifaire à coefficient de marge) [D].
+- Socleo décrit une action « Modifier la quantité disponible » avec « ajuster au stock du jour » [D], non essayée.
+- Fautes de frappe sur les disponibilités repérées le lendemain à 9 h [C].
+
+## 4. Règles métier
+| N° | Règle | Source |
+|---|---|---|
+| F06-R01 | Pour un produit, une date et un débouché : **disponible** = somme des restes des offres validées (F05-R12) + stock vendable du produit (F12) − commandes déjà prises non encore attribuées | [C] somme manuelle des vidéos ; [S] pour la formule exacte ; Q-023 |
+| F06-R02 | Le stock vendable exclut les lots bloqués (non-conformité, DLC dépassée), les lots réservés, et les produits en stock de courte durée de plus de 15 jours si le bureau le décide | [S] ; [C] règle des 15 jours ; Q-011 |
+| F06-R03 | Le prix client de chaque ligne vient de la règle de prix (F19) appliquée au prix retenu de la ferme ; s'il y a plusieurs fermes à des prix différents pour le même produit, le prix publié est **unique** et la règle de choix est décidée par le bureau (prix le plus haut, moyenne pondérée, prix fixé par l'association…) | [S] ; Q-004 |
+| F06-R04 | La mercuriale a des **versions** : chaque publication est datée ; on voit ce qui a changé depuis la précédente (produits ajoutés, retirés, quantités changées) | [S] ; modèle « mise à jour suite à la mercuriale » vu dans les vidéos [C] |
+| F06-R05 | Publication : la coordination contrôle l'écran des écarts puis publie ; **jamais de publication sans contrôle humain** tant que la confiance n'est pas établie (le bureau pourra ensuite autoriser la publication automatique) | [S] ; règle 5 du projet |
+| F06-R06 | Où publier : dans la boutique OTF de l'association (si OTF autorise l'écriture des disponibilités, Q-029), ou dans un fichier d'import OTF préparé et vérifié, ou dans l'écran de commande du module (F07). Le choix dépend de la voie technique | fiche principale § 2 ; Q-029 |
+| F06-R07 | La disponibilité publiée diminue en direct à chaque commande ; un produit à zéro devient « épuisé » (pas de commande au-delà, sauf règle de rupture F07-R06) | [D] pastilles de disponibilité de Socleo ; [S] |
+| F06-R08 | Une mercuriale imprimable (PDF) et un tableau (CSV) peuvent être envoyés aux clients qui commandent par e-mail ou téléphone | [S] ; Q-018 |
+| F06-R09 | Mises en avant et « bons plans » : marqués dans la mercuriale (F19) | [C] produits « BON PLAN » de Socleo ; Q-024 |
+| F06-R10 | Alerte : produit planifié mais sans aucune offre pour la date ; produit offert mais absent de la mercuriale ; quantité publiée inférieure à la commande moyenne d'un client habituel | [S] |
+| F06-R11 | Le nom des fermes n'apparaît pas dans la mercuriale vue par les clients (sauf choix du bureau) | [C] F01-R09 ; [S] |
+
+## 5. Données
+Crée : *Mercuriale* (versions et lignes). Lit : *Ligne d'offre*, *Lot*, *Mouvement de stock*, *Commande*, *Règle de prix*, *Remise*. Écrit dans OTF : seulement selon F21.
+
+## 6. Écrans
+1. **Préparer la mercuriale** : date et débouché déjà choisis ; une ligne par produit : offres (détail par ferme au survol), stock, réservé, **disponible calculé**, prix client ; alertes en couleur ; colonne « changement depuis la dernière publication ».
+2. **Contrôler et publier** : liste des seuls écarts et alertes ; bouton « Publier » ; récapitulatif de ce qui part et où.
+3. **Mercuriale publiée** : vue client (sans nom de ferme), export PDF et CSV.
+
+## 7. Cas d'erreur et garde-fous
+- Écart fort avec la version précédente (quantité multipliée ou divisée par trois) : surligné, confirmation demandée.
+- Publication vers OTF en échec ou quota atteint : la mercuriale reste publiée dans le module, une alerte est envoyée, nouvelle tentative sans doublon (E2.3).
+- Une offre corrigée après publication : la mercuriale propose une nouvelle version, jamais de changement silencieux.
+- Produit sans règle de prix : bloqué en publication avec le message « Prix client manquant pour P ».
+
+## 8. Critères de recette (données fictives)
+- F06-T01 : ferme A offre 10 colis de P, ferme B 5 colis, stock 3 colis, commandes déjà prises 2 colis : disponible 16 colis.
+- F06-T02 : un lot de P de 3 colis passe en non-conformité : le disponible tombe à 13.
+- F06-T03 : la ferme A corrige son offre de 10 à 12 avant l'heure limite : la mercuriale propose une version 2 avec « P : +2 ».
+- F06-T04 : le client C commande 4 colis : le disponible publié passe à 9 (si F06-T02 appliqué).
+- F06-T05 : OTF ne répond pas à la publication : la mercuriale est publiée dans le module, alerte reçue, et la reprise ne crée aucun doublon.
+- F06-T06 : la mercuriale vue par le client ne contient aucun nom de ferme.
+
+## 9. Questions ouvertes
+Q-004 (prix publié quand plusieurs fermes), Q-011 (stock de plus de 15 jours), Q-018 (où commandent les clients), Q-023 (longue conservation), Q-024 (bons plans), Q-029 (écriture dans OTF), Q-034.
+
+## 10. Ce qui est mieux qu'aujourd'hui
+Plus de somme à la main ni de saisie produit par produit : le disponible est calculé, les écarts sont surlignés, la publication se fait en un contrôle et un clic, et les versions sont gardées.

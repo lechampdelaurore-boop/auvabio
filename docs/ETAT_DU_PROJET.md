@@ -1,10 +1,10 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
-- Date : 28/11/2026. Cahier des charges du module commencé : section « Fiabilité, sécurité et reprise après panne » rédigée (docs/cahier-des-charges-module-collectif.md, D-010), chiffres et coûts à valider par le bureau. Avant : 23/11/2026. Cinq brouillons de procédures reconstituées d'après les vidéos laissées par les anciens cadres, dans docs/procedures/ (tous « à vérifier », sans capture). Dépôt public. Cartes de Zandoly, Socleo et OTF (vente) et comparatif déposés dans docs/outils/ (lecture seule, à vérifier avec Romain). Aide de Socleo (833 sections) et documentation d'OTF (49 pages) lues en entier le 14/11 ; liste de couverture dans docs/outils/couverture.md. Étape 1 (inventaire des tâches) reste à faire ; mesure des clics abandonnée (D-006).
+- Date : 28/11/2026. Cahier des charges du module : section 1 « Fiabilité, sécurité et reprise après panne » (D-010, chiffres et coûts à valider par le bureau) et section 2 « Voie technique » (D-012) dans docs/cahier-des-charges-module-collectif.md ; détail de toutes les fonctions rédigé dans docs/cahier-des-charges/ (cadre commun, 24 fiches, 38 questions ouvertes, D-013, D-014), à valider. Prochaine sous-étape : 9.2, faire répondre les questions (voir ROADMAP § 3.9). Avant : 23/11/2026. Cinq brouillons de procédures reconstituées d'après les vidéos laissées par les anciens cadres, dans docs/procedures/ (tous « à vérifier », sans capture). Dépôt public. Cartes de Zandoly, Socleo et OTF (vente) et comparatif déposés dans docs/outils/ (lecture seule, à vérifier avec Romain). Aide de Socleo (833 sections) et documentation d'OTF (49 pages) lues en entier le 14/11 ; liste de couverture dans docs/outils/couverture.md. Étape 1 (inventaire des tâches) reste à faire ; mesure des clics abandonnée (D-006).
 - Contexte : deux cadres licenciés, passation en une semaine à deux membres du bureau, informations perdues. Un nouvel employé, Romain, remplace les deux postes.
 - Volets : A (assistant Zandoly/Socleo, recopie, veille des prix), B (documentation), C (module sur mesure adossé à OTF).
-- Prochaine étape : voir ROADMAP, étape 1.
+- Prochaine étape : voir ROADMAP, étape 1 (documentation) ; pour le volet C, sous-étape 9.2 (réponses aux questions du cahier des charges), qui peut se faire dans le même entretien que l'étape 1.
 - Actions en attente de François : voir la liste en bas.
 
 ## Faits connus
@@ -26,6 +26,7 @@
 - Créer le compte Claude de Romain (François ou l'association).
 - Créer le dépôt GitHub privé du projet : fait le 8/11/2026 (voir journal).
 - Fournir l'accès aux deux logiciels pour le scan (il se connecte lui-même ; Claude ne voit aucun mot de passe).
+- Relire le détail des fonctions (docs/cahier-des-charges/) et transmettre les questions ouvertes à Romain, au bureau, à l'expert-comptable et à OTF.
 
 ## Journal
 - 23/11/2026 : cinq vidéos d'explication (4 h 28) transcrites en local (rien envoyé à un service externe), transcriptions, audio et images gardés hors dépôt. Quatre procédures rédigées dans docs/procedures/ : répartition du matin, répartition du soir, inventaire hebdomadaire du stock, facturation mensuelle des prestations. Non testées sur le vrai outil. Vidéo du 8/09 (site et mercuriale) : son inaudible ; procédure « mise à jour de la mercuriale » tirée des seules images, très incertaine ; partie « site » non reconstituée.
@@ -36,3 +37,4 @@
 - 14/11/2026 : cartes des trois outils et comparatif (docs/outils/), relevé en lecture seule ; rien saisi ni modifié.
 - 14/11/2026 : lecture intégrale de l'aide de Socleo et de la documentation d'OTF ; comparatif refait ; question de fond au bureau : le service « disponibilités par fournisseur » de Socleo est-il activé chez nous ?
 - 28/11/2026 : exigences de fiabilité de très haut niveau inscrites au cahier des charges du volet C (D-010) ; objectifs chiffrés et coût estimé à valider.
+- 28/11/2026 : détail des fonctions du module rédigé (docs/cahier-des-charges/, F01 à F24), avec règles sourcées, écrans, cas d'erreur, critères de recette en données fictives et 38 questions pour Romain, le bureau, l'expert-comptable et OTF ; ROADMAP détaillée étape par étape (D-013, D-014). Sans code.

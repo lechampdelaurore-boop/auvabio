@@ -1,0 +1,76 @@
+# F20 — Facturation : clients, relevés et paiement des fermes, prestations, adhésions
+
+Statut : **brouillon à valider**. Le mode de facturation entre l'association et les fermes est un sujet **juridique et comptable** : rien ici ne vaut décision ; à faire valider par le bureau et l'expert-comptable (Q-009, Q-010). Marques de source : [README](README.md) § 1.2. Procédure actuelle : docs/procedures/facturation-mensuelle-prestations.md (à vérifier).
+
+## 1. Objectif
+Facturer les clients au bon moment et au bon montant (dans OTF), calculer pour chaque ferme **ce que l'association lui doit** sur la période, déduire ce qu'elle doit à l'association (prestation ou commission, adhésion, pertes à sa charge), produire le relevé et le fichier de virement, et transmettre les éléments à la comptabilité.
+
+## 2. Utilisateurs
+Coordination ou personne chargée de la facturation (prépare) ; bureau (valide) ; comptabilité et expert-comptable (contrôlent) ; fermes (reçoivent leur relevé) ; clients (reçoivent leur facture, depuis OTF).
+
+## 3. Ce qui se fait aujourd'hui
+- Socleo : facturation des clients en clôturant les commandes (une facture globale par client, par bon de livraison ou par bon de commande) ; une facture ne peut pas être antérieure à la précédente ; une commande facturée n'est plus modifiable ; conseil officiel : facturer après la livraison et l'ajustement des quantités [D].
+- Facture fournisseur : « en propre » (facture avec commission) ou « pour le compte des producteurs » (justificatif avec prestation à 20 %) ; ce second mode ne se choisit qu'au départ et est incompatible avec Chorus Pro et les exports comptables [D].
+- Pratique reconstituée : mode « achat-revente » au même prix qu'à la vente, puis facture de **prestation** à 20 % de TVA à chaque ferme, déduite de ce qui lui est dû ; versements saisis à la main ferme par ferme ; fichier de virement SEPA ; en fin de mois, après les ventes et l'inventaire ; environ une heure, plus vingt minutes de versements [C] vidéo de démonstration (septembre 2025, site de démonstration, à valider).
+- Adhésion d'une ferme : facture d'adhésion, puis versement « autre mode » déduit du virement à la ferme [D].
+- Facturation des clients vers le 15 du mois, jamais avant l'inventaire [C] procédure d'inventaire ; Q-031.
+- OTF : factures depuis les ventes livrées, facturation d'un mois entier, avoirs par vente négative, acomptes, relances, paiement en ligne, facturation électronique par la plateforme agréée, comptabilité ; pas de facture fournisseur pour le compte de fermes, pas de virements aux fournisseurs [D].
+
+## 4. Règles métier
+### 4.1 Clients
+| N° | Règle | Source |
+|---|---|---|
+| F20-R01 | Les factures des clients sont faites **dans OTF** (structure de l'association), à partir des quantités **livrées** (F17-R10) | fiche principale § 2 ; [S] ; Q-029 |
+| F20-R02 | Avant de facturer une période : livraisons de la période toutes terminées, inventaire validé (F13-R13), non-conformités de la période décidées ; le module affiche un **feu vert** de facturation par période | [C] « ne pas facturer avant l'inventaire » ; [S] |
+| F20-R03 | Le module transmet à OTF les ventes livrées (écriture autorisée) ou prépare un état contrôlable pour la saisie ou l'import dans OTF ; il ne crée jamais deux fois la même vente (clé unique par commande et livraison) | E2.3 ; [S] |
+| F20-R04 | Rythme : mensuel vers le 15 pour le mois précédent, ou par livraison pour certains clients ; à confirmer | Q-031 |
+| F20-R05 | Avoirs (réclamations, F14) préparés par le module, faits dans OTF | [S] |
+| F20-R06 | Consignes non rendues facturées selon F18-R06 | [S] |
+
+### 4.2 Fermes
+| N° | Règle | Source |
+|---|---|---|
+| F20-R07 | **Relevé de ferme** par période (mois par défaut) : lignes livrées et facturées aux clients servies par la ferme (quantité livrée × prix ferme), retours et refus à sa charge, pertes à sa charge (F14-R03), remises supportées (F19-R06) | [S] ; [D] montants fournisseur de Socleo |
+| F20-R08 | Déductions : **prestation** ou **commission** de l'association (taux et assiette décidés par le bureau, TVA selon l'expert-comptable), **adhésion** de l'année si la ferme a choisi la retenue, autres retenues décidées par le bureau | [C] procédure de facturation ; [D] ; Q-009, Q-026 |
+| F20-R09 | Mode de facturation entre la ferme et l'association : achat-revente (la ferme facture l'association, ou l'association établit la facture au nom de la ferme par **autofacturation** avec mandat écrit), ou vente pour le compte de la ferme (mandat) ; **à décider avec l'expert-comptable** ; le module sait produire les deux documents | Q-009 |
+| F20-R10 | Facturation électronique : obligation de réception depuis le 01/09/2026, d'émission à partir du 01/09/2027 pour les petites entreprises (à confirmer pour l'association et pour les fermes) ; le module doit pouvoir faire passer les factures par la plateforme agréée (via OTF ou directement) | [D] ; Q-010 |
+| F20-R11 | Le relevé est **envoyé à la ferme** avant le paiement ; la ferme a 5 jours pour signaler une erreur (règle à valider) | [S] |
+| F20-R12 | **Paiement** : fichier de virement SEPA (format bancaire standard) préparé par le module ; il est **déposé à la banque par un humain** ; le module n'a jamais accès à la banque ; la ferme est marquée « payée » quand le virement est confirmé (par le rapprochement d'OTF ou à la main) | [C] fichier SEPA ; [S] ; règle 5 du projet |
+| F20-R13 | Le paiement d'une période est **bloqué** tant que la facturation des clients de la période n'est pas faite (sauf décision du bureau) | [S] |
+| F20-R14 | Une ferme dont le relevé est négatif (retenues supérieures aux ventes) reçoit une facture de l'association, ou le solde est reporté, selon la règle du bureau | [S] ; Q-009 |
+| F20-R15 | Coordonnées bancaires des fermes : chiffrées, visibles en clair par personne, modifiables seulement avec double validation (bureau) pour éviter la fraude au changement de RIB | [S] ; E3 |
+
+### 4.3 Comptabilité
+| N° | Règle | Source |
+|---|---|---|
+| F20-R16 | Le module exporte, par période, les écritures ou les pièces utiles à la comptabilité tenue dans OTF (achats aux fermes, prestations, retenues, paiements), dans le format choisi avec l'expert-comptable | [D] comptabilité d'OTF ; Q-010 |
+| F20-R17 | Les factures et relevés sont numérotés sans trou, jamais supprimés ; une erreur se corrige par un avoir ou un relevé rectificatif | [D] ; [S] |
+| F20-R18 | Archivage : relevés et pièces gardés 10 ans au moins | [D] durée de conservation de Socleo ; Q-010 |
+
+## 5. Données
+Crée : *Relevé de ferme*, *Paiement*, pièces comptables ; lit : *Attribution*, *Ligne de commande*, *Non-conformité*, *Remise*, *Ferme* ; échange avec OTF (F21).
+
+## 6. Écrans
+1. **Feu vert de facturation** : par période, la liste des conditions (livraisons, inventaire, non-conformités) et leur état.
+2. **Relevés des fermes** : par période, une ligne par ferme : ventes, retenues, net ; aperçu du relevé ; « Envoyer les relevés ».
+3. **Paiements** : sélection des relevés validés, génération du fichier de virement, suivi « payé ».
+4. Côté ferme : « Mes relevés » avec le détail ligne par ligne, bouton « Signaler une erreur ».
+
+## 7. Cas d'erreur et garde-fous
+- Facturer une période sans feu vert : refusé (sauf levée motivée par le bureau).
+- Relevé modifié après envoi : relevé rectificatif numéroté, ancienne version gardée.
+- Coordonnées bancaires changées récemment : alerte sur le fichier de virement.
+- Double paiement d'un même relevé : impossible (un relevé payé ne peut pas entrer dans un nouveau fichier).
+
+## 8. Critères de recette (données fictives, montants inventés)
+- F20-T01 : la ferme A a servi en mars 3 lignes livrées pour 100,00 € au prix ferme ; prestation fictive de 10 % ; adhésion retenue 50,00 € ; perte à sa charge 5,00 € : relevé = 100,00 − 10,00 (et TVA selon la règle) − 50,00 − 5,00.
+- F20-T02 : inventaire de mars non validé : le feu vert reste rouge, la facturation de mars est refusée.
+- F20-T03 : un relevé déjà payé n'apparaît plus dans la sélection d'un nouveau fichier de virement.
+- F20-T04 : la ferme A signale une erreur : le relevé passe « en contestation », il sort du prochain fichier de virement.
+- F20-T05 : une vente livrée envoyée deux fois à OTF ne crée qu'une seule vente.
+
+## 9. Questions ouvertes
+Q-009 (mode de facturation, prestation ou commission), Q-010 (facture électronique, TVA, archivage), Q-030 (statut et TVA de l'association), Q-026 (adhésion), Q-029 (OTF), Q-031 (rythme de facturation et de paiement), Q-032 (relances et impayés).
+
+## 10. Ce qui est mieux qu'aujourd'hui
+Les relevés des fermes sont calculés tout seuls, ligne par ligne ; plus de versements saisis un par un ; la facturation est protégée par un feu vert ; le paiement reste dans les mains d'un humain.

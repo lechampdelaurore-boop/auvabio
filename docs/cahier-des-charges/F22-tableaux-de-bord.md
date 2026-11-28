@@ -1,0 +1,58 @@
+# F22 — Tableaux de bord et rapports
+
+Statut : **brouillon à valider**. Marques de source : [README](README.md) § 1.2.
+
+## 1. Objectif
+Donner à chacun, en un coup d'œil, les chiffres utiles pour décider : ce qui a été planifié, offert et vendu ; ce qui a manqué ; ce qui a été perdu ; ce que rapporte chaque débouché ; où en sont le stock, les caisses, les tournées. Remplacer les rapports lents de Zandoly et l'écran de statistiques de Socleo.
+
+## 2. Utilisateurs
+Bureau (tout, en lecture) ; production (planification, fermes) ; coordination (opérations) ; commercial (clients) ; fermes (leurs propres chiffres) ; comptabilité (valorisations).
+
+## 3. Ce qui se fait aujourd'hui
+- Zandoly : rapport planification, consultation des offres, mercuriale, rapport répartition (planifié / offert / vendu, avec ventes rarement à jour), jusqu'à 10 secondes d'attente [C].
+- Socleo : vue Synthèse, Statistiques (graphiques, extraction), montants client, fournisseur, marge ; état mensuel de valorisation du stock [C] [D].
+- Pense-bête : les fermes veulent « consulter leurs statistiques de vente » et « le comparatif planification / ventes » [C].
+
+## 4. Rapports prévus
+| N° | Rapport | Pour qui | Contenu | Source |
+|---|---|---|---|---|
+| F22-R01 | Planifié / offert / vendu | production, bureau, fermes (les leurs) | par produit planifiable, ferme, débouché, semaine ou mois ; taux de réalisation | [C] Zandoly ; F04 |
+| F22-R02 | Ventes | bureau, commercial, fermes (les leurs) | par ferme, produit, client, débouché, tournée, période ; quantités, chiffre d'affaires | [D] Socleo ; [C] pense-bête |
+| F22-R03 | Marge | bureau | par produit, famille, débouché, client, mois ; marge en euros et en pourcentage ; remises par qui les supporte | [D] ; F19 |
+| F22-R04 | Taux de service | bureau, commercial | servi ÷ commandé par client et par produit ; manques par motif ; compteur de manques par client (F09-R20) | [S] |
+| F22-R05 | Écarts à la règle de répartition | bureau | liste mensuelle des écarts (F09-R15) avec motif et auteur | [S] |
+| F22-R06 | Pertes et non-conformités | bureau, production | par ferme, produit, cause, coût et qui le porte | [S] ; F14 |
+| F22-R07 | Stock | coordination, bureau, comptabilité | niveau et valeur par zone et par type, âge des lots, lots proches de la DLC, courte durée de plus de 12 jours, écarts d'inventaire | [D] ; F12, F13 |
+| F22-R08 | Tournées | coordination, bureau | par tournée : clients, poids, kilomètres, heures, coût estimé, dépassements de capacité | [S] ; F15 |
+| F22-R09 | Caisses | coordination | soldes par client et par ferme, caisses perdues | [S] ; F18 |
+| F22-R10 | Régularité des fermes | production | offres envoyées à l'heure, bons de commande lus, écarts de réception | [S] |
+| F22-R11 | Relevés et paiements | bureau, comptabilité | montants dus, payés, contestés, par période | F20 |
+| F22-R12 | État du système | bureau, administration | sauvegardes, tests de restauration, lien OTF, alertes ouvertes (vert, orange, rouge) | fiche principale E4.3 |
+
+## 5. Règles métier
+| N° | Règle | Source |
+|---|---|---|
+| F22-R13 | Chaque rapport s'affiche en **moins de 2 secondes** aux volumes prévus (cadre commun § 8) | [S] ; défaut de Zandoly |
+| F22-R14 | Chaque rapport s'exporte en CSV et en PDF | E5.4 ; [S] |
+| F22-R15 | Une ferme ne voit que ses propres chiffres et, si le bureau le décide, des totaux anonymes de l'association (Q-034) | E3.2 |
+| F22-R16 | Les chiffres viennent des mêmes données que les opérations (pas de recopie ni de mise à jour du dimanche) | [C] défaut de Zandoly |
+| F22-R17 | Tableau de bord d'accueil par rôle : 4 à 6 chiffres clés et les alertes ouvertes | [S] |
+
+## 6. Écrans
+Un écran « Rapports » avec la liste ci-dessus, des filtres déjà réglés (période en cours, débouché de l'utilisateur), un bouton d'export ; un tableau de bord d'accueil par rôle.
+
+## 7. Cas d'erreur et garde-fous
+- Rapport demandé sur une très longue période : calcul en arrière-plan, message quand c'est prêt.
+- Export contenant des données de plusieurs fermes : réservé au bureau et à la comptabilité, tracé (E3.5).
+
+## 8. Critères de recette (données fictives)
+- F22-T01 : avec les données de F09-T03, le rapport planifié / offert / vendu affiche pour la ferme A : planifié 50, offert 50, vendu 50.
+- F22-T02 : la ferme B ouvre le rapport des ventes : elle ne voit que ses lignes.
+- F22-T03 : rapport des ventes d'une campagne entière : affiché en moins de 2 secondes sur un jeu de test de la taille prévue.
+- F22-T04 : export CSV du rapport de marge par le bureau : tracé au journal.
+
+## 9. Questions ouvertes
+Q-034 (ce que les fermes voient).
+
+## 10. Ce qui est mieux qu'aujourd'hui
+Des chiffres à jour tout de suite, rapides, exportables, et pour la première fois la marge, le taux de service et les pertes par cause.

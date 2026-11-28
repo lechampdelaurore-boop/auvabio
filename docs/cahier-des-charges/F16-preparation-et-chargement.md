@@ -1,0 +1,51 @@
+# F16 — Préparation et chargement
+
+Statut : **brouillon à valider**. Marques de source : [README](README.md) § 1.2.
+
+## 1. Objectif
+Dire au préparateur, pour chaque tournée, **quoi prendre, dans quel lot, pour quel client, dans quel ordre**, puis vérifier au chargement que tout est dans le camion, avec les caisses consignées.
+
+## 2. Utilisateurs
+Préparation et livraison (prépare et charge, sur téléphone ou tablette) ; coordination (suit l'avancement).
+
+## 3. Ce qui se fait aujourd'hui
+- Socleo : vue produit pour la préparation ; favoris de filtres (« préparation du mercredi », « stocks par zone ») ; écran « Chargement » mobile (date + tournée, prévisualiser, nombre de colis par client, emballages chargés), facultatif, **vide sur ordinateur** ; données perdues si on quitte l'écran [C] [D].
+- Erreurs : lots inversés par les préparateurs (anciens pas devant), colis abîmés sortis sans le noter [C] procédure d'inventaire.
+- Import / export des données de préparation (états « manquant ») [D].
+
+## 4. Règles métier
+| N° | Règle | Source |
+|---|---|---|
+| F16-R01 | **Bon de préparation** par tournée, trié par zone puis par emplacement (chambre froide, chambre chaude, entrepôt), avec pour chaque ligne : produit, lot à prendre, colis, client, ordre de chargement (inverse de l'ordre de livraison) | [C] ; [S] |
+| F16-R02 | Le lot à prendre est celui de l'attribution (F09-R04) ; si le préparateur prend un autre lot, il le dit (scan ou choix) et les attributions sont corrigées tout de suite | [C] lots inversés ; [S] |
+| F16-R03 | **Manque à la préparation** (colis abîmé, introuvable) : bouton « manque », qui crée une non-conformité (F14) et prévient la coordination pour une nouvelle attribution ou un message au client | [C] ; [S] |
+| F16-R04 | Les marchandises de transit (arrivées le jour même) sont préparées par **palette de la ferme**, sans entrer en stock | [C] « confondre sur la palette ce qui est vendu et ce qui part en stock » ; [S] |
+| F16-R05 | **Chargement** : pointage par client du nombre de colis et des caisses consignées chargées ; la tournée ne part en « en cours » que lorsque tout est pointé ou que l'écart est motivé | [D] Chargement de Socleo ; [S] |
+| F16-R06 | Les écrans fonctionnent hors ligne, ne perdent rien si on quitte l'écran, et marchent aussi sur ordinateur | [D] défauts de Socleo ; E2.1 |
+| F16-R07 | Étiquette de colis ou de palette par client (nom du client, tournée, ordre) imprimable | [S] ; Q-033 |
+| F16-R08 | Le bon de préparation fait partie du **plan papier** quotidien (E2.2) | fiche principale |
+
+## 5. Données
+Lit : *Attribution*, *Lot*, *Tournée du jour*. Crée : *Mouvement de stock* (sortie confirmée), *Non-conformité*, *Mouvement d'emballage* (chargé).
+
+## 6. Écrans (téléphone ou tablette, aussi ordinateur)
+1. **À préparer** : tournées du jour, avancement en pourcentage.
+2. **Préparer une tournée** : liste par zone, case par ligne, bouton « manque », « autre lot ».
+3. **Charger** : par client dans l'ordre inverse de livraison ; colis et caisses ; bouton « Tout est chargé ».
+
+## 7. Cas d'erreur et garde-fous
+- Lot pris différent du lot prévu : correction automatique des attributions, écart visible.
+- Départ sans chargement pointé : avertissement, motif demandé.
+- Perte de réseau : rien n'est perdu ; synchronisation au retour.
+
+## 8. Critères de recette (données fictives)
+- F16-T01 : tournée T1 avec 3 clients : le bon de préparation est trié par zone et indique le lot à prendre pour chaque ligne.
+- F16-T02 : le préparateur prend L2 au lieu de L1 : l'attribution passe à L2, L1 reste en stock, aucun écart d'inventaire ne naît.
+- F16-T03 : un colis est abîmé : « manque » crée une non-conformité et une alerte à la coordination.
+- F16-T04 : on ferme l'application au milieu du chargement : à la réouverture, le pointage est intact.
+
+## 9. Questions ouvertes
+Q-017 (Chargement et Livraisons utilisés aujourd'hui ?), Q-033 (documents), Q-038 (appareils).
+
+## 10. Ce qui est mieux qu'aujourd'hui
+Le préparateur sait quel lot prendre ; les inversions de lots sont corrigées sur le moment, pas découvertes à l'inventaire ; le chargement est pointé et rien ne se perd.

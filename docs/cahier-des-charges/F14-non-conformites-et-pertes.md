@@ -1,0 +1,54 @@
+# F14 — Non-conformités, pertes et réclamations
+
+Statut : **brouillon à valider**. Marques de source : [README](README.md) § 1.2.
+
+## 1. Objectif
+Enregistrer tout problème de qualité ou de quantité (à la réception, en stock, à la préparation, à la livraison, ou signalé par un client), décider qui le prend en charge selon des règles écrites, et en tirer le coût exact pour chaque ferme et pour l'association.
+
+## 2. Utilisateurs
+Préparation et livraison, coordination, commercial (signalent) ; coordination et bureau (décident) ; fermes (voient et contestent les leurs) ; comptabilité (lit).
+
+## 3. Ce qui se fait aujourd'hui
+- Socleo : module « Demandes » présent dans le menu mais vide sur la période (types réception, préparation, inventaire, livraison, demande client, demande fournisseur ; motifs, gravité, préjudice, commentaires, clôture) ; « Saisir une perte » vers un compte technique des pertes, au tarif fournisseur, non facturable ; réserves à la livraison [C] [D].
+- Pratique : écart non expliqué passé au « compte de régulation » ; produit non conforme sorti du stock ; si apporté sans commande, à la charge de la ferme [C] procédure d'inventaire.
+- Règle du stock de courte durée : abîmé avant 15 jours, à la charge de la ferme (7 jours pour récupérer) ; après 15 jours, à la charge de l'association [C] pense-bête.
+- Ferme : photos sur le groupe de messagerie ou appel en cas de doute ; signaler tout problème à l'équipe [C] pense-bête.
+
+## 4. Règles métier
+| N° | Règle | Source |
+|---|---|---|
+| F14-R01 | Une non-conformité a : un **moment** (réception, stock, préparation, livraison, après livraison), un **type** (qualité, quantité, étiquetage, DLC, température, casse, erreur de produit), une gravité, le produit et le lot, la ferme, le client s'il y a lieu, des photos, une décision, un coût et **qui le porte** | [D] Demandes de Socleo ; [S] |
+| F14-R02 | Décisions possibles : accepté en l'état ; accepté avec réduction de prix (ferme prévenue) ; refusé et retourné à la ferme ; détruit (perte) ; avoir au client (fait dans OTF) | [S] ; Q-011 |
+| F14-R03 | **Qui porte le coût**, règles de départ à confirmer : défaut à la réception → la ferme ; produit apporté sans commande et non conforme → la ferme ; abîmé en courte durée avant 15 jours → la ferme, à récupérer sous 7 jours (sinon détruit) ; après 15 jours → l'association ; casse en préparation ou en livraison → l'association ; écart d'inventaire non expliqué à la date de facturation → l'association | [C] pense-bête, procédure d'inventaire ; Q-011 |
+| F14-R04 | Une perte crée un **mouvement de stock** « perte » valorisé au prix ferme, et, si elle est à la charge d'une ferme, une **retenue** ou une non-rémunération dans son relevé (F20) | [D] perte au tarif fournisseur ; [S] |
+| F14-R05 | La ferme est **prévenue** de toute non-conformité qui la touche, avec photos, et peut répondre ou contester sous 48 h ; le bureau tranche les contestations | [S] |
+| F14-R06 | Réclamation d'un client après livraison : saisie par le commercial ou la coordination ; si un avoir est décidé, il est préparé pour OTF (le module ne fait pas la facture) | [S] ; F21 |
+| F14-R07 | Réserves à la livraison (F17) : créent automatiquement une non-conformité « livraison » | [D] réserves de Socleo ; [S] |
+| F14-R08 | Rapport mensuel des non-conformités par ferme, par produit et par cause, pour le bureau et la production (amélioration, fiches d'agréage) | [S] |
+
+## 5. Données
+Crée : *Non-conformité*, *Mouvement de stock* (perte, retour). Lit : *Lot*, *Réception*, *Livraison*, *Client*, *Ferme*.
+
+## 6. Écrans
+1. **Signaler un problème** (téléphone) : depuis une réception, un lot, une livraison, ou à part ; trois questions, une photo.
+2. **Non-conformités ouvertes** : liste, gravité, âge, décision à prendre.
+3. **Fiche** : historique, réponse de la ferme, décision, coût.
+4. Côté ferme : « Mes non-conformités », bouton « Répondre ».
+
+## 7. Cas d'erreur et garde-fous
+- Perte sans motif : refusée.
+- Coût imputé à une ferme sans qu'elle ait été prévenue : refusé.
+- Lot récupérable par la ferme non repris à J+7 : alerte et proposition de destruction.
+
+## 8. Critères de recette (données fictives)
+- F14-T01 : à la réception, 2 colis de P de la ferme A sont abîmés : non-conformité « réception », photo, coût à la charge de la ferme A, la ferme A prévenue.
+- F14-T02 : lot de courte durée de la ferme B abîmé au 10e jour : à la charge de B, 7 jours pour récupérer ; non repris au 17e jour : proposition de destruction.
+- F14-T03 : même cas au 16e jour : à la charge de l'association.
+- F14-T04 : réserve « 1 colis écrasé » à la livraison du client C : non-conformité « livraison » créée, coût à l'association, avoir préparé pour OTF.
+- F14-T05 : la ferme A conteste sous 48 h : la décision passe au bureau.
+
+## 9. Questions ouvertes
+Q-011 (règles de prise en charge), Q-013 (agréage).
+
+## 10. Ce qui est mieux qu'aujourd'hui
+Les problèmes sont tracés avec photos et décisions, les règles de prise en charge sont écrites et appliquées toutes seules, et le relevé de chaque ferme est juste.

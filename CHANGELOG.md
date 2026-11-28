@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-11-28
+- Ajout de docs/cahier-des-charges/ : détail de toutes les fonctions du module (README, cadre commun, fiches F01 à F24, 38 questions ouvertes pour Romain, le bureau, l'expert-comptable et OTF). Fiche principale : sommaire renvoyant au dossier. ROADMAP détaillée (section 3 rédigée pour chaque étape, sous-étapes 9.1 à 9.9, découpage proposé de l'étape 11 en tranches). Décisions D-013 (organisation du cahier) et D-014 (répartition provisoire des données entre OTF et le module). Aucune donnée réelle ; aucun code.
 - Cahier des charges, section 2 : choix ouvert entre modifier OTF et logiciel à part par l'API, démarche de cadrage, principe d'architecture, questions à poser à OTF. Décision D-012 : pas de code avant la fin du cadrage.
 - Décision D-011 : pistes de sécurité supplémentaires notées dans le cahier des charges (section 1.8), non retenues pour l'instant.
 - Ajout de docs/cahier-des-charges-module-collectif.md (brouillon, section 1 « Fiabilité, sécurité et reprise après panne » : exigences, objectifs chiffrés proposés, scénarios de panne, coût estimé, critères de recette). Aucune donnée réelle.
