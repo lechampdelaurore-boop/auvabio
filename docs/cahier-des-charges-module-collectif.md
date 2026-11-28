@@ -21,8 +21,8 @@ Notre association a déjà perdu des informations lors du départ de deux cadres
 ### 1.2 Objectifs chiffrés (propositions à valider par le bureau)
 | Mesure | Signification | Objectif proposé |
 |---|---|---|
-| Perte de données maximale | Combien de travail on accepte de ressaisir après un incident | 24 h au plus pour une panne totale ; quelques minutes pour une panne courante |
-| Retour en service | Temps pour retrouver un outil qui marche | 4 h en jour de tournée ; 24 h sinon |
+| Perte de données maximale | Combien de travail on accepte de ressaisir après un incident | 1 h au plus même en cas de sinistre grave (sauvegarde horaire, E6.2) ; quelques minutes avec la sauvegarde en continu ; 24 h au pire si seule la copie hors ligne reste |
+| Retour en service | Temps pour retrouver un outil qui marche | quelques minutes avec le serveur de bascule (E6.1, à valider) ; sinon 4 h en jour de tournée et 24 h les autres jours |
 | Disponibilité | Part du temps où le module répond | 99,5 % au moins sur l'année, hors maintenance annoncée |
 | Activité vitale | Ce qui doit toujours être possible, même en panne | Charger les camions et livrer le jour même |
 
@@ -38,6 +38,8 @@ Ces chiffres sont des points de départ. Plus on monte, plus c'est cher : le bur
 - E1.5 **Test de restauration chaque mois** sur un environnement de test, avec un compte rendu daté. Une sauvegarde jamais restaurée n'est pas une sauvegarde. Un exercice complet de reprise (tout reconstruire de zéro) au moins une fois par an.
 - E1.6 Historique de chaque modification (qui, quand, quoi, valeur avant et après), non effaçable, pour retrouver et annuler une erreur. Suppression « douce » : une donnée supprimée reste récupérable pendant au moins 90 jours.
 - E1.7 Avant toute reprise de données de Zandoly et Socleo : extraction complète conservée hors dépôt (D-005).
+
+**E1 bis.** Les mesures renforcées de E6 complètent E1 : elles ramènent la perte de données à quelques minutes et ajoutent une copie hors ligne.
 
 **E2. Continuer à travailler en cas de panne**
 - E2.1 **Mode hors ligne** : le module garde sur l'appareil une copie locale des commandes, du stock et des tournées du jour et du lendemain. La saisie reste possible sans internet ; elle est renvoyée au retour de la connexion, avec une règle claire si deux personnes ont modifié la même chose (conflit signalé, jamais écrasé en silence).
@@ -68,6 +70,15 @@ Ces chiffres sont des points de départ. Plus on monte, plus c'est cher : le bur
 - E5.4 **Export complet de toutes nos données à tout moment**, en tableaux simples (CSV) et formats ouverts, sans dépendre d'un fournisseur. Export testé chaque trimestre.
 - E5.5 Licence et dépôt publics (PolyForm Shield, D-004) : le code reste lisible, mais aucune donnée réelle n'y entre.
 
+**E6. Mesures renforcées (ajoutées le 28/11/2026 sur demande de François)**
+- E6.1 **Deuxième serveur toujours prêt**, dans une autre ville, qui prend le relais tout seul en quelques minutes si le premier tombe. **À valider par le bureau (budget : environ deux fois l'hébergement).**
+- E6.2 **Sauvegarde toutes les heures, et si possible en continu**, au lieu d'une seule par nuit : au pire quelques minutes de saisie perdues.
+- E6.3 **Clés de sécurité physiques** (petites clés USB, environ 50 € pièce, au moins 2 par personne pour avoir une clé de rechange) pour les comptes du bureau et de l'administrateur, à la place du code sur le téléphone.
+- E6.4 **Audit de sécurité par un professionnel extérieur** avant la mise en service, puis chaque année. **À valider par le bureau (budget : quelques centaines à quelques milliers d'euros par audit).**
+- E6.5 **Exercice de panne deux fois par an** : on coupe le logiciel exprès et l'équipe travaille avec le plan de secours ; compte rendu daté et corrections suivies.
+- E6.6 **Copie hors ligne tournante** : un disque débranché, rangé chez un membre du bureau et échangé chaque mois ; aucun pirate ne peut l'atteindre. Deux disques en alternance.
+- E6.7 **4G de secours au bâtiment** (environ 10 € par mois) si la ligne internet tombe, avec bascule automatique du routeur.
+
 ### 1.4 Scénarios de panne à prévoir (tableau de réflexion)
 | Scénario | Ce qui reste possible | Reprise |
 |---|---|---|
@@ -77,14 +88,25 @@ Ces chiffres sont des points de départ. Plus on monte, plus c'est cher : le bur
 | Suppression par erreur | Annulation par l'historique, suppression douce | Immédiate |
 | Rançongiciel ou compte piraté | Copie non modifiable 30 jours | Restauration puis changement de tous les accès |
 | Départ ou indisponibilité d'une personne clé | Deux membres du bureau formés | Documentation de reprise (E5.3) |
-| Perte du disque du bâtiment | Deux autres copies | Nouveau disque, recopie |
+| Perte du disque du bâtiment | Autres copies, dont le disque hors ligne | Nouveau disque, recopie |
+| Serveur principal en panne | Serveur de bascule (E6.1, si validé) | Automatique en quelques minutes |
+| Ligne internet coupée | 4G de secours (E6.7) | Automatique |
 
 ### 1.5 Coût estimé (à vérifier par devis)
 Estimations de François et de Claude, **non vérifiées** :
-- Hébergement et sauvegardes supplémentaires : environ 5 à 15 € par mois en plus de l'hébergement prévu (environ 5 $ par mois, voir mémoire du projet).
+Socle (E1 à E5) :
+- Hébergement et sauvegardes supplémentaires : environ 5 à 15 € par mois en plus de l'hébergement prévu (environ 5 $ par mois).
 - Un disque de sauvegarde au bâtiment : environ 100 € une fois (à renouveler tous les 4 à 5 ans).
 - Alertes SMS et sonde : souvent gratuites à ce volume, à vérifier.
-- Temps de mise en place et d'exercice annuel : en bénévolat ou en maintenance, à chiffrer.
+Mesures renforcées (E6) :
+- Sauvegarde horaire ou continue : quelques euros par mois de plus (stockage et fréquence), à vérifier.
+- Clés de sécurité : environ 50 € pièce ; pour 4 personnes avec une clé de rechange chacune, environ 400 €.
+- 4G de secours : environ 10 € par mois, plus un routeur d'environ 100 à 200 € (à vérifier).
+- Deux disques hors ligne en alternance : environ 100 à 200 € une fois.
+- **À valider par le bureau** : deuxième serveur, environ le double de l'hébergement ; audit externe, quelques centaines à quelques milliers d'euros, à chaque audit.
+- Exercices de panne : du temps, pas d'achat.
+
+Temps de mise en place et d'exercice annuel : en bénévolat ou en maintenance, à chiffrer.
 Ces coûts s'ajoutent à OTF Gestion (120 € par an HT) et aux comptes Claude déjà décrits au bureau.
 
 ### 1.6 Comment on saura que c'est atteint (critères de recette)
@@ -92,6 +114,8 @@ Ces coûts s'ajoutent à OTF Gestion (120 € par an HT) et aux comptes Claude d
 - Un exercice « tout est en panne » : charger les camions avec le seul plan papier.
 - Un test de coupure d'internet de 2 h avec saisie hors ligne, sans perte ni doublon.
 - Un accès d'urgence utilisé avec succès par un second membre du bureau.
+- Un exercice de panne complet (E6.5), puis deux par an.
+- Une bascule vers le deuxième serveur et vers la 4G testées, si validées.
 - Un export complet relu par une personne extérieure au développement.
 
 ### 1.7 Points ouverts pour le bureau
@@ -100,3 +124,5 @@ Ces coûts s'ajoutent à OTF Gestion (120 € par an HT) et aux comptes Claude d
 3. Choisir le deuxième fournisseur de sauvegarde et l'emplacement du disque du bâtiment.
 4. Confirmer le budget (voir 1.5) après devis.
 5. Faire relire par une personne compétente en sécurité avant la mise en service.
+6. Décider du deuxième serveur de bascule (E6.1) et de l'audit externe (E6.4) : budget à valider.
+7. Désigner qui garde le disque hors ligne et qui l'échange chaque mois (E6.6).
