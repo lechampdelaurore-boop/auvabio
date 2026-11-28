@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-28
+- Ajout de docs/cahier-des-charges-module-collectif.md (brouillon, section 1 « Fiabilité, sécurité et reprise après panne » : exigences, objectifs chiffrés proposés, scénarios de panne, coût estimé, critères de recette). Aucune donnée réelle.
+- Décision D-010 : exigences de fiabilité de très haut niveau pour le module.
+
 ## 2026-11-23
 - Ajout de docs/procedures/ : répartition du matin, répartition du soir, inventaire hebdomadaire du stock, facturation mensuelle des prestations. Reconstituées d'après des vidéos ; à vérifier sur le vrai outil ; aucune capture ; aucune donnée réelle (noms, clients, prix retirés).
 - Ajout de docs/procedures/mise-a-jour-de-la-mercuriale.md : tirée des seules images (son inaudible), à vérifier ; partie « site » non reconstituée.

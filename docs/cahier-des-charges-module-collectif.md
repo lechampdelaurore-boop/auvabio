@@ -1,0 +1,102 @@
+# Cahier des charges du module collectif (volet C)
+
+Statut : **brouillon, en construction** (étape 9 de la ROADMAP). Cette première version ne contient que la section « Fiabilité, sécurité et reprise après panne », demandée par François le 28/11/2026, avec une exigence de « très haut niveau ». Les autres sections (planification collective, stock collectif, accès API OTF) restent à rédiger.
+
+Règles qui s'appliquent à tout ce document : le dépôt est public, donc aucune donnée réelle, aucun nom, aucun secret. Les coûts sont des **estimations à vérifier** par devis avant tout engagement. Le module est conçu pour l'association et tous ses adhérents, jamais pour une seule ferme.
+
+## Sommaire
+1. Fiabilité, sécurité et reprise après panne (cette version)
+2. Planification collective (à rédiger)
+3. Stock collectif (à rédiger)
+4. Liens avec OTF et accès API (à rédiger, voir ROADMAP étape 10)
+5. Reprise des données de Zandoly et Socleo (voir D-005, ROADMAP étape 10 bis)
+
+---
+
+## 1. Fiabilité, sécurité et reprise après panne
+
+### 1.1 Pourquoi cette section
+Notre association a déjà perdu des informations lors du départ de deux cadres. Le module va porter nos stocks, nos commandes et nos tournées : une panne ou une perte de données arrêterait les chargements de camions. Nous demandons donc un niveau de fiabilité très élevé, avec plusieurs filets de sécurité indépendants.
+
+### 1.2 Objectifs chiffrés (propositions à valider par le bureau)
+| Mesure | Signification | Objectif proposé |
+|---|---|---|
+| Perte de données maximale | Combien de travail on accepte de ressaisir après un incident | 24 h au plus pour une panne totale ; quelques minutes pour une panne courante |
+| Retour en service | Temps pour retrouver un outil qui marche | 4 h en jour de tournée ; 24 h sinon |
+| Disponibilité | Part du temps où le module répond | 99,5 % au moins sur l'année, hors maintenance annoncée |
+| Activité vitale | Ce qui doit toujours être possible, même en panne | Charger les camions et livrer le jour même |
+
+Ces chiffres sont des points de départ. Plus on monte, plus c'est cher : le bureau tranche, puis on consigne dans DECISIONS.md.
+
+### 1.3 Exigences, de la plus importante à la moins urgente
+
+**E1. Ne jamais perdre une donnée**
+- E1.1 Sauvegarde automatique chaque nuit, avec en plus un journal continu des changements pour limiter la perte à quelques minutes.
+- E1.2 Règle « 3-2-1 » : au moins 3 copies, sur 2 types de supports différents, dont 1 hors du site principal. Concrètement : chez l'hébergeur, chez un deuxième fournisseur indépendant, et sur un disque au bâtiment de l'association.
+- E1.3 Au moins une copie **non modifiable et non effaçable pendant 30 jours** (protection contre une fausse manipulation, un compte piraté ou un rançongiciel, c'est-à-dire un virus qui chiffre les fichiers pour réclamer de l'argent).
+- E1.4 Les copies sont chiffrées. Les clés de déchiffrement sont gardées à part, en double exemplaire, par l'association (voir E5).
+- E1.5 **Test de restauration chaque mois** sur un environnement de test, avec un compte rendu daté. Une sauvegarde jamais restaurée n'est pas une sauvegarde. Un exercice complet de reprise (tout reconstruire de zéro) au moins une fois par an.
+- E1.6 Historique de chaque modification (qui, quand, quoi, valeur avant et après), non effaçable, pour retrouver et annuler une erreur. Suppression « douce » : une donnée supprimée reste récupérable pendant au moins 90 jours.
+- E1.7 Avant toute reprise de données de Zandoly et Socleo : extraction complète conservée hors dépôt (D-005).
+
+**E2. Continuer à travailler en cas de panne**
+- E2.1 **Mode hors ligne** : le module garde sur l'appareil une copie locale des commandes, du stock et des tournées du jour et du lendemain. La saisie reste possible sans internet ; elle est renvoyée au retour de la connexion, avec une règle claire si deux personnes ont modifié la même chose (conflit signalé, jamais écrasé en silence).
+- E2.2 **Plan papier automatique** : chaque matin, et chaque fois que la préparation change, le module produit en PDF les bons de préparation, les tournées et les coordonnées utiles du jour. Le PDF est déposé sur le poste du bâtiment et envoyé par courriel à au moins deux personnes. Il suffit à charger les camions même si tout est en panne.
+- E2.3 **Autonomie vis-à-vis d'OTF** : si OTF ne répond plus ou si son quota d'appels est atteint, le module continue avec ses données propres et se resynchronise ensuite, sans doublon (échanges rejouables sans effet double). Rappel : la limite de 4 requêtes par seconde et la lecture seule tant qu'OTF n'a pas autorisé l'écriture par écrit restent obligatoires.
+- E2.4 **Autonomie vis-à-vis de l'hébergeur** : une copie complète du module et de ses données peut être relancée sur un autre hébergeur ou sur une machine de l'association, avec un mode d'emploi testé (voir E5.3).
+- E2.5 Mises à jour sans coupure en période de tournées ; jamais de mise en ligne un jour de préparation sans accord du bureau ; retour en arrière possible en quelques minutes.
+
+**E3. Sécurité des accès**
+- E3.1 **Double authentification** obligatoire pour tout compte (mot de passe plus code sur le téléphone ou clé de sécurité). Aucun mot de passe n'est vu ni saisi par Claude.
+- E3.2 **Droits par rôle**, au moindre privilège : une ferme ne voit que ses propres données ; Romain voit ce qui sert à son travail ; le bureau voit l'ensemble ; un compte « lecture seule » existe pour les contrôles. Les droits sont vérifiés côté serveur, pas seulement à l'écran.
+- E3.3 Un jeton OTF par ferme, stocké chiffré, jamais dans le dépôt ni dans les journaux ; renouvelable en quelques minutes.
+- E3.4 Chiffrement des échanges (TLS) et des disques ; hébergement **en France ou dans l'Union européenne**, contrats conformes au RGPD ; données d'adhérents jamais partagées entre fermes.
+- E3.5 Journal des connexions et des actions sensibles (export, changement de droits), conservé au moins 12 mois ; alerte sur les comportements anormaux (nombreux échecs de connexion, export massif).
+- E3.6 Mises à jour de sécurité suivies ; analyse automatique des dépendances et des secrets avant chaque mise en ligne.
+- E3.7 Retrait immédiat des accès d'une personne qui quitte l'association ou son poste (liste de contrôle de départ).
+
+**E4. Surveillance et alertes**
+- E4.1 Sonde extérieure qui vérifie le site toutes les minutes ; alerte par SMS et courriel à au moins deux personnes en cas de panne.
+- E4.2 Alerte si une sauvegarde échoue, si elle n'a pas eu lieu dans les 26 h, si l'espace disque approche de la limite ou si un test de restauration n'a pas été fait.
+- E4.3 Tableau de bord d'état très simple (vert / orange / rouge) visible par le bureau.
+- E4.4 **Fiche à afficher au bâtiment** : « Que faire si le logiciel ne répond plus » : une page, gros caractères, pictogrammes (volet B, ROADMAP étape 6) : 1) ouvrir le plan papier du jour, 2) appeler la personne d'astreinte, 3) noter les saisies sur papier, 4) ne pas ressaisir deux fois au retour.
+
+**E5. Ne dépendre d'aucune personne seule**
+- E5.1 Le code, les comptes d'hébergement, les noms de domaine, les sauvegardes et la documentation sont **au nom de l'association** et non d'une personne. Au moins **deux membres du bureau** peuvent agir en urgence (accès, restauration, coupure d'un compte).
+- E5.2 Accès d'urgence (« bris de glace ») : secrets conservés dans un gestionnaire de mots de passe de l'association, avec une copie papier scellée gardée par le bureau. Jamais dans le dépôt.
+- E5.3 Documentation de reprise écrite pour une personne non spécialiste : comment restaurer, comment relancer ailleurs, qui appeler. Testée par quelqu'un qui n'a pas écrit le code.
+- E5.4 **Export complet de toutes nos données à tout moment**, en tableaux simples (CSV) et formats ouverts, sans dépendre d'un fournisseur. Export testé chaque trimestre.
+- E5.5 Licence et dépôt publics (PolyForm Shield, D-004) : le code reste lisible, mais aucune donnée réelle n'y entre.
+
+### 1.4 Scénarios de panne à prévoir (tableau de réflexion)
+| Scénario | Ce qui reste possible | Reprise |
+|---|---|---|
+| Plus d'internet au bâtiment | Plan papier, copie locale, saisie hors ligne | Renvoi automatique au retour |
+| Hébergeur en panne | Plan papier, copie locale | Relance sur autre hébergeur (E2.4) |
+| OTF en panne ou quota atteint | Module seul avec ses données | Resynchronisation sans doublon (E2.3) |
+| Suppression par erreur | Annulation par l'historique, suppression douce | Immédiate |
+| Rançongiciel ou compte piraté | Copie non modifiable 30 jours | Restauration puis changement de tous les accès |
+| Départ ou indisponibilité d'une personne clé | Deux membres du bureau formés | Documentation de reprise (E5.3) |
+| Perte du disque du bâtiment | Deux autres copies | Nouveau disque, recopie |
+
+### 1.5 Coût estimé (à vérifier par devis)
+Estimations de François et de Claude, **non vérifiées** :
+- Hébergement et sauvegardes supplémentaires : environ 5 à 15 € par mois en plus de l'hébergement prévu (environ 5 $ par mois, voir mémoire du projet).
+- Un disque de sauvegarde au bâtiment : environ 100 € une fois (à renouveler tous les 4 à 5 ans).
+- Alertes SMS et sonde : souvent gratuites à ce volume, à vérifier.
+- Temps de mise en place et d'exercice annuel : en bénévolat ou en maintenance, à chiffrer.
+Ces coûts s'ajoutent à OTF Gestion (120 € par an HT) et aux comptes Claude déjà décrits au bureau.
+
+### 1.6 Comment on saura que c'est atteint (critères de recette)
+- Un test de restauration réussi, daté, avec un compte rendu, avant la première mise en service.
+- Un exercice « tout est en panne » : charger les camions avec le seul plan papier.
+- Un test de coupure d'internet de 2 h avec saisie hors ligne, sans perte ni doublon.
+- Un accès d'urgence utilisé avec succès par un second membre du bureau.
+- Un export complet relu par une personne extérieure au développement.
+
+### 1.7 Points ouverts pour le bureau
+1. Valider ou ajuster les objectifs chiffrés du 1.2.
+2. Désigner les deux personnes d'urgence et l'astreinte les jours de tournée.
+3. Choisir le deuxième fournisseur de sauvegarde et l'emplacement du disque du bâtiment.
+4. Confirmer le budget (voir 1.5) après devis.
+5. Faire relire par une personne compétente en sécurité avant la mise en service.
