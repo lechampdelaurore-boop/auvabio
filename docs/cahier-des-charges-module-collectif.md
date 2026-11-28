@@ -6,10 +6,11 @@ Règles qui s'appliquent à tout ce document : le dépôt est public, donc aucun
 
 ## Sommaire
 1. Fiabilité, sécurité et reprise après panne (cette version), dont 1.8 « Pistes pour aller plus loin (non retenues) »
-2. Planification collective (à rédiger)
-3. Stock collectif (à rédiger)
-4. Liens avec OTF et accès API (à rédiger, voir ROADMAP étape 10)
-5. Reprise des données de Zandoly et Socleo (voir D-005, ROADMAP étape 10 bis)
+2. Choix de la voie technique et démarche de cadrage (cette version)
+3. Planification collective (à rédiger)
+4. Stock collectif (à rédiger)
+5. Liens avec OTF et accès API (à rédiger, voir ROADMAP étape 10)
+6. Reprise des données de Zandoly et Socleo (voir D-005, ROADMAP étape 10 bis)
 
 ---
 
@@ -142,3 +143,46 @@ François a demandé (28/11/2026) de **noter** ces pistes sans les inclure dans 
 | Plan de continuité écrit et signé par le bureau (qui décide quoi en cas de crise) | Décisions claires en crise | Du temps seulement. |
 
 Si le bureau veut retenir une piste, elle passe dans les exigences (section 1.3) et une décision est consignée dans DECISIONS.md.
+
+---
+
+## 2. Choix de la voie technique et démarche de cadrage
+
+### 2.1 Pas de code avant la fin du cadrage
+François a décidé (28/11/2026) : **aucun code pour l'instant**. Nous cadrons d'abord le projet. Les tâches de cadrage ci-dessous ne produisent que des documents (règles, modèle, scénarios, maquettes).
+
+### 2.2 Choix ouvert : deux voies possibles
+Nous ne savons pas encore laquelle prendre. **Le choix reste un point ouvert**, à trancher après les réponses du développeur d'OTF (2.5).
+
+| | Voie 1 : modifier le code d'OTF | Voie 2 : logiciel à part relié à OTF par l'API |
+|---|---|---|
+| Principe | Nous partons du code d'OTF et y ajoutons le module | Notre module est indépendant et échange avec OTF par son API |
+| Points à vérifier | Licence du code d'OTF ; droit de le modifier et de le redistribuer | Quotas d'appels (4 requêtes par seconde au plus ; offre Gestion limitée à 100 appels par jour à vérifier) ; lecture seule tant qu'OTF n'autorise pas l'écriture par écrit |
+| Vigilance | Suivre chacune de leurs mises à jour et les réappliquer à nos changements | Dépendre de ce que l'API permet réellement |
+| Fiabilité | Notre module partagerait les pannes d'OTF, ce qui est contraire à E2.3 (autonomie si OTF est en panne) | Compatible avec E2.3 : le module garde ses données propres |
+
+Remarque : les exigences de la section 1 (autonomie si OTF tombe, sauvegardes propres, export complet) s'appliquent aux deux voies.
+
+### 2.3 Démarche de cadrage commune aux deux voies
+Ces travaux servent quelle que soit la voie ; ils sont sans risque et sans code :
+1. **Règles métier écrites** : calcul de la mercuriale, validation d'une offre, entrées et sorties de stock, facturation à chaque ferme.
+2. **Modèle des données** : liste des objets (ferme, produit, conditionnement, offre, planification, lot, tournée, etc.) et de leurs liens.
+3. **Scénarios de test en données fictives** : par exemple « la ferme A offre 10 colis, le magasin B en commande 6, il doit en rester 4 ». Ils vérifieront le logiciel, quelle que soit la voie.
+4. **Maquettes d'écrans cliquables**, sans vrai logiciel derrière, à montrer à Romain et aux fermes pour valider la façon de travailler.
+Les règles réelles viennent des procédures reconstituées (docs/procedures/), à vérifier avec Romain et le bureau. Aucune donnée réelle dans le dépôt : scénarios et maquettes en données fictives.
+
+### 2.4 Principe d'architecture
+Le **cœur métier** (calculs et règles) est écrit à part, sans dépendre d'OTF. Tout ce qui touche OTF passe par **un seul « branchement »** : voie 2, il parle à l'API ; voie 1, il greffe le même cœur dans le code d'OTF. Ainsi, une grande partie du travail est conservée quelle que soit la voie, et la section 1 (reprise après panne) est plus facile à tenir.
+
+### 2.5 Questions à poser au développeur d'OTF
+1. Sous quelle licence est le code d'OTF ? Avons-nous le droit de le modifier, de l'héberger nous-mêmes, d'en publier des extensions ?
+2. Comment les mises à jour sont-elles publiées, et comment garder nos changements compatibles ?
+3. Que permet réellement l'API : lecture, écriture, quels objets (stocks, offres, commandes, factures) ?
+4. L'écriture par l'API peut-elle être autorisée par écrit ? À quelles conditions ?
+5. Quels quotas (par jour, par seconde) selon l'offre ? L'offre Gestion suffit-elle ?
+6. Offre pour une association : abonnement unique ou par ferme ? Un jeton par ferme est-il toujours exigé ?
+7. Existe-t-il un environnement de test ?
+8. Quelles garanties de disponibilité et de sauvegarde, et quel export complet de nos données ?
+9. Quel préavis en cas de changement de l'API ?
+10. Quel interlocuteur et quel délai de réponse en cas de panne ?
+Ces questions alimentent l'étape 10 de la ROADMAP (accès API OTF).

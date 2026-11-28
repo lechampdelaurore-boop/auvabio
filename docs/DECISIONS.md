@@ -47,3 +47,8 @@ Complément du 28/11/2026 : François ajoute sept mesures renforcées (E6) : ser
 Les pistes « pour aller plus loin » (trois serveurs dans trois villes, hébergeur SecNumCloud, surveillance 24 h sur 24, test d'intrusion, chiffrement de bout en bout, chiffrement des sauvegardes avec une clé de l'association, assurance cyber, plan de continuité signé) sont consignées dans la section 1.8 du cahier des charges du module, **sans être des exigences**. Estimations de mémoire, sans devis, à vérifier. Elles ne s'ajoutent que sur décision du bureau.
 Raison : au-delà des mesures déjà retenues (D-010), le coût et l'entretien montent vite pour un risque restant déjà faible.
 Tranché par : François (28/11/2026).
+
+## D-012 — Pas de code avant la fin du cadrage ; voie technique laissée ouverte (28/11/2026)
+Aucun code n'est écrit tant que le cadrage n'est pas terminé. Le choix entre « modifier le code d'OTF » et « logiciel à part relié par l'API » reste un **point ouvert** (section 2 du cahier des charges), à trancher après les réponses du développeur d'OTF. Le cadrage commence par les règles métier, le modèle des données, des scénarios de test fictifs et des maquettes d'écrans, avec un cœur métier séparé et un seul branchement vers OTF.
+Raison : ces travaux servent dans les deux cas et respectent l'ordre de la ROADMAP (D-002).
+Tranché par : François (28/11/2026).
