@@ -60,6 +60,8 @@ Coordination (répartit et valide) ; commercial (prévenu pour les clients sensi
 ## 5. Données
 Crée et modifie : *Attribution*, états des *Lignes de commande*. Lit : *Commande*, *Ligne d'offre*, *Planification*, *Lot*, *Client*, *Remise*. Prépare : *Bon de commande ferme* (F10), *Message* (F10).
 
+API : toutes les actions de cette fiche existent aussi dans l'API et dans le connecteur pour assistant IA, chacune avec son niveau d'autorisation ([F25](F25-api-et-assistant-ia.md), D-017).
+
 ## 6. Écrans
 1. **Ce matin** (pré-répartition) : par produit planifiable, une carte : demande du jour, stock vendable, offres par ferme, proposition ; alertes (quantité d'offre suspecte, client sans tournée, manque) ; bouton « Accepter la proposition » par carte ou pour tout.
 2. **Ce soir** (répartition finale) : même écran, déverrouillé après la fermeture ; colonne « cible de la semaine » par ferme ; écarts à la règle avec motif ; compteur de manques par client.

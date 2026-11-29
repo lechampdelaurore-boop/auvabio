@@ -64,7 +64,7 @@ Respecter les fiches d'agréage (en cas de doute, photos ou appel) ; étiquetage
 Fiches clients et groupes de clients, prix par client ou par groupe, ventes, boutiques en ligne, factures aux clients, avoirs, acomptes, relances de factures, paiement en ligne, facturation électronique, banque et rapprochement, comptabilité complète, site internet, e-mailing, caisse. Source : docs/outils/otf-vente.md et comparatif.md.
 
 ### 4.2 Ce que fait le module (parce qu'OTF ne le fait pas ou pas assez) [D]
-Planification commune (F04), offres des fermes (F05), mercuriale et disponibilités (F06), duplication et récurrence (F08), répartition entre fermes (F09), bons de commande aux fermes (F10), réception et agréage (F11), stock par lot avec DLC et transit (F12, F13), non-conformités et pertes (F14), tournées, préparation, chargement, livraison (F15 à F17), caisses consignées (F18), marge et vente pour le compte des fermes (F19), relevés et paiement des fermes (F20), lien avec OTF (F21), rapports collectifs (F22), reprise des données (F23).
+Planification commune (F04), offres des fermes (F05), mercuriale et disponibilités (F06), duplication et récurrence (F08), répartition entre fermes (F09), bons de commande aux fermes (F10), réception et agréage (F11), stock par lot avec DLC et transit (F12, F13), non-conformités et pertes (F14), tournées, préparation, chargement, livraison (F15 à F17), caisses consignées (F18), marge et vente pour le compte des fermes (F19), relevés et paiement des fermes (F20), lien avec OTF (F21), rapports collectifs (F22), reprise des données (F23), API et connecteur pour assistant IA (F25).
 
 ### 4.3 Écarté ou reporté (à confirmer par le bureau)
 | Fonction | Pourquoi | Source |
@@ -151,6 +151,7 @@ Chaque objet a un identifiant interne, une date de création, l'auteur, et un hi
 | P13 | Aucune écriture dans OTF sans accord écrit d'OTF ; à défaut, fichier préparé et contrôlé par un humain | règle 5 du projet |
 | P14 | Nombre de clics : pas de mesure avec Romain (D-006) ; les maquettes (étape 9.4) donnent une estimation par tâche, comparée aux estimations du comparatif (§ 5) | D-006 |
 | P15 | **Rapidité** : objectifs de vitesse chiffrés et testés, voir § 9 | D-015 |
+| P16 | **Principe de premier rang : API d'abord** ; toute action faite à l'écran existe dans l'API, et le module peut être entièrement piloté par un assistant IA, avec les niveaux d'autorisation, la confirmation humaine, le journal et le bac à sable de F25 | D-017 |
 
 ## 7. Exigences transverses (renvoi)
 La section 1 de la fiche principale s'applique à toutes les fonctions : sauvegardes, historique, mode hors ligne, plan papier, autonomie si OTF ou l'hébergeur tombe, double authentification, droits par rôle, journal, alertes, export complet. Les fiches ne les répètent pas ; elles disent seulement ce qui est propre à la fonction.

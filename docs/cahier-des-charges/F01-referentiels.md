@@ -40,6 +40,8 @@ Avoir **une seule liste** de fermes, de produits, de conditionnements, de débou
 ## 5. Données
 Crée et modifie : *Ferme*, *Famille*, *Produit planifiable*, *Produit*, *Conditionnement*, *Débouché*, *Campagne*, *Emballage*, sites et zones. Lit : correspondances OTF (F21).
 
+API : toutes les actions de cette fiche existent aussi dans l'API et dans le connecteur pour assistant IA, chacune avec son niveau d'autorisation ([F25](F25-api-et-assistant-ia.md), D-017).
+
 ## 6. Écrans
 1. **Produits** : liste groupée par produit planifiable, variantes dépliables ; colonnes nom, conditionnement, poids par colis, débouchés, zone, actif ; recherche tolérante ; bouton « Nouveau produit » (contrôle de doublon à la saisie).
 2. **Fiche produit** : un seul écran court, avec les champs utiles seulement (pas neuf blocs) ; onglet « Correspondances » (OTF, Socleo, Zandoly) ; onglet « Historique ».

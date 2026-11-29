@@ -38,6 +38,8 @@ Bureau (tout, en lecture) ; production (planification, fermes) ; coordination (o
 | F22-R16 | Les chiffres viennent des mêmes données que les opérations (pas de recopie ni de mise à jour du dimanche) | [C] défaut de Zandoly |
 | F22-R17 | Tableau de bord d'accueil par rôle : 4 à 6 chiffres clés et les alertes ouvertes | [S] |
 
+API : toutes les actions de cette fiche existent aussi dans l'API et dans le connecteur pour assistant IA, chacune avec son niveau d'autorisation ([F25](F25-api-et-assistant-ia.md), D-017).
+
 ## 6. Écrans
 Un écran « Rapports » avec la liste ci-dessus, des filtres déjà réglés (période en cours, débouché de l'utilisateur), un bouton d'export ; un tableau de bord d'accueil par rôle.
 

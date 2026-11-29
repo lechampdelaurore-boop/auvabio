@@ -29,6 +29,8 @@ Préparation et livraison (prépare et charge, sur téléphone ou tablette) ; co
 ## 5. Données
 Lit : *Attribution*, *Lot*, *Tournée du jour*. Crée : *Mouvement de stock* (sortie confirmée), *Non-conformité*, *Mouvement d'emballage* (chargé).
 
+API : toutes les actions de cette fiche existent aussi dans l'API et dans le connecteur pour assistant IA, chacune avec son niveau d'autorisation ([F25](F25-api-et-assistant-ia.md), D-017).
+
 ## 6. Écrans (téléphone ou tablette, aussi ordinateur)
 1. **À préparer** : tournées du jour, avancement en pourcentage.
 2. **Préparer une tournée** : liste par zone, case par ligne, bouton « manque », « autre lot ».

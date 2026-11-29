@@ -35,6 +35,8 @@ Bureau (fixe les règles) ; commercial (remises, appels d'offres) ; coordination
 ## 5. Données
 *Règle de prix*, *Remise* ; montants sur *Ligne d'offre*, *Ligne de commande*, *Attribution*.
 
+API : toutes les actions de cette fiche existent aussi dans l'API et dans le connecteur pour assistant IA, chacune avec son niveau d'autorisation ([F25](F25-api-et-assistant-ia.md), D-017).
+
 ## 6. Écrans
 1. **Règles de prix** (bureau, coordination) : par débouché ; simulation « si la ferme demande X, le client paie Y, la marge est Z ».
 2. **Remises** : liste, dates, qui supporte, clients visés.

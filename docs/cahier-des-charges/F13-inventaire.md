@@ -40,6 +40,8 @@ Préparation et livraison (compte, sur téléphone ou tablette) ; coordination (
 ## 5. Données
 Crée : *Inventaire*, *Mouvement de stock* (corrections), *Non-conformité*. Lit : *Lot*, *Réception*, *Attribution*, *Commande*.
 
+API : toutes les actions de cette fiche existent aussi dans l'API et dans le connecteur pour assistant IA, chacune avec son niveau d'autorisation ([F25](F25-api-et-assistant-ia.md), D-017).
+
 ## 6. Écrans
 1. **Préparer l'inventaire** : zones proposées selon l'alternance ; liste générée.
 2. **Compter** (téléphone) : lot par lot, dans l'ordre de rangement ; gros boutons ; photo possible ; « lot non trouvé », « lot en plus ».

@@ -34,6 +34,8 @@ Coordination et production (envoient) ; fermes (reçoivent, accusent lecture) ; 
 ## 5. Données
 Crée : *Bon de commande ferme* (versions), *Message*. Lit : *Attribution*, *Date de vente*, *Ferme*, *Client*.
 
+API : toutes les actions de cette fiche existent aussi dans l'API et dans le connecteur pour assistant IA, chacune avec son niveau d'autorisation ([F25](F25-api-et-assistant-ia.md), D-017).
+
 ## 6. Écrans
 1. **Bons de commande du jour** : une ligne par ferme : état (prêt, envoyé, lu, modifié depuis l'envoi), heure prévue ; bouton « Envoyer » ou « Envoyer les prêts ».
 2. **Aperçu d'un bon** : tel que la ferme le verra, avec les changements en tête.

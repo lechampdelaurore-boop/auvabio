@@ -36,6 +36,8 @@ Clients (commandent en ligne) ; coordination et commercial (saisissent les comma
 ## 5. Données
 Crée et modifie : *Commande*, *Ligne de commande*. Lit : *Client*, *Mercuriale*, *Date de vente*, *Remise*. Lit dans OTF : ventes et clients (F21).
 
+API : toutes les actions de cette fiche existent aussi dans l'API et dans le connecteur pour assistant IA, chacune avec son niveau d'autorisation ([F25](F25-api-et-assistant-ia.md), D-017).
+
 ## 6. Écrans
 1. **Commandes du jour** : date de livraison déjà choisie ; une ligne par client : état, nombre de lignes, poids, montant, origine, alertes (doublon, sous le seuil, client sans tournée) ; liste « clients habituels sans commande ».
 2. **Saisie de commande** : choix du client (recherche), puis la mercuriale de son débouché avec cases de quantité ; disponible en direct ; total poids et montant ; numéro de bon client ; « Valider ».

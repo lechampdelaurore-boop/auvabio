@@ -51,6 +51,8 @@ Légende : L = lire, É = écrire, V = valider, — = rien.
 ## 5. Données
 *Utilisateur*, *Rôle*, *Ferme* ; journal des connexions (E3.5) ; documents de l'espace adhérent.
 
+API : toutes les actions de cette fiche existent aussi dans l'API et dans le connecteur pour assistant IA, chacune avec son niveau d'autorisation ([F25](F25-api-et-assistant-ia.md), D-017).
+
 ## 6. Écrans
 1. **Connexion** (double authentification ; aucune saisie de secret par Claude).
 2. **Accueil de la ferme** : « À faire cette semaine » (offre à envoyer avant telle heure, bon de commande à lire, livraison à faire), puis tuiles : Mes offres, Ma planification, Mes bons de commande, Mes ventes, Mes relevés, Mes caisses, Documents.

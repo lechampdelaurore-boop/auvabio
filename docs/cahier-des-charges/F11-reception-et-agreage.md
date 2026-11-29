@@ -37,6 +37,8 @@ Préparation et livraison (réceptionne et agrée, souvent sur téléphone ou ta
 ## 5. Données
 Crée : *Réception*, *Lot*, *Mouvement de stock* (entrée), *Non-conformité*, *Mouvement d'emballage*. Lit : *Bon de commande ferme*, *Produit*, fiches d'agréage.
 
+API : toutes les actions de cette fiche existent aussi dans l'API et dans le connecteur pour assistant IA, chacune avec son niveau d'autorisation ([F25](F25-api-et-assistant-ia.md), D-017).
+
 ## 6. Écrans (téléphone ou tablette)
 1. **Arrivées du jour** : liste des fermes attendues, par heure, avec état (attendue, arrivée, réceptionnée, en écart).
 2. **Réceptionner** : lignes du bon préremplies ; pour chaque ligne : bouton « Conforme », ou saisie du nombre réel ; agréage en trois boutons ; photo ; zone proposée ; « Terminer » imprime ou affiche les étiquettes de lot.

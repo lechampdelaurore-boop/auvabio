@@ -29,6 +29,8 @@ Préparation et livraison, coordination, commercial (signalent) ; coordination e
 ## 5. Données
 Crée : *Non-conformité*, *Mouvement de stock* (perte, retour). Lit : *Lot*, *Réception*, *Livraison*, *Client*, *Ferme*.
 
+API : toutes les actions de cette fiche existent aussi dans l'API et dans le connecteur pour assistant IA, chacune avec son niveau d'autorisation ([F25](F25-api-et-assistant-ia.md), D-017).
+
 ## 6. Écrans
 1. **Signaler un problème** (téléphone) : depuis une réception, un lot, une livraison, ou à part ; trois questions, une photo.
 2. **Non-conformités ouvertes** : liste, gravité, âge, décision à prendre.

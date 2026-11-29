@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-11-29
+- Cahier des charges : principe de premier rang « API d'abord », module entièrement pilotable par un assistant IA ; fiche F25 (connecteur MCP en français, actions métier, simulation, quatre niveaux d'autorisation, compte propre à chaque assistant, confirmation humaine, journal avec annulation, limites et arrêt automatique, bac à sable fictif, aide intégrée) ; principe P16 ; renvoi dans les fiches F01 à F24 ; question Q-041 ; tranche T0 de la ROADMAP. Décision D-017.
 - Cahier des charges : exigences de performance ajoutées (cadre commun § 9 : seuils de vitesse PERF-01 à PERF-07, moyens, surveillance, critères de recette PERF-T01 à PERF-T08) ; fiches F06, F09, F21, F22 et F24 complétées. Décision D-015.
 - Cahier des charges : principe de premier rang « conçu dès le départ pour travailler vite » (cadre commun § 10 : règles VITE-01 à VITE-08, objectifs de gestes et de temps par tâche clé, essais chronométrés) ; question Q-040 ajoutée. Décision D-016, complétée par les dix mesures d'efficacité validées par François (§ 10.4) ; règles ajoutées dans F02, F05, F11, F13, F16.
 

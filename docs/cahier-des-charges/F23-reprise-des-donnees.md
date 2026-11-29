@@ -31,6 +31,8 @@ Administration technique et coordination (font) ; bureau (valide la date de basc
 ## 5. Données
 Toutes. Fichiers d'extraction et archives hors dépôt.
 
+API : toutes les actions de cette fiche existent aussi dans l'API et dans le connecteur pour assistant IA, chacune avec son niveau d'autorisation ([F25](F25-api-et-assistant-ia.md), D-017).
+
 ## 6. Écrans
 1. **Reprise** (administration) : liste de contrôle des extractions, état, totaux attendus et obtenus.
 2. **Comparaison** pendant le travail en parallèle : écarts du jour entre l'ancien système et le module.

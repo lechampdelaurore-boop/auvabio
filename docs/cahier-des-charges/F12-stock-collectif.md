@@ -39,6 +39,8 @@ Coordination (tient le stock, commande le réapprovisionnement) ; préparation e
 ## 5. Données
 *Lot*, *Mouvement de stock*, zones ; lit *Réception*, *Attribution*, *Inventaire*, *Non-conformité*.
 
+API : toutes les actions de cette fiche existent aussi dans l'API et dans le connecteur pour assistant IA, chacune avec son niveau d'autorisation ([F25](F25-api-et-assistant-ia.md), D-017).
+
 ## 6. Écrans
 1. **Stock** : par zone puis produit planifiable ; pour chaque lot : ferme, âge, DLC, quantité (colis et kg), type ; couleurs : à vendre en premier, DLC proche, bloqué, plus de 12 jours en courte durée.
 2. **Fiche lot** : historique des mouvements.

@@ -52,6 +52,8 @@ Tous reçoivent des alertes selon leur rôle ; bureau et administration pour le 
 ## 5. Données
 *Message*, journal des modifications, journal des accès, alertes, plans papier.
 
+API : toutes les actions de cette fiche existent aussi dans l'API et dans le connecteur pour assistant IA, chacune avec son niveau d'autorisation ([F25](F25-api-et-assistant-ia.md), D-017).
+
 ## 6. Écrans
 1. **Mes alertes** (en tête de l'accueil de chaque rôle).
 2. **Historique** (onglet de chaque fiche).

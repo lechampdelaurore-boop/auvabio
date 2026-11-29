@@ -39,6 +39,8 @@ Fermes (saisissent) ; coordination et production (valident, corrigent, relancent
 ## 5. Données
 Crée et modifie : *Offre*, *Ligne d'offre*. Lit : *Date de vente*, *Produit*, *Débouché*, *Ferme*, *Attribution*.
 
+API : toutes les actions de cette fiche existent aussi dans l'API et dans le connecteur pour assistant IA, chacune avec son niveau d'autorisation ([F25](F25-api-et-assistant-ia.md), D-017).
+
 ## 6. Écrans
 1. **Mes offres** (ferme) : par date de vente à venir, état et heure limite ; bouton « Préparer mon offre ».
 2. **Saisie d'offre** : liste des produits que la ferme offre d'habitude, déjà affichée ; une case quantité et (si R05) une case prix par ligne ; ajout d'un produit par recherche ; bouton « Envoyer » ; total en colis et en kg.

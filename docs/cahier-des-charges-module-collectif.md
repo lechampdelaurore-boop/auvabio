@@ -7,7 +7,7 @@ Règles qui s'appliquent à tout ce document : le dépôt est public, donc aucun
 ## Sommaire
 1. Fiabilité, sécurité et reprise après panne, dont 1.8 « Pistes pour aller plus loin (non retenues) »
 2. Choix de la voie technique et démarche de cadrage
-3. Détail des fonctions : [cadre commun](cahier-des-charges/00-cadre-commun.md) (acteurs, semaine type, périmètre OTF / module, modèle des données) et fiches F01 à F24, dont la planification collective ([F04](cahier-des-charges/F04-planification-commune.md)) et le stock collectif ([F12](cahier-des-charges/F12-stock-collectif.md), [F13](cahier-des-charges/F13-inventaire.md)) ; liste dans le [README du dossier](cahier-des-charges/README.md)
+3. Détail des fonctions : [cadre commun](cahier-des-charges/00-cadre-commun.md) (acteurs, semaine type, périmètre OTF / module, modèle des données) et fiches F01 à F25 (F25 : API et pilotage par un assistant IA), dont la planification collective ([F04](cahier-des-charges/F04-planification-commune.md)) et le stock collectif ([F12](cahier-des-charges/F12-stock-collectif.md), [F13](cahier-des-charges/F13-inventaire.md)) ; liste dans le [README du dossier](cahier-des-charges/README.md)
 4. Questions ouvertes pour Romain, le bureau, l'expert-comptable et OTF : [questions-ouvertes.md](cahier-des-charges/questions-ouvertes.md)
 5. Liens avec OTF et accès API : [F21](cahier-des-charges/F21-lien-avec-otf.md) (voir aussi ROADMAP étape 10)
 6. Reprise des données de Zandoly et Socleo : [F23](cahier-des-charges/F23-reprise-des-donnees.md) (voir D-005, ROADMAP étape 10 bis)

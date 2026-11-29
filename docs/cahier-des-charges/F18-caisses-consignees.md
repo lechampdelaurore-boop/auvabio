@@ -28,6 +28,8 @@ Préparation et livraison (compte) ; coordination (suit, relance) ; fermes et cl
 ## 5. Données
 *Emballage*, *Mouvement d'emballage* ; lit *Arrêt de tournée*, *Réception*, *Client*, *Ferme*.
 
+API : toutes les actions de cette fiche existent aussi dans l'API et dans le connecteur pour assistant IA, chacune avec son niveau d'autorisation ([F25](F25-api-et-assistant-ia.md), D-017).
+
 ## 6. Écrans
 1. **Caisses** : soldes par client, par ferme, à la plateforme ; filtres par type ; alertes.
 2. **Fiche d'un client ou d'une ferme** : historique des mouvements.

@@ -33,7 +33,7 @@ Toutes les fiches obéissent d'abord au principe de premier rang du [cadre commu
 Une règle [C] reste « à vérifier » si elle vient d'une vidéo ou d'un document ancien : la pratique a pu changer. Une règle [S] n'est jamais présentée comme une pratique de l'association.
 
 ### 1.3 Identifiants
-- Fonctions : F01 à F24. Règles : Fxx-Rnn. Tests : Fxx-Tnn. Questions : Q-nnn.
+- Fonctions : F01 à F25. Règles : Fxx-Rnn. Tests : Fxx-Tnn. Questions : Q-nnn.
 - Objets de données : noms en italique, définis au § 5 du cadre commun (par exemple *Offre*, *Lot*).
 
 ## 2. Liste des fonctions
@@ -64,6 +64,7 @@ Une règle [C] reste « à vérifier » si elle vient d'une vidéo ou d'un docum
 | F22 | Tableaux de bord et rapports | rapports de Zandoly, statistiques de Socleo | [F22](F22-tableaux-de-bord.md) |
 | F23 | Reprise des données de Zandoly et de Socleo | aucune (D-005, étape 10 bis) ; section 6 de la fiche principale | [F23](F23-reprise-des-donnees.md) |
 | F24 | Journal, alertes, exports et plan papier | renvoi vers la section 1 (E1.6, E2.2, E4, E5.4) | [F24](F24-journal-alertes-exports.md) |
+| F25 | API et pilotage complet par un assistant IA (principe de premier rang, D-017) | aucun (nouveau) ; Socleo et OTF n'ont que des API partielles | [F25](F25-api-et-assistant-ia.md) |
 
 Fonctions écartées ou reportées : voir le cadre commun, § 4.3.
 

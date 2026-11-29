@@ -31,6 +31,8 @@ Coordination et production (tiennent le calendrier) ; bureau (valide les changem
 ## 5. Données
 *Tournée type*, *Date de vente*, *Ferme* (disponibilités), sites et points de rendez-vous.
 
+API : toutes les actions de cette fiche existent aussi dans l'API et dans le connecteur pour assistant IA, chacune avec son niveau d'autorisation ([F25](F25-api-et-assistant-ia.md), D-017).
+
 ## 6. Écrans
 1. **Semaine** : une colonne par jour, une ligne par tournée, avec les étapes (offres, commandes, bons de commande, livraisons des fermes, tournée) et leur état (à venir, en cours, faite, en retard).
 2. **Tournée type** : formulaire des jours et heures.

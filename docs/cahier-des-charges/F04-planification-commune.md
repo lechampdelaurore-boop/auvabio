@@ -31,6 +31,8 @@ Fermes (saisissent) ; production (anime, relance, valide, arbitre) ; coordinatio
 ## 5. Données
 Crée et modifie : *Planification*. Lit : *Campagne*, *Produit planifiable*, *Débouché*, *Attribution* (ventes), *Ligne d'offre* (offert).
 
+API : toutes les actions de cette fiche existent aussi dans l'API et dans le connecteur pour assistant IA, chacune avec son niveau d'autorisation ([F25](F25-api-et-assistant-ia.md), D-017).
+
 ## 6. Écrans
 1. **Ma planification** (ferme) : tableau produit planifiable × mois, un onglet par débouché ; total de l'année ; bouton « Reprendre la campagne précédente ».
 2. **Planification commune** (production) : par produit planifiable, une ligne par ferme ; totaux ; filtre par famille ; repérage des produits sans planification.
