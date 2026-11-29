@@ -23,6 +23,7 @@ Préparation et livraison (prépare et charge, sur téléphone ou tablette) ; co
 | F16-R05 | **Chargement** : pointage par client du nombre de colis et des caisses consignées chargées ; la tournée ne part en « en cours » que lorsque tout est pointé ou que l'écart est motivé | [D] Chargement de Socleo ; [S] |
 | F16-R06 | Les écrans fonctionnent hors ligne, ne perdent rien si on quitte l'écran, et marchent aussi sur ordinateur | [D] défauts de Socleo ; E2.1 |
 | F16-R07 | Étiquette de colis ou de palette par client (nom du client, tournée, ordre) imprimable | [S] ; Q-033 |
+| F16-R09 | Le préparateur confirme le lot pris en **lisant son code-barres** avec l'appareil photo ; un mauvais lot est signalé tout de suite (VITE-M8) | D-016 |
 | F16-R08 | Le bon de préparation fait partie du **plan papier** quotidien (E2.2) | fiche principale |
 
 ## 5. Données

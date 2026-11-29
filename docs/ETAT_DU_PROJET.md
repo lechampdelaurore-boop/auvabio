@@ -37,6 +37,6 @@
 - 14/11/2026 : cartes des trois outils et comparatif (docs/outils/), relevé en lecture seule ; rien saisi ni modifié.
 - 14/11/2026 : lecture intégrale de l'aide de Socleo et de la documentation d'OTF ; comparatif refait ; question de fond au bureau : le service « disponibilités par fournisseur » de Socleo est-il activé chez nous ?
 - 28/11/2026 : exigences de fiabilité de très haut niveau inscrites au cahier des charges du volet C (D-010) ; objectifs chiffrés et coût estimé à valider.
-- 29/11/2026 : principe « conçu dès le départ pour travailler vite » inscrit (cadre commun § 10, D-016) : objectifs de gestes et de temps par tâche clé, une seule saisie par donnée, essais chronométrés sur les maquettes.
+- 29/11/2026 : principe « conçu dès le départ pour travailler vite » inscrit (cadre commun § 10, D-016) : objectifs de gestes et de temps par tâche clé, une seule saisie par donnée, essais chronométrés sur les maquettes ; dix mesures d'efficacité validées par François (§ 10.4).
 - 29/11/2026 : exigences de performance inscrites au cahier des charges (cadre commun § 9, D-015) : seuils de vitesse testés, calculs préparés à l'avance, copie locale d'OTF, écrans légers et hors ligne, moins de clics, surveillance avec alerte.
 - 28/11/2026 : détail des fonctions du module rédigé (docs/cahier-des-charges/, F01 à F24), avec règles sourcées, écrans, cas d'erreur, critères de recette en données fictives et 39 questions pour Romain, le bureau, l'expert-comptable et OTF ; ROADMAP détaillée étape par étape (D-013, D-014). Sans code.

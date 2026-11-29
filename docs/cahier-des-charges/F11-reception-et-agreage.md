@@ -31,6 +31,7 @@ Préparation et livraison (réceptionne et agrée, souvent sur téléphone ou ta
 | F11-R11 | Les caisses consignées laissées ou reprises par la ferme sont comptées à la réception (F18) | [C] « j'emprunte le minimum de caisses » |
 | F11-R12 | Heure de livraison enregistrée ; une livraison hors créneau est signalée (sans blocage) | [C] « je livre à l'heure » |
 | F11-R13 | La réception fonctionne **hors ligne** et se renvoie au retour du réseau (E2.1) | fiche principale |
+| F11-R15 | **Lecture des codes-barres** (étiquette de lot, bon de commande, colis) par l'appareil photo du téléphone pour ouvrir la bonne réception et la bonne ligne sans chercher (VITE-M8) | D-016 |
 | F11-R14 | Plateforme secondaire et point de rendez-vous : la réception peut être faite par le livreur qui collecte (F15) | [C] pense-bête ; Q-016, Q-035 |
 
 ## 5. Données

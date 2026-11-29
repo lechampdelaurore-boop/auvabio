@@ -217,7 +217,7 @@ Temps d'aujourd'hui : d'après les vidéos [C] ou les estimations du comparatif 
 |---|---|---|---|
 | Saisir son offre de la semaine en reprenant la précédente | ferme | 6 gestes + 3 par ligne dans Zandoly (estimation) | 1 geste pour reprendre + 1 par ligne changée + 1 pour envoyer ; moins de 3 minutes pour 20 lignes |
 | Valider les offres reçues | coordination | ligne par ligne, prix corrigés après coup | 1 geste pour toutes les offres sans alerte ; seules les alertes demandent un regard |
-| Calculer et publier la mercuriale | coordination | lecture de Zandoly, somme à la main, saisie produit par produit dans Socleo : dizaines à centaines de gestes, trois fois par semaine | contrôle des seuls écarts + 1 geste pour publier ; moins de 5 minutes |
+| Calculer et publier la mercuriale | coordination | lecture de Zandoly, somme à la main, saisie produit par produit dans Socleo : dizaines à centaines de gestes, trois fois par semaine | contrôle des seuls écarts + 1 geste pour publier ; moins de 5 minutes et moins de 10 clics |
 | Saisir une commande reçue par téléphone ou e-mail | coordination, commercial | 8 gestes et plus hors quantités (estimation) | client choisi en 2 touches, quantités au clavier ligne après ligne ; moins de 2 minutes pour 20 lignes |
 | Répartition du matin | coordination | cinq onglets, deux outils | moins de 10 minutes un jour ordinaire |
 | Répartition du soir et bons de commande | coordination | environ une demi-heure, plus en été, avec une feuille de brouillon [C] | moins de 10 minutes un jour ordinaire ; 1 geste pour envoyer tous les bons prêts |
@@ -232,4 +232,18 @@ Temps d'aujourd'hui : d'après les vidéos [C] ou les estimations du comparatif 
 - VITE-T02 : à chaque tranche de l'étape 11, même essai chronométré sur le vrai module, en données fictives ; la tranche n'est acceptée que si l'objectif est tenu.
 - VITE-T03 : la comparaison avec le temps passé aujourd'hui dans Zandoly et Socleo s'appuie sur les durées des vidéos, les estimations du comparatif et ce que Romain dit de son temps actuel ; une mesure chronométrée des tâches actuelles reviendrait sur D-006 (abandon de la mesure avec Romain) et n'est faite que si François le décide (Q-040).
 - VITE-T04 : une ferme volontaire fait sa propre offre sur la maquette, chronométrée.
+
+### 10.4 Les dix mesures validées par François (29/11/2026)
+| N° | Mesure | Ce que cela donne | Fiches |
+|---|---|---|---|
+| VITE-M1 | **Tableau de bord « ma journée »** | à l'ouverture, chacun voit ce qu'il a à faire aujourd'hui (offres à valider, fermes en retard, tournées du jour, ruptures possibles, alertes), avec un bouton qui ouvre directement chaque tâche | F02 (accueils), F24 |
+| VITE-M2 | **Préremplir plutôt que saisir** | l'offre de la semaine précédente et les prix habituels sont proposés d'office ; il n'y a qu'à corriger les écarts | F05, F07, F08, F11 |
+| VITE-M3 | **Une seule saisie par donnée** | une offre validée devient directement disponible à la vente, sans recopie : les trois recopies par semaine disparaissent (VITE-06) | F05, F06, toutes |
+| VITE-M4 | **Saisie en tableau, comme un tableur** | au clavier, Entrée passe à la ligne suivante ; **copier-coller depuis un tableur** accepté (avec contrôle des lignes avant enregistrement) | F04, F05, F07, F13 |
+| VITE-M5 | **Actions groupées** | valider 20 offres, envoyer tous les bons de commande, préparer les relevés de toutes les fermes du mois en un clic, avec récapitulatif avant (VITE-07) | F05, F10, F20 |
+| VITE-M6 | **Recherche instantanée** | trois lettres suffisent (« poi » donne poireau) pour un produit, une ferme ou un client ; sans accent ni majuscule (P07, PERF-04) | F01, F07, toutes |
+| VITE-M7 | **Contrôles en direct** | alerte au moment de la saisie si un prix est anormal, une quantité incohérente ou un stock insuffisant (VITE-05) | F05, F06, F07, F09, F19 |
+| VITE-M8 | **Téléphone au bâtiment** | écrans très simples pour la réception, la préparation, le chargement et l'inventaire, avec **lecture des codes-barres par l'appareil photo** (étiquettes de lot, colis) | F11, F13, F16, F17 |
+| VITE-M9 | **Rappels automatiques aux fermes** | rappel avant l'heure limite à la ferme qui n'a pas saisi son offre, au lieu de relancer à la main (F03-R10) | F03, F05, F24 |
+| VITE-M10 | **Un objectif chiffré par tâche** | § 10.2, par exemple la mercuriale en moins de 5 minutes et moins de 10 clics ; mesuré avec Romain sur les maquettes avant tout code (VITE-T01) ; objectifs à confirmer avec lui | toutes |
 

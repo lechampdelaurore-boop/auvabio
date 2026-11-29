@@ -54,7 +54,7 @@ Légende : L = lire, É = écrire, V = valider, — = rien.
 ## 6. Écrans
 1. **Connexion** (double authentification ; aucune saisie de secret par Claude).
 2. **Accueil de la ferme** : « À faire cette semaine » (offre à envoyer avant telle heure, bon de commande à lire, livraison à faire), puis tuiles : Mes offres, Ma planification, Mes bons de commande, Mes ventes, Mes relevés, Mes caisses, Documents.
-3. **Accueil de la coordination** : tâches du jour dans l'ordre (voir cadre commun § 3.2).
+3. **Accueil de la coordination** : tableau de bord « ma journée » (VITE-M1) : tâches du jour dans l'ordre (voir cadre commun § 3.2), offres à valider, fermes en retard, tournées du jour, ruptures possibles, chacune avec un bouton qui ouvre la tâche ; même principe pour chaque rôle.
 4. **Comptes** (bureau) : liste des utilisateurs, rôles, dernier accès, désactivation.
 
 ## 7. Cas d'erreur et garde-fous

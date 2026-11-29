@@ -34,6 +34,7 @@ Préparation et livraison (compte, sur téléphone ou tablette) ; coordination (
 | F13-R12 | Pendant un inventaire en cours, les sorties de la zone restent possibles et sont prises en compte (le module compare à l'heure du comptage de chaque lot) | [S] |
 | F13-R13 | **Facturation bloquée** pour une période tant que le dernier inventaire de cette période n'est pas validé (proposition de la procédure) ; levée possible par le bureau avec motif | [C] « proposition à étudier » ; Q-012 |
 | F13-R14 | Un import d'inventaire par fichier ne clôture jamais à zéro les lots absents ; il les signale | [D] piège de Socleo |
+| F13-R16 | Comptage par **lecture du code-barres** de l'étiquette de lot avec l'appareil photo, puis saisie du nombre (VITE-M8) | D-016 |
 | F13-R15 | À la fin : liste pour le préparateur (lots inversés, mal rangés) et produits à recommander | [C] étape 11 |
 
 ## 5. Données

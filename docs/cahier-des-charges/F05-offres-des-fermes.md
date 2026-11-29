@@ -32,6 +32,8 @@ Fermes (saisissent) ; coordination et production (valident, corrigent, relancent
 | F05-R12 | **Reste** d'une ligne = quantité offerte − quantité attribuée (F09), mis à jour en direct | [D] quantité restante de Socleo ; [S] |
 | F05-R13 | Une offre en transit (produit livré pour une date mais pas vendu) peut basculer en **stock** si l'association le décide : la ferme est prévenue et une entrée en stock est créée (F12) | [C] procédure Répartition du soir, étape 3 |
 | F05-R14 | Relance automatique des fermes sans offre (F03-R10) ; liste « fermes sans offre » pour la coordination | [C] tâche probable ; [S] |
+| F05-R16 | Saisie **en tableau au clavier** (Entrée = ligne suivante) et **copier-coller depuis un tableur** ; les lignes collées sont contrôlées (produit reconnu, quantité vraisemblable) avant l'enregistrement (VITE-M4) | D-016 |
+| F05-R17 | **Validation groupée** : toutes les offres sans alerte se valident en un clic (VITE-M5) | D-016 |
 | F05-R15 | Stock de courte durée : une ferme peut proposer un dépôt en stock (appel du lundi ou du jeudi) ; la demande est saisie comme une offre de type « stock » | [C] pense-bête ; [S] pour la saisie |
 
 ## 5. Données

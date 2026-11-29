@@ -73,3 +73,4 @@ Toutes les fonctions du module sont conçues en partant du nombre de gestes de c
 Point laissé à François : la comparaison avec le temps passé aujourd'hui se fait sans nouvelle mesure des tâches actuelles (D-006 reste valable), sauf s'il décide de chronométrer une fois Romain dans Zandoly et Socleo (Q-040).
 Raison : François veut « un logiciel conçu du départ pour travailler vite et efficacement ».
 Tranché par : François (29/11/2026).
+Complément du 29/11/2026 : François valide dix mesures d'efficacité (cadre commun § 10.4, VITE-M1 à VITE-M10) : tableau de bord « ma journée », préremplissage, une seule saisie par donnée, saisie en tableau au clavier avec copier-coller depuis un tableur, actions groupées, recherche instantanée, contrôles en direct, écrans de téléphone avec lecture des codes-barres, rappels automatiques aux fermes, objectif chiffré par tâche mesuré avec Romain sur les maquettes (objectifs à confirmer avec lui).
