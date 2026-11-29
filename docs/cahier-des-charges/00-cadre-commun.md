@@ -75,7 +75,7 @@ Planification commune (F04), offres des fermes (F05), mercuriale et disponibilit
 | Ordres de transport électroniques, casiers de distribution | non vus chez nous | [D] |
 | Lecture automatique des bons de commande reçus par e-mail | service payant de Socleo non vu chez nous ; OTF annonce un import de ventes par document | [D] ; à revoir en version 2 |
 | Copie de produits entre sites Socleo | non pertinent | [D] |
-| Veille des prix | volet A (ROADMAP étape 7), pas le module | ROADMAP |
+| Veille des prix : collecte des relevés | reste au volet A (ROADMAP étape 7) ; le module **affiche** les relevés à côté de nos prix (ambition AMB-03, F19-R14, D-018) | ROADMAP ; D-018 |
 | « Commandes groupées » que les fermes paient (pense-bête) | sens inconnu : achats groupés d'intrants ? | [C] pense-bête ; Q-026 |
 
 ### 4.4 Qui tient quelle donnée (répartition provisoire, D-014)
@@ -152,6 +152,9 @@ Chaque objet a un identifiant interne, une date de création, l'auteur, et un hi
 | P14 | Nombre de clics : pas de mesure avec Romain (D-006) ; les maquettes (étape 9.4) donnent une estimation par tâche, comparée aux estimations du comparatif (§ 5) | D-006 |
 | P15 | **Rapidité** : objectifs de vitesse chiffrés et testés, voir § 9 | D-015 |
 | P16 | **Principe de premier rang : API d'abord** ; toute action faite à l'écran existe dans l'API, et le module peut être entièrement piloté par un assistant IA, avec les niveaux d'autorisation, la confirmation humaine, le journal et le bac à sable de F25 | D-017 |
+| P17 | **L'aide au bon endroit** : chaque écran ouvre la procédure de sa tâche ; mode « débutant » pas à pas (§ 11.2) | D-018 |
+| P18 | **Sobre et simple à entretenir** : peu de pièces techniques, documentation à jour, tests automatiques, pour qu'un autre développeur ou une IA puisse le reprendre sans nous (§ 11.3) | D-018 |
+| P19 | **Partageable** : rien de propre à l'association n'est écrit en dur dans le logiciel, pour qu'il puisse servir un jour à d'autres groupements de producteurs utilisant OTF (§ 11.3, Q-045) | D-018 |
 
 ## 7. Exigences transverses (renvoi)
 La section 1 de la fiche principale s'applique à toutes les fonctions : sauvegardes, historique, mode hors ligne, plan papier, autonomie si OTF ou l'hébergeur tombe, double authentification, droits par rôle, journal, alertes, export complet. Les fiches ne les répètent pas ; elles disent seulement ce qui est propre à la fonction.
@@ -248,3 +251,43 @@ Temps d'aujourd'hui : d'après les vidéos [C] ou les estimations du comparatif 
 | VITE-M9 | **Rappels automatiques aux fermes** | rappel avant l'heure limite à la ferme qui n'a pas saisi son offre, au lieu de relancer à la main (F03-R10) | F03, F05, F24 |
 | VITE-M10 | **Un objectif chiffré par tâche** | § 10.2, par exemple la mercuriale en moins de 5 minutes et moins de 10 clics ; mesuré avec Romain sur les maquettes avant tout code (VITE-T01) ; objectifs à confirmer avec lui | toutes |
 
+## 11. Ambitions : un bijou plutôt qu'un simple remplaçant (D-018)
+François valide le 29/11/2026 douze ambitions proposées par le coordinateur, en plus de la vitesse (§ 9 et 10), de la sécurité (fiche principale § 1) et de l'API pour l'IA (F25). **Quatre sont prioritaires**, parce qu'elles répondent à nos difficultés actuelles : 2, 5, 9 et 10. Les autres viennent **par étapes** (ROADMAP § 3.12). Une ambition n'invente aucune règle métier : ce qui n'est pas confirmé reste une question.
+
+### 11.1 Les douze ambitions
+| N° | Ambition | Priorité | Où c'est écrit | Questions |
+|---|---|---|---|---|
+| AMB-01 | **Prévisions** : manques et surplus annoncés plusieurs semaines à l'avance | par étapes | F04-R08, F04-R12 | Q-006 |
+| AMB-02 | **Répartition équitable et transparente** : règle écrite, appliquée automatiquement, chaque ferme voit pourquoi elle a reçu sa part | **prioritaire** | F09-R03 à R15, F09-R27, F09-R28 | Q-006, Q-034 |
+| AMB-03 | **Veille des prix intégrée** : nos prix à côté des prix du marché | par étapes | F19-R14 ; collecte au volet A | Q-042 |
+| AMB-04 | **Bilan de campagne par ferme**, en une page, prêt pour l'assemblée générale | par étapes | F22-R18 | Q-034 |
+| AMB-05 | **Espace de chaque ferme sur téléphone** : offre en deux minutes, commandes à préparer, relevés, paiements | **prioritaire** | F02-R09, F02-R12, F05, F10, F20 | Q-038 |
+| AMB-06 | **Portail pour les clients** : commande sur la mercuriale à jour, renouvellement d'un geste, suivi de livraison | par étapes | F07-R02, F07-R15, F08, F17-R11 | Q-018, Q-029 |
+| AMB-07 | **Messages automatiques utiles** : bons de commande aux fermes, confirmation au client, alerte de retard | par étapes (les bons de commande dès la tranche T2) | F10-R06 à R11, F07-R16, F17-R06, F17-R11 | Q-028, Q-043 |
+| AMB-08 | **Tournées optimisées** : ordre des arrêts proposé, chargement du camion, validation de chaque livraison sur téléphone | par étapes | F15-R07, F15-R08, F16-R01, F16-R05, F17-R01 à R05 | Q-017, Q-038 |
+| AMB-09 | **L'aide dans chaque écran**, avec un mode « débutant » pour un nouvel employé | **prioritaire** | § 11.2 ; F25-R26 | — |
+| AMB-10 | **Traçabilité complète**, de la ferme au client, lot par lot, pour un contrôle bio ou un rappel de produit | **prioritaire** | F11-R04, F12-R01, F12-R16, F12-R17 | Q-012, Q-044 |
+| AMB-11 | **Sobre et simple à entretenir** | dès le départ | § 11.3 ; fiche principale § 2 | — |
+| AMB-12 | **Partageable** avec d'autres groupements utilisant OTF | dès le départ pour la conception ; le partage lui-même plus tard | § 11.3 | Q-045 |
+
+Les messages automatiques (AMB-07) restent soumis aux règles de F10 : un bon de commande ne part qu'après la validation humaine de la répartition (F10-R06) ; un message de manque est toujours relu (F10-R08) ; la liste des messages qui partent seuls est fixée par le bureau (Q-043). Les tournées optimisées (AMB-08) sont des **propositions**, jamais imposées (F15-R08).
+
+### 11.2 L'aide dans chaque écran (AMB-09, prioritaire)
+| N° | Règle | Source |
+|---|---|---|
+| AIDE-01 | Chaque écran a un bouton « Aide » qui ouvre la procédure écrite de sa tâche (docs/procedures/, notre documentation), à l'étape où l'on se trouve | D-018 |
+| AIDE-02 | **Mode « débutant »**, activable par chaque personne : le module guide pas à pas (étape suivante mise en avant, explication courte, piège à éviter) ; on le quitte d'un geste ; il ne ralentit jamais une personne qui ne l'a pas choisi | D-018 ; VITE-01 |
+| AIDE-03 | **Une seule source** : les mêmes procédures servent à l'aide des écrans, au plan papier (E2.2) et à l'assistant IA (F25-R26) ; une procédure encore « à vérifier » est signalée comme telle | D-018 ; règle « ne pas inventer » |
+| AIDE-04 | Chaque tranche de code (étape 11) livre ses procédures à jour ; une tranche sans aide à jour n'est pas acceptée | D-018 |
+| AIDE-T01 | Recette : une personne qui n'a jamais vu le module fait, en mode débutant et sans aide extérieure, la réception d'une livraison conforme et l'offre d'une ferme (données fictives) | D-018 |
+| AIDE-T02 | Recette : contrôle automatique, chaque écran a un lien d'aide qui mène à une procédure existante | D-018 |
+
+### 11.3 Un logiciel qui dure (AMB-11 et AMB-12)
+| N° | Règle | Source |
+|---|---|---|
+| DURE-01 | **Peu de pièces techniques** : le moins de composants, de services extérieurs et de langages possible ; chaque ajout se justifie par écrit (DECISIONS.md) | D-018 ; fiche principale § 2 |
+| DURE-02 | **Documentation à jour** : chaque PR met à jour la documentation qu'elle touche (registres, procédures, catalogue de l'API F25-R02) | D-018 ; AGENTS.md |
+| DURE-03 | **Tests automatiques** : chaque critère de recette Fxx-Tnn devient un test automatique, lancé à chaque changement | D-018 |
+| DURE-04 | **Guide de reprise** : un document dit comment installer, lancer, sauvegarder, restaurer et faire évoluer le module, pour qu'un autre développeur ou une IA le reprenne sans nous | D-018 |
+| DURE-05 | **Rien de propre à l'association écrit en dur** : noms, plateformes, horaires, tournées, règle de répartition, seuils et modèles de messages sont des réglages | D-018 ; P19 |
+| DURE-06 | Une installation sert **un** groupement (pas de mélange de plusieurs groupements dans la même base), ce qui reste simple ; un autre groupement aurait sa propre installation. Le partage, et sa licence (aujourd'hui PolyForm Shield), sont décidés par le bureau | D-018 ; Q-045 |

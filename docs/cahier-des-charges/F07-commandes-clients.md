@@ -32,6 +32,8 @@ Clients (commandent en ligne) ; coordination et commercial (saisissent les comma
 | F07-R12 | Ligne « transport » : ajoutée automatiquement selon la règle du client (montant, franco) | [C] ; Q-025 |
 | F07-R13 | Un client sans adresse de livraison, sans tournée ou sans créneau ne peut pas être validé pour une livraison : la commande est signalée avant la répartition (dans Socleo, il serait exclu de la tournée sans avertissement) | [D] clients « non livrés » de Socleo ; [S] |
 | F07-R14 | Liste des **clients habituels qui n'ont pas commandé** à H−2 avant la fermeture, pour le commercial | [C] vidéo (Répartition du soir, étape 1) ; [S] pour l'heure |
+| F07-R15 | **Portail client** (ambition AMB-06, par étapes) : le client commande sur la mercuriale à jour, renouvelle sa commande habituelle d'un geste (F08) et suit sa livraison (F17-R11) ; ce portail est la boutique d'OTF si elle le permet, sinon l'écran de commande du module (F07-R02) | D-018 ; Q-018 |
+| F07-R16 | **Confirmation automatique** de chaque commande au client (récapitulatif, date, tournée), conservée (P12) ; la liste des messages qui partent seuls est fixée par le bureau (Q-043) | D-018 ; Q-043 |
 
 ## 5. Données
 Crée et modifie : *Commande*, *Ligne de commande*. Lit : *Client*, *Mercuriale*, *Date de vente*, *Remise*. Lit dans OTF : ventes et clients (F21).
@@ -57,9 +59,10 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F07-T04 : à 17 h 01 la veille, la boutique refuse la commande ; la coordination peut la saisir avec motif.
 - F07-T05 : le client E, habituel, n'a pas commandé à 15 h : il figure dans la liste du commercial.
 - F07-T06 : le client F n'a pas de tournée : alerte « client sans tournée » avant la répartition.
+- F07-T07 : le client fictif C renouvelle sa commande habituelle d'un geste : la commande est créée pour la prochaine date, la confirmation est envoyée et conservée.
 
 ## 9. Questions ouvertes
-Q-007 (priorités et rupture), Q-018 (où commandent les clients), Q-019 (heures), Q-025 (transport et franco), Q-029 (OTF).
+Q-007 (priorités et rupture), Q-018 (où commandent les clients), Q-019 (heures), Q-025 (transport et franco), Q-029 (OTF), Q-043 (messages automatiques).
 
 ## 10. Ce qui est mieux qu'aujourd'hui
 Une seule liste de commandes, quelle que soit l'origine ; plus de doublons d'import ; alertes sur les clients sans tournée au lieu d'une exclusion silencieuse ; liste des habituels sans commande.

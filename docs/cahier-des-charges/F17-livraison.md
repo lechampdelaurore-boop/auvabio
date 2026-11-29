@@ -26,6 +26,7 @@ Chauffeur ou livreur extérieur (sur téléphone) ; coordination (suit en direct
 | F17-R08 | Fin de tournée : kilomètres, heure de retour, caisses ramenées ; la tournée passe « terminée » | [D] états ; [S] |
 | F17-R09 | Le bon de livraison papier reste possible (plan papier) ; une livraison faite sur papier se saisit après coup avec la mention « saisie différée » | fiche principale E2.2 ; [S] |
 | F17-R10 | Les quantités livrées sont la base de la facturation des clients (F20) : la facture ne part qu'après la livraison et l'ajustement des quantités | [D] conseil officiel de Socleo |
+| F17-R11 | **Suivi de livraison par le client** (ambition AMB-06) : le client voit l'état de sa livraison (prévue, en route, livrée, en retard) ; l'alerte de retard (F17-R06) lui est envoyée selon la règle du bureau (Q-043) | D-018 ; Q-043 |
 
 ## 5. Données
 Met à jour : *Arrêt de tournée*, *Ligne de commande* (livrée), *Mouvement d'emballage*, *Mouvement de stock* (retours) ; crée : *Non-conformité*, *Message*.
@@ -49,9 +50,10 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F17-T03 : tournée faite sans réseau : au retour, tous les arrêts arrivent une seule fois, dans l'ordre.
 - F17-T04 : mise en pause puis reprise : rien n'est perdu.
 - F17-T05 : le justificatif est envoyé au client et retrouvé dans l'historique.
+- F17-T06 : la tournée fictive T1 prend 40 minutes de retard : le client du prochain arrêt voit « en retard » et reçoit le message prévu.
 
 ## 9. Questions ouvertes
-Q-017 (usage actuel), Q-038 (appareils).
+Q-017 (usage actuel), Q-038 (appareils), Q-043 (messages automatiques).
 
 ## 10. Ce qui est mieux qu'aujourd'hui
 Pas de perte de saisie, fonctionnement sans réseau, réserves et refus qui alimentent directement le stock et les non-conformités, suivi en direct.

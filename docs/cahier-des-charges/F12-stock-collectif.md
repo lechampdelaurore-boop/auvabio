@@ -35,6 +35,8 @@ Coordination (tient le stock, commande le réapprovisionnement) ; préparation e
 | F12-R13 | Valorisation : état de fin de mois au prix d'achat (pour l'achat-revente) et au prix ferme (pour la courte durée, pour information) | [D] état mensuel de Socleo ; Q-009 |
 | F12-R14 | Les comptes techniques de Socleo (réception, sortie, régulation) n'ont pas d'équivalent : leur rôle est couvert par les types de mouvement | [C] ; [S] ; Q-008 |
 | F12-R15 | Niveau à une date choisie, **y compris aujourd'hui** | [C] défaut (date du jour refusée) |
+| F12-R16 | **Traçabilité complète** (ambition prioritaire AMB-10), de la ferme au client, lot par lot : depuis un lot, on retrouve la ferme, la réception, l'agréage, les mouvements et les clients livrés (quantités, dates, tournées) ; depuis un client ou une livraison, les lots reçus. Réponse **en moins d'une minute**, par recherche sur le lot, le produit, la ferme, le client ou la période | D-018 ; [S] |
+| F12-R17 | **Rappel de produit et contrôle bio** : à partir d'un lot, ou d'une ferme et d'une période, le module bloque les lots encore en stock, liste les clients livrés et **prépare** les messages de rappel, envoyés seulement après confirmation humaine (F10) ; il produit un dossier exportable pour un contrôle (lots, réceptions, agréages, ventes) | D-018 ; [S] ; Q-044 |
 
 ## 5. Données
 *Lot*, *Mouvement de stock*, zones ; lit *Réception*, *Attribution*, *Inventaire*, *Non-conformité*.
@@ -62,9 +64,11 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F12-T04 : produit Q à stock nul depuis un mois : toujours présent dans la liste (filtre « vides »).
 - F12-T05 : seuil de P à 5 colis, niveau 4 le lundi matin : P figure dans la proposition de commande de stock.
 - F12-T06 : niveau du jour demandé à la date du jour : affiché.
+- F12-T07 : le lot fictif L1 de la ferme A a été livré à 3 clients : la recherche « L1 » montre la réception, l'agréage et les 3 livraisons en moins d'une minute.
+- F12-T08 : rappel lancé sur L1 : le reste du lot est bloqué, les 3 clients sont listés, les messages sont préparés et rien ne part sans confirmation.
 
 ## 9. Questions ouvertes
-Q-008 (comptes techniques), Q-009 (achat-revente ou dépôt), Q-011 (règle des 15 jours), Q-023 (longue conservation), Q-035 (plateforme secondaire), Q-036 (produits transformés).
+Q-008 (comptes techniques), Q-009 (achat-revente ou dépôt), Q-011 (règle des 15 jours), Q-023 (longue conservation), Q-044 (rappel de produit, contrôle bio), Q-035 (plateforme secondaire), Q-036 (produits transformés).
 
 ## 10. Ce qui est mieux qu'aujourd'hui
 Un seul écran de stock au lieu de deux pages et d'un outil à part pour la longue conservation ; plus de suppression automatique ; âge des lots et règle des 15 jours suivis tout seuls ; propositions de commande de stock.

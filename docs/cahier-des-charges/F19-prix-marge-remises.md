@@ -31,6 +31,7 @@ Bureau (fixe les règles) ; commercial (remises, appels d'offres) ; coordination
 | F19-R11 | TVA : taux du produit (pour la vente des produits) et taux de la prestation de l'association (F20) ; les taux sont des paramètres, jamais écrits en dur | [D] ; Q-010 |
 | F19-R12 | Prix client transmis à OTF (catalogue, prix par groupe ou par client) selon F21 ; si OTF n'accepte pas l'écriture, fichier d'import de prix préparé (OTF sait importer des prix par produit, client, groupe ou catalogue) | [D] import de prix d'OTF |
 | F19-R13 | Une ferme voit ses prix ferme et ses remises supportées ; elle ne voit ni la marge ni les prix des autres fermes, sauf décision du bureau | E3.2 ; Q-034 |
+| F19-R14 | **Veille des prix intégrée** (ambition AMB-03, par étapes) : sur la fiche produit et à côté de la mercuriale, nos prix à côté des prix du marché relevés (relevés du volet A, autres sources à confirmer, Q-042) ; affichage seulement, **jamais** de changement de prix automatique ; les relevés réels ne vont jamais dans le dépôt | D-018 ; Q-042 |
 
 ## 5. Données
 *Règle de prix*, *Remise* ; montants sur *Ligne d'offre*, *Ligne de commande*, *Attribution*.
@@ -54,9 +55,10 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F19-T03 : prix ferme 11,50 € pour le même client : marge −0,50 €, alerte.
 - F19-T04 : bon plan « à partir de 5 colis, −10 % », supporté par la ferme : pour 6 colis, le prix client et le prix ferme baissent de 10 %, la marge reste en pourcentage.
 - F19-T05 : la règle du débouché change alors que deux commandes sont ouvertes : les deux commandes sont listées, rien n'est changé sans validation.
+- F19-T06 : le produit P a un prix fictif de 2,00 et un relevé de marché fictif de 2,40 : les deux s'affichent côte à côte avec la date et la source du relevé ; aucun prix n'est modifié.
 
 ## 9. Questions ouvertes
-Q-004 (prix et marges), Q-010 (TVA), Q-024 (bons plans), Q-025 (transport), Q-034.
+Q-004 (prix et marges), Q-010 (TVA), Q-024 (bons plans), Q-025 (transport), Q-034, Q-042 (sources de la veille des prix).
 
 ## 10. Ce qui est mieux qu'aujourd'hui
 Les règles de prix sont écrites et simulables ; la marge de chaque ligne est connue ; chaque remise dit qui la paie ; plus de remise figée oubliée.

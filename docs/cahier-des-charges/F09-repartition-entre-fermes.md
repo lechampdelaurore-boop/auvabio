@@ -56,6 +56,8 @@ Coordination (répartit et valide) ; commercial (prévenu pour les clients sensi
 | F09-R24 | Pendant la répartition, les produits dont le stock passe sous le seuil sont notés pour la commande de stock (F12) | [C] étape 4 du soir |
 | F09-R26 | Les propositions de répartition et les cibles de la semaine sont **tenues à jour à chaque commande ou offre nouvelle** ; l'écran « Ce soir » s'ouvre sans calcul d'attente (PERF-M1) | D-015 |
 | F09-R25 | Après la répartition : poids total et nombre de clients par tournée, pour décider de l'organisation de la livraison (F15) | [C] étape 16 du soir |
+| F09-R27 | **Répartition transparente** (ambition prioritaire AMB-02) : pour chaque produit et chaque jour, la ferme voit dans son espace **pourquoi elle a reçu sa part** : sa planification, le rapport de la semaine, sa cible, ce qu'elle a déjà reçu, la part venue de ce qu'une autre ferme ne pouvait pas fournir, le plafond de son offre, et les écarts à la règle qui la concernent, avec leur motif. Des autres fermes, elle ne voit que des totaux anonymes (Q-034) | D-018 ; Q-006, Q-034 |
+| F09-R28 | **Règle écrite** : la règle de répartition en vigueur est rédigée en français simple, validée par le bureau, datée et consultable dans l'espace adhérent ; le module applique exactement cette règle ; tout changement est consigné dans DECISIONS.md et annoncé aux fermes avant d'entrer en vigueur. Tant que le bureau ne l'a pas validée, la règle des vidéos reste provisoire | D-018 ; Q-006 |
 
 ## 5. Données
 Crée et modifie : *Attribution*, états des *Lignes de commande*. Lit : *Commande*, *Ligne d'offre*, *Planification*, *Lot*, *Client*, *Remise*. Prépare : *Bon de commande ferme* (F10), *Message* (F10).
@@ -88,6 +90,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F09-T08 (avant 17 h) : la validation définitive est refusée à 16 h 30.
 - F09-T09 (contrôle final) : une ligne de salade attribuée à la ferme B sans bon de commande prêt : le contrôle final reste rouge.
 - F09-T10 (ferme principale) : B est marquée principale pour P le jour D ; une nouvelle commande de 2 colis de P lui est attribuée d'office.
+- F09-T11 (transparence) : avec les données de F09-T03, la ferme B ouvre « Pourquoi cette part ? » : elle voit sa planification (30), le rapport de la semaine (1,2), sa cible (36), le complément venu de ce que la ferme A ne pouvait pas fournir, et son attribution (40, plafonnée à son offre) ; elle ne voit ni le nom ni les chiffres des fermes A et C.
 
 ## 9. Questions ouvertes
 Q-006 (règle de prorata, écarts, ferme sans planification), Q-007 (priorités et seuil), Q-008 (comptes techniques), Q-024 (bons plans).

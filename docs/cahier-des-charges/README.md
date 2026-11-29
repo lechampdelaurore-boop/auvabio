@@ -20,7 +20,7 @@ Rappels : dépôt public, donc **aucune donnée réelle** (ni nom, ni prix, ni v
 9. **Questions ouvertes** : renvois vers la liste unique.
 10. **Ce qui est mieux qu'aujourd'hui** : le gain attendu par rapport au duo Zandoly + Socleo.
 
-Toutes les fiches obéissent d'abord au principe de premier rang du [cadre commun](00-cadre-commun.md), § 10 : **conçu dès le départ pour travailler vite** (nombre de gestes, objectif chiffré par tâche clé, une seule saisie par donnée, erreurs empêchées à la saisie), et aux seuils de vitesse du § 9.
+Toutes les fiches obéissent d'abord au principe de premier rang du [cadre commun](00-cadre-commun.md), § 10 : **conçu dès le départ pour travailler vite** (nombre de gestes, objectif chiffré par tâche clé, une seule saisie par donnée, erreurs empêchées à la saisie), et aux seuils de vitesse du § 9. Elles visent aussi les douze ambitions du § 11 (D-018), dont quatre prioritaires : répartition équitable et transparente, espace de la ferme sur téléphone, aide dans chaque écran, traçabilité complète.
 
 ### 1.2 Marques de source (à côté de chaque règle)
 | Marque | Sens | Exemple |
@@ -39,7 +39,7 @@ Une règle [C] reste « à vérifier » si elle vient d'une vidéo ou d'un docum
 ## 2. Liste des fonctions
 | N° | Fonction | Remplace aujourd'hui | Fiche |
 |---|---|---|---|
-| — | Cadre commun : acteurs, semaine type, principes, périmètre OTF / module, modèle des données, **performance** (§ 9), **conçu pour travailler vite** (§ 10) | — | [00-cadre-commun.md](00-cadre-commun.md) |
+| — | Cadre commun : acteurs, semaine type, principes, périmètre OTF / module, modèle des données, **performance** (§ 9), **conçu pour travailler vite** (§ 10), **ambitions** (§ 11) | — | [00-cadre-commun.md](00-cadre-commun.md) |
 | F01 | Référentiels communs (fermes, produits, conditionnements, débouchés, sites, emballages) | référentiels de Zandoly et fiches produit et membres de Socleo | [F01](F01-referentiels.md) |
 | F02 | Comptes, rôles, droits et espace adhérent | comptes Zandoly, droits Socleo, documents envoyés à part | [F02](F02-comptes-roles-espace-adherent.md) |
 | F03 | Calendrier des ventes et heures limites | pense-bête papier, calendrier de livraisons Socleo (s'il est activé) | [F03](F03-calendrier-des-ventes.md) |

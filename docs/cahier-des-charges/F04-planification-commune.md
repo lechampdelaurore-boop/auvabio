@@ -27,6 +27,7 @@ Fermes (saisissent) ; production (anime, relance, valide, arbitre) ; coordinatio
 | F04-R09 | Prix moyen indicatif : facultatif ; **jamais** utilisé comme prix de vente | [C] champ de Zandoly ; [S] |
 | F04-R10 | Copier la planification de la campagne précédente, puis l'ajuster | [S] |
 | F04-R11 | Le bureau peut fixer des **règles de planification** (par exemple une part de marché par ferme et par produit) : à décider | Q-006 |
+| F04-R12 | **Prévisions** (ambition AMB-01, par étapes) : chaque semaine, le module compare planifié, offert et vendu (campagne en cours et précédentes) et annonce, par produit planifiable, les manques ou surplus probables **au moins six semaines à l'avance** (« manque probable de carottes en février ») ; c'est une indication pour la production et les fermes, jamais une décision automatique | D-018 ; [S] |
 
 ## 5. Données
 Crée et modifie : *Planification*. Lit : *Campagne*, *Produit planifiable*, *Débouché*, *Attribution* (ventes), *Ligne d'offre* (offert).
@@ -50,6 +51,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F04-T03 : planification lue par semaine : juin à 4 semaines pleines donne 25 kg par semaine (règle F04-R02 à confirmer).
 - F04-T04 : tentative de doublon : refus et ouverture de la ligne existante.
 - F04-T05 : « Reprendre la campagne précédente » copie les lignes avec leurs quantités, en brouillon.
+- F04-T06 : produit P planifié à 100 en février, ventes de février de la campagne précédente à 150 : dès la mi-décembre, alerte « manque probable d'environ 50 en février ».
 
 ## 9. Questions ouvertes
 Q-003 (qui valide, clôture), Q-006 (règle de répartition et parts), Q-022 (origine des ventes de Zandoly).

@@ -27,6 +27,7 @@ Tous. Administration technique et bureau pour la gestion des comptes.
 | F02-R09 | L'espace adhérent rassemble au même endroit les quatre besoins du pense-bête | [C] pense-bête |
 | F02-R10 | Les documents de l'association (contrats, étiquettes, fiches d'agréage, fiches techniques) sont rangés par thème, datés, avec la version en vigueur en premier | [S] |
 | F02-R11 | Le paiement de l'adhésion se fait dans OTF (facture d'adhésion) ou par retenue sur le relevé de la ferme (F20) | [D] adhésion de Socleo déduite du virement ; Q-026 |
+| F02-R12 | **Espace de la ferme sur téléphone** (ambition prioritaire AMB-05) : tout l'espace adhérent marche sur téléphone, sans application à installer : son offre, ses commandes à préparer (bons de commande), ses réceptions et leurs écarts, ses relevés et paiements, ses caisses, les documents ; gros boutons et hors ligne comme les écrans de plateforme (P08). Objectif : offre reprise de la semaine passée avec quelques changements en **moins de 2 minutes** (cadre commun § 10.2) | D-018 ; VITE-04 ; [S] pour « sans application » |
 
 ### 4.1 Matrice de départ des droits [S], à valider par le bureau
 Légende : L = lire, É = écrire, V = valider, — = rien.
@@ -70,6 +71,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F02-T03 : un livreur extérieur ouvre la tournée de la veille : refus (accès expiré).
 - F02-T04 : un coordinateur tente de donner le rôle « Bureau » : refus.
 - F02-T05 : retrait des accès d'une personne : plus aucune connexion possible, trace au journal.
+- F02-T06 : sur un téléphone, la ferme A reprend son offre de la semaine passée, change 3 lignes et l'envoie en moins de 2 minutes (chronométré, données fictives) ; elle ouvre ensuite son dernier bon de commande et son dernier relevé sans passer par un ordinateur.
 
 ## 9. Questions ouvertes
 Q-034 (ce que les fermes voient des autres), Q-026 (adhésion, commandes groupées), Q-015 (livreurs extérieurs).

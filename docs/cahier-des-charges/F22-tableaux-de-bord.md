@@ -28,6 +28,7 @@ Bureau (tout, en lecture) ; production (planification, fermes) ; coordination (o
 | F22-R10 | Régularité des fermes | production | offres envoyées à l'heure, bons de commande lus, écarts de réception | [S] |
 | F22-R11 | Relevés et paiements | bureau, comptabilité | montants dus, payés, contestés, par période | F20 |
 | F22-R12 | État du système | bureau, administration | sauvegardes, tests de restauration, lien OTF, alertes ouvertes (vert, orange, rouge) | fiche principale E4.3 |
+| F22-R18 | Bilan de campagne par ferme (ambition AMB-04, par étapes) | bureau, fermes (le leur) | en une page : planifié, offert, livré, vendu, payé, pertes, caisses, écarts à la règle ; PDF prêt pour l'assemblée générale | D-018 ; [S] |
 
 ## 5. Règles métier
 | N° | Règle | Source |
@@ -52,6 +53,7 @@ Un écran « Rapports » avec la liste ci-dessus, des filtres déjà réglés (p
 - F22-T02 : la ferme B ouvre le rapport des ventes : elle ne voit que ses lignes.
 - F22-T03 : rapport des ventes d'une campagne entière : affiché en moins de 2 secondes sur un jeu de test de la taille prévue.
 - F22-T04 : export CSV du rapport de marge par le bureau : tracé au journal.
+- F22-T05 : bilan de campagne de la ferme fictive A : une page PDF avec planifié, livré et payé ; la ferme B ne peut pas l'ouvrir.
 
 ## 9. Questions ouvertes
 Q-034 (ce que les fermes voient).
