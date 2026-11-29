@@ -1,16 +1,16 @@
 # Cahier des charges du module collectif (volet C)
 
-Statut : **brouillon, en construction** (étape 9 de la ROADMAP). Cette première version ne contient que la section « Fiabilité, sécurité et reprise après panne », demandée par François le 28/11/2026, avec une exigence de « très haut niveau ». Les autres sections (planification collective, stock collectif, accès API OTF) restent à rédiger.
+Statut : **brouillon, en construction** (étape 9 de la ROADMAP). Ce fichier contient la section 1 « Fiabilité, sécurité et reprise après panne », demandée par François le 28/11/2026 avec une exigence de « très haut niveau », et la section 2 « Choix de la voie technique ». Le détail des fonctions (sections 3 à 6) est rédigé depuis le 28/11/2026 dans le dossier [cahier-des-charges/](cahier-des-charges/README.md), une fiche par fonction (D-013).
 
 Règles qui s'appliquent à tout ce document : le dépôt est public, donc aucune donnée réelle, aucun nom, aucun secret. Les coûts sont des **estimations à vérifier** par devis avant tout engagement. Le module est conçu pour l'association et tous ses adhérents, jamais pour une seule ferme.
 
 ## Sommaire
-1. Fiabilité, sécurité et reprise après panne (cette version), dont 1.8 « Pistes pour aller plus loin (non retenues) »
-2. Choix de la voie technique et démarche de cadrage (cette version)
-3. Planification collective (à rédiger)
-4. Stock collectif (à rédiger)
-5. Liens avec OTF et accès API (à rédiger, voir ROADMAP étape 10)
-6. Reprise des données de Zandoly et Socleo (voir D-005, ROADMAP étape 10 bis)
+1. Fiabilité, sécurité et reprise après panne, dont 1.8 « Pistes pour aller plus loin (non retenues) »
+2. Choix de la voie technique et démarche de cadrage
+3. Détail des fonctions : [cadre commun](cahier-des-charges/00-cadre-commun.md) (acteurs, semaine type, périmètre OTF / module, modèle des données) et fiches F01 à F25 (F25 : API et pilotage par un assistant IA), dont la planification collective ([F04](cahier-des-charges/F04-planification-commune.md)) et le stock collectif ([F12](cahier-des-charges/F12-stock-collectif.md), [F13](cahier-des-charges/F13-inventaire.md)) ; liste dans le [README du dossier](cahier-des-charges/README.md)
+4. Questions ouvertes pour Romain, le bureau, l'expert-comptable et OTF : [questions-ouvertes.md](cahier-des-charges/questions-ouvertes.md)
+5. Liens avec OTF et accès API : [F21](cahier-des-charges/F21-lien-avec-otf.md) (voir aussi ROADMAP étape 10)
+6. Reprise des données de Zandoly et Socleo : [F23](cahier-des-charges/F23-reprise-des-donnees.md) (voir D-005, ROADMAP étape 10 bis)
 
 ---
 
@@ -157,11 +157,13 @@ Nous ne savons pas encore laquelle prendre. **Le choix reste un point ouvert**, 
 | | Voie 1 : modifier le code d'OTF | Voie 2 : logiciel à part relié à OTF par l'API |
 |---|---|---|
 | Principe | Nous partons du code d'OTF et y ajoutons le module | Notre module est indépendant et échange avec OTF par son API |
-| Points à vérifier | Licence du code d'OTF ; droit de le modifier et de le redistribuer | Quotas d'appels (4 requêtes par seconde au plus ; offre Gestion limitée à 100 appels par jour à vérifier) ; lecture seule tant qu'OTF n'autorise pas l'écriture par écrit |
+| Points à vérifier | Licence du code d'OTF ; droit de le modifier et de le redistribuer | Quotas d'appels (8 requêtes par seconde au plus, indiqué oralement par OTF le 29/11/2026, à confirmer par écrit ; offre Gestion limitée à 100 appels par jour à vérifier) ; lecture seule tant qu'OTF n'autorise pas l'écriture par écrit (accord oral du 29/11/2026, D-024) |
 | Vigilance | Suivre chacune de leurs mises à jour et les réappliquer à nos changements | Dépendre de ce que l'API permet réellement |
 | Fiabilité | Notre module partagerait les pannes d'OTF, ce qui est contraire à E2.3 (autonomie si OTF est en panne) | Compatible avec E2.3 : le module garde ses données propres |
 
 Remarque : les exigences de la section 1 (autonomie si OTF tombe, sauvegardes propres, export complet) s'appliquent aux deux voies.
+
+Argument ajouté le 29/11/2026 (D-023) : la disponibilité de la boutique où commandent les clients doit suivre **aussitôt** chaque changement validé (une ferme qui baisse son offre en cours de vente, un colis refusé). Voie 2 avec la boutique d'OTF : il faut écrire les disponibilités par l'API (accord oral d'OTF le 29/11/2026, confirmation écrite à obtenir, D-024) avec un budget d'appels suffisant ; voie 2 avec la boutique du module : pas d'écriture dans OTF pour cela ; voie 1 : la question ne se pose pas de la même façon. Détail : [F06-R15](cahier-des-charges/F06-mercuriale-et-disponibilites.md) et [F21-R19](cahier-des-charges/F21-lien-avec-otf.md).
 
 ### 2.3 Démarche de cadrage commune aux deux voies
 Ces travaux servent quelle que soit la voie ; ils sont sans risque et sans code :
@@ -178,11 +180,12 @@ Le **cœur métier** (calculs et règles) est écrit à part, sans dépendre d'O
 1. Sous quelle licence est le code d'OTF ? Avons-nous le droit de le modifier, de l'héberger nous-mêmes, d'en publier des extensions ?
 2. Comment les mises à jour sont-elles publiées, et comment garder nos changements compatibles ?
 3. Que permet réellement l'API : lecture, écriture, quels objets (stocks, offres, commandes, factures) ?
-4. L'écriture par l'API peut-elle être autorisée par écrit ? À quelles conditions ?
-5. Quels quotas (par jour, par seconde) selon l'offre ? L'offre Gestion suffit-elle ?
+4. L'écriture par l'API peut-elle être autorisée par écrit ? À quelles conditions ? (29/11/2026 : accord oral obtenu par François ; demander la confirmation écrite, avec le périmètre)
+5. Quels quotas (par jour, par seconde) selon l'offre ? L'offre Gestion suffit-elle ? (29/11/2026 : 8 requêtes par seconde annoncées oralement ; limite par jour à vérifier)
 6. Offre pour une association : abonnement unique ou par ferme ? Un jeton par ferme est-il toujours exigé ?
 7. Existe-t-il un environnement de test ?
 8. Quelles garanties de disponibilité et de sauvegarde, et quel export complet de nos données ?
 9. Quel préavis en cas de changement de l'API ?
 10. Quel interlocuteur et quel délai de réponse en cas de panne ?
+11. Peut-on mettre à jour **en direct** les disponibilités de notre boutique OTF par l'API, à chaque changement en cours de vente ? Avec quel délai d'affichage pour les clients, et combien d'appels cela coûte-t-il ? (ajout du 29/11/2026, Q-051)
 Ces questions alimentent l'étape 10 de la ROADMAP (accès API OTF).

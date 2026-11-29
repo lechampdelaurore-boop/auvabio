@@ -12,15 +12,107 @@
 | 6 | Fiches visuelles à afficher | B | Sonnet 5.5 · Moyen | à faire |
 | 7 | Veille des prix : sources, fréquence, format du rapport | A | Sonnet 5.5 · Moyen | à faire |
 | 8 | Recopie Zandoly → Socleo : étude de faisabilité (export, import, API) puis tableau prêt à saisir | A | Opus 5.5 · Élevé | à faire |
-| 9 | Cahier des charges du module collectif (planification collective, stock collectif) | C | Opus 5.5 · Élevé | commencé le 28/11 : section 1 « Fiabilité et reprise après panne » rédigée (docs/cahier-des-charges-module-collectif.md, D-010) ; section 2 (voie technique ouverte, démarche de cadrage, questions à OTF) rédigée ; restent les règles métier, le modèle des données, les scénarios de test fictifs et les maquettes (D-012, pas de code) |
-| 10 | Accès API OTF : questions à OTF, accord, démonstration | C | Sonnet 5.5 · Moyen | à faire |
-| 10 bis | Extraction complète des données de Socleo et de Zandoly (commandes, clients, produits, stocks, offres, planifications, historiques), en lecture seule, sauvegardées hors dépôt, puis plan de transfert vers le nouvel outil. Rien ne doit être perdu. | A/C | Opus 5.5 · Élevé | à faire, avant toute bascule |
-| 11 | Code du module, par tranches | C | Opus 5.5 · Élevé (à confirmer) | après 9 et 10 |
+| 9 | Cahier des charges du module collectif (planification collective, stock collectif) | C | Opus 5.5 · Élevé | en cours depuis le 28/11 : section 1 (fiabilité, D-010) et section 2 (voie technique, D-012) dans docs/cahier-des-charges-module-collectif.md ; détail des fonctions rédigé le 28/11 dans docs/cahier-des-charges/ (cadre commun, 24 fiches F01 à F24, 51 questions (dont une réglée) ouvertes, D-013, D-014) ; exigences de performance et principe « conçu pour travailler vite » ajoutés le 29/11 (cadre commun § 9 et 10, D-015, D-016) ; API d'abord et pilotage complet par un assistant IA ajoutés le 29/11 (fiche F25, D-017) ; douze ambitions, dont quatre prioritaires, puis huit de plus, ajoutées le 29/11 (cadre commun § 11, D-018, D-019) ; requêtes de saisie à contrôler (stock, colis non conformes, changements de disponibilité des fermes) ajoutées le 29/11 (cadre commun § 12, D-020 à D-022) ; restent les sous-étapes 9.2 à 9.9 (§ 3.9) |
+| 10 | Accès API OTF : questions à OTF, accord, démonstration | C | Sonnet 5.5 · Moyen | à faire ; questions prêtes (fiche principale § 2.5 et Q-029) |
+| 10 bis | Extraction complète des données de Socleo et de Zandoly (commandes, clients, produits, stocks, offres, planifications, historiques), en lecture seule, sauvegardées hors dépôt, puis plan de transfert vers le nouvel outil. Rien ne doit être perdu. | A/C | Opus 5.5 · Élevé | à faire, avant toute bascule ; règles dans F23 |
+| 11 | Code du module, par tranches | C | Opus 5.5 · Élevé (à confirmer) | après 9 et 10 ; découpage proposé au § 3.12 |
 
 ## 2. Ordre
 1 → 2 et 3 → 4 → 5 → 6 et 7 en parallèle (documentation, sans code) → 8 → 9 → 10 → 11. Un seul chantier de code à la fois (étape 11 seulement). Les étapes sans code peuvent avancer dans des fils séparés, mais les registres passent par une seule modification à la fois.
 
-## 3. Détail
-À rédiger au fur et à mesure : pour chaque étape, objectif, livrable, critère de fin, points ouverts, réglage.
+Remarque du 28/11/2026 : l'étape 9 a été lancée avant la fin des étapes 1 à 8, à la demande de François (D-012 : cadrage sans code). Elle n'avance que sur papier ; aucune ligne de code n'est écrite avant la fin des étapes 9 et 10.
 
-Règle : le réglage d'une étape se lit ici, dans le dépôt, avant tout lancement de fil.
+## 3. Détail
+Pour chaque étape : objectif, livrable, critère de fin, dépendances, points ouverts, réglage. Règle : le réglage d'une étape se lit ici, dans le dépôt, avant tout lancement de fil ; un réglage différent se discute avec François **avant** de lancer.
+
+### 3.1 Étape 1 — Inventaire des tâches des deux anciens cadres
+- Objectif : savoir qui faisait quoi, quand et avec quel outil, pour ne rien oublier dans les procédures et dans le module.
+- Livrable : un gabarit de questions, puis un tableau des tâches (tâche, fréquence, jour, outil, durée, qui la fait aujourd'hui, procédure écrite ou non), sans nom de personne dans le dépôt.
+- Critère de fin : tableau relu par les deux membres du bureau qui ont reçu la passation, et par Romain.
+- Dépendances : aucune. Sert aux étapes 4, 5 et 9.2 (beaucoup de questions Q-xxx du cahier des charges peuvent être posées dans le même entretien).
+- Points ouverts : date de l'entretien ; qui y participe.
+- Réglage : Sonnet 5.5 · Moyen.
+
+### 3.2 Étape 2 — Carte de Zandoly
+- Objectif : connaître chaque écran et chaque bouton, pour l'assistant de Romain et pour la reprise des données.
+- Livrable : docs/outils/zandoly.md (fait, partiel) ; captures gardées hors dépôt (D-008).
+- Critère de fin : relevé avec un compte administrateur, en lecture seule, quand François le décide ; captures faites.
+- Dépendances : accès administrateur (décision de François).
+- Points ouverts : compte administrateur ; export ou API de Zandoly (Q-022, F23).
+- Réglage : Sonnet 5.5 · Moyen.
+
+### 3.3 Étape 3 — Carte de Socleo
+- Objectif et livrable : idem pour Socleo (docs/outils/socleo.md, fait, partiel ; aide lue en entier).
+- Critère de fin : écrans de saisie et compte administrateur relevés en lecture seule ; captures hors dépôt.
+- Points ouverts : modules activés chez nous (calendrier de livraisons, offres, comptabilité…), service de disponibilités par fournisseur (Q-021).
+- Réglage : Sonnet 5.5 · Moyen.
+
+### 3.4 Étape 3 bis — Carte d'OTF et comparatif
+- Fait le 14/11/2026 (docs/outils/otf-vente.md, comparatif.md, couverture.md). Mesure des clics abandonnée (D-006).
+- Reste : relecture de la référence détaillée des routes de l'API lors de l'étape 10.
+- Réglage : Sonnet 5.5 · Moyen.
+
+### 3.5 Étape 4 — Procédures prioritaires
+- Objectif : écrire les procédures réelles, vérifiées sur le vrai outil, avec captures (hors dépôt).
+- Livrable : docs/procedures/ (cinq brouillons du 23/11, « à vérifier ») ; recoupement avec la documentation en attente de fusion (PR 9, D-009).
+- Critère de fin : chaque procédure essayée avec Romain sur le vrai outil, mention « à vérifier » retirée, date de dernière vérification.
+- Restent : vente du jeudi, tournées, site, captures.
+- Réglage : Sonnet 5.5 · Moyen.
+
+### 3.6 Étape 5 — Kit de Romain
+- Objectif : un assistant court et sûr pour Romain (compte à 20 €), en lecture seule.
+- Livrable : instructions courtes, cartes et procédures validées, chargées dans son compte.
+- Critère de fin : Romain s'en sert sur une semaine réelle sans erreur bloquante.
+- Dépendances : étapes 2 à 4.
+- Réglage : Sonnet 5.5 · Moyen.
+
+### 3.7 Étapes 6 et 7 — Fiches visuelles, veille des prix
+- Fiches : une page, gros caractères, pictogrammes, une tâche par fiche, dont « Que faire si le logiciel ne répond plus » (E4.4).
+- Veille des prix : sources, fréquence, format du rapport (volet A, hors module).
+- Réglage : Sonnet 5.5 · Moyen.
+
+### 3.8 Étape 8 — Recopie Zandoly → Socleo
+- Objectif : soulager la recopie tant que le module n'existe pas : fichier préparé et contrôlé, importé par un humain.
+- Points ouverts : export de Zandoly ; import de commandes de Socleo (création seulement, doublons).
+- Réglage : Opus 5.5 · Élevé.
+
+### 3.9 Étape 9 — Cahier des charges du module (sous-étapes)
+Réglage de toutes les sous-étapes : celui de l'étape 9, **Opus 5.5 · Élevé**, sauf décision contraire de François avant le lancement.
+| Sous-étape | Contenu | Livrable | Critère de fin | État |
+|---|---|---|---|---|
+| 9.1 | Exigences de fiabilité ; voie technique ; détail de toutes les fonctions (cadre commun, F01 à F24) ; liste des questions | fiche principale § 1 et 2 ; docs/cahier-des-charges/ | chaque fonction a ses dix rubriques et ses sources ; chaque point incertain renvoie à une question | rédigé le 28/11/2026, à valider ; PR 10 (§ 1 et 2) et PR suivante (fonctions) en attente de fusion |
+| 9.2 | Faire répondre les 51 questions, dont une déjà réglée (Romain, bureau, expert-comptable, OTF, support de Socleo) | colonne « Réponse » de questions-ouvertes.md ; décisions dans DECISIONS.md ; réponses avec données réelles hors dépôt | toutes les questions marquées « métier » ont une réponse ou une décision du bureau | à faire ; peut se combiner avec l'entretien de l'étape 1 |
+| 9.3 | Scénarios de test complets en données fictives (une semaine entière : offres, mercuriale, commandes, répartition, réception, inventaire, tournées, relevés), y compris le calcul du budget d'appels OTF et un jeu de test de performance de cinq campagnes | docs/cahier-des-charges/scenarios/ | chaque critère de recette (Fxx-Tnn, PERF-Tnn) est couvert ; les résultats attendus sont chiffrés | à faire |
+| 9.4 | Maquettes d'écrans cliquables, sans vrai logiciel, en données fictives | maquettes (page de démonstration) | relues par Romain et par deux fermes ; chaque tâche clé du cadre commun § 10.2 faite par Romain chronomètre en main, objectif de gestes et de temps tenu (D-016) ; les quatre ambitions prioritaires y figurent (D-018) | à faire |
+| 9.5 | Figer le modèle des données | modèle détaillé (champs, types, contraintes, clés uniques) et catalogue des actions de l'API avec leur niveau d'autorisation (F25-R02, R27) | chaque objet du cadre commun § 5 est décrit, chaque règle Fxx-Rnn y trouve ses données, chaque geste des fiches a son action | à faire |
+| 9.6 | Exigences non fonctionnelles chiffrées validées par le bureau (fiche principale § 1.2, 1.5, 1.7) | décisions | objectifs et budget validés | à faire (bureau) |
+| 9.7 | Choix de la voie technique (modifier OTF ou logiciel à part) | décision dans DECISIONS.md | réponses d'OTF reçues (étape 10) | point ouvert (D-012) |
+| 9.8 | Relecture extérieure : une personne compétente relit le cahier (sécurité, comptabilité) | compte rendu | remarques traitées | à faire |
+| 9.9 | Version 1 du cahier des charges, figée | fiche principale « version 1 » ; découpage en tranches (§ 3.12) validé | validation écrite du bureau et de François | à faire |
+
+### 3.10 Étape 10 — Accès API OTF
+- Objectif : obtenir les réponses du développeur d'OTF, l'accès d'application, un environnement de test, et, si possible, l'accord écrit pour l'écriture.
+- Livrable : réponses aux questions (fiche principale § 2.5, Q-029, Q-051), confirmation écrite de l'accord oral du 29/11/2026 pour l'écriture et de la limite de 8 requêtes par seconde (D-024), démonstration sur une structure de test.
+- Critère de fin : lien OTF (F21) confirmé point par point ; budget d'appels vérifié.
+- Points ouverts : interlocuteur chez OTF (à compléter) ; offre Gestion ou Pilotage (budget d'appels).
+- Réglage : Sonnet 5.5 · Moyen.
+
+### 3.11 Étape 10 bis — Extraction des données
+- Objectif et règles : F23 (D-005). Livrable : liste de contrôle des extractions, fichiers hors dépôt, totaux de contrôle.
+- Critère de fin : répétition générale de reprise réussie (écart nul ou expliqué).
+- Réglage : Opus 5.5 · Élevé.
+
+### 3.12 Étape 11 — Code du module, par tranches (proposition, à valider en 9.9)
+Une tranche = une PR ou une série de PR, testée avec Romain sur des données fictives avant la suivante, y compris l'essai chronométré de ses tâches clés (cadre commun § 10, VITE-T02) et les seuils de vitesse (§ 9). Un seul chantier de code à la fois.
+| Tranche | Fonctions | Pourquoi dans cet ordre |
+|---|---|---|
+| T0 Socle | API d'abord et connecteur pour assistant IA en lecture, avec bac à sable (F25), aide dans chaque écran et mode débutant (**prioritaire**, cadre commun § 11.2), règles « un logiciel qui dure » (§ 11.3), boîte à idées (F24-R09), certificats bio (F01-R17), circuit commun des requêtes (cadre commun § 12, aussi utilisé par F25), comptes et droits (F02), journal, alertes, exports, plan papier (F24), sauvegardes et reprise après panne (fiche principale § 1), référentiels (F01) | rien ne se construit sans eux ; l'API d'abord ne s'ajoute pas après coup (D-017) |
+| T1 Offres et mercuriale | calendrier (F03), offres (F05) avec changement de disponibilité en cours de vente en requête (F05-R18 à R22), espace de la ferme sur téléphone (**prioritaire**, F02-R12), mercuriale (F06), première partie du lien OTF en lecture (F21) | supprime la recopie trois fois par semaine, le plus gros gain |
+| T2 Commandes et répartition | commandes (F07), récurrence (F08), répartition équitable et transparente (**prioritaire**, F09 dont R27 et R28), bons de commande et messages (F10) | le cœur du travail quotidien |
+| T3 Stock | réception et agréage (F11), saisie du stock par le chauffeur-livreur sur téléphone, envoyée en contrôle (F12-R18, cadre commun § 12), stock et traçabilité complète (**prioritaire**, F12 dont R16 et R17), inventaire (F13), non-conformités, qualité et litiges, signalement des colis non conformes par les livreurs en requête (F14 dont R09 à R15), anti-gaspillage (F06-R13) | dépend de T2 (attributions) |
+| T4 Logistique | tournées (F15), préparation et chargement (F16), livraison (F17), caisses et relance des retours (F18-R09), étiquettes et documents en un geste (F16-R10) | dépend de T2 et T3 |
+| T5 Argent | prix et marge (F19), relevés et paiement des fermes (F20), suite du lien OTF | dépend des réponses Q-009 et Q-010 |
+| T6 Pilotage | planification commune et prévisions (F04-R12), tableaux de bord et bilan de campagne (F22-R18), veille des prix intégrée (F19-R14), dossier d'appel d'offres (F22-R19), tableau de bord du bureau (F22-R20) | utile surtout en début de campagne |
+| T7 Bascule | reprise des données (F23), travail en parallèle, arrêt des anciens outils | en dernier, sur accord du bureau |
+| T8 Ambitions suivantes | portail client complet (F07-R15, F17-R11), messages automatiques au-delà des bons de commande (F07-R16, Q-043), tournées optimisées (F15-R08), partage avec d'autres groupements (Q-045) | ambitions « par étapes » (cadre commun § 11) ; ordre à revoir avec le bureau après la bascule |
+Réglage : Opus 5.5 · Élevé (à confirmer avant le lancement).

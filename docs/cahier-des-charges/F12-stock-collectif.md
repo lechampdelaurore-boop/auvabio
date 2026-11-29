@@ -1,0 +1,78 @@
+# F12 — Stock collectif
+
+Statut : **brouillon à valider**. Marques de source : [README](README.md) § 1.2.
+
+## 1. Objectif
+Savoir à tout moment **ce qu'il y a**, où, depuis quand, à qui, jusqu'à quand c'est bon, et ce qui va entrer ou sortir ; éviter les ruptures et les pertes ; couvrir le stock du bâtiment (courte durée, achat-revente, transit) et le **stock de longue conservation** (palox, entrepôt, chez les fermes).
+
+## 2. Utilisateurs
+Coordination (tient le stock, commande le réapprovisionnement, contrôle les relevés de stock) ; chauffeur-livreur (relève le stock du bâtiment sur téléphone et l'envoie en contrôle) ; préparation et livraison (range, sort, déplace) ; production (stock de courte durée, longue conservation) ; fermes (voient leurs lots) ; bureau et comptabilité (valorisation).
+
+## 3. Ce qui se fait aujourd'hui
+- Socleo : deux pages : « État de stock » (par lot et par ferme, à la date du jour ; zones chambre chaude, chambre froide, entrepôt ; affichage stock, stock + transit, transit ; en unités, poids ou colis) et « Approvisionnement » (aujourd'hui, à recevoir, à expédier, niveau futur, risque de rupture) [C] carte Socleo.
+- Socleo décrit : stock par produit ou par lot, au poids ou à l'unité ; seuil d'alerte, stock de sécurité, niveau de réapprovisionnement ; DLC/DDM avec délai d'alerte ; rapprochement commande/lot en trois modes ; DLC dépassée = rapprochement impossible ; achat-revente ou dépôt-vente ; trois comptes clients techniques (réception, inventaire, pertes) ; état mensuel de valorisation au prix d'achat [D].
+- Pièges : produits à stock nul sans mouvement **supprimés le 1er du mois** ; date du jour refusée dans Approvisionnement (vidéo) [C] [D].
+- Commandes de stock aux fermes le lundi et le jeudi matin en période de stock [C].
+- Zandoly : « Stocks longue conservation » (campagne, ferme, entrepôt, produit planifiable, quantité initiale, nombre de palox, ventes, modification du stock) ; vide pour le compte de ferme consulté [C] ; Q-023.
+- Stock de courte durée : règle des 15 jours et des 7 jours [C] pense-bête.
+- Le chauffeur-livreur relève les stocks du bâtiment **sur papier** ; ils sont ensuite **ressaisis** dans l'outil de stock [C] (François, 29/11/2026).
+- OTF : disponibilités des catalogues et mouvements de stock d'un produit ; lots prévus, DLC non mentionnée [D].
+
+## 4. Règles métier
+| N° | Règle | Source |
+|---|---|---|
+| F12-R01 | Le stock se tient **par lot** pour tous les produits stockés (un produit sans lot n'existe pas dans le module) ; le lot porte la ferme d'origine | [C] « produit sans numéro de lot » à activer à la main ; [S] |
+| F12-R02 | Types de stock : **courte durée** (dépôt de la ferme, règle des 15 jours), **achat-revente** (l'association a acheté), **transit** (arrive et repart le même jour), **longue conservation** (palox ou entrepôt, éventuellement chez une ferme) | [C] ; [D] ; Q-023, Q-036 |
+| F12-R03 | Tout changement passe par un **mouvement** daté et motivé : entrée (réception), sortie (attribution, F09), transfert de zone, retour à la ferme, perte (F14), correction d'inventaire (F13) ; le niveau est toujours la somme des mouvements | [D] ; [S] |
+| F12-R04 | **Aucune disparition automatique** : un produit à stock nul reste dans la liste (filtre « masquer les vides ») | [C] piège de Socleo |
+| F12-R05 | **DLC/DDM** : alerte à J−3 (réglable par produit) ; un lot à DLC dépassée est bloqué à la vente, ne peut sortir qu'en perte ou retour ; DDM dépassée : vendable avec alerte | [D] ; [S] pour J−3 |
+| F12-R06 | **Courte durée** : chaque lot affiche son âge ; à **J+15**, le lot passe à la charge de l'association (si la règle est confirmée) ; avant J+15, un lot abîmé est à la charge de la ferme, qui a **7 jours** pour le récupérer ; alerte à J+12 et à la mise en « abîmé » | [C] pense-bête ; Q-011 |
+| F12-R07 | **Seuil d'alerte** et **stock de sécurité** par produit ; **risque de rupture** à la date de vente suivante = stock + entrées prévues − sorties prévues − commandes moyennes | [D] ; [S] |
+| F12-R08 | **Commande de stock** aux fermes : proposition automatique (produits sous le seuil, en période de stock), le lundi et le jeudi matin ; la coordination valide ; répartition entre fermes selon F09 (prorata) | [C] ; [S] |
+| F12-R09 | **Transit** : une attribution en transit diminue l'entrée prévue du même lot (F09-R05) ; le reste entre en stock ; une ferme qui propose en transit ce qu'elle n'a pas vendu peut voir le reste pris en stock, avec son accord | [C] |
+| F12-R10 | **Zones** : chambre chaude, chambre froide, entrepôt à la plateforme principale ; zone proposée par produit (F01-R12) ; transfert de zone tracé | [C] |
+| F12-R11 | **Plateforme secondaire** : stock propre ou transit seulement ? À confirmer | Q-035 |
+| F12-R12 | **Longue conservation** : quantité initiale déclarée par la ferme pour la campagne (en kg et en palox), lieu (chez la ferme ou entrepôt), sorties au fil des ventes ; la ferme déclare les pertes ; la mercuriale peut puiser dans ce stock (F06) | [C] Zandoly ; [S] ; Q-023 |
+| F12-R13 | Valorisation : état de fin de mois au prix d'achat (pour l'achat-revente) et au prix ferme (pour la courte durée, pour information) | [D] état mensuel de Socleo ; Q-009 |
+| F12-R14 | Les comptes techniques de Socleo (réception, sortie, régulation) n'ont pas d'équivalent : leur rôle est couvert par les types de mouvement | [C] ; [S] ; Q-008 |
+| F12-R15 | Niveau à une date choisie, **y compris aujourd'hui** | [C] défaut (date du jour refusée) |
+| F12-R16 | **Traçabilité complète** (ambition prioritaire AMB-10), de la ferme au client, lot par lot : depuis un lot, on retrouve la ferme, la réception, l'agréage, les mouvements et les clients livrés (quantités, dates, tournées) ; depuis un client ou une livraison, les lots reçus. Réponse **en moins d'une minute**, par recherche sur le lot, le produit, la ferme, le client ou la période | D-018 ; [S] |
+| F12-R17 | **Rappel de produit et contrôle bio** : à partir d'un lot, ou d'une ferme et d'une période, le module bloque les lots encore en stock, liste les clients livrés et **prépare** les messages de rappel, envoyés seulement après confirmation humaine (F10) ; il produit un dossier exportable pour un contrôle (lots, réceptions, agréages, ventes) | D-018 ; [S] ; Q-044 |
+| F12-R18 | **Saisie de stock en requête** : le **chauffeur-livreur** (ou une autre personne autorisée, F02-R13) renseigne sur son téléphone les niveaux de stock (par zone, par lot), au lieu du papier ressaisi ensuite, et **envoie sa saisie en contrôle** ; le stock officiel ne change qu'après validation par la coordination (cadre commun § 12, CTRL-01 à CTRL-12) | [C] François (29/11/2026) ; D-020 ; Q-048 |
+
+## 5. Données
+*Lot*, *Mouvement de stock*, zones ; lit *Réception*, *Attribution*, *Inventaire*, *Non-conformité*.
+
+API : toutes les actions de cette fiche existent aussi dans l'API et dans le connecteur pour assistant IA, chacune avec son niveau d'autorisation ([F25](F25-api-et-assistant-ia.md), D-017).
+
+## 6. Écrans
+1. **Stock** : par zone puis produit planifiable ; pour chaque lot : ferme, âge, DLC, quantité (colis et kg), type ; couleurs : à vendre en premier, DLC proche, bloqué, plus de 12 jours en courte durée.
+2. **Fiche lot** : historique des mouvements.
+3. **Prévisions** : par produit, niveau aujourd'hui et aux trois prochaines dates de vente, risque de rupture.
+4. **Commande de stock** : proposition du lundi et du jeudi, à valider.
+5. **Longue conservation** : par ferme et par produit, quantité initiale, restant, lieu.
+6. Côté ferme : « Mes lots en stock » avec âge et alertes.
+7. **Relever le stock** (téléphone du chauffeur-livreur, écran très simple, CTRL-13) : par zone puis lot, lecture du code-barres, nombre de colis, photo, « Envoyer en contrôle » ; **À contrôler** (coordination) : saisie, stock théorique et écart ligne par ligne, « Valider tout ce qui est sans écart », « Renvoyer avec un commentaire ».
+
+## 7. Cas d'erreur et garde-fous
+- Sortie supérieure au lot : refusée.
+- Sortie d'un lot bloqué ou à DLC dépassée : refusée (sauf perte ou retour).
+- Mouvement antidaté de plus de 7 jours : réservé à la coordination, motif obligatoire.
+- Niveau négatif : impossible ; l'écran propose l'inventaire du lot.
+
+## 8. Critères de recette (données fictives)
+- F12-T01 : lot L1 de P, 10 colis, entré le 1er ; 4 colis attribués : niveau 6 ; l'historique montre l'entrée et la sortie.
+- F12-T02 : lot L2 à DLC J+2 : alerte « DLC proche » ; à J+1 de la DLC : bloqué à la vente.
+- F12-T03 : lot de courte durée entré il y a 12 jours : alerte ; à 15 jours, l'écran indique « à la charge de l'association » (si Q-011 le confirme).
+- F12-T04 : produit Q à stock nul depuis un mois : toujours présent dans la liste (filtre « vides »).
+- F12-T05 : seuil de P à 5 colis, niveau 4 le lundi matin : P figure dans la proposition de commande de stock.
+- F12-T06 : niveau du jour demandé à la date du jour : affiché.
+- F12-T07 : le lot fictif L1 de la ferme A a été livré à 3 clients : la recherche « L1 » montre la réception, l'agréage et les 3 livraisons en moins d'une minute.
+- F12-T08 : rappel lancé sur L1 : le reste du lot est bloqué, les 3 clients sont listés, les messages sont préparés et rien ne part sans confirmation.
+- F12-T09 : voir CTRL-T01 à CTRL-T07 (cadre commun § 12.3) : saisie envoyée en contrôle, stock officiel inchangé jusqu'à la validation.
+
+## 9. Questions ouvertes
+Q-008 (comptes techniques), Q-009 (achat-revente ou dépôt), Q-011 (règle des 15 jours), Q-023 (longue conservation), Q-044 (rappel de produit, contrôle bio), Q-035 (plateforme secondaire), Q-036 (produits transformés), Q-048 (requêtes de saisie à contrôler).
+
+## 10. Ce qui est mieux qu'aujourd'hui
+Un seul écran de stock au lieu de deux pages et d'un outil à part pour la longue conservation ; plus de suppression automatique ; âge des lots et règle des 15 jours suivis tout seuls ; propositions de commande de stock.
