@@ -230,7 +230,7 @@ Temps d'aujourd'hui : d'après les vidéos [C] ou les estimations du comparatif 
 ### 10.3 Comment on vérifie
 - VITE-T01 : à la sous-étape 9.4, chaque tâche du § 10.2 est faite **par Romain sur la maquette, chronomètre en main**, et ses gestes sont comptés ; une tâche qui n'atteint pas son objectif est redessinée.
 - VITE-T02 : à chaque tranche de l'étape 11, même essai chronométré sur le vrai module, en données fictives ; la tranche n'est acceptée que si l'objectif est tenu.
-- VITE-T03 : la comparaison avec le temps passé aujourd'hui dans Zandoly et Socleo s'appuie sur les durées des vidéos, les estimations du comparatif et ce que Romain dit de son temps actuel ; une mesure chronométrée des tâches actuelles reviendrait sur D-006 (abandon de la mesure avec Romain) et n'est faite que si François le décide (Q-040).
+- VITE-T03 : la comparaison avec le temps passé aujourd'hui dans Zandoly et Socleo s'appuie sur les durées des vidéos, les estimations du comparatif et ce que Romain dit de son temps actuel ; on ne chronomètre pas les tâches actuelles dans Zandoly et Socleo : D-006 reste valable (Q-040, réglée le 29/11/2026).
 - VITE-T04 : une ferme volontaire fait sa propre offre sur la maquette, chronométrée.
 
 ### 10.4 Les dix mesures validées par François (29/11/2026)
