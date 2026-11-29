@@ -43,7 +43,7 @@ Aucun utilisateur direct : la fonction tourne seule. Administration technique (s
 | Ventes (commandes passées dans la boutique de l'association) | OTF → module | toutes les 30 minutes les jours de vente, jusqu'à la fermeture, puis 1 fois | — |
 | Factures et encaissements | OTF → module | 1 fois par jour | — |
 | Prévisionnels de récolte des fermes qui le veulent | OTF (structure de chaque ferme) → module | 1 fois par semaine | — |
-| Disponibilités de la mercuriale (F06) | module → OTF | à chaque publication | fichier d'import (produits ou prix) préparé et contrôlé, importé par un humain, **si** l'import le permet sans écraser d'autres valeurs ; sinon publication dans le module seulement |
+| Disponibilités de la boutique (F06-R15) | module → OTF | à chaque publication **et à chaque changement validé, sans attendre** (F21-R19) | fichier d'import (produits ou prix) préparé et contrôlé, importé par un humain, **si** l'import le permet sans écraser d'autres valeurs ; sinon publication dans le module seulement |
 | Ventes livrées à facturer (si les commandes sont prises dans le module, F07-R02) | module → OTF | après chaque livraison | état préparé pour saisie ou import par document ; contrôle humain |
 | Prix clients (F19-R12) | module → OTF | à chaque changement de règle | fichier d'import de prix |
 | Tiers « fermes » pour la comptabilité | module → OTF | à chaque nouvelle ferme | fichier d'import de tiers |
@@ -58,6 +58,7 @@ Aucun utilisateur direct : la fonction tourne seule. Administration technique (s
 | F21-R14 | **Table de correspondance** des identifiants (client OTF ↔ client du module, produit OTF ↔ produit du module) ; un élément OTF sans correspondance est mis en attente « à rapprocher », jamais créé en double | F01-R06 ; [S] |
 | F21-R15 | Une écriture refusée par OTF (« écriture pas ouverte ») bascule d'elle-même en « fichier à importer par un humain » | [D] ; [S] |
 | F21-R16 | Un changement de l'API (version) est détecté par des appels de contrôle quotidiens peu coûteux ; en cas d'écart, l'échange s'arrête proprement et alerte | [D] documentation en bêta ; [S] |
+| F21-R19 | **Disponibilités de la boutique OTF en direct** : si les clients commandent dans la boutique d'OTF, chaque changement validé de disponibilité doit y être écrit **sans attendre** (F06-R15). Cela suppose l'**accord écrit d'OTF** pour l'écriture des disponibilités (F21-R02, non confirmé à ce jour) et un budget d'appels suffisant (F21-R06 : 100 par jour avec l'offre Gestion) : les changements proches sont regroupés en un seul appel (lots de 500), et le besoin est chiffré sur la semaine fictive de l'étape 9.3. Sans cet accord, l'import de fichier par une personne est trop lent pour une vente en cours : c'est un **argument fort dans le choix de la voie** (fiche principale § 2.2) et pour la boutique du module (F07-R02) | François (29/11/2026) ; D-023 ; Q-029, Q-051 |
 | F21-R18 | **Copie locale** : le module garde sa propre copie à jour des données d'OTF ; aucun écran n'attend une réponse d'OTF pour s'afficher (PERF-M2) | D-015 |
 | F21-R17 | Un environnement de test (ferme de démonstration d'OTF ou structure de test) est utilisé avant toute mise en service ; jamais d'essai sur les vraies structures | Q-029 ; [S] |
 

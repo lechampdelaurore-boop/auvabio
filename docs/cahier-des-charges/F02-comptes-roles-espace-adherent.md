@@ -36,7 +36,7 @@ Légende : L = lire, É = écrire, V = valider, S = saisir et envoyer en contrô
 |---|---|---|---|---|---|---|---|---|---|
 | Référentiels (F01) | L | É | É | L | L | L | V | L | — |
 | Planification (F04) | É (la sienne) | L | É, V | — | — | L | L | — | — |
-| Offres (F05) | É (la sienne) | É, V | É, V | — | — | L | L | — | — |
+| Offres (F05) | É (la sienne, jusqu'à l'heure limite), S (après) | É, V | É, V | — | — | L | L | — | — |
 | Mercuriale (F06) | L (Q-034) | É, V | L | L | L | L | L | — | — |
 | Commandes clients (F07, F08) | — | É | L | L | L | É | L | L | — |
 | Répartition (F09) | L (ses attributions) | É, V | L | L | L | L | L | — | — |

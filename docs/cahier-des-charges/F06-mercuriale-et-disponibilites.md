@@ -31,6 +31,8 @@ Coordination (calcule, contrôle, publie) ; commercial (lit, ajuste les mises en
 | F06-R11 | Le nom des fermes n'apparaît pas dans la mercuriale vue par les clients (sauf choix du bureau) | [C] F01-R09 ; [S] |
 | F06-R12 | Le disponible est **recalculé dès qu'une offre, une commande ou un mouvement de stock change** (et non à l'ouverture de l'écran) ; la mercuriale s'affiche en moins de 2 secondes (PERF-03, PERF-M1) | D-015 |
 | F06-R13 | **Anti-gaspillage** (ambition AMB-19) : chaque matin, le module repère les surplus (offre non vendue, stock en trop) et les lots proches de leur date limite (F12-R05), et prépare une proposition de « bon plan » (produit, quantité, prix selon la règle du bureau) pour les clients qui ont accepté ce type d'offre ; la coordination valide en un geste, puis le bon plan paraît dans la mercuriale et le message part selon Q-043 | D-019 ; Q-024, Q-043 |
+| F06-R14 | Un changement de disponibilité demandé par une ferme en cours de vente (F05-R18) ne change le disponible qu'**après validation** par la coordination ; il est alors recalculé aussitôt (F06-R12) | D-022 |
+| F06-R15 | **Le site marchand d'abord** : la disponibilité affichée dans la boutique où commandent les clients est **toujours celle du module**. Tout changement validé (requête d'une ferme, colis non conforme, relevé de stock, commande) met à jour **d'abord** ce que les clients peuvent commander, en moins d'une minute (proposition), puis la mercuriale. Boutique du module : immédiat. Boutique d'OTF : écriture par l'API, sous conditions (F21-R19) ; tant qu'elle n'est pas possible, alerte « boutique pas à jour » et liste des changements à reporter par une personne | François (29/11/2026) ; D-023 ; Q-051 |
 
 ## 5. Données
 Crée : *Mercuriale* (versions et lignes). Lit : *Ligne d'offre*, *Lot*, *Mouvement de stock*, *Commande*, *Règle de prix*, *Remise*. Écrit dans OTF : seulement selon F21.
@@ -56,9 +58,10 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F06-T05 : OTF ne répond pas à la publication : la mercuriale est publiée dans le module, alerte reçue, et la reprise ne crée aucun doublon.
 - F06-T06 : la mercuriale vue par le client ne contient aucun nom de ferme.
 - F06-T07 : le lot fictif L3 de P arrive à J−3 avec 8 colis : un bon plan est proposé à la coordination ; validé, il paraît dans la mercuriale des clients qui l'acceptent, et pas chez les autres.
+- F06-T08 : la baisse de l'offre de P (F05-T09) est validée à 10 h 00 : à 10 h 01, la boutique affiche le nouveau disponible et refuse une commande au-delà ; si la boutique est celle d'OTF et que l'écriture n'est pas ouverte, l'alerte « boutique pas à jour » et la liste des changements à reporter apparaissent aussitôt.
 
 ## 9. Questions ouvertes
-Q-004 (prix publié quand plusieurs fermes), Q-011 (stock de plus de 15 jours), Q-018 (où commandent les clients), Q-023 (longue conservation), Q-043 (messages automatiques), Q-024 (bons plans), Q-029 (écriture dans OTF), Q-034.
+Q-004 (prix publié quand plusieurs fermes), Q-011 (stock de plus de 15 jours), Q-018 (où commandent les clients), Q-023 (longue conservation), Q-043 (messages automatiques), Q-051 (mise à jour en direct de la boutique OTF), Q-024 (bons plans), Q-029 (écriture dans OTF), Q-034.
 
 ## 10. Ce qui est mieux qu'aujourd'hui
 Plus de somme à la main ni de saisie produit par produit : le disponible est calculé, les écarts sont surlignés, la publication se fait en un contrôle et un clic, et les versions sont gardées.

@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-11-29
+- Cahier des charges : le site marchand d'abord, la boutique affiche toujours la disponibilité du module (principe P21, F06-R15, F05-R21, F21-R19) ; argument ajouté au choix de la voie (fiche principale § 2.2) et question 11 au développeur d'OTF (§ 2.5, Q-051). Décision D-023.
+- Cahier des charges : changement de disponibilité d'une ferme en cours de vente, en requête (F05-R18 à R22, recette F05-T08 à T11 ; F06-R14, F09-R29 ; cadre commun § 12.4) ; droit S pour la ferme sur ses offres après l'heure limite ; question Q-050. Décision D-022.
 - Cahier des charges : colis non conforme signalé par un livreur en requête (F14-R11 à R15, recette F14-T07 à T10 ; F11-R17, F16-R03, F17-R13 ; cadre commun § 12.3) ; droit S sur les non-conformités pour le chauffeur-livreur et le livreur extérieur ; question Q-049. Décision D-021.
 - Cahier des charges : circuit des « requêtes », saisir puis envoyer en contrôle (cadre commun § 12, CTRL-01 à CTRL-12, recette CTRL-T01 à T07, principe P20) ; rôle « Chauffeur-livreur » (relève le stock du bâtiment sur téléphone au lieu du papier ressaisi) ; règles ajoutées dans F02 (droit S, colonne chauffeur-livreur), F11, F12, F13, F15, F17 ; question Q-048 ; tranches T0 et T3 de la ROADMAP. Décision D-020.
 - Cahier des charges : huit ambitions de plus (cadre commun § 11.4) : qualité et litiges (F14-R09, R10), relance des caisses (F18-R09), étiquettes en un geste (F16-R10), certificats bio (F01-R17), appels d'offres et EGalim (F22-R19), tableau de bord du bureau (F22-R20), anti-gaspillage (F06-R13), boîte à idées (F24-R09) ; questions Q-046 et Q-047 ; tranches de la ROADMAP complétées. Décision D-019.

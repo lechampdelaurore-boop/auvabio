@@ -15,7 +15,7 @@ Un rôle n'est pas une personne : une même personne peut tenir plusieurs rôles
 
 | Rôle | Qui (fonction, jamais de nom) | Ce qu'il fait dans le module | Source |
 |---|---|---|---|
-| **Ferme** | chaque ferme adhérente (une ou plusieurs personnes par ferme) | saisit sa planification et ses offres, lit ses bons de commande, ses ventes, ses relevés, ses caisses ; signale un problème | [C] pense-bête, carte Zandoly |
+| **Ferme** | chaque ferme adhérente (une ou plusieurs personnes par ferme) | saisit sa planification et ses offres, demande un changement de disponibilité en cours de vente (requête, F05-R18), lit ses bons de commande, ses ventes, ses relevés, ses caisses ; signale un problème | [C] pense-bête, carte Zandoly |
 | **Coordination** | salarié chargé de la mercuriale, de la répartition, du stock et des bons de commande | publie la mercuriale, répartit, envoie les bons de commande, tient le stock et l'inventaire | [C] vidéos (procédures) |
 | **Production** | personne chargée du développement de la production | suit la planification, relance les fermes, organise le stock de courte durée, envoie les bons de commande (pense-bête) | [C] pense-bête ; Q-027 |
 | **Préparation et livraison** | préparateur de commandes, livreur, chauffeur ; il fait aussi l'agréage | reçoit les livraisons des fermes, agrée, range, prépare, charge, livre, compte les caisses, compte l'inventaire | [C] pense-bête, procédure d'inventaire |
@@ -155,7 +155,8 @@ Chaque objet a un identifiant interne, une date de création, l'auteur, et un hi
 | P16 | **Principe de premier rang : API d'abord** ; toute action faite à l'écran existe dans l'API, et le module peut être entièrement piloté par un assistant IA, avec les niveaux d'autorisation, la confirmation humaine, le journal et le bac à sable de F25 | D-017 |
 | P17 | **L'aide au bon endroit** : chaque écran ouvre la procédure de sa tâche ; mode « débutant » pas à pas (§ 11.2) | D-018 |
 | P18 | **Sobre et simple à entretenir** : peu de pièces techniques, documentation à jour, tests automatiques, pour qu'un autre développeur ou une IA puisse le reprendre sans nous (§ 11.3) | D-018 |
-| P20 | **Saisir, puis envoyer en contrôle** (« requêtes ») : une saisie sensible ne change les données officielles qu'après validation par une autre personne (§ 12) ; vaut pour le stock et pour les colis non conformes | D-020, D-021 |
+| P20 | **Saisir, puis envoyer en contrôle** (« requêtes ») : une saisie sensible ne change les données officielles qu'après validation par une autre personne (§ 12) ; vaut pour le stock, les colis non conformes et les changements de disponibilité des fermes | D-020, D-021, D-022 |
+| P21 | **La boutique affiche toujours la disponibilité du module** : tout changement validé met à jour d'abord ce que les clients peuvent commander (F06-R15) | D-023 |
 | P19 | **Partageable** : rien de propre à l'association n'est écrit en dur dans le logiciel, pour qu'il puisse servir un jour à d'autres groupements de producteurs utilisant OTF (§ 11.3, Q-045) | D-018 |
 
 ## 7. Exigences transverses (renvoi)
@@ -331,14 +332,17 @@ Brouillon → **envoyée en contrôle** → validée, ou **renvoyée** avec un c
 | CTRL-08 | La saisie marche sur téléphone, **hors ligne**, avec lecture des codes-barres des lots (VITE-M8) ; l'envoi part au retour du réseau, une seule fois | D-020 ; E2.1 |
 | CTRL-09 | **Réglable par le bureau** : quelles saisies passent en contrôle, pour quels rôles, qui contrôle, et à partir de quel écart. Départ : le **chauffeur-livreur** saisit le stock et l'envoie en contrôle à la coordination [C] ; plus largement, toute saisie de stock faite par une autre personne que la coordination passe en contrôle à la coordination (proposition) | D-020 ; Q-048 |
 | CTRL-10 | **Un seul circuit** pour les humains et pour les assistants IA : la proposition d'action d'un assistant (F25-R12) est une requête comme une autre, contrôlée par une personne | D-020 ; F25 |
-| CTRL-11 | Le même circuit sert au **signalement d'un colis non conforme par un livreur** (agréage, F14-R11 à R15, D-021) et peut servir à d'autres saisies, si le bureau le décide : comptage d'inventaire (F13), réception faite par un livreur ou une plateforme secondaire (F11-R14), longue conservation déclarée par une ferme (F12-R12), corrections de relevés (F20) | D-020 |
+| CTRL-11 | Le même circuit sert au **signalement d'un colis non conforme par un livreur** (agréage, F14-R11 à R15, D-021) et au **changement de disponibilité demandé par une ferme en cours de vente** (F05-R18 à R22, D-022), et peut servir à d'autres saisies, si le bureau le décide : comptage d'inventaire (F13), réception faite par un livreur ou une plateforme secondaire (F11-R14), longue conservation déclarée par une ferme (F12-R12), corrections de relevés (F20) | D-020 |
 | CTRL-13 | **Écran très simple pour le chauffeur-livreur** : il ouvre « Relever le stock » depuis la même application que sa tournée (F17-R12), choisit la zone, lit le code-barres du lot ou le touche dans la liste (rangée dans l'ordre des emplacements), tape le nombre de colis, et touche « Envoyer en contrôle » ; pas de prix, pas de calcul, pas de choix technique ; « lot inconnu » se signale avec une photo | François (29/11/2026) ; D-020 ; VITE-04, VITE-M8 |
 | CTRL-12 | Toutes les requêtes et leurs décisions se retrouvent dans une liste « Mes requêtes » (pour la personne qui saisit) et « À contrôler » (pour la personne qui contrôle), avec filtres par état, zone et période ; chaque action existe aussi dans l'API (F25) | D-020 ; P16 |
 
 ### 12.3 Le signalement d'un colis non conforme (D-021)
 François demande le 29/11/2026 la même chose pour l'agréage : si un colis n'est pas conforme, le chauffeur-livreur ou un autre livreur le signale lui-même, le signalement est saisi directement au bon endroit, et la coordination n'a plus qu'à vérifier et valider. Le détail est dans [F14](F14-non-conformites-et-pertes.md) (R11 à R15) : lecture du code-barres, photo, motif, quantité, envoi en contrôle, colis bloqué à titre provisoire, puis suites préparées à la validation (ferme prévenue, stock mis à jour, avoir ou déclassement, retenue au relevé), chacune confirmée par une personne. Les règles de l'agréage elles-mêmes (critères, moments, qui décide des suites) restent des questions (Q-013, Q-049).
 
-### 12.4 Critères de recette (données fictives)
+### 12.4 Le changement de disponibilité côté ferme (D-022)
+François demande le 29/11/2026 la même chose côté producteur, quand le stock d'une ferme change en cours de vente. Aujourd'hui, une offre soumise dans Zandoly n'est plus modifiable [C]. Demain, la ferme envoie depuis son espace une requête (produit, nouvelle quantité, motif) ; l'impact s'affiche aussitôt (commandes déjà prises, manque à couvrir, fermes qui peuvent compenser) ; la coordination vérifie et valide ; le **site marchand** est mis à jour en premier et aussitôt (P21, F06-R15, D-023), puis la mercuriale et les restes, la compensation est proposée, et les messages aux clients touchés sont préparés puis confirmés par une personne. Détail dans [F05](F05-offres-des-fermes.md) (R18 à R22). Heure limite, arbitrage d'un manque et validation d'une hausse : Q-050.
+
+### 12.5 Critères de recette (données fictives)
 - CTRL-T08 : le chauffeur-livreur relève 15 lots de la chambre froide sur téléphone et envoie : aucune ressaisie n'est nécessaire ; la coordination valide les lignes sans écart en un geste.
 - CTRL-T01 : le chauffeur-livreur compte le lot L1 à 5 colis (attendu 6) et envoie : le stock officiel reste à 6, la coordination est prévenue, l'écart −1 est en rouge.
 - CTRL-T02 : la coordination valide : le stock passe à 5, le mouvement est daté de l'heure de la saisie, le journal montre les deux personnes.

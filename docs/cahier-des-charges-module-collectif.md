@@ -163,6 +163,8 @@ Nous ne savons pas encore laquelle prendre. **Le choix reste un point ouvert**, 
 
 Remarque : les exigences de la section 1 (autonomie si OTF tombe, sauvegardes propres, export complet) s'appliquent aux deux voies.
 
+Argument ajouté le 29/11/2026 (D-023) : la disponibilité de la boutique où commandent les clients doit suivre **aussitôt** chaque changement validé (une ferme qui baisse son offre en cours de vente, un colis refusé). Voie 2 avec la boutique d'OTF : il faut l'accord écrit d'OTF pour écrire les disponibilités par l'API, et un budget d'appels suffisant ; voie 2 avec la boutique du module : pas d'écriture dans OTF pour cela ; voie 1 : la question ne se pose pas de la même façon. Détail : [F06-R15](cahier-des-charges/F06-mercuriale-et-disponibilites.md) et [F21-R19](cahier-des-charges/F21-lien-avec-otf.md).
+
 ### 2.3 Démarche de cadrage commune aux deux voies
 Ces travaux servent quelle que soit la voie ; ils sont sans risque et sans code :
 1. **Règles métier écrites** : calcul de la mercuriale, validation d'une offre, entrées et sorties de stock, facturation à chaque ferme.
@@ -185,4 +187,5 @@ Le **cœur métier** (calculs et règles) est écrit à part, sans dépendre d'O
 8. Quelles garanties de disponibilité et de sauvegarde, et quel export complet de nos données ?
 9. Quel préavis en cas de changement de l'API ?
 10. Quel interlocuteur et quel délai de réponse en cas de panne ?
+11. Peut-on mettre à jour **en direct** les disponibilités de notre boutique OTF par l'API, à chaque changement en cours de vente ? Avec quel délai d'affichage pour les clients, et combien d'appels cela coûte-t-il ? (ajout du 29/11/2026, Q-051)
 Ces questions alimentent l'étape 10 de la ROADMAP (accès API OTF).
