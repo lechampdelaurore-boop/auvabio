@@ -1,0 +1,188 @@
+# Cahier des charges du module collectif (volet C)
+
+Statut : **brouillon, en construction** (étape 9 de la ROADMAP). Cette première version ne contient que la section « Fiabilité, sécurité et reprise après panne », demandée par François le 28/11/2026, avec une exigence de « très haut niveau ». Les autres sections (planification collective, stock collectif, accès API OTF) restent à rédiger.
+
+Règles qui s'appliquent à tout ce document : le dépôt est public, donc aucune donnée réelle, aucun nom, aucun secret. Les coûts sont des **estimations à vérifier** par devis avant tout engagement. Le module est conçu pour l'association et tous ses adhérents, jamais pour une seule ferme.
+
+## Sommaire
+1. Fiabilité, sécurité et reprise après panne (cette version), dont 1.8 « Pistes pour aller plus loin (non retenues) »
+2. Choix de la voie technique et démarche de cadrage (cette version)
+3. Planification collective (à rédiger)
+4. Stock collectif (à rédiger)
+5. Liens avec OTF et accès API (à rédiger, voir ROADMAP étape 10)
+6. Reprise des données de Zandoly et Socleo (voir D-005, ROADMAP étape 10 bis)
+
+---
+
+## 1. Fiabilité, sécurité et reprise après panne
+
+### 1.1 Pourquoi cette section
+Notre association a déjà perdu des informations lors du départ de deux cadres. Le module va porter nos stocks, nos commandes et nos tournées : une panne ou une perte de données arrêterait les chargements de camions. Nous demandons donc un niveau de fiabilité très élevé, avec plusieurs filets de sécurité indépendants.
+
+### 1.2 Objectifs chiffrés (propositions à valider par le bureau)
+| Mesure | Signification | Objectif proposé |
+|---|---|---|
+| Perte de données maximale | Combien de travail on accepte de ressaisir après un incident | 1 h au plus même en cas de sinistre grave (sauvegarde horaire, E6.2) ; quelques minutes avec la sauvegarde en continu ; 24 h au pire si seule la copie hors ligne reste |
+| Retour en service | Temps pour retrouver un outil qui marche | quelques minutes avec le serveur de bascule (E6.1, à valider) ; sinon 4 h en jour de tournée et 24 h les autres jours |
+| Disponibilité | Part du temps où le module répond | 99,5 % au moins sur l'année, hors maintenance annoncée |
+| Activité vitale | Ce qui doit toujours être possible, même en panne | Charger les camions et livrer le jour même |
+
+Ces chiffres sont des points de départ. Plus on monte, plus c'est cher : le bureau tranche, puis on consigne dans DECISIONS.md.
+
+### 1.3 Exigences, de la plus importante à la moins urgente
+
+**E1. Ne jamais perdre une donnée**
+- E1.1 Sauvegarde automatique chaque nuit, avec en plus un journal continu des changements pour limiter la perte à quelques minutes.
+- E1.2 Règle « 3-2-1 » : au moins 3 copies, sur 2 types de supports différents, dont 1 hors du site principal. Concrètement : chez l'hébergeur, chez un deuxième fournisseur indépendant, et sur un disque au bâtiment de l'association.
+- E1.3 Au moins une copie **non modifiable et non effaçable pendant 30 jours** (protection contre une fausse manipulation, un compte piraté ou un rançongiciel, c'est-à-dire un virus qui chiffre les fichiers pour réclamer de l'argent).
+- E1.4 Les copies sont chiffrées. Les clés de déchiffrement sont gardées à part, en double exemplaire, par l'association (voir E5).
+- E1.5 **Test de restauration chaque mois** sur un environnement de test, avec un compte rendu daté. Une sauvegarde jamais restaurée n'est pas une sauvegarde. Un exercice complet de reprise (tout reconstruire de zéro) au moins une fois par an.
+- E1.6 Historique de chaque modification (qui, quand, quoi, valeur avant et après), non effaçable, pour retrouver et annuler une erreur. Suppression « douce » : une donnée supprimée reste récupérable pendant au moins 90 jours.
+- E1.7 Avant toute reprise de données de Zandoly et Socleo : extraction complète conservée hors dépôt (D-005).
+
+**E1 bis.** Les mesures renforcées de E6 complètent E1 : elles ramènent la perte de données à quelques minutes et ajoutent une copie hors ligne.
+
+**E2. Continuer à travailler en cas de panne**
+- E2.1 **Mode hors ligne** : le module garde sur l'appareil une copie locale des commandes, du stock et des tournées du jour et du lendemain. La saisie reste possible sans internet ; elle est renvoyée au retour de la connexion, avec une règle claire si deux personnes ont modifié la même chose (conflit signalé, jamais écrasé en silence).
+- E2.2 **Plan papier automatique** : chaque matin, et chaque fois que la préparation change, le module produit en PDF les bons de préparation, les tournées et les coordonnées utiles du jour. Le PDF est déposé sur le poste du bâtiment et envoyé par courriel à au moins deux personnes. Il suffit à charger les camions même si tout est en panne.
+- E2.3 **Autonomie vis-à-vis d'OTF** : si OTF ne répond plus ou si son quota d'appels est atteint, le module continue avec ses données propres et se resynchronise ensuite, sans doublon (échanges rejouables sans effet double). Rappel : la limite de 4 requêtes par seconde et la lecture seule tant qu'OTF n'a pas autorisé l'écriture par écrit restent obligatoires.
+- E2.4 **Autonomie vis-à-vis de l'hébergeur** : une copie complète du module et de ses données peut être relancée sur un autre hébergeur ou sur une machine de l'association, avec un mode d'emploi testé (voir E5.3).
+- E2.5 Mises à jour sans coupure en période de tournées ; jamais de mise en ligne un jour de préparation sans accord du bureau ; retour en arrière possible en quelques minutes.
+
+**E3. Sécurité des accès**
+- E3.1 **Double authentification** obligatoire pour tout compte (mot de passe plus code sur le téléphone ou clé de sécurité). Aucun mot de passe n'est vu ni saisi par Claude.
+- E3.2 **Droits par rôle**, au moindre privilège : une ferme ne voit que ses propres données ; Romain voit ce qui sert à son travail ; le bureau voit l'ensemble ; un compte « lecture seule » existe pour les contrôles. Les droits sont vérifiés côté serveur, pas seulement à l'écran.
+- E3.3 Un jeton OTF par ferme, stocké chiffré, jamais dans le dépôt ni dans les journaux ; renouvelable en quelques minutes.
+- E3.4 Chiffrement des échanges (TLS) et des disques ; hébergement **en France ou dans l'Union européenne**, contrats conformes au RGPD ; données d'adhérents jamais partagées entre fermes.
+- E3.5 Journal des connexions et des actions sensibles (export, changement de droits), conservé au moins 12 mois ; alerte sur les comportements anormaux (nombreux échecs de connexion, export massif).
+- E3.6 Mises à jour de sécurité suivies ; analyse automatique des dépendances et des secrets avant chaque mise en ligne.
+- E3.7 Retrait immédiat des accès d'une personne qui quitte l'association ou son poste (liste de contrôle de départ).
+
+**E4. Surveillance et alertes**
+- E4.1 Sonde extérieure qui vérifie le site toutes les minutes ; alerte par SMS et courriel à au moins deux personnes en cas de panne.
+- E4.2 Alerte si une sauvegarde échoue, si elle n'a pas eu lieu dans les 26 h, si l'espace disque approche de la limite ou si un test de restauration n'a pas été fait.
+- E4.3 Tableau de bord d'état très simple (vert / orange / rouge) visible par le bureau.
+- E4.4 **Fiche à afficher au bâtiment** : « Que faire si le logiciel ne répond plus » : une page, gros caractères, pictogrammes (volet B, ROADMAP étape 6) : 1) ouvrir le plan papier du jour, 2) appeler la personne d'astreinte, 3) noter les saisies sur papier, 4) ne pas ressaisir deux fois au retour.
+
+**E5. Ne dépendre d'aucune personne seule**
+- E5.1 Le code, les comptes d'hébergement, les noms de domaine, les sauvegardes et la documentation sont **au nom de l'association** et non d'une personne. Au moins **deux membres du bureau** peuvent agir en urgence (accès, restauration, coupure d'un compte).
+- E5.2 Accès d'urgence (« bris de glace ») : secrets conservés dans un gestionnaire de mots de passe de l'association, avec une copie papier scellée gardée par le bureau. Jamais dans le dépôt.
+- E5.3 Documentation de reprise écrite pour une personne non spécialiste : comment restaurer, comment relancer ailleurs, qui appeler. Testée par quelqu'un qui n'a pas écrit le code.
+- E5.4 **Export complet de toutes nos données à tout moment**, en tableaux simples (CSV) et formats ouverts, sans dépendre d'un fournisseur. Export testé chaque trimestre.
+- E5.5 Licence et dépôt publics (PolyForm Shield, D-004) : le code reste lisible, mais aucune donnée réelle n'y entre.
+
+**E6. Mesures renforcées (ajoutées le 28/11/2026 sur demande de François)**
+- E6.1 **Deuxième serveur toujours prêt**, dans une autre ville, qui prend le relais tout seul en quelques minutes si le premier tombe. **À valider par le bureau (budget : environ deux fois l'hébergement).**
+- E6.2 **Sauvegarde toutes les heures, et si possible en continu**, au lieu d'une seule par nuit : au pire quelques minutes de saisie perdues.
+- E6.3 **Clés de sécurité physiques** (petites clés USB, environ 50 € pièce, au moins 2 par personne pour avoir une clé de rechange) pour les comptes du bureau et de l'administrateur, à la place du code sur le téléphone.
+- E6.4 **Audit de sécurité par un professionnel extérieur** avant la mise en service, puis chaque année. **À valider par le bureau (budget : quelques centaines à quelques milliers d'euros par audit).**
+- E6.5 **Exercice de panne deux fois par an** : on coupe le logiciel exprès et l'équipe travaille avec le plan de secours ; compte rendu daté et corrections suivies.
+- E6.6 **Copie hors ligne tournante** : un disque débranché, rangé chez un membre du bureau et échangé chaque mois ; aucun pirate ne peut l'atteindre. Deux disques en alternance.
+- E6.7 **4G de secours au bâtiment** (environ 10 € par mois) si la ligne internet tombe, avec bascule automatique du routeur.
+
+### 1.4 Scénarios de panne à prévoir (tableau de réflexion)
+| Scénario | Ce qui reste possible | Reprise |
+|---|---|---|
+| Plus d'internet au bâtiment | Plan papier, copie locale, saisie hors ligne | Renvoi automatique au retour |
+| Hébergeur en panne | Plan papier, copie locale | Relance sur autre hébergeur (E2.4) |
+| OTF en panne ou quota atteint | Module seul avec ses données | Resynchronisation sans doublon (E2.3) |
+| Suppression par erreur | Annulation par l'historique, suppression douce | Immédiate |
+| Rançongiciel ou compte piraté | Copie non modifiable 30 jours | Restauration puis changement de tous les accès |
+| Départ ou indisponibilité d'une personne clé | Deux membres du bureau formés | Documentation de reprise (E5.3) |
+| Perte du disque du bâtiment | Autres copies, dont le disque hors ligne | Nouveau disque, recopie |
+| Serveur principal en panne | Serveur de bascule (E6.1, si validé) | Automatique en quelques minutes |
+| Ligne internet coupée | 4G de secours (E6.7) | Automatique |
+
+### 1.5 Coût estimé (à vérifier par devis)
+Estimations de François et de Claude, **non vérifiées** :
+Socle (E1 à E5) :
+- Hébergement et sauvegardes supplémentaires : environ 5 à 15 € par mois en plus de l'hébergement prévu (environ 5 $ par mois).
+- Un disque de sauvegarde au bâtiment : environ 100 € une fois (à renouveler tous les 4 à 5 ans).
+- Alertes SMS et sonde : souvent gratuites à ce volume, à vérifier.
+Mesures renforcées (E6) :
+- Sauvegarde horaire ou continue : quelques euros par mois de plus (stockage et fréquence), à vérifier.
+- Clés de sécurité : environ 50 € pièce ; pour 4 personnes avec une clé de rechange chacune, environ 400 €.
+- 4G de secours : environ 10 € par mois, plus un routeur d'environ 100 à 200 € (à vérifier).
+- Deux disques hors ligne en alternance : environ 100 à 200 € une fois.
+- **À valider par le bureau** : deuxième serveur, environ le double de l'hébergement ; audit externe, quelques centaines à quelques milliers d'euros, à chaque audit.
+- Exercices de panne : du temps, pas d'achat.
+
+Temps de mise en place et d'exercice annuel : en bénévolat ou en maintenance, à chiffrer.
+Ces coûts s'ajoutent à OTF Gestion (120 € par an HT) et aux comptes Claude déjà décrits au bureau.
+
+### 1.6 Comment on saura que c'est atteint (critères de recette)
+- Un test de restauration réussi, daté, avec un compte rendu, avant la première mise en service.
+- Un exercice « tout est en panne » : charger les camions avec le seul plan papier.
+- Un test de coupure d'internet de 2 h avec saisie hors ligne, sans perte ni doublon.
+- Un accès d'urgence utilisé avec succès par un second membre du bureau.
+- Un exercice de panne complet (E6.5), puis deux par an.
+- Une bascule vers le deuxième serveur et vers la 4G testées, si validées.
+- Un export complet relu par une personne extérieure au développement.
+
+### 1.7 Points ouverts pour le bureau
+1. Valider ou ajuster les objectifs chiffrés du 1.2.
+2. Désigner les deux personnes d'urgence et l'astreinte les jours de tournée.
+3. Choisir le deuxième fournisseur de sauvegarde et l'emplacement du disque du bâtiment.
+4. Confirmer le budget (voir 1.5) après devis.
+5. Faire relire par une personne compétente en sécurité avant la mise en service.
+6. Décider du deuxième serveur de bascule (E6.1) et de l'audit externe (E6.4) : budget à valider.
+7. Désigner qui garde le disque hors ligne et qui l'échange chaque mois (E6.6).
+
+### 1.8 Pistes pour aller plus loin (non retenues pour l'instant)
+François a demandé (28/11/2026) de **noter** ces pistes sans les inclure dans les exigences. Elles ne font **pas** partie du cahier des charges tant que le bureau ne les décide pas. Toutes les estimations sont faites de mémoire, sans devis : **à vérifier**. Au-delà du socle et des mesures E6, le coût monte vite, le risque restant est déjà faible pour une association de notre taille, et plus un système est complexe, plus il demande d'entretien, ce qui pose problème quand les personnes changent.
+
+| Piste | Ce que cela apporte | Coût et limites (estimations) |
+|---|---|---|
+| Trois serveurs dans trois villes qui se surveillent et se remplacent sans perdre une saisie | Aucune perte de saisie, même si un serveur tombe | Environ 50 à 150 € par mois, soit 600 à 1 800 € par an, plus plusieurs jours de mise en place et un entretien compétent (quelques centaines d'euros par an si payé). Le serveur de bascule E6.1 apporte déjà l'essentiel. |
+| Hébergeur certifié « SecNumCloud » (label de sécurité de l'État français) | Niveau de sécurité administratif | Environ 5 000 à 15 000 € par an ou plus, souvent avec contrat ou minimum de commande : plus que nos logiciels actuels (8 000 à 9 000 € par an). |
+| Surveillance de sécurité 24 h sur 24 par une société spécialisée | Détection d'intrusion et réaction la nuit | Coût non estimé, à demander en devis. |
+| Test d'intrusion (professionnels payés pour essayer de pirater le logiciel) | Failles trouvées avant les pirates | Coût non estimé ; complète l'audit E6.4. |
+| Chiffrement de bout en bout (même l'hébergeur ne peut pas lire les données) | Confidentialité maximale | Peu d'hébergement en plus, mais 2 à 4 semaines de développement. Le serveur ne pourrait plus calculer mercuriale, rapports, factures ni alertes de rupture ; la perte de la clé entraînerait la perte définitive de toutes les données ; l'échange avec OTF serait plus compliqué. |
+| **Chiffrement des sauvegardes avec une clé de l'association**, gardée en deux exemplaires par deux membres du bureau | Une sauvegarde volée est illisible ; le logiciel fonctionne normalement | Coût proche de zéro. Déjà couvert en principe par E1.4 et E5 ; à confirmer s'il faut le préciser. |
+| Assurance cyber | Couvre des pertes et donne accès à des experts en cas d'attaque | Quelques centaines d'euros par an. |
+| Plan de continuité écrit et signé par le bureau (qui décide quoi en cas de crise) | Décisions claires en crise | Du temps seulement. |
+
+Si le bureau veut retenir une piste, elle passe dans les exigences (section 1.3) et une décision est consignée dans DECISIONS.md.
+
+---
+
+## 2. Choix de la voie technique et démarche de cadrage
+
+### 2.1 Pas de code avant la fin du cadrage
+François a décidé (28/11/2026) : **aucun code pour l'instant**. Nous cadrons d'abord le projet. Les tâches de cadrage ci-dessous ne produisent que des documents (règles, modèle, scénarios, maquettes).
+
+### 2.2 Choix ouvert : deux voies possibles
+Nous ne savons pas encore laquelle prendre. **Le choix reste un point ouvert**, à trancher après les réponses du développeur d'OTF (2.5).
+
+| | Voie 1 : modifier le code d'OTF | Voie 2 : logiciel à part relié à OTF par l'API |
+|---|---|---|
+| Principe | Nous partons du code d'OTF et y ajoutons le module | Notre module est indépendant et échange avec OTF par son API |
+| Points à vérifier | Licence du code d'OTF ; droit de le modifier et de le redistribuer | Quotas d'appels (4 requêtes par seconde au plus ; offre Gestion limitée à 100 appels par jour à vérifier) ; lecture seule tant qu'OTF n'autorise pas l'écriture par écrit |
+| Vigilance | Suivre chacune de leurs mises à jour et les réappliquer à nos changements | Dépendre de ce que l'API permet réellement |
+| Fiabilité | Notre module partagerait les pannes d'OTF, ce qui est contraire à E2.3 (autonomie si OTF est en panne) | Compatible avec E2.3 : le module garde ses données propres |
+
+Remarque : les exigences de la section 1 (autonomie si OTF tombe, sauvegardes propres, export complet) s'appliquent aux deux voies.
+
+### 2.3 Démarche de cadrage commune aux deux voies
+Ces travaux servent quelle que soit la voie ; ils sont sans risque et sans code :
+1. **Règles métier écrites** : calcul de la mercuriale, validation d'une offre, entrées et sorties de stock, facturation à chaque ferme.
+2. **Modèle des données** : liste des objets (ferme, produit, conditionnement, offre, planification, lot, tournée, etc.) et de leurs liens.
+3. **Scénarios de test en données fictives** : par exemple « la ferme A offre 10 colis, le magasin B en commande 6, il doit en rester 4 ». Ils vérifieront le logiciel, quelle que soit la voie.
+4. **Maquettes d'écrans cliquables**, sans vrai logiciel derrière, à montrer à Romain et aux fermes pour valider la façon de travailler.
+Les règles réelles viennent des procédures reconstituées (docs/procedures/), à vérifier avec Romain et le bureau. Aucune donnée réelle dans le dépôt : scénarios et maquettes en données fictives.
+
+### 2.4 Principe d'architecture
+Le **cœur métier** (calculs et règles) est écrit à part, sans dépendre d'OTF. Tout ce qui touche OTF passe par **un seul « branchement »** : voie 2, il parle à l'API ; voie 1, il greffe le même cœur dans le code d'OTF. Ainsi, une grande partie du travail est conservée quelle que soit la voie, et la section 1 (reprise après panne) est plus facile à tenir.
+
+### 2.5 Questions à poser au développeur d'OTF
+1. Sous quelle licence est le code d'OTF ? Avons-nous le droit de le modifier, de l'héberger nous-mêmes, d'en publier des extensions ?
+2. Comment les mises à jour sont-elles publiées, et comment garder nos changements compatibles ?
+3. Que permet réellement l'API : lecture, écriture, quels objets (stocks, offres, commandes, factures) ?
+4. L'écriture par l'API peut-elle être autorisée par écrit ? À quelles conditions ?
+5. Quels quotas (par jour, par seconde) selon l'offre ? L'offre Gestion suffit-elle ?
+6. Offre pour une association : abonnement unique ou par ferme ? Un jeton par ferme est-il toujours exigé ?
+7. Existe-t-il un environnement de test ?
+8. Quelles garanties de disponibilité et de sauvegarde, et quel export complet de nos données ?
+9. Quel préavis en cas de changement de l'API ?
+10. Quel interlocuteur et quel délai de réponse en cas de panne ?
+Ces questions alimentent l'étape 10 de la ROADMAP (accès API OTF).

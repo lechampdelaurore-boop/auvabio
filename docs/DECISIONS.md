@@ -41,3 +41,19 @@ Tranché par : François.
 Chaque procédure tirée d'une vidéo est recoupée avec l'aide en ligne et les manuels de Socleo et la carte de Zandoly ; un tableau « Recoupement » (confirmé / à corriger / non établi) figure en bas de chaque procédure. Une procédure recoupée mais non essayée sur le vrai outil reste « à vérifier ». Les exemples chiffrés issus des vidéos sont remplacés par des exemples fictifs (aucun volume réel dans le dépôt).
 Raison : la documentation est une source indépendante des vidéos, mais elle décrit l'offre complète de Socleo, pas ce qui est activé chez AUVABIO.
 Tranché par : François (demande du 23/11/2026).
+
+## D-010 — Exigences de fiabilité et de reprise après panne inscrites au cahier des charges (28/11/2026)
+Le cahier des charges du module collectif (docs/cahier-des-charges-module-collectif.md, section 1) exige un niveau très élevé : sauvegardes 3-2-1 dont une copie non modifiable 30 jours, test de restauration mensuel, historique des modifications, mode hors ligne et plan papier quotidien, autonomie si OTF ou l'hébergeur tombe, double authentification, droits par rôle (multi-adhérents), chiffrement, hébergement dans l'Union européenne, alertes, fiche « que faire en cas de panne », accès au nom de l'association avec deux membres du bureau, export complet des données. Les objectifs chiffrés et le coût (environ 5 à 15 € par mois et un disque d'environ 100 €) sont des propositions et estimations à valider par le bureau puis par devis.
+Raison : les données et les tournées de l'association ne doivent dépendre ni d'un seul service ni d'une seule personne (leçon du départ des deux cadres).
+Tranché par : François (28/11/2026, accord sur la liste des exigences ; chiffres à confirmer).
+Complément du 28/11/2026 : François ajoute sept mesures renforcées (E6) : serveur de bascule dans une autre ville, sauvegarde horaire ou continue, clés de sécurité physiques pour le bureau et l'administrateur, audit externe avant mise en service puis chaque année, exercice de panne deux fois par an, copie hors ligne tournante chez un membre du bureau, 4G de secours au bâtiment. Le serveur de bascule et l'audit restent **à valider par le bureau (budget)**. Objectifs chiffrés relevés : perte maximale 1 h, quelques minutes si sauvegarde continue.
+
+## D-011 — Pistes de sécurité supplémentaires notées mais non retenues (28/11/2026)
+Les pistes « pour aller plus loin » (trois serveurs dans trois villes, hébergeur SecNumCloud, surveillance 24 h sur 24, test d'intrusion, chiffrement de bout en bout, chiffrement des sauvegardes avec une clé de l'association, assurance cyber, plan de continuité signé) sont consignées dans la section 1.8 du cahier des charges du module, **sans être des exigences**. Estimations de mémoire, sans devis, à vérifier. Elles ne s'ajoutent que sur décision du bureau.
+Raison : au-delà des mesures déjà retenues (D-010), le coût et l'entretien montent vite pour un risque restant déjà faible.
+Tranché par : François (28/11/2026).
+
+## D-012 — Pas de code avant la fin du cadrage ; voie technique laissée ouverte (28/11/2026)
+Aucun code n'est écrit tant que le cadrage n'est pas terminé. Le choix entre « modifier le code d'OTF » et « logiciel à part relié par l'API » reste un **point ouvert** (section 2 du cahier des charges), à trancher après les réponses du développeur d'OTF. Le cadrage commence par les règles métier, le modèle des données, des scénarios de test fictifs et des maquettes d'écrans, avec un cœur métier séparé et un seul branchement vers OTF.
+Raison : ces travaux servent dans les deux cas et respectent l'ordre de la ROADMAP (D-002).
+Tranché par : François (28/11/2026).

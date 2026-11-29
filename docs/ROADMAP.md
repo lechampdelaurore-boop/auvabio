@@ -12,7 +12,7 @@
 | 6 | Fiches visuelles à afficher | B | Sonnet 5.5 · Moyen | à faire |
 | 7 | Veille des prix : sources, fréquence, format du rapport | A | Sonnet 5.5 · Moyen | à faire |
 | 8 | Recopie Zandoly → Socleo : étude de faisabilité (export, import, API) puis tableau prêt à saisir | A | Opus 5.5 · Élevé | à faire |
-| 9 | Cahier des charges du module collectif (planification collective, stock collectif) | C | Opus 5.5 · Élevé | à faire |
+| 9 | Cahier des charges du module collectif (planification collective, stock collectif) | C | Opus 5.5 · Élevé | commencé le 28/11 : section 1 « Fiabilité et reprise après panne » rédigée (docs/cahier-des-charges-module-collectif.md, D-010) ; section 2 (voie technique ouverte, démarche de cadrage, questions à OTF) rédigée ; restent les règles métier, le modèle des données, les scénarios de test fictifs et les maquettes (D-012, pas de code) |
 | 10 | Accès API OTF : questions à OTF, accord, démonstration | C | Sonnet 5.5 · Moyen | à faire |
 | 10 bis | Extraction complète des données de Socleo et de Zandoly (commandes, clients, produits, stocks, offres, planifications, historiques), en lecture seule, sauvegardées hors dépôt, puis plan de transfert vers le nouvel outil. Rien ne doit être perdu. | A/C | Opus 5.5 · Élevé | à faire, avant toute bascule |
 | 11 | Code du module, par tranches | C | Opus 5.5 · Élevé (à confirmer) | après 9 et 10 |
