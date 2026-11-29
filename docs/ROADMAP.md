@@ -92,7 +92,7 @@ Réglage de toutes les sous-étapes : celui de l'étape 9, **Opus 5.5 · Élevé
 
 ### 3.10 Étape 10 — Accès API OTF
 - Objectif : obtenir les réponses du développeur d'OTF, l'accès d'application, un environnement de test, et, si possible, l'accord écrit pour l'écriture.
-- Livrable : réponses aux questions (fiche principale § 2.5, Q-029), accord écrit consigné, démonstration sur une structure de test.
+- Livrable : réponses aux questions (fiche principale § 2.5, Q-029, Q-051), confirmation écrite de l'accord oral du 29/11/2026 pour l'écriture et de la limite de 8 requêtes par seconde (D-024), démonstration sur une structure de test.
 - Critère de fin : lien OTF (F21) confirmé point par point ; budget d'appels vérifié.
 - Points ouverts : interlocuteur chez OTF (à compléter) ; offre Gestion ou Pilotage (budget d'appels).
 - Réglage : Sonnet 5.5 · Moyen.

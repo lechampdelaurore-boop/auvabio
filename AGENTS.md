@@ -21,7 +21,7 @@ Toute modification de l'état du projet met les registres à jour dans la même 
 - Jamais de mot de passe, clé, jeton, code ou e-mail vu, saisi ou écrit par Claude.
 - Zandoly, Socleo, OTF : lecture seule. Toute écriture exige la validation humaine écrite, action par action.
 - Le dépôt est PUBLIC (décision D-004) : aucune donnée réelle dedans (clients, adhérents, prix, noms, e-mails, secrets). Captures floutées ou prises en données de test. En cas de doute, ne pas déposer et demander à François.
-- API OTF : 4 requêtes par seconde au plus, un jeton par ferme, lecture seule sans accord écrit d'OTF.
+- API OTF : 4 requêtes par seconde au plus, un jeton par ferme, lecture seule sans accord écrit d'OTF. (29/11/2026 : OTF a donné par téléphone son accord pour l'écriture et annonce 8 requêtes par seconde, selon François ; ces deux points s'appliquent seulement après confirmation écrite ou dans la documentation de l'API, D-024.)
 
 ## Code (volet C)
 Un chantier à la fois ; une PR par point ouvert ; lint, typage, tests, build avant PR ; sorties collées ; fusion une à une après déploiement vérifié ; surveillance au plus toutes les 5 minutes.

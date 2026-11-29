@@ -90,7 +90,7 @@ Valable dans les deux voies de la section 2 de la fiche principale, à revoir ap
 | Stock, lots, DLC, inventaires, pertes | module | OTF : mouvements de stock si l'écriture est autorisée (Q-029) | [S] |
 | Tournées, préparation, livraison, caisses consignées | module | — | [S] |
 | Marge, relevés et paiements des fermes | module | OTF : écritures comptables par import ou saisie, selon l'expert-comptable (Q-009, Q-010) | [S] |
-Tant qu'OTF n'a pas autorisé l'écriture par écrit, le module **lit** OTF et **prépare** des fichiers d'import qu'un humain vérifie et importe (règle 5 des instructions du projet).
+Tant qu'OTF n'a pas autorisé l'écriture par écrit (accord oral du 29/11/2026, D-024, confirmation écrite à obtenir), le module **lit** OTF et **prépare** des fichiers d'import qu'un humain vérifie et importe (règle 5 des instructions du projet).
 
 ## 5. Modèle des données commun (première version, à figer à l'étape 9.5)
 Chaque objet a un identifiant interne, une date de création, l'auteur, et un historique non effaçable des modifications (E1.6). Aucune suppression définitive : suppression « douce » de 90 jours au moins.
@@ -149,7 +149,7 @@ Chaque objet a un identifiant interne, une date de création, l'auteur, et un hi
 | P10 | Heures limites visibles partout, avec compte à rebours | [S] ; pense-bête |
 | P11 | Chaque ferme ne voit que ses propres données, sauf ce que le bureau décide de partager (Q-034) | fiche principale E3.2 |
 | P12 | Tout courriel ou message envoyé est conservé et consultable | [C] Socleo ne garde pas ses courriels |
-| P13 | Aucune écriture dans OTF sans accord écrit d'OTF ; à défaut, fichier préparé et contrôlé par un humain | règle 5 du projet |
+| P13 | Aucune écriture dans OTF sans accord écrit d'OTF ; à défaut, fichier préparé et contrôlé par un humain. Accord oral obtenu le 29/11/2026 : le module est conçu pour écrire, l'écriture réelle attend la confirmation écrite | règle 5 du projet ; D-024 |
 | P14 | Nombre de clics : pas de mesure avec Romain (D-006) ; les maquettes (étape 9.4) donnent une estimation par tâche, comparée aux estimations du comparatif (§ 5) | D-006 |
 | P15 | **Rapidité** : objectifs de vitesse chiffrés et testés, voir § 9 | D-015 |
 | P16 | **Principe de premier rang : API d'abord** ; toute action faite à l'écran existe dans l'API, et le module peut être entièrement piloté par un assistant IA, avec les niveaux d'autorisation, la confirmation humaine, le journal et le bac à sable de F25 | D-017 |

@@ -56,7 +56,7 @@ Documentation : site dédié (8 pages : introduction, authentification, clés, O
 - Ressources de production et générales : séries, mises en culture, interventions, récoltes, prévisionnels de récolte, espèces et variétés, itinéraires, matériel, équipe, temps de travail, aides, référentiels de fertilisation et catalogue des produits phytosanitaires.
 - Absent de l'API : tournées, lots et DLC, marges, factures fournisseur, duplication de commandes (comme dans l'application).
 - Une collection Postman est publiée par OTF.
-- Aucun accord écrit pour l'écriture dans notre cas : rester en lecture seule.
+- Aucun accord écrit pour l'écriture dans notre cas : rester en lecture seule. 29/11/2026 : accord oral d'OTF rapporté par François, et limite annoncée de 8 requêtes par seconde ; confirmation écrite à obtenir (D-024).
 
 ## 6. Offres
 Gestion : 120 € par an HT. Pilotage : 300 € par an HT. Adhésion association à partir de 50 €. Ouverture des abonnements le 16/11/2026 ; toutes les fonctions sont ouvertes jusqu'au 15/11/2026.

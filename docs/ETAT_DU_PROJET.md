@@ -27,6 +27,7 @@
 - Créer le dépôt GitHub privé du projet : fait le 8/11/2026 (voir journal).
 - Fournir l'accès aux deux logiciels pour le scan (il se connecte lui-même ; Claude ne voit aucun mot de passe).
 - Relire le détail des fonctions (docs/cahier-des-charges/) et transmettre les questions ouvertes à Romain, au bureau, à l'expert-comptable et à OTF.
+- Obtenir d'OTF une confirmation écrite (par exemple un courriel) de l'accord oral du 29/11/2026 pour l'écriture par l'API et de la limite de 8 requêtes par seconde, avec le périmètre et les quotas par jour (Q-051, D-024).
 
 ## Journal
 - 23/11/2026 : cinq vidéos d'explication (4 h 28) transcrites en local (rien envoyé à un service externe), transcriptions, audio et images gardés hors dépôt. Quatre procédures rédigées dans docs/procedures/ : répartition du matin, répartition du soir, inventaire hebdomadaire du stock, facturation mensuelle des prestations. Non testées sur le vrai outil. Vidéo du 8/09 (site et mercuriale) : son inaudible ; procédure « mise à jour de la mercuriale » tirée des seules images, très incertaine ; partie « site » non reconstituée.
@@ -37,7 +38,8 @@
 - 14/11/2026 : cartes des trois outils et comparatif (docs/outils/), relevé en lecture seule ; rien saisi ni modifié.
 - 14/11/2026 : lecture intégrale de l'aide de Socleo et de la documentation d'OTF ; comparatif refait ; question de fond au bureau : le service « disponibilités par fournisseur » de Socleo est-il activé chez nous ?
 - 28/11/2026 : exigences de fiabilité de très haut niveau inscrites au cahier des charges du volet C (D-010) ; objectifs chiffrés et coût estimé à valider.
-- 29/11/2026 : le site marchand d'abord (D-023) : la boutique affiche toujours la disponibilité du module, mise à jour aussitôt ; avec la boutique d'OTF, il faut l'accord écrit d'OTF pour l'écriture et un budget d'appels suffisant, argument pour le choix de la voie ; question Q-051.
+- 29/11/2026 : François a eu OTF au téléphone : accord oral pour l'écriture par l'API, limite annoncée de 8 requêtes par seconde (D-024) ; confirmation écrite à obtenir avant toute écriture réelle ; le module reste réglé sur 4 d'ici là (Q-051).
+- 29/11/2026 : le site marchand d'abord (D-023) : la boutique affiche toujours la disponibilité du module, mise à jour aussitôt ; avec la boutique d'OTF, il faut l'accord d'OTF pour l'écriture et un budget d'appels suffisant, argument pour le choix de la voie ; question Q-051.
 - 29/11/2026 : changement de disponibilité d'une ferme en cours de vente, en requête (F05-R18 à R22, D-022) : impact affiché aussitôt, la coordination valide, compensation et messages aux clients préparés puis confirmés ; question Q-050.
 - 29/11/2026 : signalement des colis non conformes par les livreurs, en requête (F14-R11 à R15, D-021) : rangé au bon endroit par le code-barres, colis bloqué en attendant, la coordination vérifie et valide, suites préparées puis confirmées ; question Q-049.
 - 29/11/2026 : circuit des « requêtes » inscrit (cadre commun § 12, D-020) : le chauffeur-livreur saisit le stock sur téléphone au lieu du papier ressaisi, et l'envoie en contrôle ; le stock officiel ne change qu'après validation par la coordination ; question Q-048 (qui saisit, qui contrôle).

@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-11-29
+- Accord oral d'OTF pour l'écriture par l'API et limite annoncée de 8 requêtes par seconde, rapportés par François ; à confirmer par écrit avant toute écriture réelle, module réglé sur 4 d'ici là (D-024) ; AGENTS.md, F21, cadre commun P13, fiche principale § 2, carte OTF, ROADMAP étape 10 et Q-029, Q-051 mis à jour.
 - Cahier des charges : le site marchand d'abord, la boutique affiche toujours la disponibilité du module (principe P21, F06-R15, F05-R21, F21-R19) ; argument ajouté au choix de la voie (fiche principale § 2.2) et question 11 au développeur d'OTF (§ 2.5, Q-051). Décision D-023.
 - Cahier des charges : changement de disponibilité d'une ferme en cours de vente, en requête (F05-R18 à R22, recette F05-T08 à T11 ; F06-R14, F09-R29 ; cadre commun § 12.4) ; droit S pour la ferme sur ses offres après l'heure limite ; question Q-050. Décision D-022.
 - Cahier des charges : colis non conforme signalé par un livreur en requête (F14-R11 à R15, recette F14-T07 à T10 ; F11-R17, F16-R03, F17-R13 ; cadre commun § 12.3) ; droit S sur les non-conformités pour le chauffeur-livreur et le livreur extérieur ; question Q-049. Décision D-021.
