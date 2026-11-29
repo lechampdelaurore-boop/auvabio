@@ -6,7 +6,7 @@ Statut : **brouillon à valider**. Marques de source : [README](README.md) § 1.
 Construire chaque tournée du jour (livraison des clients et, s'il y a lieu, collecte chez des fermes ou à un point de rendez-vous) à partir des tournées types et des commandes, vérifier qu'elle tient dans le camion et dans la journée, et ne laisser **aucun client de côté sans le dire**.
 
 ## 2. Utilisateurs
-Coordination (construit, valide) ; préparation et livraison (chauffeur, lit) ; bureau (décide d'une aide extérieure) ; livreur extérieur (lit sa tournée).
+Coordination (construit, valide) ; chauffeur-livreur (lit et suit sa tournée sur téléphone) ; bureau (décide d'une aide extérieure) ; livreur extérieur (lit sa tournée).
 
 ## 3. Ce qui se fait aujourd'hui
 - Socleo : une vingtaine de plans de tournée par secteur et par jour (Allier nord, sud, est ; Haute-Loire ; Puy-de-Dôme ; clients de la plateforme, avec une catégorie « non livré ») ; états nouvelle, en cours, en pause, terminée [C] carte Socleo.

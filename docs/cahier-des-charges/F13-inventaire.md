@@ -36,6 +36,7 @@ Préparation et livraison (compte, sur téléphone ou tablette) ; coordination (
 | F13-R14 | Un import d'inventaire par fichier ne clôture jamais à zéro les lots absents ; il les signale | [D] piège de Socleo |
 | F13-R16 | Comptage par **lecture du code-barres** de l'étiquette de lot avec l'appareil photo, puis saisie du nombre (VITE-M8) | D-016 |
 | F13-R15 | À la fin : liste pour le préparateur (lots inversés, mal rangés) et produits à recommander | [C] étape 11 |
+| F13-R17 | Le comptage peut être fait par une personne et **envoyé en contrôle** à la coordination, qui rapproche et valide (circuit des requêtes, cadre commun § 12) ; la personne qui compte ne valide jamais son propre comptage | D-020 ; F13-R11 |
 
 ## 5. Données
 Crée : *Inventaire*, *Mouvement de stock* (corrections), *Non-conformité*. Lit : *Lot*, *Réception*, *Attribution*, *Commande*.
@@ -64,7 +65,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F13-T06 : comptage fait sans réseau à 9 h : la correction est datée de 9 h, pas de la veille.
 
 ## 9. Questions ouvertes
-Q-011 (qui porte les écarts), Q-012 (rythme d'inventaire, blocage de la facturation).
+Q-011 (qui porte les écarts), Q-012 (rythme d'inventaire, blocage de la facturation), Q-048 (requêtes de saisie à contrôler).
 
 ## 10. Ce qui est mieux qu'aujourd'hui
 Comptage sur place sans cahier ; enquête guidée ; lots inversés corrigés en un clic ; plus de date « de la veille » ; plus de faux client de régulation ; facturation protégée.

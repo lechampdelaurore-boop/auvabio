@@ -6,7 +6,7 @@ Statut : **brouillon à valider**. Marques de source : [README](README.md) § 1.
 Savoir à tout moment **ce qu'il y a**, où, depuis quand, à qui, jusqu'à quand c'est bon, et ce qui va entrer ou sortir ; éviter les ruptures et les pertes ; couvrir le stock du bâtiment (courte durée, achat-revente, transit) et le **stock de longue conservation** (palox, entrepôt, chez les fermes).
 
 ## 2. Utilisateurs
-Coordination (tient le stock, commande le réapprovisionnement) ; préparation et livraison (range, sort, déplace) ; production (stock de courte durée, longue conservation) ; fermes (voient leurs lots) ; bureau et comptabilité (valorisation).
+Coordination (tient le stock, commande le réapprovisionnement, contrôle les relevés de stock) ; chauffeur-livreur (relève le stock du bâtiment sur téléphone et l'envoie en contrôle) ; préparation et livraison (range, sort, déplace) ; production (stock de courte durée, longue conservation) ; fermes (voient leurs lots) ; bureau et comptabilité (valorisation).
 
 ## 3. Ce qui se fait aujourd'hui
 - Socleo : deux pages : « État de stock » (par lot et par ferme, à la date du jour ; zones chambre chaude, chambre froide, entrepôt ; affichage stock, stock + transit, transit ; en unités, poids ou colis) et « Approvisionnement » (aujourd'hui, à recevoir, à expédier, niveau futur, risque de rupture) [C] carte Socleo.
@@ -15,6 +15,7 @@ Coordination (tient le stock, commande le réapprovisionnement) ; préparation e
 - Commandes de stock aux fermes le lundi et le jeudi matin en période de stock [C].
 - Zandoly : « Stocks longue conservation » (campagne, ferme, entrepôt, produit planifiable, quantité initiale, nombre de palox, ventes, modification du stock) ; vide pour le compte de ferme consulté [C] ; Q-023.
 - Stock de courte durée : règle des 15 jours et des 7 jours [C] pense-bête.
+- Le chauffeur-livreur relève les stocks du bâtiment **sur papier** ; ils sont ensuite **ressaisis** dans l'outil de stock [C] (François, 29/11/2026).
 - OTF : disponibilités des catalogues et mouvements de stock d'un produit ; lots prévus, DLC non mentionnée [D].
 
 ## 4. Règles métier
@@ -37,6 +38,7 @@ Coordination (tient le stock, commande le réapprovisionnement) ; préparation e
 | F12-R15 | Niveau à une date choisie, **y compris aujourd'hui** | [C] défaut (date du jour refusée) |
 | F12-R16 | **Traçabilité complète** (ambition prioritaire AMB-10), de la ferme au client, lot par lot : depuis un lot, on retrouve la ferme, la réception, l'agréage, les mouvements et les clients livrés (quantités, dates, tournées) ; depuis un client ou une livraison, les lots reçus. Réponse **en moins d'une minute**, par recherche sur le lot, le produit, la ferme, le client ou la période | D-018 ; [S] |
 | F12-R17 | **Rappel de produit et contrôle bio** : à partir d'un lot, ou d'une ferme et d'une période, le module bloque les lots encore en stock, liste les clients livrés et **prépare** les messages de rappel, envoyés seulement après confirmation humaine (F10) ; il produit un dossier exportable pour un contrôle (lots, réceptions, agréages, ventes) | D-018 ; [S] ; Q-044 |
+| F12-R18 | **Saisie de stock en requête** : le **chauffeur-livreur** (ou une autre personne autorisée, F02-R13) renseigne sur son téléphone les niveaux de stock (par zone, par lot), au lieu du papier ressaisi ensuite, et **envoie sa saisie en contrôle** ; le stock officiel ne change qu'après validation par la coordination (cadre commun § 12, CTRL-01 à CTRL-12) | [C] François (29/11/2026) ; D-020 ; Q-048 |
 
 ## 5. Données
 *Lot*, *Mouvement de stock*, zones ; lit *Réception*, *Attribution*, *Inventaire*, *Non-conformité*.
@@ -50,6 +52,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 4. **Commande de stock** : proposition du lundi et du jeudi, à valider.
 5. **Longue conservation** : par ferme et par produit, quantité initiale, restant, lieu.
 6. Côté ferme : « Mes lots en stock » avec âge et alertes.
+7. **Relever le stock** (téléphone du chauffeur-livreur, écran très simple, CTRL-13) : par zone puis lot, lecture du code-barres, nombre de colis, photo, « Envoyer en contrôle » ; **À contrôler** (coordination) : saisie, stock théorique et écart ligne par ligne, « Valider tout ce qui est sans écart », « Renvoyer avec un commentaire ».
 
 ## 7. Cas d'erreur et garde-fous
 - Sortie supérieure au lot : refusée.
@@ -66,9 +69,10 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F12-T06 : niveau du jour demandé à la date du jour : affiché.
 - F12-T07 : le lot fictif L1 de la ferme A a été livré à 3 clients : la recherche « L1 » montre la réception, l'agréage et les 3 livraisons en moins d'une minute.
 - F12-T08 : rappel lancé sur L1 : le reste du lot est bloqué, les 3 clients sont listés, les messages sont préparés et rien ne part sans confirmation.
+- F12-T09 : voir CTRL-T01 à CTRL-T07 (cadre commun § 12.3) : saisie envoyée en contrôle, stock officiel inchangé jusqu'à la validation.
 
 ## 9. Questions ouvertes
-Q-008 (comptes techniques), Q-009 (achat-revente ou dépôt), Q-011 (règle des 15 jours), Q-023 (longue conservation), Q-044 (rappel de produit, contrôle bio), Q-035 (plateforme secondaire), Q-036 (produits transformés).
+Q-008 (comptes techniques), Q-009 (achat-revente ou dépôt), Q-011 (règle des 15 jours), Q-023 (longue conservation), Q-044 (rappel de produit, contrôle bio), Q-035 (plateforme secondaire), Q-036 (produits transformés), Q-048 (requêtes de saisie à contrôler).
 
 ## 10. Ce qui est mieux qu'aujourd'hui
 Un seul écran de stock au lieu de deux pages et d'un outil à part pour la longue conservation ; plus de suppression automatique ; âge des lots et règle des 15 jours suivis tout seuls ; propositions de commande de stock.

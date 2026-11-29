@@ -33,6 +33,7 @@ Préparation et livraison (réceptionne et agrée, souvent sur téléphone ou ta
 | F11-R13 | La réception fonctionne **hors ligne** et se renvoie au retour du réseau (E2.1) | fiche principale |
 | F11-R15 | **Lecture des codes-barres** (étiquette de lot, bon de commande, colis) par l'appareil photo du téléphone pour ouvrir la bonne réception et la bonne ligne sans chercher (VITE-M8) | D-016 |
 | F11-R14 | Plateforme secondaire et point de rendez-vous : la réception peut être faite par le livreur qui collecte (F15) | [C] pense-bête ; Q-016, Q-035 |
+| F11-R16 | Une réception faite par une personne qui n'est pas de la coordination (livreur qui collecte, plateforme secondaire) peut passer par le circuit des requêtes (cadre commun § 12) si le bureau le décide ; les lots ne deviennent vendables qu'après validation | D-020 ; Q-048 |
 
 ## 5. Données
 Crée : *Réception*, *Lot*, *Mouvement de stock* (entrée), *Non-conformité*, *Mouvement d'emballage*. Lit : *Bon de commande ferme*, *Produit*, fiches d'agréage.
@@ -58,7 +59,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F11-T05 : l'étiquette du lot porte le numéro, le produit, la ferme, la date d'entrée et la DLC.
 
 ## 9. Questions ouvertes
-Q-012 (convention de lot), Q-013 (agréage), Q-016 et Q-035 (collecte, plateforme secondaire).
+Q-012 (convention de lot), Q-013 (agréage), Q-016 et Q-035 (collecte, plateforme secondaire), Q-048 (requêtes de saisie à contrôler).
 
 ## 10. Ce qui est mieux qu'aujourd'hui
 Le contrôle des entrées se fait le jour même au lieu du mardi suivant ; plus de cahier recopié ; agréage tracé avec photos ; étiquettes de lot pour ranger les anciens devant.

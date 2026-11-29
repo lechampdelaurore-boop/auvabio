@@ -19,6 +19,7 @@ Un rôle n'est pas une personne : une même personne peut tenir plusieurs rôles
 | **Coordination** | salarié chargé de la mercuriale, de la répartition, du stock et des bons de commande | publie la mercuriale, répartit, envoie les bons de commande, tient le stock et l'inventaire | [C] vidéos (procédures) |
 | **Production** | personne chargée du développement de la production | suit la planification, relance les fermes, organise le stock de courte durée, envoie les bons de commande (pense-bête) | [C] pense-bête ; Q-027 |
 | **Préparation et livraison** | préparateur de commandes, livreur, chauffeur ; il fait aussi l'agréage | reçoit les livraisons des fermes, agrée, range, prépare, charge, livre, compte les caisses, compte l'inventaire | [C] pense-bête, procédure d'inventaire |
+| **Chauffeur-livreur** | salarié qui conduit et livre les tournées (aujourd'hui, un chauffeur-livreur) | livre les tournées sur téléphone (F15, F17), compte les caisses (F18) ; **relève le stock du bâtiment** et l'envoie en contrôle (F12-R18, § 12) ; aujourd'hui il note les stocks sur papier, ensuite ressaisis dans l'outil de stock | [C] François (29/11/2026) |
 | **Commercial** | personne chargée des clients | suit les clients, les appels d'offres, les remises et les « bons plans », prévient les clients importants | [C] vidéos |
 | **Bureau** | membres du bureau et du conseil d'administration | fixe les règles (répartition, marge, pertes), valide, a accès à tout en lecture, gère les droits | [C] contexte du projet |
 | **Comptabilité** | comptable ou expert-comptable | lit les relevés, factures, paiements, exports | [D] accès comptable de Socleo ; [S] pour le module |
@@ -154,6 +155,7 @@ Chaque objet a un identifiant interne, une date de création, l'auteur, et un hi
 | P16 | **Principe de premier rang : API d'abord** ; toute action faite à l'écran existe dans l'API, et le module peut être entièrement piloté par un assistant IA, avec les niveaux d'autorisation, la confirmation humaine, le journal et le bac à sable de F25 | D-017 |
 | P17 | **L'aide au bon endroit** : chaque écran ouvre la procédure de sa tâche ; mode « débutant » pas à pas (§ 11.2) | D-018 |
 | P18 | **Sobre et simple à entretenir** : peu de pièces techniques, documentation à jour, tests automatiques, pour qu'un autre développeur ou une IA puisse le reprendre sans nous (§ 11.3) | D-018 |
+| P20 | **Saisir, puis envoyer en contrôle** (« requêtes ») : une saisie sensible ne change les données officielles qu'après validation par une autre personne (§ 12) | D-020 |
 | P19 | **Partageable** : rien de propre à l'association n'est écrit en dur dans le logiciel, pour qu'il puisse servir un jour à d'autres groupements de producteurs utilisant OTF (§ 11.3, Q-045) | D-018 |
 
 ## 7. Exigences transverses (renvoi)
@@ -227,6 +229,7 @@ Temps d'aujourd'hui : d'après les vidéos [C] ou les estimations du comparatif 
 | Répartition du soir et bons de commande | coordination | environ une demi-heure, plus en été, avec une feuille de brouillon [C] | moins de 10 minutes un jour ordinaire ; 1 geste pour envoyer tous les bons prêts |
 | Réceptionner une livraison conforme | plateforme | cahier puis saisie, contrôle le mardi suivant | 2 gestes (ouvrir la livraison, « tout conforme ») et l'étiquette de lot sort |
 | Inventaire d'une zone | plateforme, coordination | d'un quart d'heure à plusieurs heures, cahier puis saisie [C] | 1 geste par lot conforme, sur place ; rapprochement fait tout seul |
+| Relever le stock du bâtiment et l'envoyer en contrôle | chauffeur-livreur | relevé sur papier, puis ressaisi dans l'outil de stock par une autre personne [C] | 1 geste par lot (lecture du code-barres, puis le nombre) + 1 pour envoyer ; **aucune ressaisie** |
 | Préparer une tournée | plateforme | vue produit et favoris de filtres | 1 geste par ligne préparée, dans l'ordre des zones |
 | Livrer un arrêt sans incident | chauffeur | écran mobile non utilisé à notre connaissance | 3 gestes (tout conforme, caisses confirmées, signature) |
 | Relevés et paiements des fermes du mois | facturation | environ une heure et vingt minutes de versements saisis un par un [C] | moins de 15 minutes, contrôle compris |
@@ -306,3 +309,38 @@ François demande le 29/11/2026 d'inscrire huit idées de plus **au même rang q
 | AMB-20 | **Boîte à idées intégrée** dans chaque écran | F24-R09 | T0 | — |
 
 Comme pour les douze premières, aucune règle métier n'est inventée : avoir, relance, bon plan et messages suivent les règles du bureau (Q-011, Q-024, Q-043), et tout ce qui part vers un client, une ferme ou OTF reste soumis aux garde-fous de F10 et F25.
+
+## 12. Saisir, puis envoyer en contrôle : les « requêtes » (D-020)
+François demande le 29/11/2026 « un système de requête » pour qu'une personne **renseigne les stocks et envoie sa saisie en contrôle** à une autre personne, qui la valide. Dans le dépôt, on écrit des rôles, jamais des noms.
+
+**Aujourd'hui** [C] (François, 29/11/2026) : le **chauffeur-livreur** relève les stocks du bâtiment sur papier ; ils sont ensuite ressaisis dans l'outil de stock. **Demain** : il saisit directement sur son téléphone, dans un écran très simple, et envoie sa saisie en contrôle à la coordination, qui valide. La ressaisie disparaît. Le même circuit sert ensuite à d'autres saisies.
+
+### 12.1 Le circuit
+Brouillon → **envoyée en contrôle** → validée, ou **renvoyée** avec un commentaire → corrigée et renvoyée → validée. La saisie peut aussi être annulée par son auteur tant qu'elle n'est pas validée.
+
+### 12.2 Règles
+| N° | Règle | Source |
+|---|---|---|
+| CTRL-01 | Une **requête** regroupe une saisie (par exemple les niveaux de stock d'une zone, un comptage, une entrée, une sortie, une correction) et l'envoie en contrôle à une personne ou à un rôle. **Tant qu'elle n'est pas validée, le stock officiel ne change pas** ; la saisie se voit comme « en attente de contrôle » | François (29/11/2026) ; D-020 |
+| CTRL-02 | La personne qui contrôle est **prévenue** aussitôt (tableau « ma journée », VITE-M1, et message court) ; sans traitement sous 24 h (proposition), rappel puis remontée au suppléant (F24-R01) | D-020 ; [S] pour le délai ; Q-048 |
+| CTRL-03 | L'écran de contrôle montre, ligne par ligne, la saisie, le **stock théorique** au moment de la saisie et l'**écart**, en couleur (vert sans écart, orange petit écart, rouge gros écart), avec les photos et commentaires de la personne qui saisit | D-020 ; F13-R06 |
+| CTRL-04 | Validation **en un geste** pour toutes les lignes sans écart (VITE-07) ; les lignes en écart se valident une par une, ou se **renvoient avec un commentaire** sur la ligne ; une validation partielle est possible (les lignes validées s'appliquent, les autres reviennent à la personne qui saisit) | D-020 ; VITE-07 |
+| CTRL-05 | À la validation, les mouvements de stock sont créés **datés du moment de la saisie** (F13-R11), et le journal garde qui a saisi, qui a contrôlé, quand, l'avant et l'après (F24-R03) | D-020 ; E1.6 |
+| CTRL-06 | **Personne ne contrôle sa propre saisie** ; si la personne qui contrôle est absente, son suppléant le fait | D-020 ; F25-R16 |
+| CTRL-07 | Si le stock a bougé entre la saisie et le contrôle (sorties, réceptions), le module compare à l'heure de la saisie (F13-R12) ; une ligne devenue fausse est marquée « à refaire », jamais appliquée sur des données différentes de celles montrées | D-020 ; F25 § 7 |
+| CTRL-08 | La saisie marche sur téléphone, **hors ligne**, avec lecture des codes-barres des lots (VITE-M8) ; l'envoi part au retour du réseau, une seule fois | D-020 ; E2.1 |
+| CTRL-09 | **Réglable par le bureau** : quelles saisies passent en contrôle, pour quels rôles, qui contrôle, et à partir de quel écart. Départ : le **chauffeur-livreur** saisit le stock et l'envoie en contrôle à la coordination [C] ; plus largement, toute saisie de stock faite par une autre personne que la coordination passe en contrôle à la coordination (proposition) | D-020 ; Q-048 |
+| CTRL-10 | **Un seul circuit** pour les humains et pour les assistants IA : la proposition d'action d'un assistant (F25-R12) est une requête comme une autre, contrôlée par une personne | D-020 ; F25 |
+| CTRL-11 | Le même circuit peut servir à d'autres saisies, si le bureau le décide : comptage d'inventaire (F13), réception faite par un livreur ou une plateforme secondaire (F11-R14), longue conservation déclarée par une ferme (F12-R12), corrections de relevés (F20) | D-020 |
+| CTRL-13 | **Écran très simple pour le chauffeur-livreur** : il ouvre « Relever le stock » depuis la même application que sa tournée (F17-R12), choisit la zone, lit le code-barres du lot ou le touche dans la liste (rangée dans l'ordre des emplacements), tape le nombre de colis, et touche « Envoyer en contrôle » ; pas de prix, pas de calcul, pas de choix technique ; « lot inconnu » se signale avec une photo | François (29/11/2026) ; D-020 ; VITE-04, VITE-M8 |
+| CTRL-12 | Toutes les requêtes et leurs décisions se retrouvent dans une liste « Mes requêtes » (pour la personne qui saisit) et « À contrôler » (pour la personne qui contrôle), avec filtres par état, zone et période ; chaque action existe aussi dans l'API (F25) | D-020 ; P16 |
+
+### 12.3 Critères de recette (données fictives)
+- CTRL-T08 : le chauffeur-livreur relève 15 lots de la chambre froide sur téléphone et envoie : aucune ressaisie n'est nécessaire ; la coordination valide les lignes sans écart en un geste.
+- CTRL-T01 : le chauffeur-livreur compte le lot L1 à 5 colis (attendu 6) et envoie : le stock officiel reste à 6, la coordination est prévenue, l'écart −1 est en rouge.
+- CTRL-T02 : la coordination valide : le stock passe à 5, le mouvement est daté de l'heure de la saisie, le journal montre les deux personnes.
+- CTRL-T03 : la coordination renvoie la ligne avec « recompte, le lot est derrière la palette » : le chauffeur-livreur voit le commentaire, corrige à 6 et renvoie ; après validation, aucun écart.
+- CTRL-T04 : le chauffeur-livreur tente de valider sa propre requête : refus.
+- CTRL-T05 : 20 lignes dont 18 sans écart : un geste valide les 18, les 2 autres restent à traiter.
+- CTRL-T06 : saisie faite sans réseau dans la chambre froide : elle part une seule fois au retour du réseau.
+- CTRL-T07 : une sortie de 2 colis de L1 a lieu entre la saisie et le contrôle : la comparaison se fait à l'heure de la saisie, sans faux écart.

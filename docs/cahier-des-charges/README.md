@@ -39,7 +39,7 @@ Une règle [C] reste « à vérifier » si elle vient d'une vidéo ou d'un docum
 ## 2. Liste des fonctions
 | N° | Fonction | Remplace aujourd'hui | Fiche |
 |---|---|---|---|
-| — | Cadre commun : acteurs, semaine type, principes, périmètre OTF / module, modèle des données, **performance** (§ 9), **conçu pour travailler vite** (§ 10), **ambitions** (§ 11) | — | [00-cadre-commun.md](00-cadre-commun.md) |
+| — | Cadre commun : acteurs, semaine type, principes, périmètre OTF / module, modèle des données, **performance** (§ 9), **conçu pour travailler vite** (§ 10), **ambitions** (§ 11), **requêtes de saisie à contrôler** (§ 12) | — | [00-cadre-commun.md](00-cadre-commun.md) |
 | F01 | Référentiels communs (fermes, produits, conditionnements, débouchés, sites, emballages) | référentiels de Zandoly et fiches produit et membres de Socleo | [F01](F01-referentiels.md) |
 | F02 | Comptes, rôles, droits et espace adhérent | comptes Zandoly, droits Socleo, documents envoyés à part | [F02](F02-comptes-roles-espace-adherent.md) |
 | F03 | Calendrier des ventes et heures limites | pense-bête papier, calendrier de livraisons Socleo (s'il est activé) | [F03](F03-calendrier-des-ventes.md) |

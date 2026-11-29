@@ -6,7 +6,7 @@ Statut : **brouillon à valider**. Marques de source : [README](README.md) § 1.
 Accompagner le chauffeur arrêt par arrêt : ce qu'il dépose, ce qu'il reprend (caisses), ce que le client accepte ou refuse, la signature, et mettre à jour tout de suite les quantités livrées, sans perdre une saisie même sans réseau.
 
 ## 2. Utilisateurs
-Chauffeur ou livreur extérieur (sur téléphone) ; coordination (suit en direct) ; client (signe, reçoit un justificatif).
+Chauffeur-livreur ou livreur extérieur (sur téléphone) ; coordination (suit en direct) ; client (signe, reçoit un justificatif).
 
 ## 3. Ce qui se fait aujourd'hui
 - Socleo, écran « Livraisons » mobile : date + tournée, Démarrer, pour chaque client : adresse, observations, produits (nombre de colis), consignes déposées et récupérées, emballages, réserves, réceptionnaire, joindre le bon de livraison, **signature électronique** ; justificatif envoyé au client ; la livraison validée met « Livré » sur la commande ; **données perdues si on quitte l'écran ou met la tournée en pause** ; vide sur ordinateur [D] [C].
@@ -27,6 +27,7 @@ Chauffeur ou livreur extérieur (sur téléphone) ; coordination (suit en direct
 | F17-R09 | Le bon de livraison papier reste possible (plan papier) ; une livraison faite sur papier se saisit après coup avec la mention « saisie différée » | fiche principale E2.2 ; [S] |
 | F17-R10 | Les quantités livrées sont la base de la facturation des clients (F20) : la facture ne part qu'après la livraison et l'ajustement des quantités | [D] conseil officiel de Socleo |
 | F17-R11 | **Suivi de livraison par le client** (ambition AMB-06) : le client voit l'état de sa livraison (prévue, en route, livrée, en retard) ; l'alerte de retard (F17-R06) lui est envoyée selon la règle du bureau (Q-043) | D-018 ; Q-043 |
+| F17-R12 | Le téléphone de tournée du chauffeur-livreur donne aussi accès à « Relever le stock » (F12-R18, cadre commun CTRL-13) : même application, mêmes gros boutons, avant ou après la tournée ; le livreur extérieur n'y a pas accès | D-020 ; F02-R07 |
 
 ## 5. Données
 Met à jour : *Arrêt de tournée*, *Ligne de commande* (livrée), *Mouvement d'emballage*, *Mouvement de stock* (retours) ; crée : *Non-conformité*, *Message*.
