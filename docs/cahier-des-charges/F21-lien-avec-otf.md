@@ -11,7 +11,7 @@ Aucun utilisateur direct : la fonction tourne seule. Administration technique (s
 ## 3. Ce que l'on sait de l'API d'OTF [D]
 - Documentation en bêta, peut changer sans préavis ; une racine versionnée ; HTTPS et JSON.
 - **Lecture** ouverte aux structures abonnées ; **écriture** réservée aux structures de la bêta (sinon refus « écriture pas ouverte »).
-- Limites par structure, toutes clés confondues : **4 par seconde, 30 par minute** (8 par seconde annoncées oralement par OTF le 29/11/2026, à confirmer), par jour **100 avec l'offre Gestion**, 1 000 avec Pilotage ; jusqu'à 500 éléments par appel ; relecture incrémentale « identifiant supérieur à » ; journal des appels de 14 jours visible des administrateurs.
+- Limites par structure, toutes clés confondues : **8 par seconde** (indiqué oralement par OTF le 29/11/2026, à confirmer par écrit ; 4 dans la documentation lue le 14/11), **30 par minute**, par jour **100 avec l'offre Gestion**, 1 000 avec Pilotage ; jusqu'à 500 éléments par appel ; relecture incrémentale « identifiant supérieur à » ; journal des appels de 14 jours visible des administrateurs.
 - Authentification : clé personnelle créée par un administrateur (valable un an, liée à la personne qui l'a créée), ou OAuth2 avec PKCE pour une application qui agit pour plusieurs structures (accès sur demande à OTF, jeton d'une heure). Une clé ou un jeton = une seule structure. Droits limités par domaines (paramètres, production, vente, gestion), chacun en lecture et en écriture.
 - Ressources utiles : ventes et articles, clients et groupes, produits, catégories, unités, catalogues et offres de catalogue, prix personnalisés, boutiques et boutiques collectives (commandes réparties en autant de ventes que de producteurs), points de retrait, encaissements, **mouvements de stock d'un produit** (le produit est un filtre obligatoire), factures (lecture), et côté production : séries, récoltes, **prévisionnels de récolte**.
 - Absent : tournées, lots et DLC, marges, factures fournisseur, duplication de commandes.
@@ -29,7 +29,7 @@ Aucun utilisateur direct : la fonction tourne seule. Administration technique (s
 ### 4.2 Quotas
 | N° | Règle | Source |
 |---|---|---|
-| F21-R05 | Jamais plus de **4 requêtes par seconde** ni 30 par minute (limites documentées ; OTF annonce oralement 8 requêtes par seconde (rapporté par François le 29/11/2026), à confirmer par écrit ou dans la documentation de l'API ; d'ici là, le module reste réglé sur 4 ; la limite est un réglage, D-024) ; une file d'attente unique par structure garantit ces limites même si plusieurs fonctions demandent en même temps | [D] ; règle du projet |
+| F21-R05 | Jamais plus de **8 requêtes par seconde** (indiqué oralement par OTF le 29/11/2026, à confirmer par écrit ou dans la documentation de l'API ; la documentation lue le 14/11 disait 4) ni 30 par minute ; la limite est un réglage (D-024) ; une file d'attente unique par structure garantit ces limites même si plusieurs fonctions demandent en même temps | [D] ; règle du projet |
 | F21-R06 | **Budget quotidien** par structure : 100 appels avec Gestion. Le module réserve une part fixe à chaque échange (proposition : 60 % pour les ventes, 20 % pour les clients et produits, 20 % de réserve) et s'arrête à 90 % avec une alerte | [D] ; [S] pour la répartition |
 | F21-R07 | Toujours en **lecture incrémentale** (depuis le dernier identifiant lu) et par lots de 500 ; jamais de relecture complète en journée | [D] ; [S] |
 | F21-R08 | La lecture des mouvements de stock d'OTF (un produit par appel) n'est pas utilisée en routine : le stock est tenu par le module | [D] ; [S] |
@@ -79,7 +79,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - Fichier d'import préparé qui écraserait des valeurs (cas des produits d'OTF) : le module ne le propose pas, ou seulement avec toutes les colonnes remplies et un contrôle humain.
 
 ## 8. Critères de recette (données fictives, sur un environnement de test)
-- F21-T01 : 1 000 demandes simultanées à la file : jamais plus de 4 par seconde ni 30 par minute (mesure au journal).
+- F21-T01 : 1 000 demandes simultanées à la file : jamais plus de 8 par seconde ni 30 par minute (mesure au journal).
 - F21-T02 : budget de 100 appels : à 90 appels, arrêt et alerte.
 - F21-T03 : la même vente lue deux fois : une seule commande dans le module.
 - F21-T04 : OTF coupé 2 h un jour de vente : le module continue ; à la reprise, toutes les ventes manquantes sont lues une fois.

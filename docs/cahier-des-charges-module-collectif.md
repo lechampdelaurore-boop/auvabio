@@ -157,7 +157,7 @@ Nous ne savons pas encore laquelle prendre. **Le choix reste un point ouvert**, 
 | | Voie 1 : modifier le code d'OTF | Voie 2 : logiciel à part relié à OTF par l'API |
 |---|---|---|
 | Principe | Nous partons du code d'OTF et y ajoutons le module | Notre module est indépendant et échange avec OTF par son API |
-| Points à vérifier | Licence du code d'OTF ; droit de le modifier et de le redistribuer | Quotas d'appels (4 requêtes par seconde au plus, 8 annoncées oralement par OTF le 29/11/2026, à confirmer ; offre Gestion limitée à 100 appels par jour à vérifier) ; lecture seule tant qu'OTF n'autorise pas l'écriture par écrit (accord oral du 29/11/2026, D-024) |
+| Points à vérifier | Licence du code d'OTF ; droit de le modifier et de le redistribuer | Quotas d'appels (8 requêtes par seconde au plus, indiqué oralement par OTF le 29/11/2026, à confirmer par écrit ; offre Gestion limitée à 100 appels par jour à vérifier) ; lecture seule tant qu'OTF n'autorise pas l'écriture par écrit (accord oral du 29/11/2026, D-024) |
 | Vigilance | Suivre chacune de leurs mises à jour et les réappliquer à nos changements | Dépendre de ce que l'API permet réellement |
 | Fiabilité | Notre module partagerait les pannes d'OTF, ce qui est contraire à E2.3 (autonomie si OTF est en panne) | Compatible avec E2.3 : le module garde ses données propres |
 
