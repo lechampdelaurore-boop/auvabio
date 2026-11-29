@@ -18,7 +18,7 @@ Préparation et livraison (prépare et charge, sur téléphone ou tablette) ; co
 |---|---|---|
 | F16-R01 | **Bon de préparation** par tournée, trié par zone puis par emplacement (chambre froide, chambre chaude, entrepôt), avec pour chaque ligne : produit, lot à prendre, colis, client, ordre de chargement (inverse de l'ordre de livraison) | [C] ; [S] |
 | F16-R02 | Le lot à prendre est celui de l'attribution (F09-R04) ; si le préparateur prend un autre lot, il le dit (scan ou choix) et les attributions sont corrigées tout de suite | [C] lots inversés ; [S] |
-| F16-R03 | **Manque à la préparation** (colis abîmé, introuvable) : bouton « manque », qui crée une non-conformité (F14) et prévient la coordination pour une nouvelle attribution ou un message au client | [C] ; [S] |
+| F16-R03 | **Manque à la préparation** (colis abîmé ; signalement en requête si c'est un livreur qui le fait, F14-R11 ; introuvable) : bouton « manque », qui crée une non-conformité (F14) et prévient la coordination pour une nouvelle attribution ou un message au client | [C] ; [S] |
 | F16-R04 | Les marchandises de transit (arrivées le jour même) sont préparées par **palette de la ferme**, sans entrer en stock | [C] « confondre sur la palette ce qui est vendu et ce qui part en stock » ; [S] |
 | F16-R05 | **Chargement** : pointage par client du nombre de colis et des caisses consignées chargées ; la tournée ne part en « en cours » que lorsque tout est pointé ou que l'écart est motivé | [D] Chargement de Socleo ; [S] |
 | F16-R06 | Les écrans fonctionnent hors ligne, ne perdent rien si on quitte l'écran, et marchent aussi sur ordinateur | [D] défauts de Socleo ; E2.1 |

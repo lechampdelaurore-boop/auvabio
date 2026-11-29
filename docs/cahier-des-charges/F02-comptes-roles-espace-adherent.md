@@ -28,7 +28,7 @@ Tous. Administration technique et bureau pour la gestion des comptes.
 | F02-R10 | Les documents de l'association (contrats, étiquettes, fiches d'agréage, fiches techniques) sont rangés par thème, datés, avec la version en vigueur en premier | [S] |
 | F02-R11 | Le paiement de l'adhésion se fait dans OTF (facture d'adhésion) ou par retenue sur le relevé de la ferme (F20) | [D] adhésion de Socleo déduite du virement ; Q-026 |
 | F02-R12 | **Espace de la ferme sur téléphone** (ambition prioritaire AMB-05) : tout l'espace adhérent marche sur téléphone, sans application à installer : son offre, ses commandes à préparer (bons de commande), ses réceptions et leurs écarts, ses relevés et paiements, ses caisses, les documents ; gros boutons et hors ligne comme les écrans de plateforme (P08). Objectif : offre reprise de la semaine passée avec quelques changements en **moins de 2 minutes** (cadre commun § 10.2) | D-018 ; VITE-04 ; [S] pour « sans application » |
-| F02-R13 | **Droit S, « saisir pour contrôle »** : le bureau peut donner à une personne, quel que soit son rôle, le droit de saisir du stock (ou une autre saisie prévue au cadre commun CTRL-11) **seulement en requête**, sans pouvoir la valider ; la personne qui contrôle est désignée avec ce droit. Matrice de départ : S pour le **chauffeur-livreur** sur le stock du bâtiment [C] (François, 29/11/2026) ; à étendre par décision du bureau | D-020 ; Q-048 |
+| F02-R13 | **Droit S, « saisir pour contrôle »** : le bureau peut donner à une personne, quel que soit son rôle, le droit de saisir du stock (ou une autre saisie prévue au cadre commun CTRL-11) **seulement en requête**, sans pouvoir la valider ; la personne qui contrôle est désignée avec ce droit. Matrice de départ : S pour le **chauffeur-livreur** sur le stock du bâtiment et sur les non-conformités, S pour le livreur extérieur sur les non-conformités de sa tournée [C] (François, 29/11/2026) ; à étendre par décision du bureau | D-020 ; Q-048 |
 
 ### 4.1 Matrice de départ des droits [S], à valider par le bureau
 Légende : L = lire, É = écrire, V = valider, S = saisir et envoyer en contrôle (requête, cadre commun § 12), — = rien.
@@ -42,7 +42,7 @@ Légende : L = lire, É = écrire, V = valider, S = saisir et envoyer en contrô
 | Répartition (F09) | L (ses attributions) | É, V | L | L | L | L | L | — | — |
 | Bons de commande (F10) | L (les siens) | É | É | L | L | L | L | — | — |
 | Réception, stock, inventaire (F11 à F13) | L (ses lots) | É, V | L | É | L, S | L | L | L | — |
-| Non-conformités (F14) | L, É (les siennes) | É, V | É | É | É | É | V | L | É (réserves) |
+| Non-conformités (F14) | L, É (les siennes) | É, V | É | É | S | É | V | L | S (sa tournée) |
 | Tournées, chargement, livraison (F15 à F17) | — | É | — | É | É | L | L | — | É (sa tournée) |
 | Caisses (F18) | L (les siennes) | É | L | É | É | L | L | L | É (sa tournée) |
 | Prix et marge (F19) | L (ses prix) | É | L | — | — | É | V | L | — |

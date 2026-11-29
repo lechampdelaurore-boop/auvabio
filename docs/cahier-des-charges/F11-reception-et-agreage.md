@@ -6,7 +6,7 @@ Statut : **brouillon à valider**. Marques de source : [README](README.md) § 1.
 Enregistrer, au moment où la ferme livre, **ce qui est réellement arrivé** (produit, nombre de colis, poids, lot, état), le comparer au bon de commande, contrôler la qualité selon la fiche d'agréage, et créer tout seul les entrées en stock et les lots.
 
 ## 2. Utilisateurs
-Préparation et livraison (réceptionne et agrée, souvent sur téléphone ou tablette) ; coordination (contrôle les écarts) ; fermes (voient leur réception et ses écarts).
+Préparation et livraison (réceptionne et agrée, souvent sur téléphone ou tablette) ; chauffeur-livreur (agrée à la collecte et signale un colis non conforme, en requête) ; coordination (contrôle les écarts) ; fermes (voient leur réception et ses écarts).
 
 ## 3. Ce qui se fait aujourd'hui
 - Cahier des entrées en stock posé sur le bureau ; carnets de stock remplis par les fermes « le cas échéant » [C] pense-bête, procédure d'inventaire.
@@ -34,6 +34,7 @@ Préparation et livraison (réceptionne et agrée, souvent sur téléphone ou ta
 | F11-R15 | **Lecture des codes-barres** (étiquette de lot, bon de commande, colis) par l'appareil photo du téléphone pour ouvrir la bonne réception et la bonne ligne sans chercher (VITE-M8) | D-016 |
 | F11-R14 | Plateforme secondaire et point de rendez-vous : la réception peut être faite par le livreur qui collecte (F15) | [C] pense-bête ; Q-016, Q-035 |
 | F11-R16 | Une réception faite par une personne qui n'est pas de la coordination (livreur qui collecte, plateforme secondaire) peut passer par le circuit des requêtes (cadre commun § 12) si le bureau le décide ; les lots ne deviennent vendables qu'après validation | D-020 ; Q-048 |
+| F11-R17 | **Agréage signalé par un livreur** : à la collecte ou à la réception, le chauffeur-livreur ou un autre livreur peut signaler un colis non conforme sur son téléphone ; le signalement se range au bon endroit (lot, ferme, réception) et part en contrôle à la coordination, qui vérifie et valide (F14-R11 à R14) | François (29/11/2026) ; D-021 ; Q-013, Q-049 |
 
 ## 5. Données
 Crée : *Réception*, *Lot*, *Mouvement de stock* (entrée), *Non-conformité*, *Mouvement d'emballage*. Lit : *Bon de commande ferme*, *Produit*, fiches d'agréage.

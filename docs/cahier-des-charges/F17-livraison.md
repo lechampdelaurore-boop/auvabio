@@ -28,6 +28,7 @@ Chauffeur-livreur ou livreur extérieur (sur téléphone) ; coordination (suit e
 | F17-R10 | Les quantités livrées sont la base de la facturation des clients (F20) : la facture ne part qu'après la livraison et l'ajustement des quantités | [D] conseil officiel de Socleo |
 | F17-R11 | **Suivi de livraison par le client** (ambition AMB-06) : le client voit l'état de sa livraison (prévue, en route, livrée, en retard) ; l'alerte de retard (F17-R06) lui est envoyée selon la règle du bureau (Q-043) | D-018 ; Q-043 |
 | F17-R12 | Le téléphone de tournée du chauffeur-livreur donne aussi accès à « Relever le stock » (F12-R18, cadre commun CTRL-13) : même application, mêmes gros boutons, avant ou après la tournée ; le livreur extérieur n'y a pas accès | D-020 ; F02-R07 |
+| F17-R13 | Pendant la tournée, le bouton « Signaler un colis non conforme » ouvre le signalement en requête (F14-R11) déjà rattaché à l'arrêt, au client et au lot ; une réserve du client (F17-R03) passe par le même écran | D-021 |
 
 ## 5. Données
 Met à jour : *Arrêt de tournée*, *Ligne de commande* (livrée), *Mouvement d'emballage*, *Mouvement de stock* (retours) ; crée : *Non-conformité*, *Message*.
