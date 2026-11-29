@@ -135,6 +135,7 @@ Chaque objet a un identifiant interne, une date de création, l'auteur, et un hi
 ## 6. Principes communs d'ergonomie et de garde-fous
 | N° | Principe | Source |
 |---|---|---|
+| P00 | **Principe de premier rang : conçu pour travailler vite** ; chaque tâche répétée part du nombre de gestes, avec un objectif chiffré (§ 10) | D-016 |
 | P01 | **Un écran par tâche**, dans l'ordre de la journée (« Ce matin », « Ce soir », « Réception », « Tournée »), au lieu d'un écran unique à cinq vues et vingt filtres | [C] défauts de Socleo (comparatif § 4) |
 | P02 | Les filtres utiles sont déjà réglés à l'ouverture (date du jour, débouché, tournée) ; on peut les changer, jamais besoin de « tout régler avant de lire » | [C] |
 | P03 | **Aucune option destructrice** : pas de « supprimer les produits absents du fichier », pas d'écrasement silencieux ; tout se corrige par une action inverse visible | [C] pièges de Socleo |
@@ -149,9 +150,86 @@ Chaque objet a un identifiant interne, une date de création, l'auteur, et un hi
 | P12 | Tout courriel ou message envoyé est conservé et consultable | [C] Socleo ne garde pas ses courriels |
 | P13 | Aucune écriture dans OTF sans accord écrit d'OTF ; à défaut, fichier préparé et contrôlé par un humain | règle 5 du projet |
 | P14 | Nombre de clics : pas de mesure avec Romain (D-006) ; les maquettes (étape 9.4) donnent une estimation par tâche, comparée aux estimations du comparatif (§ 5) | D-006 |
+| P15 | **Rapidité** : objectifs de vitesse chiffrés et testés, voir § 9 | D-015 |
 
 ## 7. Exigences transverses (renvoi)
 La section 1 de la fiche principale s'applique à toutes les fonctions : sauvegardes, historique, mode hors ligne, plan papier, autonomie si OTF ou l'hébergeur tombe, double authentification, droits par rôle, journal, alertes, export complet. Les fiches ne les répètent pas ; elles disent seulement ce qui est propre à la fonction.
 
 ## 8. Ordres de grandeur à prévoir (sans donnée réelle)
-D'après les relevés déposés (docs/outils/) : quelques dizaines de fermes, quelques centaines de membres dans Socleo (clients, fournisseurs, coordinateurs), environ mille fiches produit dans Zandoly dont un cinquième désactivées, environ deux cents produits planifiables, environ deux mille fiches de planification par campagne, une vingtaine de plans de tournée, trois zones de stockage, trois dates de vente par semaine. Le module doit rester rapide à ce volume (un rapport en moins de 2 secondes, contre jusqu'à 10 secondes dans Zandoly) [S].
+D'après les relevés déposés (docs/outils/) : quelques dizaines de fermes, quelques centaines de membres dans Socleo (clients, fournisseurs, coordinateurs), environ mille fiches produit dans Zandoly dont un cinquième désactivées, environ deux cents produits planifiables, environ deux mille fiches de planification par campagne, une vingtaine de plans de tournée, trois zones de stockage, trois dates de vente par semaine. Le module doit rester rapide à ce volume : voir § 9.
+
+## 9. Performance : un logiciel qui ne rame pas (D-015)
+François demande (29/11/2026) « un logiciel performant, qui ne rame pas ». Repère d'aujourd'hui : certains rapports de Zandoly mettent jusqu'à 10 secondes à s'afficher [C]. Les seuils ci-dessous sont des **exigences** : un écran qui les dépasse n'est pas accepté à la recette. Les chiffres sont des propositions à confirmer par le bureau, comme ceux de la section 1.
+
+### 9.1 Objectifs de vitesse
+| N° | Exigence | Seuil | Conditions de mesure |
+|---|---|---|---|
+| PERF-01 | Ouverture de chaque écran | **moins de 1 seconde** | 95 % des ouvertures, connexion ordinaire du bâtiment |
+| PERF-02 | Enregistrement d'une saisie (quantité, validation, pointage) | **moins de 0,5 seconde** | 95 % des enregistrements |
+| PERF-03 | Mercuriale, rapports et tableaux de bord | **moins de 2 secondes** | avec **plusieurs années** de données (jeu de test : cinq campagnes aux volumes du § 8) |
+| PERF-04 | Recherche d'un produit, d'une ferme ou d'un client | résultats affichés pendant la frappe, en moins de 0,3 seconde | même jeu de test |
+| PERF-05 | Écrans de plateforme sur téléphone (réception, inventaire, préparation, livraison) | moins de 2 secondes en réseau mobile faible ; **immédiat hors ligne** | téléphone d'entrée de gamme |
+| PERF-06 | Plusieurs personnes en même temps | aucun ralentissement mesurable jusqu'à 20 utilisateurs simultanés (coordination, fermes à l'heure limite des offres, plateforme) | test de charge |
+| PERF-07 | Calculs longs (export complet, rapport sur toute l'histoire) | faits en arrière-plan, sans bloquer l'écran ; message quand c'est prêt | — |
+
+### 9.2 Comment y arriver
+| N° | Moyen | Où |
+|---|---|---|
+| PERF-M1 | **Préparer à l'avance plutôt que calculer à chaque clic** : la mercuriale, les disponibilités, les niveaux de stock, les restes d'offre, les cibles de répartition et les totaux des rapports sont recalculés dès qu'une offre, une commande ou un mouvement change ; à l'ouverture, il n'y a rien à attendre | F06, F09, F12, F22 |
+| PERF-M2 | **Ne pas attendre OTF** : le module garde sa propre copie à jour des données d'OTF (clients, produits, ventes) ; aucun écran n'appelle OTF pour s'afficher ; la vitesse et le quota d'OTF (100 appels par jour avec Gestion) n'ont aucun effet sur l'usage | F21 |
+| PERF-M3 | **Écrans légers** : chaque écran ne charge que ce qui est utile (la date, la tournée, le débouché du moment), le reste à la demande ; utilisable sur un vieux PC ou un téléphone, avec une connexion faible ; l'essentiel marche **hors ligne** (E2.1) | tous ; P08 |
+| PERF-M4 | **Moins de clics** : reprise de l'offre de la semaine précédente (F05-R06), commandes types (F08), saisie entièrement au clavier (tabulation et Entrée pour passer à la ligne suivante), actions groupées (accepter une proposition pour tous les produits), filtres favoris enregistrés, valeurs par défaut (date du jour, débouché habituel). Objectif : les tâches des trois ventes de la semaine se font en quelques gestes ; estimation par tâche sur les maquettes (9.4), sans mesure avec Romain (D-006) | F05, F07, F08, F09 |
+| PERF-M5 | Données rangées pour être lues vite (index sur les dates, les fermes, les produits) ; les historiques anciens restent consultables sans ralentir le travail du jour | modèle des données (9.5) |
+
+### 9.3 Surveillance continue
+- PERF-S1 : le temps de réponse de chaque écran et de chaque enregistrement est **mesuré en permanence**, sans donnée personnelle dans les mesures.
+- PERF-S2 : **alerte** à l'administration technique si un écran dépasse son seuil pendant plus de 15 minutes, avant que quelqu'un s'en plaigne (F24) ; l'état « vitesse » figure au tableau de bord d'état (E4.3, F22-R12).
+- PERF-S3 : rapport mensuel des temps de réponse ; toute dégradation durable est corrigée avant d'ajouter une fonction nouvelle.
+
+### 9.4 Critères de recette
+- PERF-T01 : sur le jeu de test de cinq campagnes, chaque écran du module s'ouvre en moins de 1 seconde dans 95 % des cas (mesure automatique sur 100 ouvertures par écran).
+- PERF-T02 : 100 saisies de quantité dans une offre : 95 % enregistrées en moins de 0,5 seconde.
+- PERF-T03 : mercuriale d'une date et rapport « planifié / offert / vendu » d'une campagne entière : moins de 2 secondes.
+- PERF-T04 : OTF coupé ou quota épuisé : aucun écran ne ralentit.
+- PERF-T05 : 20 utilisateurs simultanés (simulation, dont 15 fermes qui envoient leur offre dans la dernière minute avant l'heure limite) : les seuils PERF-01 et PERF-02 restent tenus.
+- PERF-T06 : écran de réception sur un téléphone d'entrée de gamme, réseau mobile faible : moins de 2 secondes ; sans réseau : utilisable tout de suite.
+- PERF-T07 : on ralentit exprès un écran au-delà de son seuil pendant 15 minutes : l'alerte arrive.
+- PERF-T08 : saisie complète d'une offre de 20 lignes au clavier seul, sans souris.
+
+## 10. Conçu dès le départ pour travailler vite et efficacement (D-016)
+François demande (29/11/2026) « un logiciel conçu du départ pour travailler vite et efficacement ». C'est un **principe de premier rang** : il passe avant le confort de développement et s'applique à toutes les fiches. Le § 9 dit à quelle vitesse le logiciel répond ; ce § 10 dit combien de temps et de gestes il faut à une **personne** pour finir sa tâche.
+
+### 10.1 Règles de conception
+| N° | Règle | Ce que cela veut dire |
+|---|---|---|
+| VITE-01 | **Partir du nombre de gestes** | chaque tâche répétée est dessinée d'abord comme une suite de gestes (clic, touche, toucher d'écran) ; l'écran vient ensuite. Une maquette qui ajoute un geste sans raison est refaite |
+| VITE-02 | **Objectif chiffré par tâche clé** | voir § 10.2 ; une tranche de code (étape 11) n'est pas acceptée si l'objectif de sa tâche n'est pas tenu |
+| VITE-03 | **Valeurs par défaut intelligentes** | date, tournée, débouché, ferme, client et lot les plus probables déjà choisis ; reprise de la semaine précédente (offre, commande type) ; la personne ne fait que corriger |
+| VITE-04 | **Saisie rapide au clavier et sur téléphone** | au clavier : tout se fait sans souris (tabulation, Entrée pour la ligne suivante, raccourcis affichés) ; sur téléphone : gros boutons, « tout conforme » en un toucher, pas de petit menu déroulant |
+| VITE-05 | **Prévenir l'erreur plutôt que la corriger après** | contrôles automatiques au moment de la saisie (quantité inhabituelle, variante de produit, doublon, heure limite, lot à DLC proche, client sans tournée) ; une erreur évitée vaut mieux qu'une enquête le mardi |
+| VITE-06 | **Une seule saisie par donnée** | ce qui est saisi une fois sert partout : l'offre devient la mercuriale, la commande devient l'attribution, l'attribution devient le bon de commande puis la réception préremplie, la réception devient le stock, la livraison devient la facture et le relevé. Plus aucune recopie entre outils ni ressaisie d'un papier |
+| VITE-07 | **Actions groupées** | accepter une proposition pour tous les produits, valider toutes les offres sans alerte, envoyer tous les bons prêts, en un geste, avec un récapitulatif avant |
+| VITE-08 | **Tests chronométrés** | voir § 10.3 |
+
+### 10.2 Objectifs par tâche clé (propositions à valider avec Romain sur les maquettes)
+Temps d'aujourd'hui : d'après les vidéos [C] ou les estimations du comparatif [S, non mesuré, D-006].
+| Tâche | Qui | Aujourd'hui | Objectif (gestes et temps) |
+|---|---|---|---|
+| Saisir son offre de la semaine en reprenant la précédente | ferme | 6 gestes + 3 par ligne dans Zandoly (estimation) | 1 geste pour reprendre + 1 par ligne changée + 1 pour envoyer ; moins de 3 minutes pour 20 lignes |
+| Valider les offres reçues | coordination | ligne par ligne, prix corrigés après coup | 1 geste pour toutes les offres sans alerte ; seules les alertes demandent un regard |
+| Calculer et publier la mercuriale | coordination | lecture de Zandoly, somme à la main, saisie produit par produit dans Socleo : dizaines à centaines de gestes, trois fois par semaine | contrôle des seuls écarts + 1 geste pour publier ; moins de 5 minutes |
+| Saisir une commande reçue par téléphone ou e-mail | coordination, commercial | 8 gestes et plus hors quantités (estimation) | client choisi en 2 touches, quantités au clavier ligne après ligne ; moins de 2 minutes pour 20 lignes |
+| Répartition du matin | coordination | cinq onglets, deux outils | moins de 10 minutes un jour ordinaire |
+| Répartition du soir et bons de commande | coordination | environ une demi-heure, plus en été, avec une feuille de brouillon [C] | moins de 10 minutes un jour ordinaire ; 1 geste pour envoyer tous les bons prêts |
+| Réceptionner une livraison conforme | plateforme | cahier puis saisie, contrôle le mardi suivant | 2 gestes (ouvrir la livraison, « tout conforme ») et l'étiquette de lot sort |
+| Inventaire d'une zone | plateforme, coordination | d'un quart d'heure à plusieurs heures, cahier puis saisie [C] | 1 geste par lot conforme, sur place ; rapprochement fait tout seul |
+| Préparer une tournée | plateforme | vue produit et favoris de filtres | 1 geste par ligne préparée, dans l'ordre des zones |
+| Livrer un arrêt sans incident | chauffeur | écran mobile non utilisé à notre connaissance | 3 gestes (tout conforme, caisses confirmées, signature) |
+| Relevés et paiements des fermes du mois | facturation | environ une heure et vingt minutes de versements saisis un par un [C] | moins de 15 minutes, contrôle compris |
+
+### 10.3 Comment on vérifie
+- VITE-T01 : à la sous-étape 9.4, chaque tâche du § 10.2 est faite **par Romain sur la maquette, chronomètre en main**, et ses gestes sont comptés ; une tâche qui n'atteint pas son objectif est redessinée.
+- VITE-T02 : à chaque tranche de l'étape 11, même essai chronométré sur le vrai module, en données fictives ; la tranche n'est acceptée que si l'objectif est tenu.
+- VITE-T03 : la comparaison avec le temps passé aujourd'hui dans Zandoly et Socleo s'appuie sur les durées des vidéos, les estimations du comparatif et ce que Romain dit de son temps actuel ; une mesure chronométrée des tâches actuelles reviendrait sur D-006 (abandon de la mesure avec Romain) et n'est faite que si François le décide (Q-040).
+- VITE-T04 : une ferme volontaire fait sa propre offre sur la maquette, chronométrée.
+

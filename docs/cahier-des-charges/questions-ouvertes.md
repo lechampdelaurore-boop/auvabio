@@ -2,7 +2,7 @@
 
 Statut : **liste vivante**, créée le 28/11/2026. Aucune réponse n'est inventée : tant qu'une question n'a pas de réponse, les règles qui en dépendent restent « à confirmer » et le module suit la **recommandation provisoire**, qui n'est qu'une hypothèse de travail.
 
-Destinataires : **R** = Romain (pratique au quotidien), **B** = bureau ou conseil d'administration (règles, budget), **EC** = expert-comptable, **O** = développeur d'OTF, **S** = support de Socleo.
+Destinataires : **R** = Romain (pratique au quotidien), **B** = bureau ou conseil d'administration (règles, budget), **EC** = expert-comptable, **O** = développeur d'OTF, **S** = support de Socleo, **F** = François.
 
 Règles de la liste :
 - les réponses s'inscrivent dans la colonne « Réponse », avec la date et la personne (fonction, pas de nom dans le dépôt) ;
@@ -71,4 +71,5 @@ Règles de la liste :
 | N° | Question | À qui | Fonctions | Recommandation provisoire | Réponse |
 |---|---|---|---|---|---|
 | Q-029 | En plus des dix questions de la section 2.5 de la fiche principale : l'écriture par l'API peut-elle couvrir les disponibilités, les prix, les ventes et les mouvements de stock ? L'accès OAuth2 pour une application multi-structures nous est-il ouvert ? L'association a-t-elle une seule structure OTF, et les fermes la leur ? Le budget de 100 appels par jour de l'offre Gestion suffit-il ? Existe-t-il une structure de test ? | O | F06, F07, F19, F20, F21 | lecture seule et fichiers d'import contrôlés jusqu'à l'accord écrit | |
+| Q-040 | Pour comparer avec aujourd'hui, faut-il chronométrer une fois les tâches actuelles de Romain dans Zandoly et Socleo (ce qui reviendrait sur D-006), ou se contenter des durées des vidéos, des estimations et de ce que Romain dit de son temps ? | F | cadre commun § 10.3 | se contenter des durées connues et de l'avis de Romain ; chronométrer seulement les maquettes et le nouveau module | |
 | Q-039 | Date de bascule souhaitée et durée du travail en parallèle avec Zandoly et Socleo ; date de fin des abonnements actuels | B | F23 | hors pleine saison, 4 semaines en parallèle | |

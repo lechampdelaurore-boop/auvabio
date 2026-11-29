@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-29
+- Cahier des charges : exigences de performance ajoutées (cadre commun § 9 : seuils de vitesse PERF-01 à PERF-07, moyens, surveillance, critères de recette PERF-T01 à PERF-T08) ; fiches F06, F09, F21, F22 et F24 complétées. Décision D-015.
+- Cahier des charges : principe de premier rang « conçu dès le départ pour travailler vite » (cadre commun § 10 : règles VITE-01 à VITE-08, objectifs de gestes et de temps par tâche clé, essais chronométrés) ; question Q-040 ajoutée. Décision D-016.
+
 ## 2026-11-28
 - Ajout de docs/cahier-des-charges/ : détail de toutes les fonctions du module (README, cadre commun, fiches F01 à F24, 38 questions ouvertes pour Romain, le bureau, l'expert-comptable et OTF). Fiche principale : sommaire renvoyant au dossier. ROADMAP détaillée (section 3 rédigée pour chaque étape, sous-étapes 9.1 à 9.9, découpage proposé de l'étape 11 en tranches). Décisions D-013 (organisation du cahier) et D-014 (répartition provisoire des données entre OTF et le module). Aucune donnée réelle ; aucun code.
 - Cahier des charges, section 2 : choix ouvert entre modifier OTF et logiciel à part par l'API, démarche de cadrage, principe d'architecture, questions à poser à OTF. Décision D-012 : pas de code avant la fin du cadrage.

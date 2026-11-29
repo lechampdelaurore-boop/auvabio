@@ -12,7 +12,7 @@
 | 6 | Fiches visuelles à afficher | B | Sonnet 5.5 · Moyen | à faire |
 | 7 | Veille des prix : sources, fréquence, format du rapport | A | Sonnet 5.5 · Moyen | à faire |
 | 8 | Recopie Zandoly → Socleo : étude de faisabilité (export, import, API) puis tableau prêt à saisir | A | Opus 5.5 · Élevé | à faire |
-| 9 | Cahier des charges du module collectif (planification collective, stock collectif) | C | Opus 5.5 · Élevé | en cours depuis le 28/11 : section 1 (fiabilité, D-010) et section 2 (voie technique, D-012) dans docs/cahier-des-charges-module-collectif.md ; détail des fonctions rédigé le 28/11 dans docs/cahier-des-charges/ (cadre commun, 24 fiches F01 à F24, 38 questions ouvertes, D-013, D-014) ; restent les sous-étapes 9.2 à 9.9 (§ 3.9) |
+| 9 | Cahier des charges du module collectif (planification collective, stock collectif) | C | Opus 5.5 · Élevé | en cours depuis le 28/11 : section 1 (fiabilité, D-010) et section 2 (voie technique, D-012) dans docs/cahier-des-charges-module-collectif.md ; détail des fonctions rédigé le 28/11 dans docs/cahier-des-charges/ (cadre commun, 24 fiches F01 à F24, 39 questions ouvertes, D-013, D-014) ; exigences de performance et principe « conçu pour travailler vite » ajoutés le 29/11 (cadre commun § 9 et 10, D-015, D-016) ; restent les sous-étapes 9.2 à 9.9 (§ 3.9) |
 | 10 | Accès API OTF : questions à OTF, accord, démonstration | C | Sonnet 5.5 · Moyen | à faire ; questions prêtes (fiche principale § 2.5 et Q-029) |
 | 10 bis | Extraction complète des données de Socleo et de Zandoly (commandes, clients, produits, stocks, offres, planifications, historiques), en lecture seule, sauvegardées hors dépôt, puis plan de transfert vers le nouvel outil. Rien ne doit être perdu. | A/C | Opus 5.5 · Élevé | à faire, avant toute bascule ; règles dans F23 |
 | 11 | Code du module, par tranches | C | Opus 5.5 · Élevé (à confirmer) | après 9 et 10 ; découpage proposé au § 3.12 |
@@ -81,9 +81,9 @@ Réglage de toutes les sous-étapes : celui de l'étape 9, **Opus 5.5 · Élevé
 | Sous-étape | Contenu | Livrable | Critère de fin | État |
 |---|---|---|---|---|
 | 9.1 | Exigences de fiabilité ; voie technique ; détail de toutes les fonctions (cadre commun, F01 à F24) ; liste des questions | fiche principale § 1 et 2 ; docs/cahier-des-charges/ | chaque fonction a ses dix rubriques et ses sources ; chaque point incertain renvoie à une question | rédigé le 28/11/2026, à valider ; PR 10 (§ 1 et 2) et PR suivante (fonctions) en attente de fusion |
-| 9.2 | Faire répondre les 38 questions (Romain, bureau, expert-comptable, OTF, support de Socleo) | colonne « Réponse » de questions-ouvertes.md ; décisions dans DECISIONS.md ; réponses avec données réelles hors dépôt | toutes les questions marquées « métier » ont une réponse ou une décision du bureau | à faire ; peut se combiner avec l'entretien de l'étape 1 |
-| 9.3 | Scénarios de test complets en données fictives (une semaine entière : offres, mercuriale, commandes, répartition, réception, inventaire, tournées, relevés), y compris le calcul du budget d'appels OTF | docs/cahier-des-charges/scenarios/ | chaque critère de recette (Fxx-Tnn) est couvert ; les résultats attendus sont chiffrés | à faire |
-| 9.4 | Maquettes d'écrans cliquables, sans vrai logiciel, en données fictives | maquettes (page de démonstration) | relues par Romain et par deux fermes ; estimation des clics par tâche comparée au comparatif § 5 | à faire |
+| 9.2 | Faire répondre les 39 questions (Romain, bureau, expert-comptable, OTF, support de Socleo) | colonne « Réponse » de questions-ouvertes.md ; décisions dans DECISIONS.md ; réponses avec données réelles hors dépôt | toutes les questions marquées « métier » ont une réponse ou une décision du bureau | à faire ; peut se combiner avec l'entretien de l'étape 1 |
+| 9.3 | Scénarios de test complets en données fictives (une semaine entière : offres, mercuriale, commandes, répartition, réception, inventaire, tournées, relevés), y compris le calcul du budget d'appels OTF et un jeu de test de performance de cinq campagnes | docs/cahier-des-charges/scenarios/ | chaque critère de recette (Fxx-Tnn, PERF-Tnn) est couvert ; les résultats attendus sont chiffrés | à faire |
+| 9.4 | Maquettes d'écrans cliquables, sans vrai logiciel, en données fictives | maquettes (page de démonstration) | relues par Romain et par deux fermes ; chaque tâche clé du cadre commun § 10.2 faite par Romain chronomètre en main, objectif de gestes et de temps tenu (D-016) | à faire |
 | 9.5 | Figer le modèle des données | modèle détaillé (champs, types, contraintes, clés uniques) | chaque objet du cadre commun § 5 est décrit, chaque règle Fxx-Rnn y trouve ses données | à faire |
 | 9.6 | Exigences non fonctionnelles chiffrées validées par le bureau (fiche principale § 1.2, 1.5, 1.7) | décisions | objectifs et budget validés | à faire (bureau) |
 | 9.7 | Choix de la voie technique (modifier OTF ou logiciel à part) | décision dans DECISIONS.md | réponses d'OTF reçues (étape 10) | point ouvert (D-012) |
@@ -103,7 +103,7 @@ Réglage de toutes les sous-étapes : celui de l'étape 9, **Opus 5.5 · Élevé
 - Réglage : Opus 5.5 · Élevé.
 
 ### 3.12 Étape 11 — Code du module, par tranches (proposition, à valider en 9.9)
-Une tranche = une PR ou une série de PR, testée avec Romain sur des données fictives avant la suivante. Un seul chantier de code à la fois.
+Une tranche = une PR ou une série de PR, testée avec Romain sur des données fictives avant la suivante, y compris l'essai chronométré de ses tâches clés (cadre commun § 10, VITE-T02) et les seuils de vitesse (§ 9). Un seul chantier de code à la fois.
 | Tranche | Fonctions | Pourquoi dans cet ordre |
 |---|---|---|
 | T0 Socle | comptes et droits (F02), journal, alertes, exports, plan papier (F24), sauvegardes et reprise après panne (fiche principale § 1), référentiels (F01) | rien ne se construit sans eux |

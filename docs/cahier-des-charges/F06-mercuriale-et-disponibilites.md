@@ -29,6 +29,7 @@ Coordination (calcule, contrôle, publie) ; commercial (lit, ajuste les mises en
 | F06-R09 | Mises en avant et « bons plans » : marqués dans la mercuriale (F19) | [C] produits « BON PLAN » de Socleo ; Q-024 |
 | F06-R10 | Alerte : produit planifié mais sans aucune offre pour la date ; produit offert mais absent de la mercuriale ; quantité publiée inférieure à la commande moyenne d'un client habituel | [S] |
 | F06-R11 | Le nom des fermes n'apparaît pas dans la mercuriale vue par les clients (sauf choix du bureau) | [C] F01-R09 ; [S] |
+| F06-R12 | Le disponible est **recalculé dès qu'une offre, une commande ou un mouvement de stock change** (et non à l'ouverture de l'écran) ; la mercuriale s'affiche en moins de 2 secondes (PERF-03, PERF-M1) | D-015 |
 
 ## 5. Données
 Crée : *Mercuriale* (versions et lignes). Lit : *Ligne d'offre*, *Lot*, *Mouvement de stock*, *Commande*, *Règle de prix*, *Remise*. Écrit dans OTF : seulement selon F21.

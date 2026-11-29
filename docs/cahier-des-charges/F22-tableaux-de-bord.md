@@ -32,7 +32,7 @@ Bureau (tout, en lecture) ; production (planification, fermes) ; coordination (o
 ## 5. Règles métier
 | N° | Règle | Source |
 |---|---|---|
-| F22-R13 | Chaque rapport s'affiche en **moins de 2 secondes** aux volumes prévus (cadre commun § 8) | [S] ; défaut de Zandoly |
+| F22-R13 | Chaque rapport s'affiche en **moins de 2 secondes**, même avec plusieurs années de données (PERF-03) ; les totaux sont tenus à jour au fil des opérations (PERF-M1) | D-015 ; défaut de Zandoly |
 | F22-R14 | Chaque rapport s'exporte en CSV et en PDF | E5.4 ; [S] |
 | F22-R15 | Une ferme ne voit que ses propres chiffres et, si le bureau le décide, des totaux anonymes de l'association (Q-034) | E3.2 |
 | F22-R16 | Les chiffres viennent des mêmes données que les opérations (pas de recopie ni de mise à jour du dimanche) | [C] défaut de Zandoly |

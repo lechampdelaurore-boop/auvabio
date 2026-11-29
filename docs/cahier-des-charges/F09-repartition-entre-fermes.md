@@ -54,6 +54,7 @@ Coordination (répartit et valide) ; commercial (prévenu pour les clients sensi
 |---|---|---|
 | F09-R23 | Avant de terminer : liste des clients habituels sans commande ; toutes les lignes sont attribuées ou motivées ; tous les bons de commande des fermes concernées sont prêts (F10) ; les produits jamais envoyés d'avance (par exemple les salades) sont signalés s'ils n'ont pas de bon de commande | [C] « point vert », « drames des salades » |
 | F09-R24 | Pendant la répartition, les produits dont le stock passe sous le seuil sont notés pour la commande de stock (F12) | [C] étape 4 du soir |
+| F09-R26 | Les propositions de répartition et les cibles de la semaine sont **tenues à jour à chaque commande ou offre nouvelle** ; l'écran « Ce soir » s'ouvre sans calcul d'attente (PERF-M1) | D-015 |
 | F09-R25 | Après la répartition : poids total et nombre de clients par tournée, pour décider de l'organisation de la livraison (F15) | [C] étape 16 du soir |
 
 ## 5. Données

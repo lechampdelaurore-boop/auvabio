@@ -20,6 +20,8 @@ Rappels : dépôt public, donc **aucune donnée réelle** (ni nom, ni prix, ni v
 9. **Questions ouvertes** : renvois vers la liste unique.
 10. **Ce qui est mieux qu'aujourd'hui** : le gain attendu par rapport au duo Zandoly + Socleo.
 
+Toutes les fiches obéissent d'abord au principe de premier rang du [cadre commun](00-cadre-commun.md), § 10 : **conçu dès le départ pour travailler vite** (nombre de gestes, objectif chiffré par tâche clé, une seule saisie par donnée, erreurs empêchées à la saisie), et aux seuils de vitesse du § 9.
+
 ### 1.2 Marques de source (à côté de chaque règle)
 | Marque | Sens | Exemple |
 |---|---|---|
@@ -37,7 +39,7 @@ Une règle [C] reste « à vérifier » si elle vient d'une vidéo ou d'un docum
 ## 2. Liste des fonctions
 | N° | Fonction | Remplace aujourd'hui | Fiche |
 |---|---|---|---|
-| — | Cadre commun : acteurs, semaine type, principes, périmètre OTF / module, modèle des données | — | [00-cadre-commun.md](00-cadre-commun.md) |
+| — | Cadre commun : acteurs, semaine type, principes, périmètre OTF / module, modèle des données, **performance** (§ 9), **conçu pour travailler vite** (§ 10) | — | [00-cadre-commun.md](00-cadre-commun.md) |
 | F01 | Référentiels communs (fermes, produits, conditionnements, débouchés, sites, emballages) | référentiels de Zandoly et fiches produit et membres de Socleo | [F01](F01-referentiels.md) |
 | F02 | Comptes, rôles, droits et espace adhérent | comptes Zandoly, droits Socleo, documents envoyés à part | [F02](F02-comptes-roles-espace-adherent.md) |
 | F03 | Calendrier des ventes et heures limites | pense-bête papier, calendrier de livraisons Socleo (s'il est activé) | [F03](F03-calendrier-des-ventes.md) |
@@ -66,4 +68,4 @@ Une règle [C] reste « à vérifier » si elle vient d'une vidéo ou d'un docum
 Fonctions écartées ou reportées : voir le cadre commun, § 4.3.
 
 ## 3. Ce qui reste à faire pour que le cahier soit complet
-Voir la ROADMAP, étape 9 et ses sous-étapes 9.1 à 9.9. En bref : faire répondre les questions (9.2), écrire les scénarios de test fictifs complets (9.3), faire les maquettes cliquables (9.4), figer le modèle des données (9.5), trancher la voie technique après les réponses d'OTF (9.7), puis relire et figer la version 1 (9.9).
+Voir la ROADMAP, étape 9 et ses sous-étapes 9.1 à 9.9. En bref : faire répondre les questions (9.2), écrire les scénarios de test fictifs complets, dont le jeu de test de performance de cinq campagnes (9.3), faire les maquettes cliquables (9.4), figer le modèle des données (9.5), trancher la voie technique après les réponses d'OTF (9.7), puis relire et figer la version 1 (9.9).

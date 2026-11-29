@@ -34,6 +34,7 @@ Tous reçoivent des alertes selon leur rôle ; bureau et administration pour le 
 | Coordonnées bancaires changées | à chaque changement | bureau | F20 |
 | Lien OTF : quota à 90 %, erreur, jeton à renouveler | aussitôt ; 30 jours avant | administration | F21 |
 | Certificat bio expirant | J−30 | ferme, production | F01 |
+| Écran trop lent | un seuil de vitesse dépassé pendant plus de 15 min | administration | cadre commun § 9 (PERF-S2) |
 | Sauvegarde, restauration, panne | selon E4 | administration | fiche principale |
 
 ## 4. Règles métier

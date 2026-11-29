@@ -58,6 +58,7 @@ Aucun utilisateur direct : la fonction tourne seule. Administration technique (s
 | F21-R14 | **Table de correspondance** des identifiants (client OTF ↔ client du module, produit OTF ↔ produit du module) ; un élément OTF sans correspondance est mis en attente « à rapprocher », jamais créé en double | F01-R06 ; [S] |
 | F21-R15 | Une écriture refusée par OTF (« écriture pas ouverte ») bascule d'elle-même en « fichier à importer par un humain » | [D] ; [S] |
 | F21-R16 | Un changement de l'API (version) est détecté par des appels de contrôle quotidiens peu coûteux ; en cas d'écart, l'échange s'arrête proprement et alerte | [D] documentation en bêta ; [S] |
+| F21-R18 | **Copie locale** : le module garde sa propre copie à jour des données d'OTF ; aucun écran n'attend une réponse d'OTF pour s'afficher (PERF-M2) | D-015 |
 | F21-R17 | Un environnement de test (ferme de démonstration d'OTF ou structure de test) est utilisé avant toute mise en service ; jamais d'essai sur les vraies structures | Q-029 ; [S] |
 
 ## 5. Données
