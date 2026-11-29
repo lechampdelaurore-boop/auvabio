@@ -25,6 +25,8 @@ Préparation et livraison, coordination, commercial (signalent) ; coordination e
 | F14-R06 | Réclamation d'un client après livraison : saisie par le commercial ou la coordination ; si un avoir est décidé, il est préparé pour OTF (le module ne fait pas la facture) | [S] ; F21 |
 | F14-R07 | Réserves à la livraison (F17) : créent automatiquement une non-conformité « livraison » | [D] réserves de Socleo ; [S] |
 | F14-R08 | Rapport mensuel des non-conformités par ferme, par produit et par cause, pour le bureau et la production (amélioration, fiches d'agréage) | [S] |
+| F14-R09 | **Réclamation du client avec photo** (ambition AMB-13) : le client signale un colis abîmé depuis son espace ou le portail (F07-R15), avec photo ; une non-conformité « réclamation client » est créée, la ferme concernée est prévenue (F14-R05), et l'**avoir est préparé** automatiquement selon la règle du bureau, pour OTF ; il n'est émis qu'après confirmation humaine (P13, F25-R13) | D-019 ; Q-011 |
+| F14-R10 | **Suivi de la qualité** par ferme et par produit : taux de non-conformités et de réclamations sur 4 semaines et sur la campagne, causes principales ; visible du bureau et de la production, et de chaque ferme pour ses propres chiffres | D-019 ; F14-R08 |
 
 ## 5. Données
 Crée : *Non-conformité*, *Mouvement de stock* (perte, retour). Lit : *Lot*, *Réception*, *Livraison*, *Client*, *Ferme*.
@@ -48,6 +50,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F14-T03 : même cas au 16e jour : à la charge de l'association.
 - F14-T04 : réserve « 1 colis écrasé » à la livraison du client C : non-conformité « livraison » créée, coût à l'association, avoir préparé pour OTF.
 - F14-T05 : la ferme A conteste sous 48 h : la décision passe au bureau.
+- F14-T06 : le client fictif C envoie une photo d'un colis abîmé de P : non-conformité créée, ferme A prévenue, avoir préparé pour 1 colis, rien n'est émis dans OTF avant confirmation ; le taux de réclamations de A sur P augmente.
 
 ## 9. Questions ouvertes
 Q-011 (règles de prise en charge), Q-013 (agréage).

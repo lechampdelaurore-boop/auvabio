@@ -30,6 +30,7 @@ Coordination (calcule, contrôle, publie) ; commercial (lit, ajuste les mises en
 | F06-R10 | Alerte : produit planifié mais sans aucune offre pour la date ; produit offert mais absent de la mercuriale ; quantité publiée inférieure à la commande moyenne d'un client habituel | [S] |
 | F06-R11 | Le nom des fermes n'apparaît pas dans la mercuriale vue par les clients (sauf choix du bureau) | [C] F01-R09 ; [S] |
 | F06-R12 | Le disponible est **recalculé dès qu'une offre, une commande ou un mouvement de stock change** (et non à l'ouverture de l'écran) ; la mercuriale s'affiche en moins de 2 secondes (PERF-03, PERF-M1) | D-015 |
+| F06-R13 | **Anti-gaspillage** (ambition AMB-19) : chaque matin, le module repère les surplus (offre non vendue, stock en trop) et les lots proches de leur date limite (F12-R05), et prépare une proposition de « bon plan » (produit, quantité, prix selon la règle du bureau) pour les clients qui ont accepté ce type d'offre ; la coordination valide en un geste, puis le bon plan paraît dans la mercuriale et le message part selon Q-043 | D-019 ; Q-024, Q-043 |
 
 ## 5. Données
 Crée : *Mercuriale* (versions et lignes). Lit : *Ligne d'offre*, *Lot*, *Mouvement de stock*, *Commande*, *Règle de prix*, *Remise*. Écrit dans OTF : seulement selon F21.
@@ -54,9 +55,10 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F06-T04 : le client C commande 4 colis : le disponible publié passe à 9 (si F06-T02 appliqué).
 - F06-T05 : OTF ne répond pas à la publication : la mercuriale est publiée dans le module, alerte reçue, et la reprise ne crée aucun doublon.
 - F06-T06 : la mercuriale vue par le client ne contient aucun nom de ferme.
+- F06-T07 : le lot fictif L3 de P arrive à J−3 avec 8 colis : un bon plan est proposé à la coordination ; validé, il paraît dans la mercuriale des clients qui l'acceptent, et pas chez les autres.
 
 ## 9. Questions ouvertes
-Q-004 (prix publié quand plusieurs fermes), Q-011 (stock de plus de 15 jours), Q-018 (où commandent les clients), Q-023 (longue conservation), Q-024 (bons plans), Q-029 (écriture dans OTF), Q-034.
+Q-004 (prix publié quand plusieurs fermes), Q-011 (stock de plus de 15 jours), Q-018 (où commandent les clients), Q-023 (longue conservation), Q-043 (messages automatiques), Q-024 (bons plans), Q-029 (écriture dans OTF), Q-034.
 
 ## 10. Ce qui est mieux qu'aujourd'hui
 Plus de somme à la main ni de saisie produit par produit : le disponible est calculé, les écarts sont surlignés, la publication se fait en un contrôle et un clic, et les versions sont gardées.

@@ -252,7 +252,7 @@ Temps d'aujourd'hui : d'après les vidéos [C] ou les estimations du comparatif 
 | VITE-M10 | **Un objectif chiffré par tâche** | § 10.2, par exemple la mercuriale en moins de 5 minutes et moins de 10 clics ; mesuré avec Romain sur les maquettes avant tout code (VITE-T01) ; objectifs à confirmer avec lui | toutes |
 
 ## 11. Ambitions : un bijou plutôt qu'un simple remplaçant (D-018)
-François valide le 29/11/2026 douze ambitions proposées par le coordinateur, en plus de la vitesse (§ 9 et 10), de la sécurité (fiche principale § 1) et de l'API pour l'IA (F25). **Quatre sont prioritaires**, parce qu'elles répondent à nos difficultés actuelles : 2, 5, 9 et 10. Les autres viennent **par étapes** (ROADMAP § 3.12). Une ambition n'invente aucune règle métier : ce qui n'est pas confirmé reste une question.
+François valide le 29/11/2026 douze ambitions (puis huit de plus, § 11.4) proposées par le coordinateur, en plus de la vitesse (§ 9 et 10), de la sécurité (fiche principale § 1) et de l'API pour l'IA (F25). **Quatre sont prioritaires**, parce qu'elles répondent à nos difficultés actuelles : 2, 5, 9 et 10. Les autres viennent **par étapes** (ROADMAP § 3.12). Une ambition n'invente aucune règle métier : ce qui n'est pas confirmé reste une question.
 
 ### 11.1 Les douze ambitions
 | N° | Ambition | Priorité | Où c'est écrit | Questions |
@@ -291,3 +291,18 @@ Les messages automatiques (AMB-07) restent soumis aux règles de F10 : un bon de
 | DURE-04 | **Guide de reprise** : un document dit comment installer, lancer, sauvegarder, restaurer et faire évoluer le module, pour qu'un autre développeur ou une IA le reprenne sans nous | D-018 |
 | DURE-05 | **Rien de propre à l'association écrit en dur** : noms, plateformes, horaires, tournées, règle de répartition, seuils et modèles de messages sont des réglages | D-018 ; P19 |
 | DURE-06 | Une installation sert **un** groupement (pas de mélange de plusieurs groupements dans la même base), ce qui reste simple ; un autre groupement aurait sa propre installation. Le partage, et sa licence (aujourd'hui PolyForm Shield), sont décidés par le bureau | D-018 ; Q-045 |
+
+### 11.4 Huit ambitions de plus (D-019)
+François demande le 29/11/2026 d'inscrire huit idées de plus **au même rang que les douze premières**, et non dans une liste « pour plus tard ». Chacune est construite avec la tranche de sa fiche (ROADMAP § 3.12).
+| N° | Ambition | Où c'est écrit | Tranche | Questions |
+|---|---|---|---|---|
+| AMB-13 | **Qualité et litiges** : réclamation du client avec photo, avoir préparé automatiquement, ferme prévenue, suivi de la qualité par ferme et par produit | F14-R09, F14-R10 | T3 | Q-011 |
+| AMB-14 | **Caisses consignées** : solde de chaque client et de chaque ferme, relance automatique des retours | F18-R05, F18-R08, F18-R09 | T4 | Q-014, Q-043 |
+| AMB-15 | **Étiquettes et documents en un geste**, imprimés depuis le téléphone au bâtiment | F16-R07, F16-R10, F11-R06 | T4 | Q-033, Q-046 |
+| AMB-16 | **Certificats bio à jour**, alerte avant l'expiration, dossier de contrôle | F01-R08, F01-R17, F12-R17 | T0 | Q-044 |
+| AMB-17 | **Appels d'offres de la restauration collective** : volumes, prix, part bio et indicateurs EGalim en quelques minutes | F22-R19 | T6 | Q-047 |
+| AMB-18 | **Tableau de bord du bureau** en une page, à jour tout seul | F22-R20 | T6 | — |
+| AMB-19 | **Anti-gaspillage** : surplus et lots proches de leur date limite proposés en « bon plan » | F06-R13 | T3 | Q-024, Q-043 |
+| AMB-20 | **Boîte à idées intégrée** dans chaque écran | F24-R09 | T0 | — |
+
+Comme pour les douze premières, aucune règle métier n'est inventée : avoir, relance, bon plan et messages suivent les règles du bureau (Q-011, Q-024, Q-043), et tout ce qui part vers un client, une ferme ou OTF reste soumis aux garde-fous de F10 et F25.

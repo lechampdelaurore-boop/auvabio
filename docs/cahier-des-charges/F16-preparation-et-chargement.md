@@ -25,6 +25,7 @@ Préparation et livraison (prépare et charge, sur téléphone ou tablette) ; co
 | F16-R07 | Étiquette de colis ou de palette par client (nom du client, tournée, ordre) imprimable | [S] ; Q-033 |
 | F16-R09 | Le préparateur confirme le lot pris en **lisant son code-barres** avec l'appareil photo ; un mauvais lot est signalé tout de suite (VITE-M8) | D-016 |
 | F16-R08 | Le bon de préparation fait partie du **plan papier** quotidien (E2.2) | fiche principale |
+| F16-R10 | **Étiquettes et documents en un geste** (ambition AMB-15), imprimés depuis le téléphone ou la tablette sur l'imprimante du bâtiment : étiquettes de colis (client, tournée, ordre, lot, mention et logo bio selon les règles d'étiquetage, Q-046), étiquettes de lot (F11-R06), bons de préparation, feuilles de route, bons de livraison (F17) | D-019 ; Q-033, Q-038, Q-046 |
 
 ## 5. Données
 Lit : *Attribution*, *Lot*, *Tournée du jour*. Crée : *Mouvement de stock* (sortie confirmée), *Non-conformité*, *Mouvement d'emballage* (chargé).
@@ -46,9 +47,10 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F16-T02 : le préparateur prend L2 au lieu de L1 : l'attribution passe à L2, L1 reste en stock, aucun écart d'inventaire ne naît.
 - F16-T03 : un colis est abîmé : « manque » crée une non-conformité et une alerte à la coordination.
 - F16-T04 : on ferme l'application au milieu du chargement : à la réouverture, le pointage est intact.
+- F16-T05 : depuis un téléphone, « Imprimer les étiquettes de la tournée T1 » sort une étiquette par colis avec le client, l'ordre de chargement et le lot, en un geste.
 
 ## 9. Questions ouvertes
-Q-017 (Chargement et Livraisons utilisés aujourd'hui ?), Q-033 (documents), Q-038 (appareils).
+Q-017 (Chargement et Livraisons utilisés aujourd'hui ?), Q-033 (documents), Q-038 (appareils), Q-046 (mentions et logo bio).
 
 ## 10. Ce qui est mieux qu'aujourd'hui
 Le préparateur sait quel lot prendre ; les inversions de lots sont corrigées sur le moment, pas découvertes à l'inventaire ; le chargement est pointé et rien ne se perd.

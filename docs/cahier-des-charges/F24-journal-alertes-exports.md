@@ -33,7 +33,7 @@ Tous reçoivent des alertes selon leur rôle ; bureau et administration pour le 
 | Feu vert de facturation | dès que toutes les conditions sont remplies | facturation | F20 |
 | Coordonnées bancaires changées | à chaque changement | bureau | F20 |
 | Lien OTF : quota à 90 %, erreur, jeton à renouveler | aussitôt ; 30 jours avant | administration | F21 |
-| Certificat bio expirant | J−30 | ferme, production | F01 |
+| Certificat bio expirant | J−30, puis J−7 | ferme, production, bureau | F01 |
 | Écran trop lent | un seuil de vitesse dépassé pendant plus de 15 min | administration | cadre commun § 9 (PERF-S2) |
 | Sauvegarde, restauration, panne | selon E4 | administration | fiche principale |
 
@@ -48,6 +48,7 @@ Tous reçoivent des alertes selon leur rôle ; bureau et administration pour le 
 | F24-R06 | Les coordonnées utiles du plan papier sont dans la copie privée, jamais dans le dépôt | règle 5 du projet |
 | F24-R07 | Chaque liste du module s'exporte en CSV ; un **export complet** (toutes les données, formats ouverts) est possible à tout moment par le bureau, et testé chaque trimestre | E5.4 |
 | F24-R08 | Le journal des accès et des exports est gardé 12 mois au moins | E3.5 |
+| F24-R09 | **Boîte à idées intégrée** (ambition AMB-20) : dans chaque écran, un bouton « Signaler un problème ou une idée » enregistre le texte, l'écran, l'heure et le rôle, sans copier les données affichées ; chaque signalement a un suivi visible par son auteur (reçu, en cours, fait, refusé avec motif) ; la liste est revue chaque mois par le bureau ; ce qui part vers le dépôt public (demandes d'évolution) est réécrit sans aucune donnée réelle | D-019 ; règle 5 du projet |
 
 ## 5. Données
 *Message*, journal des modifications, journal des accès, alertes, plans papier.
@@ -69,6 +70,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F24-T02 : on coupe le module : le plan papier du matin suffit à préparer et charger une tournée fictive (exercice E6.5).
 - F24-T03 : l'historique d'une ligne d'offre montre la quantité avant et après la correction, l'auteur et l'heure.
 - F24-T04 : l'export complet relu par une personne extérieure au développement contient toutes les fermes, tous les produits, toutes les commandes du jeu de test.
+- F24-T05 : depuis l'écran « Réceptionner », un utilisateur fictif signale une idée : elle apparaît dans la liste du bureau avec l'écran d'origine, sans aucune donnée de la réception ; l'auteur voit son état passer à « reçu ».
 
 ## 9. Questions ouvertes
 Q-027 (canaux), Q-038 (appareils au bâtiment).

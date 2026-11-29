@@ -29,6 +29,8 @@ Bureau (tout, en lecture) ; production (planification, fermes) ; coordination (o
 | F22-R11 | Relevés et paiements | bureau, comptabilité | montants dus, payés, contestés, par période | F20 |
 | F22-R12 | État du système | bureau, administration | sauvegardes, tests de restauration, lien OTF, alertes ouvertes (vert, orange, rouge) | fiche principale E4.3 |
 | F22-R18 | Bilan de campagne par ferme (ambition AMB-04, par étapes) | bureau, fermes (le leur) | en une page : planifié, offert, livré, vendu, payé, pertes, caisses, écarts à la règle ; PDF prêt pour l'assemblée générale | D-018 ; [S] |
+| F22-R19 | Dossier d'appel d'offres de la restauration collective (ambition AMB-17) | commercial, bureau | en quelques minutes : volumes disponibles par produit et par période (planification F04, prévisions F04-R12), prix (F19), part de produits bio et provenance des produits, indicateurs utiles aux obligations EGalim des cantines (liste à confirmer, Q-047) ; export tableur ; les dossiers réels restent hors dépôt | D-019 ; Q-047 |
+| F22-R20 | Tableau de bord du bureau (ambition AMB-18) | bureau | une page à jour toute seule : chiffre d'affaires, marge, part de chaque débouché, retards de paiement des clients (lus dans OTF, F21) et paiements dus aux fermes, pertes, taux de service ; s'affiche en moins de 2 secondes (PERF-03) | D-019 ; F22-R17 |
 
 ## 5. Règles métier
 | N° | Règle | Source |
@@ -54,9 +56,11 @@ Un écran « Rapports » avec la liste ci-dessus, des filtres déjà réglés (p
 - F22-T03 : rapport des ventes d'une campagne entière : affiché en moins de 2 secondes sur un jeu de test de la taille prévue.
 - F22-T04 : export CSV du rapport de marge par le bureau : tracé au journal.
 - F22-T05 : bilan de campagne de la ferme fictive A : une page PDF avec planifié, livré et payé ; la ferme B ne peut pas l'ouvrir.
+- F22-T06 : dossier d'appel d'offres fictif pour 10 produits sur un trimestre : volumes, prix et part bio sortis en moins de 5 minutes, en tableur.
+- F22-T07 : le tableau de bord du bureau montre, en données fictives, un client avec 45 jours de retard de paiement et la part de chaque débouché, sans aucune saisie.
 
 ## 9. Questions ouvertes
-Q-034 (ce que les fermes voient).
+Q-034 (ce que les fermes voient), Q-047 (appels d'offres, EGalim).
 
 ## 10. Ce qui est mieux qu'aujourd'hui
 Des chiffres à jour tout de suite, rapides, exportables, et pour la première fois la marge, le taux de service et les pertes par cause.

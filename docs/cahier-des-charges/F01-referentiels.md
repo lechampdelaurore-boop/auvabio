@@ -36,6 +36,7 @@ Avoir **une seule liste** de fermes, de produits, de conditionnements, de débou
 | F01-R14 | Une **nouvelle fiche produit** demandée par une ferme est créée par la coordination après contrôle des doublons (même produit planifiable, même conditionnement) | [S] |
 | F01-R15 | Modifier le nom d'une famille met à jour tous ses produits (dans Socleo, les produits restent dans l'ancienne famille) | [D] piège de Socleo |
 | F01-R16 | Les fiches techniques et d'agréage (PDF) sont rattachées au produit planifiable et visibles par les fermes | [C] pense-bête (documents de l'association) |
+| F01-R17 | **Certificats bio à jour** (ambition AMB-16) : le certificat de chaque ferme est enregistré (document, organisme, produits couverts, date de fin) dans le module, jamais dans le dépôt ; alertes à J−30 et J−7 (F24) ; à l'expiration sans nouveau certificat, la ferme ne peut plus offrir de produits en bio jusqu'à décision du bureau ; les certificats entrent dans le dossier de contrôle (F12-R17) | D-019 ; F01-R08 ; Q-044 |
 
 ## 5. Données
 Crée et modifie : *Ferme*, *Famille*, *Produit planifiable*, *Produit*, *Conditionnement*, *Débouché*, *Campagne*, *Emballage*, sites et zones. Lit : correspondances OTF (F21).
@@ -63,9 +64,10 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F01-T05 : renommer une famille : tous ses produits affichent le nouveau nom.
 - F01-T06 : une ferme « suspendue » ne peut pas créer d'offre (voir F05-T07).
 - F01-T07 : certificat bio de la ferme A expirant dans 29 jours : alerte à la coordination et à la ferme.
+- F01-T08 : le certificat de la ferme fictive A expire hier sans nouveau certificat : son offre en bio est bloquée, le bureau est alerté ; le dossier de contrôle de la période contient les certificats de toutes les fermes concernées.
 
 ## 9. Questions ouvertes
-Q-005 (variantes), Q-014 (caisses), Q-016 et Q-035 (sites), Q-037 (débouché « maraîchers »).
+Q-005 (variantes), Q-014 (caisses), Q-016 et Q-035 (sites), Q-037 (débouché « maraîchers »), Q-044 (contrôle bio).
 
 ## 10. Ce qui est mieux qu'aujourd'hui
 Une seule liste au lieu de deux référentiels non reliés ; variantes lisibles ; plus de disparition automatique de produits ; correspondances gardées pour la reprise.
