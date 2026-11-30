@@ -130,3 +130,9 @@ Tranché par : Claude, option recommandée pour le nom (règle 4 des instruction
 La première phase du travail avec OTF est une preuve de concept menée par François, sans que le bureau décide ; le bureau est consulté une fois que la preuve fonctionne. Pendant la preuve, François décide seul à chaque étape de la méthode (docs/cooperation-otf/, § 1 bis) : lecture, essais sur structure de test, données fictives. Restent pour le bureau, après la preuve : bascule, plan de sortie, offre et budget, tout engagement durable au nom de l'association, toute écriture sur les vraies structures des fermes. Les règles de sécurité de D-024 restent valables.
 Raison : « on va d'abord développer une preuve de concept ; une fois que ça marchera, on verra avec le bureau ce qu'on fait ».
 Tranché par : François (30/11/2026).
+
+## D-027 — L'outil n'appartiendra pas à AUVABIO ; le code finira libre (30/11/2026)
+François décide que l'outil développé avec OTF **n'appartiendra pas à l'association AUVABIO** et que son code **finira libre, en accès libre**, « même principe qu'OTF ». Rien ne change encore dans le dépôt : la licence (aujourd'hui PolyForm Shield 1.0.0, qui n'est pas une licence libre au sens strict puisqu'elle interdit l'usage concurrent) et la mention « Copyright AUVABIO » (D-004) restent en place jusqu'à décision. À trancher : quelle licence libre et à quelle date (question posée à François) ; ce que deviennent les fichiers déjà publiés sous « Copyright AUVABIO » (seul leur titulaire peut les relicencier : cession ou accord écrit de l'association, donc une décision du bureau, à mettre en regard de D-026) ; avis d'un juriste. Le fait qu'OTF soit lui-même libre n'est pas vérifié : question 6 du README de docs/cooperation-otf/.
+Raison : « on va développer un outil qui n'appartiendra pas à AUVABIO ; le code finira par être libre, en accès libre ».
+Tranché par : François (30/11/2026).
+

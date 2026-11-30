@@ -6,6 +6,8 @@ Statut : **projet de travail**, 30/11/2026, à la demande de François : un cont
 1. **Qui est la partie ?** François à titre personnel pendant la preuve de concept (D-026), ou l'association ? Le dépôt porte aujourd'hui « Copyright AUVABIO » [C] ; il n'est pas cohérent d'être à la fois propriétaire personnel et d'afficher l'association. Voir la question posée à François.
 2. **Qui a écrit quoi ?** En droit français, l'auteur d'une œuvre en détient en principe les droits tant qu'il ne les cède pas **par écrit** ; une mention de copyright n'est pas une cession. Une partie du texte et du code est produite avec l'aide d'un assistant IA : le statut de ces contenus est une **question pour le juriste** ⚖. (Non vérifié : nous ne disposons d'aucune convention interne entre François et l'association.)
 
+**Décision D-027 (30/11/2026) :** l'outil n'appartiendra pas à l'association ; son code finira libre, en accès libre, sur le même principe qu'OTF (**non vérifié** : la licence d'OTF). Conséquences pour cet accord : la propriété et la licence ci-dessous sont à relire dans cette perspective ; la partie à l'accord est François (ou une autre entité à désigner), pas l'association ; la protection du travail passe alors par la **licence choisie**, les mentions d'auteur, la contrepartie (§ 4) et l'accord avec OTF, et non par un droit exclusif. Licence libre et date de bascule : question en cours ; les fichiers déjà « Copyright AUVABIO » ne peuvent être relicenciés que par leur titulaire ⚖.
+
 ## 1. Parties et objet
 - Parties : OTF (l'éditeur) et [François à titre personnel | l'association AUVABIO] (à décider, § 0).
 - Objet : un module complémentaire à OTF, relié par son API, pour la planification et le stock collectifs des fermes ; une preuve de concept d'abord, puis, si elle réussit, une suite à définir.
@@ -23,7 +25,7 @@ Ce que chacun **ne** fait **pas** : OTF ne reprend pas notre code sans accord é
 ## 3. Propriété intellectuelle ⚖
 Principe proposé (à discuter) :
 - **Le code et les documents écrits par une partie lui appartiennent** ; il n'y a pas de cession par défaut.
-- **Le code du module** : propriété de la partie AUVABIO, sous la licence PolyForm Shield 1.0.0 déjà publiée [C]. Cette licence permet à OTF de lire, utiliser et modifier le code **pour un usage non concurrent** ; elle interdit de le revendre ou de l'offrir en service concurrent.
+- **Le code du module** : propriété de son auteur (François, D-027), publié aujourd'hui sous PolyForm Shield 1.0.0 [C], appelée à être remplacée par une licence libre (date à décider). Cette licence permet à OTF de lire, utiliser et modifier le code **pour un usage non concurrent** ; elle interdit de le revendre ou de l'offrir en service concurrent.
 - **Le code d'OTF** : propriété d'OTF, sous sa licence (non vérifiée, question 6 du § 8 du README).
 - **Le contrat d'échange** : document commun ; chacun peut le publier ; aucun ne peut le présenter comme sa seule œuvre.
 - **Idées et fonctions** : une idée ne s'approprie pas. Point à poser : OTF peut-il développer lui-même une fonction comparable, et sous quelles conditions (voir « contrepartie », § 4) ?
