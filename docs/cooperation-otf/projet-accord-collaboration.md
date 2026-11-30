@@ -20,6 +20,7 @@ Conséquences à écrire dans l'accord ⚖ :
 - **Passage en voie 3** : conditionné à un accord écrit d'OTF. Le code destiné à entrer dans OTF doit être listé à l'avance (quel dossier, quelles fonctions) ; pour chaque morceau, dire s'il **reste à François et est concédé sous licence**, devient **commun** (D-029) ou est **cédé** à OTF, et contre quelle contrepartie (§ 4, D-030). Sans cette liste, ce qui est mêlé au code d'OTF devient difficile à reprendre.
 - **Maintenance, sécurité, conformité** : en voie 3 portées par OTF (c'est l'avantage), à condition que l'accord le dise (§ 4 bis).
 - **Plan B** : si la voie 3 n'aboutit pas, le module séparé continue en voie 1, avec ses données propres (E2.3).
+- **Ce qui se réutilise vraiment au passage en voie 3** : les règles métier, les écrans pensés, les cas de test et les données ; pas forcément le code (OTF a sa propre technique). La preuve de concept sépare donc la logique métier de l'interface et convient tôt de formats et de cas de test communs avec OTF (question 17 du README).
 - **Licence d'OTF** : sa nature (code ouvert ou non) conditionne la voie 3 : question 6 du README, **non vérifiée**.
 
 ## 2. Qui fait quoi
