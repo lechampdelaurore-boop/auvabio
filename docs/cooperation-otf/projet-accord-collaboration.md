@@ -56,6 +56,21 @@ Options à examiner avec OTF, avec ou sans argent. Aucune n'est supposée accept
 | Droit de reprise | si OTF ne tient pas ses engagements ou change les conditions, le module reste utilisable ailleurs | export, sortie (§ 6) |
 Recommandation : **ne pas écrire de grosse partie du module avant d'avoir au moins la contrepartie en principe** ; la preuve de concept reste limitée en temps et en périmètre (par exemple lecture et une écriture pilote sur structure de test).
 
+## 4 bis. Exploitation : maintenance, sécurité, conformité, et modèle économique (question ouverte)
+Constat de François (30/11/2026) : écrire le code coûte peu, car il est fait avec une IA ; le **vrai coût est après** : maintenance, cybersécurité, conformité réglementaire. La rémunération et la propriété dépendent donc du **modèle économique**, qui n'est **pas tranché**.
+| Volet | Ce que cela recouvre | Qui le porte ? | Qui le finance ? |
+|---|---|---|---|
+| Maintenance | correctifs, adaptation aux changements de l'API d'OTF (documentation en bêta [D]), évolutions, support aux utilisateurs, astreinte pendant les tournées | à décider | à décider |
+| Cybersécurité | gestion des jetons (un par ferme), sauvegardes et reprise (fiche principale § 1), mises à jour de sécurité, journal d'accès, réponse à incident, tests d'intrusion | à décider | à décider |
+| Conformité | RGPD (données de fermes et de clients) ; facturation électronique et règles de facturation (Q-010, non tranchées) ; traçabilité des lots ; accessibilité | à décider ; juriste et expert-comptable ⚖ | à décider |
+| Hébergement | serveur, sauvegardes, copie locale | à décider | l'ordre de grandeur actuel (quelques dizaines d'euros par mois) est une estimation non confirmée |
+Pistes de modèle économique, à présenter sans rien promettre :
+1. **Intégration à l'offre payante d'OTF** : le module devient une option de l'abonnement d'OTF, qui en porte l'exploitation ; François est rémunéré pour sa part (options B de la copropriété, § 3, ou redevance).
+2. **Module à part, financé par les associations et fermes utilisatrices** (abonnement ou contribution par ferme), François ou une structure dédiée assure la maintenance contre rémunération.
+3. **Financement partagé** : OTF finance la partie intégrée, les utilisateurs la partie spécifique.
+4. **Aide de l'association** pendant la phase de démonstration, puis un des modèles ci-dessus (décision du bureau après la preuve de concept, D-026).
+À trancher avant la mise en service réelle : qui répond en cas de panne ou de faille, qui paie la mise à jour réglementaire annuelle, et que devient le module si personne ne le maintient (sortie, § 6). Aucun chiffre n'est avancé ici.
+
 ## 5. Données, confidentialité, responsabilité ⚖
 - Données des fermes et des clients : restent à leurs propriétaires ; qui est responsable de quoi quand elles transitent par l'API (RGPD) ; pas de donnée réelle dans le dépôt public.
 - Confidentialité : ce qu'OTF nous communique hors documentation publique ; ce qu'il peut citer de nous.

@@ -128,7 +128,8 @@ Points à poser à OTF :
 9. **Feuille de route d'OTF** : prévoit-il de développer lui-même une planification ou un stock collectifs ? *Recommandation : poser la question franchement pour ne pas construire en double.*
 10. **Données** : export complet, sauvegardes, traitement des données personnelles, qui est responsable de quoi. *Recommandation : demander les conditions écrites, puis les montrer à un juriste.*
 11. **Mode de travail** : veut-il relire nos pages de contrat, ou seulement confirmer ce qui le concerne ? *Recommandation : confirmation par écrit ligne par ligne, relecture libre s'il le souhaite.*
-12. **Annonce** : peut-on le nommer dans nos documents publics ? *Recommandation : non tant qu'il ne l'a pas dit ; pas de nom de personne dans le dépôt.*
+12. **Exploitation** : qui porte et finance la maintenance, la sécurité et la conformité (RGPD, facturation électronique), et quel modèle économique envisage-t-il (intégration à son offre, redevance, autre) ? *Recommandation : poser la question ouverte, sans proposer de chiffre.* (projet d'accord § 4 bis)
+13. **Annonce** : peut-on le nommer dans nos documents publics ? *Recommandation : non tant qu'il ne l'a pas dit ; pas de nom de personne dans le dépôt.*
 
 ## 9. Mise en regard de la première version (PR 12, Q-052)
 La proposition de première version (PR 12, en attente de décision, Q-052) recommande le **chemin A** : un module à côté de Socleo, **sans OTF**. Si François la retient, la coordination avec OTF **n'est plus sur le chemin de la première version** ; elle le redevient au chemin B (vente dans OTF). Ce que la méthode ci-dessus recommande dans les deux cas :
