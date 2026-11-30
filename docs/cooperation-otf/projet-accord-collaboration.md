@@ -22,16 +22,18 @@ Statut : **projet de travail**, 30/11/2026, à la demande de François : un cont
 | répond dans un délai convenu | tient le contrat d'échange à jour (modèle dans [modeles/](modeles/)) |
 Ce que chacun **ne** fait **pas** : OTF ne reprend pas notre code sans accord écrit ; nous ne copions ni ne republions le code ou la documentation non publique d'OTF.
 
-## 3. Propriété intellectuelle ⚖
-Principe proposé (à discuter) :
-- **Le code et les documents écrits par une partie lui appartiennent** ; il n'y a pas de cession par défaut.
-- **Le code du module** : propriété de son auteur (François, D-027), publié aujourd'hui sous PolyForm Shield 1.0.0 [C], appelée à être remplacée par une licence libre (date à décider). Cette licence permet à OTF de lire, utiliser et modifier le code **pour un usage non concurrent** ; elle interdit de le revendre ou de l'offrir en service concurrent.
-- **Le code d'OTF** : propriété d'OTF, sous sa licence (non vérifiée, question 6 du § 8 du README).
-- **Le contrat d'échange** : document commun ; chacun peut le publier ; aucun ne peut le présenter comme sa seule œuvre.
-- **Idées et fonctions** : une idée ne s'approprie pas. Point à poser : OTF peut-il développer lui-même une fonction comparable, et sous quelles conditions (voir « contrepartie », § 4) ?
-- **Contributions d'OTF à notre dépôt** : chaque contribution garde son auteur ; OTF accorde par écrit une licence sur ce qu'il y dépose. Une ligne par auteur dans un fichier NOTICE.
-- **Mentions** : où figure le nom de chacun (README, NOTICE, documentation).
-- **Marque et nom** : qui peut utiliser « OTF » et « AUVABIO » comme nom commercial.
+## 3. Propriété intellectuelle ⚖ (décision D-029)
+Principe voulu par François : **chacun son code, et le code fait ensemble appartient aux deux.**
+- **Code de François** (le module et ce qu'il écrit seul) : à lui, publié aujourd'hui sous PolyForm Shield 1.0.0 [C], appelée à être remplacée par l'AGPL-3.0 (D-028).
+- **Code d'OTF** : à OTF, sous sa licence (non vérifiée, question 6 du README). Nous n'y touchons pas.
+- **Code commun** : à définir **par fichier ou par dossier** (par exemple un dossier `commun/`), jamais par une formule vague. Il appartient aux deux, en copropriété.
+- **Règle de décision sur le code commun** (à écrire) : accord écrit des deux pour changer la licence, le publier ailleurs, le céder ou en concéder l'exploitation à un tiers ; chacun peut l'utiliser et le modifier sous la licence en vigueur ; en cas de désaccord, délai de réponse, puis conciliation, puis choix du juriste ou du tribunal ; un copropriétaire qui se retire garde ce qu'il a déjà reçu sous licence.
+- **Preuve d'auteur** : l'historique du dépôt (commits signés par leur auteur) et un fichier NOTICE avec **une ligne par auteur**, tenu à jour dans la même PR que le code ; une PR d'OTF garde son auteur. Rien n'est changé aujourd'hui dans le NOTICE ni dans la licence.
+- **Contributions d'OTF à notre dépôt** : chaque contribution garde son auteur ; il l'indique et accorde par écrit la licence du dépôt.
+- **Idées et fonctions** : une idée ne s'approprie pas ; point à poser à OTF (voir § 4).
+- **Mentions et marques** : où figure le nom de chacun ; qui peut utiliser « OTF » et « AUVABIO » comme nom commercial.
+- **Fichiers déjà « Copyright AUVABIO »** : leur titulaire doit consentir par écrit au passage ; voir D-027 et D-026.
+Faisable ? Oui, c'est une construction courante (œuvre de collaboration, licence libre), à condition d'écrire la règle de décision et la définition du code commun ; sans écrit, le blocage mutuel est le risque principal. **Juriste obligatoire avant signature.**
 
 ## 4. Contrepartie : ne pas travailler « pour rien »
 Options à examiner avec OTF, avec ou sans argent. Aucune n'est supposée acceptée.

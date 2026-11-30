@@ -141,3 +141,8 @@ Le code du module passera à la licence libre **GNU AGPL-3.0**, mais **pas encor
 Raison : libre tout en empêchant qu'un tiers ferme le code ; recommandation retenue.
 Tranché par : François (30/11/2026).
 
+## D-029 — Propriété : chacun son code, et le code fait ensemble à deux (30/11/2026)
+Principe voulu par François : le code qu'il développe lui appartient ; le code qu'OTF développe appartient à OTF ; **ce qui est développé ensemble appartient aux deux** (copropriété). C'est faisable en droit français sous réserve d'un juriste : la copropriété d'une œuvre de collaboration se règle par écrit, car sans règle écrite les décisions sur l'œuvre commune exigent l'accord de tous les auteurs. À prévoir dans l'accord (docs/cooperation-otf/projet-accord-collaboration.md § 3) : définition du « code commun » (par fichier ou par dossier, jamais « tout ce qui touche à l'autre ») ; règle de décision (accord écrit des deux pour changer la licence, publier, céder ou concéder à un tiers ; chacun peut utiliser le code commun sous la licence choisie) ; sortie d'un copropriétaire ; preuve d'auteur par l'historique du dépôt et une ligne NOTICE par auteur. La licence cible reste AGPL-3.0 (D-028). Rien ne change dans le NOTICE ni la licence actuels.
+Raison : « le plus juste » (François).
+Tranché par : François (30/11/2026) ; relecture par un juriste avant signature.
+
