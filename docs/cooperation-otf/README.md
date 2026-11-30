@@ -26,6 +26,8 @@ Pour l'instant, le travail avec OTF est une **preuve de concept** menée par Fra
 - **À dire à OTF dès le début** (recommandation) : c'est une preuve de concept menée par François, pas encore un engagement de l'association ; ainsi OTF ne prend pas un accord pour une décision du bureau. À valider par François.
 - Ce que la preuve laisse intact : les règles de sécurité (lecture seule sans écrit d'OTF, 8 requêtes par seconde, un jeton par ferme, dépôt public sans donnée réelle).
 
+Accord de collaboration (rôles, propriété, contrepartie, sortie) : voir [projet-accord-collaboration.md](projet-accord-collaboration.md), à régler **avant** l'étape 1 ci-dessous.
+
 ## 2. La méthode en 11 étapes
 Chaque étape : but, livrable écrit, qui décide, fini quand. « Écrit » = courriel ou commentaire d'OTF recopié dans le dépôt **sans adresse ni nom** (règle de sécurité du projet).
 

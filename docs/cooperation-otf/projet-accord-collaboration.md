@@ -1,0 +1,66 @@
+# Projet d'accord de collaboration avec OTF (brouillon, pas un avis juridique)
+
+Statut : **projet de travail**, 30/11/2026, à la demande de François : un contrat clair de « qui fait quoi » entre OTF et lui, qui protège son travail et sa propriété intellectuelle. Rien n'est envoyé à OTF. Ce texte est une **trame de discussion**, pas un contrat prêt à signer : les clauses marquées ⚖ demandent un juriste (propriété intellectuelle, contrat). Aucun nom de personne : « le développeur d'OTF », « François ».
+
+## 0. Deux points à régler avant d'écrire à OTF
+1. **Qui est la partie ?** François à titre personnel pendant la preuve de concept (D-026), ou l'association ? Le dépôt porte aujourd'hui « Copyright AUVABIO » [C] ; il n'est pas cohérent d'être à la fois propriétaire personnel et d'afficher l'association. Voir la question posée à François.
+2. **Qui a écrit quoi ?** En droit français, l'auteur d'une œuvre en détient en principe les droits tant qu'il ne les cède pas **par écrit** ; une mention de copyright n'est pas une cession. Une partie du texte et du code est produite avec l'aide d'un assistant IA : le statut de ces contenus est une **question pour le juriste** ⚖. (Non vérifié : nous ne disposons d'aucune convention interne entre François et l'association.)
+
+## 1. Parties et objet
+- Parties : OTF (l'éditeur) et [François à titre personnel | l'association AUVABIO] (à décider, § 0).
+- Objet : un module complémentaire à OTF, relié par son API, pour la planification et le stock collectifs des fermes ; une preuve de concept d'abord, puis, si elle réussit, une suite à définir.
+- Hors objet : toute modification du code d'OTF (voie 1 du cahier des charges, § 2.2) ; elle exigerait un autre accord ⚖.
+
+## 2. Qui fait quoi
+| OTF | Partie AUVABIO |
+|---|---|
+| garde sa plateforme, son code, son API | écrit et héberge le module, son code et ses données propres |
+| fournit une structure de test, un accès API, les quotas convenus par écrit | respecte les quotas (8 requêtes par seconde au plus, à confirmer), un jeton par ferme, lecture seule tant que l'écriture n'est pas confirmée par écrit |
+| prévient des changements d'API (préavis à convenir) | adapte le module, détecte les écarts |
+| répond dans un délai convenu | tient le contrat d'échange à jour (modèle dans [modeles/](modeles/)) |
+Ce que chacun **ne** fait **pas** : OTF ne reprend pas notre code sans accord écrit ; nous ne copions ni ne republions le code ou la documentation non publique d'OTF.
+
+## 3. Propriété intellectuelle ⚖
+Principe proposé (à discuter) :
+- **Le code et les documents écrits par une partie lui appartiennent** ; il n'y a pas de cession par défaut.
+- **Le code du module** : propriété de la partie AUVABIO, sous la licence PolyForm Shield 1.0.0 déjà publiée [C]. Cette licence permet à OTF de lire, utiliser et modifier le code **pour un usage non concurrent** ; elle interdit de le revendre ou de l'offrir en service concurrent.
+- **Le code d'OTF** : propriété d'OTF, sous sa licence (non vérifiée, question 6 du § 8 du README).
+- **Le contrat d'échange** : document commun ; chacun peut le publier ; aucun ne peut le présenter comme sa seule œuvre.
+- **Idées et fonctions** : une idée ne s'approprie pas. Point à poser : OTF peut-il développer lui-même une fonction comparable, et sous quelles conditions (voir « contrepartie », § 4) ?
+- **Contributions d'OTF à notre dépôt** : chaque contribution garde son auteur ; OTF accorde par écrit une licence sur ce qu'il y dépose. Une ligne par auteur dans un fichier NOTICE.
+- **Mentions** : où figure le nom de chacun (README, NOTICE, documentation).
+- **Marque et nom** : qui peut utiliser « OTF » et « AUVABIO » comme nom commercial.
+
+## 4. Contrepartie : ne pas travailler « pour rien »
+Options à examiner avec OTF, avec ou sans argent. Aucune n'est supposée acceptée.
+| Option | Principe | À vérifier |
+|---|---|---|
+| Accès et offre | abonnement offert ou remisé, quotas plus larges, structure de test, support prioritaire | ce qu'OTF peut offrir |
+| Rémunération du temps | forfait ou tarif pour le développement du module, par OTF ou par l'association | qui paie, budget (hors du dépôt) |
+| Redevance | licence payante si OTF intègre ou distribue le module | licence ⚖ |
+| Exclusivité de fait | pas d'exclusivité ; OTF s'engage à prévenir avant de développer une fonction équivalente | faisabilité |
+| Reconnaissance | crédit nominatif, référence, co-communication | accord d'OTF |
+| Droit de reprise | si OTF ne tient pas ses engagements ou change les conditions, le module reste utilisable ailleurs | export, sortie (§ 6) |
+Recommandation : **ne pas écrire de grosse partie du module avant d'avoir au moins la contrepartie en principe** ; la preuve de concept reste limitée en temps et en périmètre (par exemple lecture et une écriture pilote sur structure de test).
+
+## 5. Données, confidentialité, responsabilité ⚖
+- Données des fermes et des clients : restent à leurs propriétaires ; qui est responsable de quoi quand elles transitent par l'API (RGPD) ; pas de donnée réelle dans le dépôt public.
+- Confidentialité : ce qu'OTF nous communique hors documentation publique ; ce qu'il peut citer de nous.
+- Responsabilité : pas de garantie de disponibilité entre les parties ; chacun répond de ses propres pannes ; limitation de responsabilité.
+- Conditions d'utilisation de l'API : à lire et à rattacher à cet accord.
+
+## 6. Durée et sortie
+- Durée : preuve de concept d'une durée fixée (par exemple trois mois, à décider), puis revue.
+- Sortie à tout moment avec préavis écrit (à fixer) ; chacun garde son code ; l'export complet des données propres est possible (E2.3, F23) ; le module reste utilisable sans OTF dans la limite de ses fonctions ; les licences déjà accordées sur du code publié restent valables.
+- Changement des conditions d'OTF (quotas, prix, API) : préavis et droit de sortie sans pénalité.
+- Litiges : conciliation d'abord ; droit et tribunal à choisir ⚖.
+
+## 7. Où un juriste est nécessaire
+Avant toute signature : le choix de la partie et la propriété du code (§ 0), l'effet de la mention « Copyright AUVABIO » déjà publiée, le statut des contenus produits avec une IA, les licences et cessions (§ 3), la contrepartie et la fiscalité d'une rémunération (§ 4), le RGPD et la responsabilité (§ 5), la clause de sortie et la loi applicable (§ 6). La décision C du 30/11/2026 (« sans juriste pour l'instant ») couvre la discussion préparatoire ; **elle ne couvre pas la signature d'un accord**.
+
+## 8. Étapes proposées
+1. François choisit la partie et la mention de propriété (question en cours).
+2. François discute la trame avec OTF **oralement ou par écrit, sans engagement** ; chaque point accepté est noté dans la page de décisions (CO-xx).
+3. Un juriste relit avant signature.
+4. Signature par la partie choisie ; le bureau ensuite, si l'association devient partie (D-026).
+5. Seulement alors, le contrat d'échange passe en « décidé » ligne par ligne.
