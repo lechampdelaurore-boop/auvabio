@@ -130,4 +130,4 @@ Cette page ne tranche pas Q-052.
 ## 10. Questions pour François (une à la fois)
 - A. **Tranchée le 30/11/2026 : dépôt commun avec OTF**, à créer seulement après accord d'OTF et « vas-y » de François.
 - B. **Tranchée le 30/11/2026 : autorisation pour le dossier `docs/cooperation-otf/`** (voir § 5).
-- C. Licence et propriété : accepter les points du § 7 comme base de la première conversation, avec un juriste avant tout accord engageant ?
+- C. **Tranchée le 30/11/2026 : points du § 7 acceptés comme base, sans juriste pour l'instant.** Le juriste n'est consulté que si OTF propose un accord qui engage l'association ; le bureau valide tout engagement (§ 7).
