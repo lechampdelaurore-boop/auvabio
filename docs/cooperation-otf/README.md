@@ -59,7 +59,7 @@ Chaque étape : but, livrable écrit, qui décide, fini quand. « Écrit » = co
 **(b) Propre au cas d'origine, à adapter**
 | Dans le cas d'origine | Pour OTF |
 |---|---|
-| dépôt public commun | notre dépôt public pour notre côté ; dépôt commun avec OTF décidé par François (question A), à créer après accord d'OTF |
+| dépôt public commun | notre dépôt public pour notre côté ; notre dépôt actuel, choisi par François (question A) |
 | relecture croisée du code | confirmation écrite d'OTF sur le contrat (droits, quotas, objets) ; pas de relecture de notre code exigée |
 | moteur commun, deux formats de livraison | pas de moteur commun ; un branchement unique de notre côté |
 | banc d'essai de trois années | essai sur structure de test, puis marche en parallèle (étape 8) |
@@ -70,11 +70,11 @@ Chaque étape : but, livrable écrit, qui décide, fini quand. « Écrit » = co
 
 ## 4. Documents de départ
 Trois modèles dans [modeles/](modeles/) :
-- [README-regles.md](modeles/README-regles.md) : sept règles, à placer en tête de l'espace commun (notre dossier, ou un dépôt commun si François et OTF le décident).
+- [README-regles.md](modeles/README-regles.md) : sept règles, à placer en tête de l'espace commun (notre dossier docs/cooperation-otf/).
 - [modele-contrat.md](modeles/modele-contrat.md) : plan du contrat d'échange avec les trois marques et le journal de versions.
 - [modele-decisions.md](modeles/modele-decisions.md) : page de décisions numérotées `CO-01`, `CO-02`… (CO = coordination OTF), à ne pas mélanger avec nos `D-xxx`.
 
-Où ils vivent : **décision de François (30/11/2026, question A) : un dépôt commun avec OTF.** Il ne sera créé qu'après l'accord d'OTF et un « vas-y » exprès de François ; d'ici là, les pages restent dans notre dépôt, dossier `docs/cooperation-otf/`, et seront reprises dans le dépôt commun. Raisons de notre première recommandation, à garder en tête : OTF n'a pas dit utiliser GitHub (question 1 du § 8) ; le dépôt commun devra être public et sous la même règle « aucune donnée réelle ». Ancienne proposition : dossier `docs/cooperation-otf/`, parce que le dépôt est déjà public, relu et sauvegardé ; OTF reçoit les pages par le canal qu'il choisit et répond par écrit ; ses réponses sont recopiées (sans adresse) et datées. Le dépôt commun ne se crée qu'avec l'accord d'OTF et le « vas-y » de François.
+Où ils vivent : **décision de François (30/11/2026, question A, précisée le même jour) : tout dans le même dépôt, notre dépôt actuel, pour des échanges les plus fluides et automatisés possible ; aucun second dépôt.** Dossier `docs/cooperation-otf/`. OTF y commente, ouvre des demandes et propose par PR ; un accès en écriture ne lui est donné que sur invitation expresse de François. OTF voit aussi nos registres (déjà publics). Raisons de notre première recommandation, à garder en tête : OTF n'a pas dit utiliser GitHub (question 1 du § 8) ; le dépôt commun devra être public et sous la même règle « aucune donnée réelle ». Ancienne proposition : dossier `docs/cooperation-otf/`, parce que le dépôt est déjà public, relu et sauvegardé ; OTF reçoit les pages par le canal qu'il choisit et répond par écrit ; ses réponses sont recopiées (sans adresse) et datées. Aucun second dépôt n'est créé.
 
 ## 5. Règle de fusion et de surveillance
 **Fusion.**
@@ -87,7 +87,7 @@ Où ils vivent : **décision de François (30/11/2026, question A) : un dépôt 
 **Surveillance.**
 - PR ouverte : vérifier jobs et déploiement toutes les 5 minutes au plus (règle 9).
 - Réponse d'OTF attendue par courriel : Claude **ne lit pas** les courriels (règle de sécurité sur les adresses) ; François colle la réponse (sans adresse). Rappel à François si rien après 7 jours.
-- Si un dépôt commun existe un jour : relire toutes les 5 minutes quand une réponse est attendue, toutes les 30 minutes sinon, **y compris les commentaires des PR déjà fusionnées** (notifications non fiables).
+- Dans notre dépôt, dès qu'OTF y participe : relire toutes les 5 minutes quand une réponse est attendue, toutes les 30 minutes sinon, **y compris les commentaires des PR déjà fusionnées** (notifications non fiables).
 - Une fois branché : appel de contrôle quotidien de l'API, alerte en cas d'écart, arrêt propre (F21-R16).
 - Quand la limite change (8 par seconde, 30 par minute, jour selon l'offre) : réglage dans le contrat, jamais dans le code en dur.
 
@@ -97,7 +97,7 @@ Où ils vivent : **décision de François (30/11/2026, question A) : un dépôt 
 | 1 | OTF change son API ou ses quotas (documentation en bêta [D]) | contrôle quotidien (F21-R16), préavis demandé (question 7), contrat versionné, copie locale (F21-R18), plan de sortie |
 | 2 | Accord oral jamais confirmé par écrit, ou périmètre plus étroit que prévu | aucune écriture réelle sans écrit ; fichiers d'import contrôlés par un humain en attendant (F21-R15) ; consigner le périmètre exact |
 | 3 | Budget d'appels insuffisant (100 par jour avec Gestion [D]) | regrouper en lots de 500, budget chiffré à l'étape 9.3, question de l'offre Pilotage au bureau avec le chiffre (F21-R09) |
-| 4 | Échange sans réponse, ou réponse non vue | un seul canal convenu, rappel à 7 jours, François alerté ; dans un dépôt commun, relecture y compris des PR fusionnées |
+| 4 | Échange sans réponse, ou réponse non vue | un seul canal convenu, rappel à 7 jours, François alerté  ; dans notre dépôt, relecture y compris des PR fusionnées |
 | 5 | Une donnée réelle (client, prix, jeton) entre dans le dépôt public en recopiant un échange | relecture avant chaque PR (règle 5) ; exemples fictifs seulement ; réponses d'OTF recopiées sans adresse ni nom |
 | 6 | Un cas d'essai « écrit à la main » jamais exécuté se révèle faux | marque « exécuté / écrit à la main » ; exécution sur la structure de test avant toute écriture |
 | 7 | Dépendance trop forte à OTF (panne, tarif, arrêt) | exigence E2.3 : le module garde ses données ; export complet ; exercice de reprise (étape 11) |
@@ -138,6 +138,6 @@ La proposition de première version (PR 12, en attente de décision, Q-052) reco
 Cette page ne tranche pas Q-052.
 
 ## 10. Questions pour François (une à la fois)
-- A. **Tranchée le 30/11/2026 : dépôt commun avec OTF**, à créer seulement après accord d'OTF et « vas-y » de François.
+- A. **Tranchée le 30/11/2026 : tout dans notre dépôt actuel** (pas de second dépôt).
 - B. **Tranchée le 30/11/2026 : autorisation pour le dossier `docs/cooperation-otf/`** (voir § 5).
 - C. **Tranchée le 30/11/2026 : points du § 7 acceptés comme base, sans juriste pour l'instant.** Le juriste n'est consulté que si OTF propose un accord qui engage l'association ; le bureau valide tout engagement (§ 7).
