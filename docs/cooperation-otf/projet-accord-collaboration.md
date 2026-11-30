@@ -35,6 +35,15 @@ Principe voulu par François : **chacun son code, et le code fait ensemble appar
 - **Fichiers déjà « Copyright AUVABIO »** : leur titulaire doit consentir par écrit au passage ; voir D-027 et D-026.
 Faisable ? Oui, c'est une construction courante (œuvre de collaboration, licence libre), à condition d'écrire la règle de décision et la définition du code commun ; sans écrit, le blocage mutuel est le risque principal. **Juriste obligatoire avant signature.**
 
+### Option B (à discuter avec OTF, non tranchée) : tout le code en copropriété, contre rémunération
+François n'est pas opposé à ce que **tout le code** (le sien, celui d'OTF et le commun) appartienne aux deux, **si son travail est rémunéré à hauteur de sa contribution**. L'option A (D-029) reste la base ; la B est une variante.
+Pour la rendre sûre, il faut écrire :
+- **Mesure de la contribution** : méthode convenue d'avance (heures déclarées et relues, jalons livrés, ou valeur convenue par lot) ; preuve par l'historique du dépôt et un journal de temps ; une personne chez OTF qui valide chaque période ; dans les trois cas, un barème (tarif horaire ou prix par jalon). Jamais « à l'appréciation d'OTF » seule.
+- **Montant ou mode de rémunération** : forfait, tarif au temps, prix par jalon, redevance, ou crédit sur l'abonnement ; fréquence et délai de paiement ; plafond et budget annuel ; qui paie (OTF ou l'association) ; fiscalité et statut de François pour être payé (facture, statut, cotisations) ⚖.
+- **Ce qui se passe sans paiement** : retard ou défaut de paiement après mise en demeure : la copropriété ne se transfère **qu'au fur et à mesure des paiements** ; faute de paiement, les parties du code non payées restent à François, qui garde le droit de les publier sous AGPL-3.0 (D-028) et de les utiliser ailleurs ; OTF n'a alors qu'une licence sur ce qui est payé. Arrêt du travail par François en cas d'impayé, sans pénalité.
+- **Garde-fous** : un montant maximum avant tout nouveau travail ; revue de la mesure tous les trois mois ; sortie (§ 6) ; copropriété définie par fichiers.
+Avantage : un seul régime, plus simple à lire. Inconvénient : OTF devient copropriétaire du code de François, donc décisions à deux sur ce code (licence, cession) ; la rémunération doit être réellement versée. Un juriste est indispensable ⚖. À présenter à OTF comme une option, sans rien promettre.
+
 ## 4. Contrepartie : ne pas travailler « pour rien »
 Options à examiner avec OTF, avec ou sans argent. Aucune n'est supposée acceptée.
 | Option | Principe | À vérifier |

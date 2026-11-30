@@ -146,3 +146,8 @@ Principe voulu par François : le code qu'il développe lui appartient ; le code
 Raison : « le plus juste » (François).
 Tranché par : François (30/11/2026) ; relecture par un juriste avant signature.
 
+## D-030 — Option B à discuter : tout le code en copropriété contre rémunération (30/11/2026)
+François n'est pas opposé à la copropriété de **tout** le code (le sien, celui d'OTF, le commun) si son travail est rémunéré à hauteur de sa contribution. Option B, inscrite dans le projet d'accord à côté de l'option A (D-029), **à discuter avec OTF, non tranchée**. Pour être sûre : mesure de la contribution convenue d'avance, montant ou mode de rémunération, copropriété acquise au fur et à mesure des paiements et retour à François en cas d'impayé, juriste avant signature. Rien ne change dans le NOTICE ni la licence actuels.
+Raison : « mon travail est rémunéré à hauteur de ma contribution, ça ne me pose pas de problème ».
+Tranché par : François (30/11/2026) pour l'inscription de l'option ; le choix entre A et B reste à faire avec OTF.
+
