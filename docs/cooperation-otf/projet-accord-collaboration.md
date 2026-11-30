@@ -77,6 +77,19 @@ Pistes de modèle économique, à présenter sans rien promettre :
 - Responsabilité : pas de garantie de disponibilité entre les parties ; chacun répond de ses propres pannes ; limitation de responsabilité.
 - Conditions d'utilisation de l'API : à lire et à rattacher à cet accord.
 
+## 5 bis. Engagements de service : prévenir, tester, secours, contact, sortie (D-031)
+Retour d'expérience du 30/11/2026 (anonymisé) : un outil actuel de l'association a changé d'adresse sans prévenir en pleine semaine de saisie, deux rapports sont tombés en panne sans message, un certificat de sécurité était en erreur et aucun contact n'était joignable. Pour ne pas revivre cela, nous proposons à OTF des engagements **réciproques** (chacun pour ce qu'il héberge ou développe), détaillés dans le cahier des charges (docs/cahier-des-charges-module-collectif.md, E7) :
+| Engagement | Proposition |
+|---|---|
+| Préavis | changement de l'API, d'une adresse, d'un quota ou d'un comportement annoncé **au moins 7 jours avant** par écrit ; urgence de sécurité annoncée dès le lancement |
+| Calendrier protégé | pas de mise en ligne ni de maintenance planifiée pendant les créneaux de saisie et de livraison (calendrier de l'association communiqué à OTF) |
+| Tests | liste de contrôle des fonctions clés passée avant et après chaque changement touchant l'API ; environnement de test avec données fictives ; retour en arrière rapide |
+| Contact d'urgence | une personne joignable par téléphone pour chaque partie, y compris les jours de saisie et de tournée ; délai de réponse à convenir (⚖ : sans garantie de disponibilité, voir § 5) |
+| Page d'état | chaque partie publie l'état de ce qu'elle héberge ; incident annoncé dans l'heure, explication écrite après la reprise |
+| Sortie des données | export complet possible à tout moment, y compris pendant un incident (voir § 6) |
+| Sécurité | un jeton par ferme, journal d'accès, signalement mutuel d'une faille ou d'une fuite sans délai, notification RGPD respectée ⚖ |
+Ces points sont à discuter avec OTF, sans rien promettre à sa place. Un juriste doit relire ce qui engage une responsabilité (§ 7).
+
 ## 6. Durée et sortie
 - Durée : preuve de concept d'une durée fixée (par exemple trois mois, à décider), puis revue.
 - Sortie à tout moment avec préavis écrit (à fixer) ; chacun garde son code ; l'export complet des données propres est possible (E2.3, F23) ; le module reste utilisable sans OTF dans la limite de ses fonctions ; les licences déjà accordées sur du code publié restent valables.

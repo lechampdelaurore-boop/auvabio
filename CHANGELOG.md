@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-11-30
+- Cahier des charges : exigence E7 « conduite du service » tirée de l'incident du 30/11 (préavis de 7 jours, créneaux protégés, tests avant et après, secours prêt, contact d'urgence et page d'état, export à tout moment, cybersécurité) ; trois scénarios de panne, critères de recette et point ouvert 8 ajoutés (D-031). Projet d'accord OTF : § 5 bis, engagements de service réciproques. Aucune donnée réelle.
 - Coordination avec OTF : méthode en 11 étapes, règle de fusion et de surveillance, risques, points de licence et propriété, questions pour la première conversation, et trois modèles (règles, contrat d'échange, décisions CO-xx) dans docs/cooperation-otf/ (brouillon, D-025). Rien n'a été envoyé à OTF. Preuve de concept d'abord, sans décision du bureau (D-026). Projet d'accord de collaboration avec OTF (rôles, propriété, contrepartie, sortie ; juriste avant signature). Décision D-027 : l'outil n'appartiendra pas à l'association, le code finira libre ; licence inchangée en attendant. D-028 : licence cible AGPL-3.0, bascule après la licence d'OTF et un juriste. D-029 : chacun son code, code commun en copropriété. D-030 : option B (tout en copropriété contre rémunération), à discuter avec OTF. Volet « exploitation » (maintenance, sécurité, conformité, modèle économique ouvert) au projet d'accord.
 
 ## 2026-11-29
