@@ -30,6 +30,7 @@
 - Obtenir d'OTF une confirmation écrite (par exemple un courriel) de l'accord oral du 29/11/2026 pour l'écriture par l'API et de la limite de 8 requêtes par seconde, avec le périmètre et les quotas par jour (Q-051, D-024).
 
 ## Journal
+- 30/11/2026 : méthode de coordination avec OTF rédigée en brouillon (docs/cooperation-otf/, D-025) : étapes, règle de fusion, risques, licence, questions pour la première conversation, trois modèles. Rien envoyé à OTF ; trois choix attendent François (A, B, C).
 - 23/11/2026 : cinq vidéos d'explication (4 h 28) transcrites en local (rien envoyé à un service externe), transcriptions, audio et images gardés hors dépôt. Quatre procédures rédigées dans docs/procedures/ : répartition du matin, répartition du soir, inventaire hebdomadaire du stock, facturation mensuelle des prestations. Non testées sur le vrai outil. Vidéo du 8/09 (site et mercuriale) : son inaudible ; procédure « mise à jour de la mercuriale » tirée des seules images, très incertaine ; partie « site » non reconstituée.
 - 14/11/2026 : premier relevé de Zandoly en lecture seule (François connecté) ; carte de structure dans docs/outils/zandoly.md, détail avec données hors dépôt. Rien modifié dans Zandoly.
 - 8/11/2026 : création du projet, instructions et registres de départ.

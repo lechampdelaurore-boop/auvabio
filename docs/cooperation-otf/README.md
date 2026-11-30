@@ -1,0 +1,133 @@
+# Coordination avec OTF : notre méthode (brouillon à valider)
+
+Statut : **proposition à valider par François**, rédigée le 30/11/2026. Rien n'est décidé ici. Aucun message n'a été envoyé à OTF, aucun dépôt commun n'a été créé. Aucune donnée réelle : ni nom d'adhérent, ni prix, ni jeton. Le développeur d'OTF est désigné par sa fonction, sans nom (dépôt public, D-025).
+
+Marques de source (comme dans le cahier des charges) : **[D]** écrit dans une documentation ; **[C]** constaté ; **[S]** suggestion de notre part ; **[O]** dit oralement ; **non vérifié** = à confirmer.
+
+## 1. D'où vient cette méthode, et pourquoi elle diffère
+François a déjà mené un projet commun avec un autre développeur (module d'irrigation) : un dépôt public commun, un moteur de calcul commun, des contrats numérotés, des cas de test des deux côtés, des relectures croisées. Nous en reprenons les principes, pas la forme. Le cas OTF est différent :
+
+| | Cas d'origine (irrigation) | Cas OTF |
+|---|---|---|
+| Le partenaire | un développeur indépendant, avec son propre logiciel, qui relit nos PR | l'éditeur d'un **logiciel commercial existant** ; nous sommes un **client de son API** [D] |
+| Ce qui est commun | un moteur de calcul, **écrit ensemble** | **rien au départ** : OTF garde sa plateforme ; nous écrivons notre module ; le lien est **un contrat d'échange** (l'API) |
+| Qui relit quoi | chacun relit le code de l'autre | OTF ne relit pas forcément notre code : il **confirme par écrit** ce qui le concerne (droits, quotas, écriture, objets échangés) |
+| Pouvoir de décision | égal | **inégal** : OTF peut changer son API, ses quotas, son prix. Nous devons rester autonomes (E2.3) |
+| Licence | les deux auteurs, PolyForm Shield | notre dépôt : PolyForm Shield, Copyright AUVABIO [C]. Licence du code d'OTF : **non vérifiée** (question 6) |
+| Support | dépôt public commun | non décidé (question A, § 7). Canal d'OTF : **non vérifié** |
+
+Inconnues (rien n'est supposé) : si OTF utilise GitHub ; s'il a un agent IA ; s'il relit des demandes de fusion ; s'il tient un journal public des changements de l'API ; s'il veut des contributions. D'après François, OTF est d'accord et encourage le développement indépendant [O] ; accord oral d'OTF pour l'écriture par l'API le 29/11/2026, **confirmation écrite à obtenir** (D-024, Q-051).
+
+## 2. La méthode en 11 étapes
+Chaque étape : but, livrable écrit, qui décide, fini quand. « Écrit » = courriel ou commentaire d'OTF recopié dans le dépôt **sans adresse ni nom** (règle de sécurité du projet).
+
+| N° | Étape | But | Livrable écrit | Qui décide | Fini quand |
+|---|---|---|---|---|---|
+| 1 | Accord de rôles | dire qui fait quoi : OTF = plateforme et API ; association = module, données propres, jetons ; rien partagé en code | page « Accord de rôles » (§ 4 du contrat) + décision CO-01 | François, avec le bureau pour ce qui engage l'association ; OTF | OTF a répondu « d'accord » par écrit |
+| 2 | Confirmation écrite des droits | écriture par l'API, périmètre, quotas par seconde/minute/jour, offre (association ou par ferme), un jeton par ferme | courriel de confirmation consigné dans DECISIONS.md (Q-051, Q-029) | OTF accorde ; François accepte | confirmation reçue avec périmètre et quotas chiffrés |
+| 3 | Contrat d'échange v0.1 | lister, ressource par ressource, ce que nous lisons, ce que nous écrivons, à quelle fréquence, avec quels droits (point de départ : F21 § 4.3) | `contrat-echange.md` avec marques « décidé / à faire / à trancher » et journal des versions | notre côté rédige ; OTF confirme ligne par ligne | chaque ligne « décidée » porte la référence de la confirmation d'OTF |
+| 4 | Environnement de test | ne jamais essayer sur une vraie ferme (F21-R17) | structure de test d'OTF, jeu de données **fictives**, procédure de remise à zéro | OTF fournit ; François valide l'usage | une lecture complète passe sur la structure de test |
+| 5 | Cas d'essai des deux côtés | vérifier le contrat sur des exemples chiffrés | scénarios fictifs de l'étape 9.3 + réponses réelles de l'API relevées sur la structure de test ; chaque cas marqué « exécuté » ou « écrit à la main » | nous ; OTF confirme les réponses attendues | tous les cas « à la main » sont soit exécutés, soit signalés dans le rapport |
+| 6 | Branchement unique en lecture seule | un seul endroit du code parle à OTF (§ 2.4 du cahier) ; file d'attente à 8 requêtes par seconde au plus ; budget d'appels par jour | code du branchement, derrière un interrupteur (module seul / avec OTF) | François (une PR à la fois) | essais verts sur la structure de test ; budget mesuré sur la semaine fictive |
+| 7 | Écriture pilote | une seule écriture au début : la disponibilité de la boutique (D-023) | PR dédiée, preuve de l'accord écrit, aperçu avant envoi, confirmation humaine action par action (D-017) | François, par écrit, pour chaque type d'écriture | écriture réussie sur la structure de test, puis accord écrit de François pour la vraie |
+| 8 | Marche en parallèle | comparer module et OTF sur plusieurs semaines réelles, en lecture | rapport d'écarts (nombre de lignes, totaux, écarts expliqués), sans donnée réelle dans le dépôt | François et Romain | écart nul ou expliqué sur 4 semaines (proposition) |
+| 9 | Bascule | passer la vente d'un outil à l'autre | plan de bascule (étape 10 bis, tranche T7, F23) | bureau et François | extraction complète faite et contrôlée, anciens outils arrêtés seulement ensuite |
+| 10 | Veille et maintenance | suivre les changements de l'API, les quotas, les prix, l'expiration des clés | contrôle quotidien d'API (F21-R16) ; revue du contrat tous les 3 mois ; alerte 30 jours avant l'expiration d'une clé (F21-R03) ; point annuel sur l'offre | François ; OTF informé | calendrier tenu, journal de versions à jour |
+| 11 | Plan de sortie | rester autonomes si OTF change, devient trop cher ou s'arrête | page « Si OTF n'est plus là » : export complet, copie locale (F21-R18), fichiers d'import, délai de retour | bureau | exercice de reprise réussi une fois |
+
+## 3. Ce qui est général, ce qui est à adapter, ce qui est à décider
+**(a) Général, à reprendre tel quel**
+- Tout par écrit, une décision = un numéro, on cite le numéro au lieu de répéter.
+- Contrat court et versionné, avec trois marques : décidé / à faire / à trancher, et un journal des changements.
+- Une PR = un sujet, avec l'ordre de fusion dit dans la description.
+- Chaque côté contrôle ses propres données ; ce qui n'est pas couvert est **dit** dans les rapports.
+- Cas d'essai chiffrés, « exécuté » ou « écrit à la main », tolérance fixée d'avance ; un cas faux se corrige dans le contrat, pas en forçant le code.
+- Si deux choix se défendent : un paramètre, pas un compromis bancal.
+- Le choix de fond métier revient à l'humain concerné ; l'agent recommande, ne tranche pas.
+- Les humains tranchent par écrit et leur mot est le dernier.
+
+**(b) Propre au cas d'origine, à adapter**
+| Dans le cas d'origine | Pour OTF |
+|---|---|
+| dépôt public commun | notre dépôt public pour notre côté ; support commun **à décider** (question A) |
+| relecture croisée du code | confirmation écrite d'OTF sur le contrat (droits, quotas, objets) ; pas de relecture de notre code exigée |
+| moteur commun, deux formats de livraison | pas de moteur commun ; un branchement unique de notre côté |
+| banc d'essai de trois années | essai sur structure de test, puis marche en parallèle (étape 8) |
+| NOTICE avec un auteur par ligne | à voir si OTF contribue un jour du code ; sinon seulement « Copyright AUVABIO » (§ 6) |
+| même rythme des deux côtés | le contrat doit supposer qu'OTF **peut changer** : étape 10 et plan de sortie |
+
+**(c) À décider avec OTF** : canal d'échange ; écriture, périmètre et quotas ; offre ; structure de test ; préavis des changements ; licence du code d'OTF ; ce qu'OTF prévoit de développer lui-même ; qui fait quoi en cas de panne. Questions au § 8.
+
+## 4. Documents de départ
+Trois modèles dans [modeles/](modeles/) :
+- [README-regles.md](modeles/README-regles.md) : sept règles, à placer en tête de l'espace commun (notre dossier, ou un dépôt commun si François et OTF le décident).
+- [modele-contrat.md](modeles/modele-contrat.md) : plan du contrat d'échange avec les trois marques et le journal de versions.
+- [modele-decisions.md](modeles/modele-decisions.md) : page de décisions numérotées `CO-01`, `CO-02`… (CO = coordination OTF), à ne pas mélanger avec nos `D-xxx`.
+
+Où ils vivent : **proposition** : dans notre dépôt, dossier `docs/cooperation-otf/`, parce que le dépôt est déjà public, relu et sauvegardé ; OTF reçoit les pages par le canal qu'il choisit et répond par écrit ; ses réponses sont recopiées (sans adresse) et datées. Un dépôt commun ne se crée que si OTF le demande et que François l'autorise (question A).
+
+## 5. Règle de fusion et de surveillance
+**Fusion.**
+1. Toute modification passe par une PR, registres compris (règle 8 du projet). Une PR de cette coordination = un sujet.
+2. Le propriétaire (Claude pour François) ne fusionne qu'avec : jobs verts, pas de conflit, à jour, **et un « vas-y » de François pour cette PR** (une autorisation générale pour le dossier `docs/cooperation-otf/` est possible, mais seulement si François l'écrit en nommant le dépôt : **à décider**, question B).
+3. Une ligne du contrat ne passe en **« décidé »** que si elle cite la confirmation écrite d'OTF (date, canal). Sans cela elle reste « à trancher » ou « proposée ». Une PR qui change un « décidé » sans nouvelle référence n'est pas fusionnée.
+4. Aucune **écriture réelle** dans OTF tant que la confirmation écrite n'est pas consignée dans DECISIONS.md et que François n'a pas dit « vas-y » pour cette opération précise (règle 5 du projet, D-024).
+5. Fusion annoncée à François en une ligne avec le lien. Si une réponse d'OTF attend un choix de François, il en est prévenu **tout de suite** : OTF ne doit pas attendre.
+
+**Surveillance.**
+- PR ouverte : vérifier jobs et déploiement toutes les 5 minutes au plus (règle 9).
+- Réponse d'OTF attendue par courriel : Claude **ne lit pas** les courriels (règle de sécurité sur les adresses) ; François colle la réponse (sans adresse). Rappel à François si rien après 7 jours.
+- Si un dépôt commun existe un jour : relire toutes les 5 minutes quand une réponse est attendue, toutes les 30 minutes sinon, **y compris les commentaires des PR déjà fusionnées** (notifications non fiables).
+- Une fois branché : appel de contrôle quotidien de l'API, alerte en cas d'écart, arrêt propre (F21-R16).
+- Quand la limite change (8 par seconde, 30 par minute, jour selon l'offre) : réglage dans le contrat, jamais dans le code en dur.
+
+## 6. Risques et parades
+| N° | Risque | Parade |
+|---|---|---|
+| 1 | OTF change son API ou ses quotas (documentation en bêta [D]) | contrôle quotidien (F21-R16), préavis demandé (question 7), contrat versionné, copie locale (F21-R18), plan de sortie |
+| 2 | Accord oral jamais confirmé par écrit, ou périmètre plus étroit que prévu | aucune écriture réelle sans écrit ; fichiers d'import contrôlés par un humain en attendant (F21-R15) ; consigner le périmètre exact |
+| 3 | Budget d'appels insuffisant (100 par jour avec Gestion [D]) | regrouper en lots de 500, budget chiffré à l'étape 9.3, question de l'offre Pilotage au bureau avec le chiffre (F21-R09) |
+| 4 | Échange sans réponse, ou réponse non vue | un seul canal convenu, rappel à 7 jours, François alerté ; dans un dépôt commun, relecture y compris des PR fusionnées |
+| 5 | Une donnée réelle (client, prix, jeton) entre dans le dépôt public en recopiant un échange | relecture avant chaque PR (règle 5) ; exemples fictifs seulement ; réponses d'OTF recopiées sans adresse ni nom |
+| 6 | Un cas d'essai « écrit à la main » jamais exécuté se révèle faux | marque « exécuté / écrit à la main » ; exécution sur la structure de test avant toute écriture |
+| 7 | Dépendance trop forte à OTF (panne, tarif, arrêt) | exigence E2.3 : le module garde ses données ; export complet ; exercice de reprise (étape 11) |
+| 8 | Doublons ou écrasement dans OTF (l'import de produits écrase toutes les valeurs [D]) | clés uniques, table de correspondance (F21-R10, R14), aucun import écrasant sans contrôle humain |
+| 9 | Clé personnelle qui expire (un an) ou dont la personne part | alerte 30 jours avant (F21-R03) ; OAuth2 demandé à OTF (question 8) ; clé créée au nom de l'association |
+| 10 | Désaccord de fond : notre module recoupe ce qu'OTF prévoit | question 9 posée dès la première conversation ; décision numérotée ; la limite « produit concurrent » de la licence est dite franchement (§ 7) |
+
+## 7. Licence et propriété : points à poser (pas un avis juridique)
+Situation connue : notre dépôt est public sous PolyForm Shield 1.0.0, Copyright AUVABIO [C] (D-004). Elle autorise l'usage, l'étude et la modification, mais pas la revente ni l'offre d'un service concurrent.
+Points à poser à OTF :
+1. **Licence du code d'OTF** et droit de le modifier ou de publier des extensions (cahier § 2.5, question 1) : **non vérifié** ; c'est ce qui sépare la voie 1 (modifier OTF) de la voie 2 (module à part).
+2. **Conditions d'utilisation de l'API** : usage pour une association, un module qui sert plusieurs fermes, stockage d'une copie locale des données.
+3. **Propriété du code et des contrats** : notre code reste à l'association ; le contrat d'échange est-il un document commun ou le nôtre ? Si OTF écrit un jour une partie, une ligne par auteur dans un fichier NOTICE (modèle du cas d'origine).
+4. **Données** : les données des fermes et des clients restent à leurs propriétaires ; qui est responsable de quoi quand elles passent par l'API (RGPD) ?
+5. **Concurrence** : si le module offre sa propre boutique (F07-R02) et se rapproche de ce que fait OTF, la licence Shield interdit à un tiers de revendre notre code comme service concurrent, mais cela n'empêche pas OTF de se sentir concurrencé. À dire dès le début.
+**Un juriste est nécessaire** : avant toute modification du code d'OTF ; avant tout accord où OTF reçoit du code ou des droits sur notre travail ; pour les conditions d'utilisation de l'API et le traitement des données personnelles (RGPD) ; avant de changer la licence. Le bureau doit voir et valider tout engagement au nom de l'association.
+
+## 8. Questions pour la première conversation avec le développeur d'OTF
+À poser une par une, dans cet ordre ; chacune avec notre recommandation. Les questions techniques détaillées restent dans cahier § 2.5, Q-029 et Q-051 ; ici, l'ordre de la conversation.
+1. **Canal** : quel moyen d'échange par écrit (courriel, dépôt, messagerie) et quel délai de réponse ? *Recommandation : courriel à une adresse unique pour le projet, réponses recopiées dans notre dépôt.*
+2. **Écrit** : peut-il confirmer par écrit l'accord du 29/11/2026 pour l'écriture, avec périmètre (disponibilités de la boutique, prix, ventes, tiers, mouvements de stock) ? *Recommandation : commencer par les disponibilités de la boutique (D-023).* (Q-051)
+3. **Quotas** : 8 requêtes par seconde confirmées ? combien par minute et par jour selon l'offre ? *Recommandation : demander le chiffre par jour de l'offre Gestion avant tout calcul.*
+4. **Offre** : abonnement unique pour l'association ou un par ferme ? un jeton par ferme toujours exigé ? *Recommandation : une structure pour l'association, une par ferme qui le souhaite.*
+5. **Test** : existe-t-il une structure de démonstration ? *Recommandation : l'exiger avant toute écriture.*
+6. **Licence du code** : droit de modifier, d'héberger, de publier des extensions ? *Recommandation : voie 2 (module à part) tant que la réponse n'est pas claire.*
+7. **Changements** : préavis, journal des versions, interlocuteur en cas de panne ? *Recommandation : demander un préavis écrit et une adresse de signalement.*
+8. **OAuth2** : accès d'application pour plusieurs structures possible ? *Recommandation : oui si possible, pour ne plus dépendre d'une clé personnelle.*
+9. **Feuille de route d'OTF** : prévoit-il de développer lui-même une planification ou un stock collectifs ? *Recommandation : poser la question franchement pour ne pas construire en double.*
+10. **Données** : export complet, sauvegardes, traitement des données personnelles, qui est responsable de quoi. *Recommandation : demander les conditions écrites, puis les montrer à un juriste.*
+11. **Mode de travail** : veut-il relire nos pages de contrat, ou seulement confirmer ce qui le concerne ? *Recommandation : confirmation par écrit ligne par ligne, relecture libre s'il le souhaite.*
+12. **Annonce** : peut-on le nommer dans nos documents publics ? *Recommandation : non tant qu'il ne l'a pas dit ; pas de nom de personne dans le dépôt.*
+
+## 9. Mise en regard de la première version (PR 12, Q-052)
+La proposition de première version (PR 12, en attente de décision, Q-052) recommande le **chemin A** : un module à côté de Socleo, **sans OTF**. Si François la retient, la coordination avec OTF **n'est plus sur le chemin de la première version** ; elle le redevient au chemin B (vente dans OTF). Ce que la méthode ci-dessus recommande dans les deux cas :
+- Les étapes 1 et 2 (accord de rôles, confirmation écrite) se lancent **maintenant**, car elles ne coûtent rien, prennent du temps et ne dépendent pas du chemin ; ce sont les actions déjà en attente de François (ETAT_DU_PROJET).
+- Les étapes 3 à 9 ne démarrent que si le chemin B est choisi ; l'étape 3 peut se préparer sur papier.
+- Le « branchement unique » du cahier (§ 2.4) garde le travail utile dans les deux chemins.
+Cette page ne tranche pas Q-052.
+
+## 10. Questions pour François (une à la fois)
+- A. Où vivent les pages communes : notre dépôt (recommandé), un dépôt commun avec OTF, ou courriel seulement ?
+- B. Autorisation de fusion : un « vas-y » par PR (recommandé au départ) ou une autorisation écrite pour tout le dossier `docs/cooperation-otf/` ?
+- C. Licence et propriété : accepter les points du § 7 comme base de la première conversation, avec un juriste avant tout accord engageant ?
