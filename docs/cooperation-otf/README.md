@@ -69,7 +69,7 @@ Où ils vivent : **décision de François (30/11/2026, question A) : un dépôt 
 ## 5. Règle de fusion et de surveillance
 **Fusion.**
 1. Toute modification passe par une PR, registres compris (règle 8 du projet). Une PR de cette coordination = un sujet.
-2. Le propriétaire (Claude pour François) ne fusionne qu'avec : jobs verts, pas de conflit, à jour, **et un « vas-y » de François pour cette PR** (une autorisation générale pour le dossier `docs/cooperation-otf/` est possible, mais seulement si François l'écrit en nommant le dépôt : **à décider**, question B).
+2. Le propriétaire (Claude pour François) ne fusionne qu'avec : jobs verts, pas de conflit, à jour, **et un « vas-y » de François pour cette PR** (**autorisation donnée par François le 30/11/2026, question B** : fusion sans « vas-y » par PR, limitée aux PR qui ne touchent que `docs/cooperation-otf/` du dépôt lechampdelaurore-boop/auvabio, jobs verts, sans conflit, sans écriture réelle dans OTF ; une PR qui touche d'autres fichiers, registres compris, garde son « vas-y »).
 3. Une ligne du contrat ne passe en **« décidé »** que si elle cite la confirmation écrite d'OTF (date, canal). Sans cela elle reste « à trancher » ou « proposée ». Une PR qui change un « décidé » sans nouvelle référence n'est pas fusionnée.
 4. Aucune **écriture réelle** dans OTF tant que la confirmation écrite n'est pas consignée dans DECISIONS.md et que François n'a pas dit « vas-y » pour cette opération précise (règle 5 du projet, D-024).
 5. Fusion annoncée à François en une ligne avec le lien. Si une réponse d'OTF attend un choix de François, il en est prévenu **tout de suite** : OTF ne doit pas attendre.
@@ -129,5 +129,5 @@ Cette page ne tranche pas Q-052.
 
 ## 10. Questions pour François (une à la fois)
 - A. **Tranchée le 30/11/2026 : dépôt commun avec OTF**, à créer seulement après accord d'OTF et « vas-y » de François.
-- B. Autorisation de fusion : un « vas-y » par PR (recommandé au départ) ou une autorisation écrite pour tout le dossier `docs/cooperation-otf/` ?
+- B. **Tranchée le 30/11/2026 : autorisation pour le dossier `docs/cooperation-otf/`** (voir § 5).
 - C. Licence et propriété : accepter les points du § 7 comme base de la première conversation, avec un juriste avant tout accord engageant ?
