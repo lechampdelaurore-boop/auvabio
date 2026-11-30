@@ -49,7 +49,7 @@ Chaque étape : but, livrable écrit, qui décide, fini quand. « Écrit » = co
 **(b) Propre au cas d'origine, à adapter**
 | Dans le cas d'origine | Pour OTF |
 |---|---|
-| dépôt public commun | notre dépôt public pour notre côté ; support commun **à décider** (question A) |
+| dépôt public commun | notre dépôt public pour notre côté ; dépôt commun avec OTF décidé par François (question A), à créer après accord d'OTF |
 | relecture croisée du code | confirmation écrite d'OTF sur le contrat (droits, quotas, objets) ; pas de relecture de notre code exigée |
 | moteur commun, deux formats de livraison | pas de moteur commun ; un branchement unique de notre côté |
 | banc d'essai de trois années | essai sur structure de test, puis marche en parallèle (étape 8) |
@@ -64,7 +64,7 @@ Trois modèles dans [modeles/](modeles/) :
 - [modele-contrat.md](modeles/modele-contrat.md) : plan du contrat d'échange avec les trois marques et le journal de versions.
 - [modele-decisions.md](modeles/modele-decisions.md) : page de décisions numérotées `CO-01`, `CO-02`… (CO = coordination OTF), à ne pas mélanger avec nos `D-xxx`.
 
-Où ils vivent : **proposition** : dans notre dépôt, dossier `docs/cooperation-otf/`, parce que le dépôt est déjà public, relu et sauvegardé ; OTF reçoit les pages par le canal qu'il choisit et répond par écrit ; ses réponses sont recopiées (sans adresse) et datées. Un dépôt commun ne se crée que si OTF le demande et que François l'autorise (question A).
+Où ils vivent : **décision de François (30/11/2026, question A) : un dépôt commun avec OTF.** Il ne sera créé qu'après l'accord d'OTF et un « vas-y » exprès de François ; d'ici là, les pages restent dans notre dépôt, dossier `docs/cooperation-otf/`, et seront reprises dans le dépôt commun. Raisons de notre première recommandation, à garder en tête : OTF n'a pas dit utiliser GitHub (question 1 du § 8) ; le dépôt commun devra être public et sous la même règle « aucune donnée réelle ». Ancienne proposition : dossier `docs/cooperation-otf/`, parce que le dépôt est déjà public, relu et sauvegardé ; OTF reçoit les pages par le canal qu'il choisit et répond par écrit ; ses réponses sont recopiées (sans adresse) et datées. Le dépôt commun ne se crée qu'avec l'accord d'OTF et le « vas-y » de François.
 
 ## 5. Règle de fusion et de surveillance
 **Fusion.**
@@ -128,6 +128,6 @@ La proposition de première version (PR 12, en attente de décision, Q-052) reco
 Cette page ne tranche pas Q-052.
 
 ## 10. Questions pour François (une à la fois)
-- A. Où vivent les pages communes : notre dépôt (recommandé), un dépôt commun avec OTF, ou courriel seulement ?
+- A. **Tranchée le 30/11/2026 : dépôt commun avec OTF**, à créer seulement après accord d'OTF et « vas-y » de François.
 - B. Autorisation de fusion : un « vas-y » par PR (recommandé au départ) ou une autorisation écrite pour tout le dossier `docs/cooperation-otf/` ?
 - C. Licence et propriété : accepter les points du § 7 comme base de la première conversation, avec un juriste avant tout accord engageant ?
