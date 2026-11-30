@@ -95,6 +95,7 @@ Réglage de toutes les sous-étapes : celui de l'étape 9, **Opus 5.5 · Élevé
 - Livrable : réponses aux questions (fiche principale § 2.5, Q-029, Q-051), confirmation écrite de l'accord oral du 29/11/2026 pour l'écriture et de la limite de 8 requêtes par seconde (D-024), démonstration sur une structure de test.
 - Critère de fin : lien OTF (F21) confirmé point par point ; budget d'appels vérifié.
 - Points ouverts : interlocuteur chez OTF (à compléter) ; offre Gestion ou Pilotage (budget d'appels).
+- Méthode de coordination, ordre des questions et modèles : docs/cooperation-otf/ (brouillon du 30/11/2026, D-025).
 - Réglage : Sonnet 5.5 · Moyen.
 
 ### 3.11 Étape 10 bis — Extraction des données

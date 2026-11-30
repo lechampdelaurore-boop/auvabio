@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-11-30
+- Coordination avec OTF : méthode en 11 étapes, règle de fusion et de surveillance, risques, points de licence et propriété, questions pour la première conversation, et trois modèles (règles, contrat d'échange, décisions CO-xx) dans docs/cooperation-otf/ (brouillon, D-025). Rien n'a été envoyé à OTF. Preuve de concept d'abord, sans décision du bureau (D-026). Projet d'accord de collaboration avec OTF (rôles, propriété, contrepartie, sortie ; juriste avant signature). Décision D-027 : l'outil n'appartiendra pas à l'association, le code finira libre ; licence inchangée en attendant. D-028 : licence cible AGPL-3.0, bascule après la licence d'OTF et un juriste. D-029 : chacun son code, code commun en copropriété. D-030 : option B (tout en copropriété contre rémunération), à discuter avec OTF. Volet « exploitation » (maintenance, sécurité, conformité, modèle économique ouvert) au projet d'accord.
+
 ## 2026-11-29
 - Accord oral d'OTF pour l'écriture par l'API et limite annoncée de 8 requêtes par seconde, rapportés par François ; aucune écriture réelle avant confirmation écrite ; limite passée à 8 requêtes par seconde sur demande de François, à confirmer par écrit (D-024) ; AGENTS.md, F21, cadre commun P13, fiche principale § 2, carte OTF, ROADMAP étape 10 et Q-029, Q-051 mis à jour.
 - Cahier des charges : le site marchand d'abord, la boutique affiche toujours la disponibilité du module (principe P21, F06-R15, F05-R21, F21-R19) ; argument ajouté au choix de la voie (fiche principale § 2.2) et question 11 au développeur d'OTF (§ 2.5, Q-051). Décision D-023.
