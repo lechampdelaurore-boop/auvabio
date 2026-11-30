@@ -136,3 +136,8 @@ François décide que l'outil développé avec OTF **n'appartiendra pas à l'ass
 Raison : « on va développer un outil qui n'appartiendra pas à AUVABIO ; le code finira par être libre, en accès libre ».
 Tranché par : François (30/11/2026).
 
+## D-028 — Licence cible : AGPL-3.0, bascule après la licence d'OTF et l'avis d'un juriste (30/11/2026)
+Le code du module passera à la licence libre **GNU AGPL-3.0**, mais **pas encore** : la licence PolyForm Shield 1.0.0 et la mention « Copyright AUVABIO » (D-004) restent en place jusqu'à ce que (1) la licence du code d'OTF soit connue, (2) un juriste ait relu le changement, y compris le sort des fichiers déjà publiés « Copyright AUVABIO », qui suppose l'accord écrit de leur titulaire (D-027, D-026), (3) François ait dit « vas-y » pour la PR de bascule. Les copies déjà obtenues sous Shield gardent leurs droits.
+Raison : libre tout en empêchant qu'un tiers ferme le code ; recommandation retenue.
+Tranché par : François (30/11/2026).
+
