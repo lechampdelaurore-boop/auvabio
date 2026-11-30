@@ -18,12 +18,20 @@ François a déjà mené un projet commun avec un autre développeur (module d'i
 
 Inconnues (rien n'est supposé) : si OTF utilise GitHub ; s'il a un agent IA ; s'il relit des demandes de fusion ; s'il tient un journal public des changements de l'API ; s'il veut des contributions. D'après François, OTF est d'accord et encourage le développement indépendant [O] ; accord oral d'OTF pour l'écriture par l'API le 29/11/2026, **confirmation écrite à obtenir** (D-024, Q-051).
 
+## 1 bis. Phase actuelle : preuve de concept, sans le bureau (décision de François, 30/11/2026)
+Pour l'instant, le travail avec OTF est une **preuve de concept** menée par François, **sans décision du bureau**. Le bureau n'est consulté qu'une fois la preuve faite : « une fois que ça marchera, on verra avec le bureau ce qu'on fait ».
+- **Qui décide, pendant la preuve** : François seul, pour chaque étape (étapes 1 à 8 ci-dessous), avec OTF pour ce qui est de sa plateforme.
+- **Ce que la preuve fait** : lecture, essais sur une structure de test d'OTF, données fictives, une écriture pilote sur la structure de test seulement. Pas de bascule, pas d'abonnement nouveau, pas de donnée réelle d'adhérent dans le dépôt.
+- **Ce qui attend le bureau, après la preuve** : bascule (étape 9), plan de sortie (étape 11), choix d'offre et budget, tout engagement durable au nom de l'association (abonnement, accord de propriété), toute écriture sur les vraies structures des fermes.
+- **À dire à OTF dès le début** (recommandation) : c'est une preuve de concept menée par François, pas encore un engagement de l'association ; ainsi OTF ne prend pas un accord pour une décision du bureau. À valider par François.
+- Ce que la preuve laisse intact : les règles de sécurité (lecture seule sans écrit d'OTF, 8 requêtes par seconde, un jeton par ferme, dépôt public sans donnée réelle).
+
 ## 2. La méthode en 11 étapes
 Chaque étape : but, livrable écrit, qui décide, fini quand. « Écrit » = courriel ou commentaire d'OTF recopié dans le dépôt **sans adresse ni nom** (règle de sécurité du projet).
 
 | N° | Étape | But | Livrable écrit | Qui décide | Fini quand |
 |---|---|---|---|---|---|
-| 1 | Accord de rôles | dire qui fait quoi : OTF = plateforme et API ; association = module, données propres, jetons ; rien partagé en code | page « Accord de rôles » (§ 4 du contrat) + décision CO-01 | François, avec le bureau pour ce qui engage l'association ; OTF | OTF a répondu « d'accord » par écrit |
+| 1 | Accord de rôles | dire qui fait quoi : OTF = plateforme et API ; association = module, données propres, jetons ; rien partagé en code | page « Accord de rôles » (§ 4 du contrat) + décision CO-01 | François seul pendant la preuve de concept (§ 1 bis) ; le bureau ensuite, pour ce qui engage l'association ; OTF | OTF a répondu « d'accord » par écrit |
 | 2 | Confirmation écrite des droits | écriture par l'API, périmètre, quotas par seconde/minute/jour, offre (association ou par ferme), un jeton par ferme | courriel de confirmation consigné dans DECISIONS.md (Q-051, Q-029) | OTF accorde ; François accepte | confirmation reçue avec périmètre et quotas chiffrés |
 | 3 | Contrat d'échange v0.1 | lister, ressource par ressource, ce que nous lisons, ce que nous écrivons, à quelle fréquence, avec quels droits (point de départ : F21 § 4.3) | `contrat-echange.md` avec marques « décidé / à faire / à trancher » et journal des versions | notre côté rédige ; OTF confirme ligne par ligne | chaque ligne « décidée » porte la référence de la confirmation d'OTF |
 | 4 | Environnement de test | ne jamais essayer sur une vraie ferme (F21-R17) | structure de test d'OTF, jeu de données **fictives**, procédure de remise à zéro | OTF fournit ; François valide l'usage | une lecture complète passe sur la structure de test |
@@ -31,7 +39,7 @@ Chaque étape : but, livrable écrit, qui décide, fini quand. « Écrit » = co
 | 6 | Branchement unique en lecture seule | un seul endroit du code parle à OTF (§ 2.4 du cahier) ; file d'attente à 8 requêtes par seconde au plus ; budget d'appels par jour | code du branchement, derrière un interrupteur (module seul / avec OTF) | François (une PR à la fois) | essais verts sur la structure de test ; budget mesuré sur la semaine fictive |
 | 7 | Écriture pilote | une seule écriture au début : la disponibilité de la boutique (D-023) | PR dédiée, preuve de l'accord écrit, aperçu avant envoi, confirmation humaine action par action (D-017) | François, par écrit, pour chaque type d'écriture | écriture réussie sur la structure de test, puis accord écrit de François pour la vraie |
 | 8 | Marche en parallèle | comparer module et OTF sur plusieurs semaines réelles, en lecture | rapport d'écarts (nombre de lignes, totaux, écarts expliqués), sans donnée réelle dans le dépôt | François et Romain | écart nul ou expliqué sur 4 semaines (proposition) |
-| 9 | Bascule | passer la vente d'un outil à l'autre | plan de bascule (étape 10 bis, tranche T7, F23) | bureau et François | extraction complète faite et contrôlée, anciens outils arrêtés seulement ensuite |
+| 9 | Bascule | passer la vente d'un outil à l'autre | plan de bascule (étape 10 bis, tranche T7, F23) | bureau et François (après la preuve de concept) | extraction complète faite et contrôlée, anciens outils arrêtés seulement ensuite |
 | 10 | Veille et maintenance | suivre les changements de l'API, les quotas, les prix, l'expiration des clés | contrôle quotidien d'API (F21-R16) ; revue du contrat tous les 3 mois ; alerte 30 jours avant l'expiration d'une clé (F21-R03) ; point annuel sur l'offre | François ; OTF informé | calendrier tenu, journal de versions à jour |
 | 11 | Plan de sortie | rester autonomes si OTF change, devient trop cher ou s'arrête | page « Si OTF n'est plus là » : export complet, copie locale (F21-R18), fichiers d'import, délai de retour | bureau | exercice de reprise réussi une fois |
 
@@ -103,7 +111,7 @@ Points à poser à OTF :
 3. **Propriété du code et des contrats** : notre code reste à l'association ; le contrat d'échange est-il un document commun ou le nôtre ? Si OTF écrit un jour une partie, une ligne par auteur dans un fichier NOTICE (modèle du cas d'origine).
 4. **Données** : les données des fermes et des clients restent à leurs propriétaires ; qui est responsable de quoi quand elles passent par l'API (RGPD) ?
 5. **Concurrence** : si le module offre sa propre boutique (F07-R02) et se rapproche de ce que fait OTF, la licence Shield interdit à un tiers de revendre notre code comme service concurrent, mais cela n'empêche pas OTF de se sentir concurrencé. À dire dès le début.
-**Un juriste est nécessaire** : avant toute modification du code d'OTF ; avant tout accord où OTF reçoit du code ou des droits sur notre travail ; pour les conditions d'utilisation de l'API et le traitement des données personnelles (RGPD) ; avant de changer la licence. Le bureau doit voir et valider tout engagement au nom de l'association.
+**Un juriste est nécessaire** : avant toute modification du code d'OTF ; avant tout accord où OTF reçoit du code ou des droits sur notre travail ; pour les conditions d'utilisation de l'API et le traitement des données personnelles (RGPD) ; avant de changer la licence. Pendant la preuve de concept, François décide seul (§ 1 bis) ; après, le bureau doit voir et valider tout engagement au nom de l'association.
 
 ## 8. Questions pour la première conversation avec le développeur d'OTF
 À poser une par une, dans cet ordre ; chacune avec notre recommandation. Les questions techniques détaillées restent dans cahier § 2.5, Q-029 et Q-051 ; ici, l'ordre de la conversation.

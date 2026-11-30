@@ -126,3 +126,7 @@ La méthode de coordination avec OTF (docs/cooperation-otf/) est rédigée comme
 Raison : s'inspirer de la méthode du projet d'irrigation sans la copier, car OTF est un logiciel commercial dont nous sommes clients par l'API.
 Tranché par : Claude, option recommandée pour le nom (règle 4 des instructions du projet) ; A, B et C réservés à François (contact extérieur).
 
+## D-026 — Coordination avec OTF : preuve de concept d'abord, sans décision du bureau (30/11/2026)
+La première phase du travail avec OTF est une preuve de concept menée par François, sans que le bureau décide ; le bureau est consulté une fois que la preuve fonctionne. Pendant la preuve, François décide seul à chaque étape de la méthode (docs/cooperation-otf/, § 1 bis) : lecture, essais sur structure de test, données fictives. Restent pour le bureau, après la preuve : bascule, plan de sortie, offre et budget, tout engagement durable au nom de l'association, toute écriture sur les vraies structures des fermes. Les règles de sécurité de D-024 restent valables.
+Raison : « on va d'abord développer une preuve de concept ; une fois que ça marchera, on verra avec le bureau ce qu'on fait ».
+Tranché par : François (30/11/2026).
