@@ -151,3 +151,7 @@ François n'est pas opposé à la copropriété de **tout** le code (le sien, ce
 Raison : « mon travail est rémunéré à hauteur de ma contribution, ça ne me pose pas de problème ».
 Tranché par : François (30/11/2026) pour l'inscription de l'option ; le choix entre A et B reste à faire avec OTF.
 
+## D-031 — Facturation mensuelle des prestations : TVA à 20 % et mode déjà validé par l'expert-comptable (02/12/2026)
+François confirme que la TVA de la prestation de service aux producteurs est de **20 %** et que l'expert-comptable a **déjà validé** ce mode de facturation. Les deux points ouverts correspondants de docs/procedures/facturation-mensuelle-prestations.md sont levés. Les « factures d'apport » ne sont pas l'étape 3 de cette procédure ; leur sens reste à préciser par François.
+Raison : déclaration de François ; à doubler d'une trace écrite de l'expert-comptable si elle existe.
+Tranché par : François (02/12/2026).

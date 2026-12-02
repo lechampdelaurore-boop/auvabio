@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-02
+- Procédure « facturation mensuelle des prestations » complétée : chemins de menus et noms de boutons relevés dans les manuels et l'aide de Socleo (sources étiquetées), boutons à ne pas toucher, points ouverts TVA 20 % et validation de l'expert-comptable levés (D-031). Non vérifiée sur le vrai site (le compte utilisé n'avait pas accès à Comptabilité), sans capture.
+
 ## 2026-11-30
 - Coordination avec OTF : méthode en 11 étapes, règle de fusion et de surveillance, risques, points de licence et propriété, questions pour la première conversation, et trois modèles (règles, contrat d'échange, décisions CO-xx) dans docs/cooperation-otf/ (brouillon, D-025). Rien n'a été envoyé à OTF. Preuve de concept d'abord, sans décision du bureau (D-026). Projet d'accord de collaboration avec OTF (rôles, propriété, contrepartie, sortie ; juriste avant signature). Décision D-027 : l'outil n'appartiendra pas à l'association, le code finira libre ; licence inchangée en attendant. D-028 : licence cible AGPL-3.0, bascule après la licence d'OTF et un juriste. D-029 : chacun son code, code commun en copropriété. D-030 : option B (tout en copropriété contre rémunération), à discuter avec OTF. Volet « exploitation » (maintenance, sécurité, conformité, modèle économique ouvert) au projet d'accord.
 
