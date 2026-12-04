@@ -151,3 +151,13 @@ François n'est pas opposé à la copropriété de **tout** le code (le sien, ce
 Raison : « mon travail est rémunéré à hauteur de ma contribution, ça ne me pose pas de problème ».
 Tranché par : François (30/11/2026) pour l'inscription de l'option ; le choix entre A et B reste à faire avec OTF.
 
+
+## D-033 — Premier chantier de code : un « nouveau Zandoly » indépendant, avec le stock collectif, sans lien avec Socleo (4/12/2026)
+Chemin A de Q-052 retenu : le premier code remplace Zandoly, sans OTF au départ et sans lien automatique avec Socleo (l'accès à l'API de Socleo n'est pas acquis ; Zandoly ne marche déjà pas bien, donc le risque est faible).
+- Périmètre : toutes les fonctions de Zandoly (offres, planification, produits, commandes, rapports, stock longue conservation) avec une ergonomie améliorée (règles de clics, D-016) et les règles de cybersécurité et de fiabilité (D-010, E7).
+- Ajout demandé par François : un module de gestion de stock qui reprend le stock longue conservation de Zandoly **et** la partie stock du bâtiment de Socleo (fiche F12, avec F11 et F13 selon besoin). Socleo n'est plus la source du stock du bâtiment après la bascule (plan de transfert et dates à fixer avec F23).
+- Pas de lien avec Socleo : la recopie reste manuelle, avec un export « tableau prêt à saisir » ; le lien avec OTF (API ou intégration au code d'OTF, D-032) attend les nouvelles d'OTF.
+- Conditions : cœur séparé de toute connexion externe, API d'abord (D-017), modèle de données multi-fermes (instructions du projet, règle 15) pour que le lien avec OTF reste faisable sans refonte.
+- Pas de code avant : cette PR fusionnée, puis un fil à part en Opus 5.5 · Élevé (ROADMAP étape 11), un seul chantier de code à la fois. Le chiffrage (12 à 16 PR pour Zandoly seul) est à recompter avec le stock.
+Raison : François (4/12/2026) : « on va déjà commencer par remplacer Zandoly » ; « notre nouveau Zandoly ait un module de gestion des stocks » reprenant le stock longue durée de Zandoly et le stock de Socleo. Claude a donné son accord avec quatre réserves (périmètre en deux temps, cœur découplé, export vers Socleo, règles métier de répartition encore manquantes).
+Tranché par : François (4/12/2026), réponse à Q-052.
