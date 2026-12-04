@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-04
+- Ajout de docs/referentiels/agreage-caisses.md : recueil du type de caisse (PB, PH, GB, GH) de chaque produit, relevé sur les 65 fiches d'agréage MAGASINS (version du 18/05/2026). Norme seule, aucune donnée réelle ; le rapprochement avec la liste des produits de Zandoly reste hors dépôt. À vérifier avec Romain.
+
 ## 2026-12-03
 - Étape 10 bis : extraction de Zandoly en lecture seule avec un compte de ferme, fichiers hors dépôt avec liste de couverture et totaux contrôlés ; complété le soir avec le compte coordinateur (ventes) ; restent l'historique complet, les prix et le paramétrage. Registres ROADMAP et ETAT_DU_PROJET mis à jour.
 
