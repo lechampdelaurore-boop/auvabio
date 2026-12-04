@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-04 (suite)
+- Première version : docs/cahier-des-charges/premiere-version.md aligné sur D-033 (§ 0 : écarts entre la proposition du 29/11 et la décision, réserve sur les sorties de stock) ; Q-052 réglée, Q-053 à Q-055 annotées ; ROADMAP 9.1 bis et README du dossier mis à jour.
+
+## 2026-12-04
+- Ajout de docs/referentiels/agreage-caisses.md : recueil du type de caisse (PB, PH, GB, GH) de chaque produit, relevé sur les 65 fiches d'agréage MAGASINS (version du 18/05/2026). Norme seule, aucune donnée réelle ; le rapprochement avec la liste des produits de Zandoly reste hors dépôt. À vérifier avec Romain.
+- Décision D-033 : premier code = un nouveau Zandoly indépendant (chemin A, Q-052), avec un module de stock qui reprend le stock longue conservation de Zandoly et le stock du bâtiment de Socleo ; pas de lien avec Socleo, lien avec OTF plus tard. Aucun code écrit.
+
+## 2026-12-03
+- Étape 10 bis : extraction de Zandoly en lecture seule avec un compte de ferme, fichiers hors dépôt avec liste de couverture et totaux contrôlés ; complété le soir avec le compte coordinateur (ventes) ; restent l'historique complet, les prix et le paramétrage. Registres ROADMAP et ETAT_DU_PROJET mis à jour.
+
+## 2026-11-30
+- Cahier des charges : exigence E7 « conduite du service » tirée de l'incident du 30/11 (préavis de 7 jours, créneaux protégés, tests avant et après, secours prêt, contact d'urgence et page d'état, export à tout moment, cybersécurité) ; trois scénarios de panne, critères de recette et point ouvert 8 ajoutés (D-034). Projet d'accord OTF : § 5 bis, engagements de service réciproques. Aucune donnée réelle.
+- Coordination avec OTF : méthode en 11 étapes, règle de fusion et de surveillance, risques, points de licence et propriété, questions pour la première conversation, et trois modèles (règles, contrat d'échange, décisions CO-xx) dans docs/cooperation-otf/ (brouillon, D-025). Rien n'a été envoyé à OTF. Preuve de concept d'abord, sans décision du bureau (D-026). Projet d'accord de collaboration avec OTF (rôles, propriété, contrepartie, sortie ; juriste avant signature). Décision D-027 : l'outil n'appartiendra pas à l'association, le code finira libre ; licence inchangée en attendant. D-028 : licence cible AGPL-3.0, bascule après la licence d'OTF et un juriste. D-029 : chacun son code, code commun en copropriété. D-030 : option B (tout en copropriété contre rémunération), à discuter avec OTF. Volet « exploitation » (maintenance, sécurité, conformité, modèle économique ouvert) au projet d'accord. D-032 : preuve de concept en module séparé relié par l'API, puis intégration dans OTF avec son développeur ; copie modifiée du code d'OTF écartée.
+
 ## 2026-11-29
 - Cahier des charges : proposition de première version courte et utile (docs/cahier-des-charges/premiere-version.md) : offres des fermes, mercuriale calculée, relevé de stock envoyé en contrôle, à côté de Socleo et sans dépendre d'OTF ; deux chemins comparés, reports motivés, dépendances, étapes suivantes, critères de recette fictifs ; questions Q-052 à Q-057 ; ROADMAP sous-étape 9.1 bis ; README du dossier et ETAT_DU_PROJET mis à jour. Proposition à valider, aucune décision, aucun code.
 - Accord oral d'OTF pour l'écriture par l'API et limite annoncée de 8 requêtes par seconde, rapportés par François ; aucune écriture réelle avant confirmation écrite ; limite passée à 8 requêtes par seconde sur demande de François, à confirmer par écrit (D-024) ; AGENTS.md, F21, cadre commun P13, fiche principale § 2, carte OTF, ROADMAP étape 10 et Q-029, Q-051 mis à jour.

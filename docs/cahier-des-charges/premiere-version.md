@@ -1,8 +1,26 @@
 # Première version courte et utile (proposition)
 
-Statut : **proposition à valider**, rédigée le 29/11/2026 à la demande de François. Rien n'est décidé ici : chaque choix renvoie à une question. Aucun code (D-012). Aucune donnée réelle : les exemples sont fictifs. Marques de source : [README](README.md) § 1.2.
+Statut : proposition rédigée le 29/11/2026 à la demande de François. **Le chemin A est retenu depuis le 4/12/2026 (D-033), avec un périmètre plus large que celui proposé ici : lire d'abord le § 0.** Les § 1 à 13 gardent le texte du 29/11 ; là où ils diffèrent de D-033, c'est D-033 qui fait foi. Aucun code (D-012). Aucune donnée réelle : les exemples sont fictifs. Marques de source : [README](README.md) § 1.2.
 
-## 1. L'essentiel
+## 0. Mise à jour du 4/12/2026 : ce que D-033 change
+François a tranché Q-052 : **chemin A**. Le premier chantier de code est un « nouveau Zandoly » indépendant, avec le stock (D-033). Différences avec la proposition ci-dessous :
+
+| Sujet | Proposition du 29/11 | Décision D-033 (fait foi) |
+|---|---|---|
+| Périmètre | trois briques : offres, mercuriale, relevé de stock | **toutes les fonctions de Zandoly** (offres, planification, produits, commandes, rapports, stock de longue conservation), plus le stock du bâtiment (F12, avec F11 et F13 selon besoin) |
+| Planification commune | étape 2 | dans le premier chantier |
+| Stock officiel | reste dans Socleo, notre outil y reporte le relevé (§ 6.4) | **tenu par notre outil** après un transfert à dater (F23) ; Socleo n'est plus la source du stock du bâtiment |
+| Sortie vers Socleo | trois niveaux : tableau, fichier, API (§ 5) | **niveau 1 seulement** : tableau prêt à saisir, la recopie reste manuelle ; l'API de Socleo n'est pas acquise |
+| Fiabilité | allégée pour commencer (§ 8.1, Q-055) | D-010 et E7 s'appliquent dès le premier chantier |
+| Arrêt de Zandoly | après l'étape 2 | à la fin du premier chantier, après l'extraction de ses données (D-005) |
+
+Conséquences pour les questions : Q-052 est réglée ; Q-053 et Q-054 ne bloquent plus rien (pas de lien avec Socleo) ; Q-055 est sans objet. Restent, pour François : Q-021, Q-004, Q-056, Q-057.
+
+Ce qui reste valable : le § 2 (causes), le § 4 (vérification Q-021, toujours utile avant le code), les règles reprises aux § 6.1 à 6.3, la mise en service prudente du § 10, les critères de recette du § 11, et les étapes suivantes du § 9 pour la vente dans OTF.
+
+**Réserve à traiter au cadrage du stock** : aujourd'hui, les sorties de stock se font dans Socleo à chaque répartition (procédures de répartition). Si notre outil devient la source du stock du bâtiment pendant que la répartition reste dans Socleo, il faut dire comment il apprend ces sorties : saisie par une personne, relevé régulier du chauffeur-livreur qui recale le stock, ou autre. Sans réponse, le stock de notre outil dérive entre deux relevés. À décider avant de dater le transfert du stock.
+
+Taille : le périmètre de D-033 dépasse nettement les 60 règles annoncées au § 1 ; le chiffrage est à refaire avec le stock (D-033).
 - Le cahier des charges complet compte 25 fiches, plus de 430 règles numérotées, 20 ambitions et 51 questions. C'est le programme d'une petite équipe. Il reste notre **cible**, mais il ne peut pas être la première livraison.
 - La première version proposée tient en **trois briques** : les offres des fermes sur téléphone, la mercuriale calculée toute seule, le relevé de stock du chauffeur-livreur envoyé en contrôle. Elle reprend environ **60 règles sur 430** et une dizaine d'écrans.
 - Constat important : cette première version **n'a pas besoin d'OTF**. Elle marche **à côté de Socleo**, qui garde pour l'instant la vente, la facturation et les tournées. OTF n'entre en jeu que le jour où la vente quitte Socleo, et ce jour-là il faut remplacer d'un coup beaucoup de fonctions.

@@ -68,7 +68,7 @@ Une règle [C] reste « à vérifier » si elle vient d'une vidéo ou d'un docum
 
 Fonctions écartées ou reportées : voir le cadre commun, § 4.3.
 
-**Première version courte et utile** (proposition du 29/11/2026, à valider) : [premiere-version.md](premiere-version.md). Elle dit quelles règles de ces fiches seraient construites d'abord, ce qui est reporté et pourquoi.
+**Première version courte et utile** (proposition du 29/11/2026 ; chemin A retenu le 4/12/2026 avec un périmètre élargi, D-033, voir son § 0) : [premiere-version.md](premiere-version.md). Elle dit quelles règles de ces fiches seraient construites d'abord, ce qui est reporté et pourquoi.
 
 ## 3. Ce qui reste à faire pour que le cahier soit complet
 Voir la ROADMAP, étape 9 et ses sous-étapes 9.1 à 9.9. En bref : faire répondre les questions (9.2), écrire les scénarios de test fictifs complets, dont le jeu de test de performance de cinq campagnes (9.3), faire les maquettes cliquables (9.4), figer le modèle des données (9.5), trancher la voie technique après les réponses d'OTF (9.7), puis relire et figer la version 1 (9.9).
