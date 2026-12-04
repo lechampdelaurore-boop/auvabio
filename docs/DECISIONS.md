@@ -151,7 +151,24 @@ François n'est pas opposé à la copropriété de **tout** le code (le sien, ce
 Raison : « mon travail est rémunéré à hauteur de ma contribution, ça ne me pose pas de problème ».
 Tranché par : François (30/11/2026) pour l'inscription de l'option ; le choix entre A et B reste à faire avec OTF.
 
-## D-031 — Exigences de conduite du service tirées de l'incident du 30/11/2026 (30/11/2026)
+## D-032 — Voie technique : module séparé relié par l'API pour la preuve de concept, puis intégration dans OTF avec son développeur (30/11/2026)
+Trois voies avaient été examinées : (1) module séparé relié à OTF par l'API ; (2) copie modifiée du code d'OTF ; (3) fonctions ajoutées dans OTF lui-même, avec son développeur. François décide : **la preuve de concept se fait en voie 1** ; **ensuite, en accord avec le développeur d'OTF, voie 3** (planification et stock collectifs intégrés à OTF). **La voie 2 est écartée.** Cela tranche le choix ouvert de D-012 pour la preuve de concept ; la voie 3 reste conditionnée à l'accord écrit d'OTF. Conséquences pour la propriété en voie 3 : voir projet d'accord § 1 bis (le code intégré à OTF risque de devenir du code d'OTF ; l'accord doit dire d'avance ce qui reste à François, ce qui est commun, ce qui est cédé ou concédé, et sous quelle contrepartie, D-029, D-030). La voie 1 garde le code de François à lui ; elle reste le plan B si la voie 3 n'aboutit pas. Les règles de sécurité de D-024 restent valables.
+Raison : voie 1 rapide et indépendante pour prouver ; voie 3 la plus durable puisque OTF porterait la maintenance, la sécurité et la conformité.
+Tranché par : François (30/11/2026, « solution numéro 1 comme preuve de concept, puis la solution numéro 3 en accord avec Vincent »).
+
+
+
+## D-033 — Premier chantier de code : un « nouveau Zandoly » indépendant, avec le stock collectif, sans lien avec Socleo (4/12/2026)
+Chemin A de Q-052 retenu : le premier code remplace Zandoly, sans OTF au départ et sans lien automatique avec Socleo (l'accès à l'API de Socleo n'est pas acquis ; Zandoly ne marche déjà pas bien, donc le risque est faible).
+- Périmètre : toutes les fonctions de Zandoly (offres, planification, produits, commandes, rapports, stock longue conservation) avec une ergonomie améliorée (règles de clics, D-016) et les règles de cybersécurité et de fiabilité (D-010, E7).
+- Ajout demandé par François : un module de gestion de stock qui reprend le stock longue conservation de Zandoly **et** la partie stock du bâtiment de Socleo (fiche F12, avec F11 et F13 selon besoin). Socleo n'est plus la source du stock du bâtiment après la bascule (plan de transfert et dates à fixer avec F23).
+- Pas de lien avec Socleo : la recopie reste manuelle, avec un export « tableau prêt à saisir » ; le lien avec OTF (API ou intégration au code d'OTF, D-032) attend les nouvelles d'OTF.
+- Conditions : cœur séparé de toute connexion externe, API d'abord (D-017), modèle de données multi-fermes (instructions du projet, règle 15) pour que le lien avec OTF reste faisable sans refonte.
+- Pas de code avant : cette PR fusionnée, puis un fil à part en Opus 5.5 · Élevé (ROADMAP étape 11), un seul chantier de code à la fois. Le chiffrage (12 à 16 PR pour Zandoly seul) est à recompter avec le stock.
+Raison : François (4/12/2026) : « on va déjà commencer par remplacer Zandoly » ; « notre nouveau Zandoly ait un module de gestion des stocks » reprenant le stock longue durée de Zandoly et le stock de Socleo. Claude a donné son accord avec quatre réserves (périmètre en deux temps, cœur découplé, export vers Socleo, règles métier de répartition encore manquantes).
+Tranché par : François (4/12/2026), réponse à Q-052.
+
+## D-034 — Exigences de conduite du service tirées de l'incident du 30/11/2026 (30/11/2026)
 Retour d'expérience anonymisé d'un incident chez un de nos outils actuels (changement d'adresse sans préavis en semaine de saisie, deux rapports en panne sans message, erreur de certificat, aucun contact joignable, secours monté dans l'urgence). Exigence E7 ajoutée à la section 1 du cahier des charges du module (E7.1 à E7.10) : préavis de 7 jours, créneaux de saisie protégés, tests avant et après chaque changement avec retour en arrière, jamais d'écran muet, solution de secours prête et testée, contact d'urgence et page d'état hébergée à part, certificats et adresses surveillés, export des données à tout moment, cybersécurité (relecture, environnements séparés, procédure d'incident), mêmes engagements demandés à OTF (projet d'accord, § 5 bis). Complète D-010 sans le répéter : D-010 couvre la perte de données et la reprise après panne ; E7 couvre la manière de conduire le service et de prévenir les utilisateurs. Délais et durées sont des propositions à valider par le bureau (§ 1.7, point 8).
 Raison : « ça renforce l'idée de créer notre propre outil, avec des notions de cybersécurité qui tiennent la route » ; l'incident montre ce qu'il faut exiger de nous comme de tout prestataire.
 Tranché par : François (30/11/2026, « Oui » à la proposition) ; chiffres à valider par le bureau.
