@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-05
+- Q-021 : François décide de ne pas vérifier le service de disponibilités de Socleo et de ne rien y changer ; questions-ouvertes.md et premiere-version.md § 0 mis à jour.
 - Décision D-035 : le relevé validé recale le stock de notre outil tant que la répartition reste dans Socleo ; premiere-version.md § 0 et ETAT_DU_PROJET mis à jour.
 
 ## 2026-12-04 (suite)
