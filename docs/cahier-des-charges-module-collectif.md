@@ -80,6 +80,19 @@ Ces chiffres sont des points de départ. Plus on monte, plus c'est cher : le bur
 - E6.6 **Copie hors ligne tournante** : un disque débranché, rangé chez un membre du bureau et échangé chaque mois ; aucun pirate ne peut l'atteindre. Deux disques en alternance.
 - E6.7 **4G de secours au bâtiment** (environ 10 € par mois) si la ligne internet tombe, avec bascule automatique du routeur.
 
+**E7. Conduite du service : ne jamais surprendre les utilisateurs (retour d'expérience du 30/11/2026, D-034)**
+Retour d'expérience anonymisé. Le lundi 30/11/2026, en pleine semaine de saisie des offres, un de nos outils actuels a changé d'adresse sans prévenir les fermes. Des offres saisies le matin ne se sont pas enregistrées chez certaines fermes. Ensuite, deux rapports essentiels (répartition et planification) sont tombés en panne : la page restait sur « Chargement… » sans message, alors que les données étaient intactes. Le site vitrine affichait en plus une erreur de certificat de sécurité, et aucun contact d'urgence n'était joignable. L'association a dû monter un formulaire de secours dans l'urgence. Ce sont surtout des fautes de méthode, pas de technique ; notre module ne serait pas à l'abri du même accident. Nous nous l'imposons donc, et nous l'exigerons de tout prestataire (dont OTF pour ce qu'il héberge).
+- E7.1 **Prévenir avant d'intervenir.** Tout changement visible (adresse, écran, calcul, maintenance) est annoncé aux utilisateurs concernés **au moins 7 jours avant**, par courriel et par un bandeau dans le module, avec la date, la durée prévue et ce qui change. Une intervention d'urgence (faille de sécurité) est annoncée dès qu'elle est lancée.
+- E7.2 **Calendrier protégé.** Aucune mise en ligne, changement d'adresse, migration ni maintenance planifiée pendant les créneaux de saisie des offres, de répartition, de préparation et de livraison (calendrier hebdomadaire du cadre commun § 3.1), sauf urgence de sécurité décidée par deux personnes du bureau. Les fenêtres de maintenance sont choisies hors de ces créneaux.
+- E7.3 **Tester avant et après chaque changement.** Une liste de contrôle des fonctions clés (saisie d'une offre, mercuriale, répartition, rapport de planification, bons de commande, export) est déroulée sur un environnement de test **avant** la mise en ligne, puis sur le vrai service **juste après**, avec un compte rendu daté. Chaque fonction clé a un test automatique qui tourne en continu (sonde « de bout en bout » : se connecter, ouvrir le rapport, vérifier qu'il répond). En cas d'échec après mise en ligne : retour en arrière immédiat (E2.5) avant toute analyse.
+- E7.4 **Jamais d'écran muet.** Un rapport ou une saisie qui échoue affiche un message clair en français (« ce rapport ne répond pas, voici quoi faire »), avec l'heure et un numéro d'incident ; jamais un « Chargement… » sans fin. Une saisie qui n'a pas pu être enregistrée est gardée sur l'appareil et signalée (E2.1), jamais perdue en silence.
+- E7.5 **Solution de secours prête avant d'en avoir besoin.** Pour chaque fonction critique de la semaine de saisie (offres, mercuriale, répartition), un secours est écrit, testé deux fois par an (E6.5) et affiché : formulaire d'offres de secours sur tableur, plan papier, tableau de répartition prêt à remplir. Le secours est utilisable en moins d'une heure par une personne non spécialiste.
+- E7.6 **Contact d'urgence joignable et page d'état.** Au moins deux personnes d'astreinte, avec un numéro de téléphone, un jour de saisie et de tournée (désignées par le bureau, § 1.7). Une **page d'état du service** publique, hébergée ailleurs que le service lui-même, indique en clair : tout va bien / incident en cours / maintenance prévue, avec l'historique des incidents. Un incident est annoncé aux utilisateurs dans l'heure, puis une explication écrite après la reprise (cause, durée, mesures prises).
+- E7.7 **Certificats, adresses et noms de domaine surveillés.** Alerte 30 jours avant l'expiration d'un certificat de sécurité ou d'un nom de domaine ; renouvellement automatique ; une ancienne adresse redirige pendant au moins 12 mois en conservant la page demandée et la connexion ; aucun site (module, vitrine, page d'état) n'affiche d'erreur de certificat.
+- E7.8 **Sortie des données à tout moment** (rappel d'E5.4), y compris **pendant** un incident : l'export des offres, du stock et des tournées se fait depuis la copie locale ou la sauvegarde, sans passer par le service en panne. Les fermes peuvent aussi exporter leurs propres données.
+- E7.9 **Cybersécurité qui tient la route.** En plus d'E3 et E6.4 : relecture de sécurité de chaque changement avant mise en ligne (deux paires d'yeux) ; séparation des environnements (test, réel) avec des données fictives en test ; secrets jamais dans le code ; journal d'accès et alertes (E3.5) ; mise à jour des dépendances suivie ; procédure d'incident de sécurité écrite (qui coupe, qui prévient les fermes, délai de notification RGPD de 72 h à la CNIL quand des données personnelles sont touchées ⚖). Audit extérieur (E6.4) avant la mise en service.
+- E7.10 **Engagements de service avec tout prestataire.** Les mêmes exigences (E7.1 à E7.8) sont demandées par écrit à OTF et à tout hébergeur : préavis de changement, contact d'urgence, page d'état, export des données, droit de sortie. Voir le projet d'accord, § 5 bis (docs/cooperation-otf/).
+
 ### 1.4 Scénarios de panne à prévoir (tableau de réflexion)
 | Scénario | Ce qui reste possible | Reprise |
 |---|---|---|
@@ -92,6 +105,9 @@ Ces chiffres sont des points de départ. Plus on monte, plus c'est cher : le bur
 | Perte du disque du bâtiment | Autres copies, dont le disque hors ligne | Nouveau disque, recopie |
 | Serveur principal en panne | Serveur de bascule (E6.1, si validé) | Automatique en quelques minutes |
 | Ligne internet coupée | 4G de secours (E6.7) | Automatique |
+| Changement d'adresse ou mise en ligne qui casse une fonction en semaine de saisie | Solution de secours prête (E7.5), copie locale (E2.1), export (E7.8) | Retour en arrière immédiat (E2.5, E7.3), annonce dans l'heure (E7.6) |
+| Rapport qui ne répond plus sans message | Message clair et numéro d'incident (E7.4), secours | Test de bout en bout qui alerte avant les utilisateurs (E7.3) |
+| Certificat de sécurité ou nom de domaine expiré | Redirection de l'ancienne adresse, page d'état | Alerte 30 jours avant, renouvellement automatique (E7.7) |
 
 ### 1.5 Coût estimé (à vérifier par devis)
 Estimations de François et de Claude, **non vérifiées** :
@@ -118,6 +134,9 @@ Ces coûts s'ajoutent à OTF Gestion (120 € par an HT) et aux comptes Claude d
 - Un exercice de panne complet (E6.5), puis deux par an.
 - Une bascule vers le deuxième serveur et vers la 4G testées, si validées.
 - Un export complet relu par une personne extérieure au développement.
+- Un changement de test mis en ligne hors des créneaux de saisie, annoncé 7 jours avant, avec liste de contrôle avant et après et compte rendu daté (E7.1 à E7.3) ; un retour en arrière réussi en moins de 15 minutes.
+- Un échec provoqué exprès sur un rapport : message clair affiché, alerte reçue par les deux personnes d'astreinte avant tout appel d'un utilisateur, page d'état mise à jour dans l'heure (E7.4, E7.6).
+- Le formulaire ou le tableau de secours des offres utilisé par une personne non spécialiste, en moins d'une heure (E7.5).
 
 ### 1.7 Points ouverts pour le bureau
 1. Valider ou ajuster les objectifs chiffrés du 1.2.
@@ -127,6 +146,7 @@ Ces coûts s'ajoutent à OTF Gestion (120 € par an HT) et aux comptes Claude d
 5. Faire relire par une personne compétente en sécurité avant la mise en service.
 6. Décider du deuxième serveur de bascule (E6.1) et de l'audit externe (E6.4) : budget à valider.
 7. Désigner qui garde le disque hors ligne et qui l'échange chaque mois (E6.6).
+8. Valider le préavis de 7 jours, les créneaux protégés et la page d'état hébergée à part (E7.1, E7.2, E7.6) ; désigner les deux personnes d'astreinte avec un numéro joignable (E7.6).
 
 ### 1.8 Pistes pour aller plus loin (non retenues pour l'instant)
 François a demandé (28/11/2026) de **noter** ces pistes sans les inclure dans les exigences. Elles ne font **pas** partie du cahier des charges tant que le bureau ne les décide pas. Toutes les estimations sont faites de mémoire, sans devis : **à vérifier**. Au-delà du socle et des mesures E6, le coût monte vite, le risque restant est déjà faible pour une association de notre taille, et plus un système est complexe, plus il demande d'entretien, ce qui pose problème quand les personnes changent.
