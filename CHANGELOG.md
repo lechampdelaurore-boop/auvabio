@@ -1,6 +1,9 @@
 # Changelog
 
 ## 2026-12-05
+- Exigences de François issues de la maquette (E-01 à E-20) reportées au dépôt : docs/cahier-des-charges/exigences-maquette.md ; décision D-036 ; Q-004 (prix) et sens des codes de Q-014 réglés. Fiches F01 à F25 non réécrites : les exigences l'emportent en cas de contradiction.
+
+## 2026-12-05
 - Q-057 (pilote) : reportée par François, à poser au bureau avant la mise en service.
 - Q-021 : François décide de ne pas vérifier le service de disponibilités de Socleo et de ne rien y changer ; questions-ouvertes.md et premiere-version.md § 0 mis à jour.
 - Décision D-035 : le relevé validé recale le stock de notre outil tant que la répartition reste dans Socleo ; premiere-version.md § 0 et ETAT_DU_PROJET mis à jour.
