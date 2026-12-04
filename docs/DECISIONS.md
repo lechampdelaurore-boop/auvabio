@@ -151,6 +151,11 @@ François n'est pas opposé à la copropriété de **tout** le code (le sien, ce
 Raison : « mon travail est rémunéré à hauteur de ma contribution, ça ne me pose pas de problème ».
 Tranché par : François (30/11/2026) pour l'inscription de l'option ; le choix entre A et B reste à faire avec OTF.
 
+## D-031 — Facturation mensuelle des prestations : TVA à 20 % et mode déjà validé par l'expert-comptable (02/12/2026)
+François confirme que la TVA de la prestation de service aux producteurs est de **20 %** et que l'expert-comptable a **déjà validé** ce mode de facturation. Les deux points ouverts correspondants de docs/procedures/facturation-mensuelle-prestations.md sont levés. Les « factures d'apport » ne sont pas l'étape 3 de cette procédure ; leur sens reste à préciser par François.
+Raison : déclaration de François ; à doubler d'une trace écrite de l'expert-comptable si elle existe.
+Tranché par : François (02/12/2026).
+
 ## D-032 — Voie technique : module séparé relié par l'API pour la preuve de concept, puis intégration dans OTF avec son développeur (30/11/2026)
 Trois voies avaient été examinées : (1) module séparé relié à OTF par l'API ; (2) copie modifiée du code d'OTF ; (3) fonctions ajoutées dans OTF lui-même, avec son développeur. François décide : **la preuve de concept se fait en voie 1** ; **ensuite, en accord avec le développeur d'OTF, voie 3** (planification et stock collectifs intégrés à OTF). **La voie 2 est écartée.** Cela tranche le choix ouvert de D-012 pour la preuve de concept ; la voie 3 reste conditionnée à l'accord écrit d'OTF. Conséquences pour la propriété en voie 3 : voir projet d'accord § 1 bis (le code intégré à OTF risque de devenir du code d'OTF ; l'accord doit dire d'avance ce qui reste à François, ce qui est commun, ce qui est cédé ou concédé, et sous quelle contrepartie, D-029, D-030). La voie 1 garde le code de François à lui ; elle reste le plan B si la voie 3 n'aboutit pas. Les règles de sécurité de D-024 restent valables.
 Raison : voie 1 rapide et indépendante pour prouver ; voie 3 la plus durable puisque OTF porterait la maintenance, la sécurité et la conformité.
