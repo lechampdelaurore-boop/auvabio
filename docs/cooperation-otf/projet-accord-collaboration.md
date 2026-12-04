@@ -13,6 +13,16 @@ Statut : **projet de travail**, 30/11/2026, à la demande de François : un cont
 - Objet : un module complémentaire à OTF, relié par son API, pour la planification et le stock collectifs des fermes ; une preuve de concept d'abord, puis, si elle réussit, une suite à définir.
 - Hors objet : toute modification du code d'OTF (voie 1 du cahier des charges, § 2.2) ; elle exigerait un autre accord ⚖.
 
+## 1 bis. Voie technique et propriété (décision D-032)
+Voie retenue : **preuve de concept en module séparé relié par l'API (voie 1)**, puis, **en accord avec OTF, intégration des fonctions dans OTF (voie 3)** ; la copie modifiée du code d'OTF (voie 2) est écartée.
+Conséquences à écrire dans l'accord ⚖ :
+- **Voie 1** : le code de François reste à lui ; le lien avec OTF est le contrat d'échange.
+- **Passage en voie 3** : conditionné à un accord écrit d'OTF. Le code destiné à entrer dans OTF doit être listé à l'avance (quel dossier, quelles fonctions) ; pour chaque morceau, dire s'il **reste à François et est concédé sous licence**, devient **commun** (D-029) ou est **cédé** à OTF, et contre quelle contrepartie (§ 4, D-030). Sans cette liste, ce qui est mêlé au code d'OTF devient difficile à reprendre.
+- **Maintenance, sécurité, conformité** : en voie 3 portées par OTF (c'est l'avantage), à condition que l'accord le dise (§ 4 bis).
+- **Plan B** : si la voie 3 n'aboutit pas, le module séparé continue en voie 1, avec ses données propres (E2.3).
+- **Ce qui se réutilise vraiment au passage en voie 3** : les règles métier, les écrans pensés, les cas de test et les données ; pas forcément le code (OTF a sa propre technique). La preuve de concept sépare donc la logique métier de l'interface et convient tôt de formats et de cas de test communs avec OTF (question 17 du README).
+- **Licence d'OTF** : sa nature (code ouvert ou non) conditionne la voie 3 : question 6 du README, **non vérifiée**.
+
 ## 2. Qui fait quoi
 | OTF | Partie AUVABIO |
 |---|---|
@@ -76,6 +86,19 @@ Pistes de modèle économique, à présenter sans rien promettre :
 - Confidentialité : ce qu'OTF nous communique hors documentation publique ; ce qu'il peut citer de nous.
 - Responsabilité : pas de garantie de disponibilité entre les parties ; chacun répond de ses propres pannes ; limitation de responsabilité.
 - Conditions d'utilisation de l'API : à lire et à rattacher à cet accord.
+
+## 5 bis. Engagements de service : prévenir, tester, secours, contact, sortie (D-034)
+Retour d'expérience du 30/11/2026 (anonymisé) : un outil actuel de l'association a changé d'adresse sans prévenir en pleine semaine de saisie, deux rapports sont tombés en panne sans message, un certificat de sécurité était en erreur et aucun contact n'était joignable. Pour ne pas revivre cela, nous proposons à OTF des engagements **réciproques** (chacun pour ce qu'il héberge ou développe), détaillés dans le cahier des charges (docs/cahier-des-charges-module-collectif.md, E7) :
+| Engagement | Proposition |
+|---|---|
+| Préavis | changement de l'API, d'une adresse, d'un quota ou d'un comportement annoncé **au moins 7 jours avant** par écrit ; urgence de sécurité annoncée dès le lancement |
+| Calendrier protégé | pas de mise en ligne ni de maintenance planifiée pendant les créneaux de saisie et de livraison (calendrier de l'association communiqué à OTF) |
+| Tests | liste de contrôle des fonctions clés passée avant et après chaque changement touchant l'API ; environnement de test avec données fictives ; retour en arrière rapide |
+| Contact d'urgence | une personne joignable par téléphone pour chaque partie, y compris les jours de saisie et de tournée ; délai de réponse à convenir (⚖ : sans garantie de disponibilité, voir § 5) |
+| Page d'état | chaque partie publie l'état de ce qu'elle héberge ; incident annoncé dans l'heure, explication écrite après la reprise |
+| Sortie des données | export complet possible à tout moment, y compris pendant un incident (voir § 6) |
+| Sécurité | un jeton par ferme, journal d'accès, signalement mutuel d'une faille ou d'une fuite sans délai, notification RGPD respectée ⚖ |
+Ces points sont à discuter avec OTF, sans rien promettre à sa place. Un juriste doit relire ce qui engage une responsabilité (§ 7).
 
 ## 6. Durée et sortie
 - Durée : preuve de concept d'une durée fixée (par exemple trois mois, à décider), puis revue.

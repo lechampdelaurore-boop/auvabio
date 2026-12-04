@@ -160,7 +160,7 @@ Chaque objet a un identifiant interne, une date de création, l'auteur, et un hi
 | P19 | **Partageable** : rien de propre à l'association n'est écrit en dur dans le logiciel, pour qu'il puisse servir un jour à d'autres groupements de producteurs utilisant OTF (§ 11.3, Q-045) | D-018 |
 
 ## 7. Exigences transverses (renvoi)
-La section 1 de la fiche principale s'applique à toutes les fonctions : sauvegardes, historique, mode hors ligne, plan papier, autonomie si OTF ou l'hébergeur tombe, double authentification, droits par rôle, journal, alertes, export complet. Les fiches ne les répètent pas ; elles disent seulement ce qui est propre à la fonction.
+La section 1 de la fiche principale s'applique à toutes les fonctions : sauvegardes, historique, mode hors ligne, plan papier, autonomie si OTF ou l'hébergeur tombe, double authentification, droits par rôle, journal, alertes, export complet, et conduite du service (E7 : préavis, créneaux protégés, tests avant et après, secours, page d'état). Les fiches ne les répètent pas ; elles disent seulement ce qui est propre à la fonction.
 
 ## 8. Ordres de grandeur à prévoir (sans donnée réelle)
 D'après les relevés déposés (docs/outils/) : quelques dizaines de fermes, quelques centaines de membres dans Socleo (clients, fournisseurs, coordinateurs), environ mille fiches produit dans Zandoly dont un cinquième désactivées, environ deux cents produits planifiables, environ deux mille fiches de planification par campagne, une vingtaine de plans de tournée, trois zones de stockage, trois dates de vente par semaine. Le module doit rester rapide à ce volume : voir § 9.
