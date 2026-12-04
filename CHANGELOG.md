@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-04
+- Ajout de docs/referentiels/agreage-caisses.md : recueil du type de caisse (PB, PH, GB, GH) de chaque produit, relevé sur les 65 fiches d'agréage MAGASINS (version du 18/05/2026). Norme seule, aucune donnée réelle ; le rapprochement avec la liste des produits de Zandoly reste hors dépôt. À vérifier avec Romain.
+- Décision D-033 : premier code = un nouveau Zandoly indépendant (chemin A, Q-052), avec un module de stock qui reprend le stock longue conservation de Zandoly et le stock du bâtiment de Socleo ; pas de lien avec Socleo, lien avec OTF plus tard. Aucun code écrit.
+
+## 2026-12-03
+- Étape 10 bis : extraction de Zandoly en lecture seule avec un compte de ferme, fichiers hors dépôt avec liste de couverture et totaux contrôlés ; complété le soir avec le compte coordinateur (ventes) ; restent l'historique complet, les prix et le paramétrage. Registres ROADMAP et ETAT_DU_PROJET mis à jour.
+
 ## 2026-11-30
 - Coordination avec OTF : méthode en 11 étapes, règle de fusion et de surveillance, risques, points de licence et propriété, questions pour la première conversation, et trois modèles (règles, contrat d'échange, décisions CO-xx) dans docs/cooperation-otf/ (brouillon, D-025). Rien n'a été envoyé à OTF. Preuve de concept d'abord, sans décision du bureau (D-026). Projet d'accord de collaboration avec OTF (rôles, propriété, contrepartie, sortie ; juriste avant signature). Décision D-027 : l'outil n'appartiendra pas à l'association, le code finira libre ; licence inchangée en attendant. D-028 : licence cible AGPL-3.0, bascule après la licence d'OTF et un juriste. D-029 : chacun son code, code commun en copropriété. D-030 : option B (tout en copropriété contre rémunération), à discuter avec OTF. Volet « exploitation » (maintenance, sécurité, conformité, modèle économique ouvert) au projet d'accord. D-032 : preuve de concept en module séparé relié par l'API, puis intégration dans OTF avec son développeur ; copie modifiée du code d'OTF écartée.
 
