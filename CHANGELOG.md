@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05
+- Décision D-035 : le relevé validé recale le stock de notre outil tant que la répartition reste dans Socleo ; premiere-version.md § 0 et ETAT_DU_PROJET mis à jour.
+
 ## 2026-12-04 (suite)
 - Première version : docs/cahier-des-charges/premiere-version.md aligné sur D-033 (§ 0 : écarts entre la proposition du 29/11 et la décision, réserve sur les sorties de stock) ; Q-052 réglée, Q-053 à Q-055 annotées ; ROADMAP 9.1 bis et README du dossier mis à jour.
 

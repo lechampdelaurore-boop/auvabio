@@ -30,9 +30,10 @@
 - Obtenir d'OTF une confirmation écrite (par exemple un courriel) de l'accord oral du 29/11/2026 pour l'écriture par l'API et de la limite de 8 requêtes par seconde, avec le périmètre et les quotas par jour (Q-051, D-024).
 - Changer le mot de passe du compte administrateur de Zandoly utilisé le 3/12 pour l'extraction. Décider s'il faut demander à l'éditeur de Zandoly une copie complète de la base (historique complet, prix, paramétrage), étape 10 bis.
 
-- Première version (D-033) : répondre aux questions restantes, une à la fois : comment notre outil apprend les sorties de stock tant que la répartition reste dans Socleo (premiere-version.md § 0), Q-021 (service « disponibilités par fournisseur » de Socleo), Q-057 (pilote).
+- Première version (D-033) : répondre aux questions restantes, une à la fois : Q-021 (service « disponibilités par fournisseur » de Socleo), Q-057 (pilote).
 
 ## Journal
+- 05/12/2026 : sorties de stock : tant que la répartition reste dans Socleo, le relevé validé du chauffeur-livreur recale le stock de notre outil (D-035).
 - 04/12/2026 : proposition de première version alignée sur D-033 (premiere-version.md § 0) : Q-052 réglée (chemin A), Q-053 à Q-055 sans objet pour le premier chantier, réserve notée sur les sorties de stock tant que la répartition reste dans Socleo.
 - 04/12/2026 : type de caisse (PB, PH, GB, GH) de chaque produit relevé sur les fiches d'agréage MAGASINS (docs/referentiels/agreage-caisses.md, norme seule) ; rapprochement avec les 761 produits actifs de Zandoly fait hors dépôt, produits sans fiche listés à part. À vérifier avec Romain.
 - 04/12/2026 : François tranche Q-052 : chemin A. Le premier code sera un « nouveau Zandoly » indépendant, avec le stock (longue conservation de Zandoly + stock du bâtiment de Socleo), sans lien avec Socleo (D-033). Pas de code avant fusion de cette décision et fil dédié Opus 5.5 · Élevé.
