@@ -27,6 +27,7 @@
 		{#if data.personne.referentiels}
 			<p><a class="bouton" href={resolve('/referentiels')}>Référentiels</a></p>
 		{/if}
+		<p><a class="bouton" href={resolve('/compte')}>Mon compte (clés physiques)</a></p>
 		<p>Les autres écrans arriveront lot par lot.</p>
 		<form method="POST" action="/deconnexion">
 			<button type="submit" class="secondaire">Se déconnecter</button>

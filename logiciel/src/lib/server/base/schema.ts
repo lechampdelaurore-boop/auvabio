@@ -121,7 +121,10 @@ export const session = pgTable('session', {
 	creeLe: instant('cree_le').notNull().defaultNow(),
 	expireLe: instant('expire_le').notNull(),
 	derniereActivite: instant('derniere_activite').notNull().defaultNow(),
-	fermeeLe: instant('fermee_le')
+	fermeeLe: instant('fermee_le'),
+	/** Défi à usage unique d'une cérémonie de clé physique en cours (D-068). */
+	defi: text('defi'),
+	defiExpireLe: instant('defi_expire_le')
 });
 
 // Lot 0.4 : accès de service (migrations/0003_acces_service.sql).
@@ -171,7 +174,8 @@ export const journalAcces = pgTable('journal_acces', {
 			'retrait_acces',
 			'export',
 			'refus_action',
-			'acces_service'
+			'acces_service',
+			'cle_physique'
 		]
 	}).notNull(),
 	resultat: text('resultat').notNull(),
@@ -643,4 +647,21 @@ export const alerte = pgTable('alerte', {
 	fermeePar: uuid('fermee_par').references(() => utilisateur.id),
 	motif: text('motif'),
 	version: integer('version').notNull().default(1)
+});
+
+/** Clé physique d'une personne, second facteur WebAuthn (F02-R04 ; D-068) : seule la clé publique est gardée. */
+export const clePhysique = pgTable('cle_physique', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	utilisateurId: uuid('utilisateur_id')
+		.notNull()
+		.references(() => utilisateur.id),
+	nom: text('nom').notNull(),
+	identifiant: text('identifiant').notNull().unique(),
+	clePublique: text('cle_publique').notNull(),
+	compteur: bigint('compteur', { mode: 'number' }).notNull().default(0),
+	transports: text('transports').array().notNull().default([]),
+	ajouteeLe: instant('ajoutee_le').notNull(),
+	derniereUtilisation: instant('derniere_utilisation'),
+	retireeLe: instant('retiree_le'),
+	retireePar: uuid('retiree_par').references(() => utilisateur.id)
 });
