@@ -21,6 +21,7 @@ export const TABLES = [
 	'attribution_role',
 	'invitation',
 	'acces_service',
+	'cle_physique',
 	'requete',
 	'ligne_requete',
 	'compteur_lot',

@@ -6,6 +6,7 @@ import { chiffrer, dechiffrer } from '../securite/chiffrement';
 import { empreinteJeton, nouveauJeton } from '../securite/jetons';
 import { empreinteMotDePasse, motDePasseCorrect } from '../securite/mot-de-passe';
 import { adresseDeConfiguration, nouveauSecret, verifierCode } from '../securite/second-facteur';
+import { cleExigee } from './cle-physique';
 import { droitsDe, type Droits } from './droits';
 import { Refus } from './erreurs';
 
@@ -27,11 +28,11 @@ let empreinteLeurre: Promise<string> | undefined;
 export type ResultatConnexion =
 	{ statut: 'second_facteur'; jeton: string } | { statut: 'refus' } | { statut: 'bloque' };
 
-async function noterEchec(ex: Executant, utilisateurId: string | null, resultat: string) {
+export async function noterEchec(ex: Executant, utilisateurId: string | null, resultat: string) {
 	await ex.insert(journalAcces).values({ utilisateurId, action: 'echec_connexion', resultat });
 }
 
-async function estBloque(ex: Executant, utilisateurId: string, instant: Date) {
+export async function estBloque(ex: Executant, utilisateurId: string, instant: Date) {
 	const depuis = new Date(instant.getTime() - SECURITE.fenetreBlocageMinutes * MINUTE);
 	const [ligne] = await ex
 		.select({ n: count() })
@@ -91,7 +92,9 @@ export async function confirmerSecondFacteur(
 	code: string,
 	cle: Buffer,
 	instant = new Date()
-): Promise<{ statut: 'ouverte' } | { statut: 'refus' } | { statut: 'bloque' }> {
+): Promise<
+	{ statut: 'ouverte' } | { statut: 'refus' } | { statut: 'bloque' } | { statut: 'cle_exigee' }
+> {
 	return ex.transaction(async (tx) => {
 		const [etape] = await tx
 			.select({ utilisateurId: session.utilisateurId, expireLe: session.expireLe })
@@ -123,23 +126,43 @@ export async function confirmerSecondFacteur(
 			await noterEchec(tx, personne.id, 'second facteur');
 			return { statut: 'refus' as const };
 		}
+		// Une personne dont le rôle exige la clé physique, et qui en a une, ne se connecte plus par le code (D-068).
+		if (await cleExigee(tx, personne.id, instant)) {
+			await noterEchec(tx, personne.id, 'code refusé : clé physique exigée');
+			return { statut: 'cle_exigee' as const };
+		}
 		await tx
 			.update(utilisateur)
-			.set({ secondFacteurDernierPas: pas, dernierAcces: instant })
+			.set({ secondFacteurDernierPas: pas })
 			.where(eq(utilisateur.id, personne.id));
-		await tx
-			.update(session)
-			.set({
-				etape: 'ouverte',
-				derniereActivite: instant,
-				expireLe: new Date(instant.getTime() + SECURITE.dureeSessionJours * JOUR)
-			})
-			.where(eq(session.empreinte, empreinteJeton(jeton)));
-		await tx
-			.insert(journalAcces)
-			.values({ utilisateurId: personne.id, action: 'connexion', resultat: 'ouverte' });
+		await ouvrirSession(tx, jeton, personne.id, instant, 'ouverte');
 		return { statut: 'ouverte' as const };
 	});
+}
+
+/** Ouvre la session en attente de second facteur, une fois celui-ci prouvé (code ou clé physique). */
+export async function ouvrirSession(
+	tx: Executant,
+	jeton: string,
+	utilisateurId: string,
+	instant: Date,
+	resultat: string
+) {
+	await tx
+		.update(utilisateur)
+		.set({ dernierAcces: instant })
+		.where(eq(utilisateur.id, utilisateurId));
+	await tx
+		.update(session)
+		.set({
+			etape: 'ouverte',
+			derniereActivite: instant,
+			expireLe: new Date(instant.getTime() + SECURITE.dureeSessionJours * JOUR),
+			defi: null,
+			defiExpireLe: null
+		})
+		.where(eq(session.empreinte, empreinteJeton(jeton)));
+	await tx.insert(journalAcces).values({ utilisateurId, action: 'connexion', resultat });
 }
 
 export interface SessionOuverte {

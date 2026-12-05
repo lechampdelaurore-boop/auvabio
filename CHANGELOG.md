@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 (clé physique)
+- Décision D-068. `logiciel/migrations/0014_cle_physique.sql` (clés publiques, défi de session, journal) ; `src/lib/server/comptes/cle-physique.ts` (enregistrement, connexion, rôles qui exigent la clé, retrait) ; code refusé quand la clé est exigée (`connexion.ts`) ; actions `cles_physiques.lister` et `cles_physiques.retirer` ; écran « Mon compte » (`/compte`) et bouton « Utiliser ma clé physique » au second temps ; dépendances `@simplewebauthn/server` 14.1.0 et, pour le navigateur, `@simplewebauthn/browser` 14.0.0 ; clé imitée en logiciel pour les essais ; table ajoutée à la sauvegarde ; essai de bout en bout avec l'authentificateur virtuel de Chromium.
+
 ## 2026-12-05 (vigilance sur les assistants, premières alertes)
 - Décision D-067. `logiciel/migrations/0013_alertes.sql` (alertes, figées une fois fermées ; index de comptage) ; `src/lib/server/comptes/vigilance.ts` (suspension automatique et seuils « securite.vigilance ») et `alertes.ts` (destinataire, suppléant, remontée, réglée à la source, classement avec motif) ; appels dans `api/executer.ts` et au refus d'une proposition ; marque « retrait » au catalogue ; actions `alertes.lister`, `alertes.classer`, `acces_service.lister` ; alertes dans « ma journée » ; écran `/alertes` et lien sur l'accueil ; table ajoutée à la sauvegarde ; tests F25-T06, T14 et suivants ; essai de bout en bout.
 

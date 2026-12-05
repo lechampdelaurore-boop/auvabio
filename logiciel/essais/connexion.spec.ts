@@ -70,6 +70,28 @@ test('premier compte, activation, connexion en deux temps, déconnexion', async 
 
 	await essayerReferentiels(page, ((await moi.json()) as { resultat: { id: string } }).resultat.id);
 
+	// Clé physique (D-068) : une clé imitée par le navigateur lui-même (authentificateur virtuel de Chromium).
+	const cdp = await context.newCDPSession(page);
+	await cdp.send('WebAuthn.enable');
+	await cdp.send('WebAuthn.addVirtualAuthenticator', {
+		options: {
+			protocol: 'ctap2',
+			transport: 'usb',
+			hasResidentKey: false,
+			hasUserVerification: true,
+			isUserVerified: true,
+			automaticPresenceSimulation: true
+		}
+	});
+	await page.goto('/');
+	await page.getByRole('link', { name: 'Mon compte (clés physiques)' }).click();
+	await expect(page.getByText('Aucune clé physique.')).toBeVisible();
+	await page.getByLabel('Nom de la clé').fill('clé bleue');
+	await page.getByRole('button', { name: 'Ajouter une clé physique' }).click();
+	await expect(page.getByRole('status')).toContainText('Clé « clé bleue » ajoutée.');
+	await expect(page.getByRole('region', { name: 'Clés physiques' })).toContainText('clé bleue');
+	await page.goto('/');
+
 	const temoin = (await context.cookies()).find((c) => c.name === 'cageot_session');
 	expect(temoin?.httpOnly).toBe(true);
 	expect(temoin?.sameSite).toBe('Lax');
@@ -84,6 +106,17 @@ test('premier compte, activation, connexion en deux temps, déconnexion', async 
 
 	const installation = await page.goto('/installation');
 	expect(installation?.status()).toBe(404);
+
+	// Second temps par la clé physique, sans code.
+	await page.goto('/connexion');
+	await page.getByLabel('Adresse électronique').fill(ADRESSE);
+	await page.getByLabel('Mot de passe').fill(MOT_DE_PASSE);
+	await page.getByRole('button', { name: 'Continuer' }).click();
+	await expect(page).toHaveURL(/\/connexion\/code/);
+	await page.getByRole('button', { name: 'Utiliser ma clé physique' }).click();
+	await expect(page.getByText('Bonjour Adam Admin.')).toBeVisible();
+	await page.getByRole('button', { name: 'Se déconnecter' }).click();
+	await expect(page).toHaveURL(/\/connexion$/);
 });
 
 test('API : catalogue public, actions refusées sans connexion', async ({ request }) => {
