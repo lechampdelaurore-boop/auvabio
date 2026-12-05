@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 (lot 0.2 : base et historique)
+- Décision D-048. `logiciel/migrations/0001_socle_historique.sql` (historique, réglages datés, clés de demande, protections de la base) ; `logiciel/scripts/migrations.js` ; modules `src/lib/server/base/` (connexion, historique, réglages, demandes à exécution unique) et leurs tests sur une vraie base ; contrôles automatiques avec une base PostgreSQL jetable ; Dockerfile qui applique les migrations au démarrage ; README.
+- ROADMAP (étape 11), ETAT mis à jour.
+
 ## 2026-12-05 (lot 0.1 : squelette du Cageot)
 - Décision D-047 : technique (TypeScript, SvelteKit, PostgreSQL), aucun frais pendant le développement, contrôles automatiques dans `.github/workflows/logiciel.yml`.
 - `logiciel/` : squelette de l'application (page d'accueil, `/api/v1/sante`, calcul « colis + kilos » et ses tests, Dockerfile, README avec les commandes).

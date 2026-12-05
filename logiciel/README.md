@@ -8,7 +8,7 @@ Règles : aucune donnée réelle (dépôt public) ; un seul chantier de code à 
 
 ## Technique
 
-TypeScript, SvelteKit (adaptateur Node), Node.js 22. Base PostgreSQL à partir du lot 0.2. Aucun frais pendant le développement : les contrôles tournent sur GitHub Actions (gratuit pour un dépôt public).
+TypeScript, SvelteKit (adaptateur Node), Node.js 22, base PostgreSQL (accès par Drizzle). Les migrations sont des fichiers SQL dans `migrations/`, appliqués dans l'ordre ; une migration appliquée ne se modifie jamais. L'historique et les réglages refusent toute modification ou suppression, au niveau de la base elle-même. Aucun frais pendant le développement : les contrôles tournent sur GitHub Actions (gratuit pour un dépôt public).
 
 ## Commandes
 
@@ -22,5 +22,7 @@ TypeScript, SvelteKit (adaptateur Node), Node.js 22. Base PostgreSQL à partir d
 | `npm run format`   | remettre le code en forme                           |
 
 Image de conteneur : `docker build -t le-cageot .` puis `docker run -p 3000:3000 le-cageot`.
+
+Tests sur une vraie base : définir `DATABASE_URL_TEST` (une base PostgreSQL de test, vidée à chaque lancement, jamais une base réelle), puis `npm test`. Sans elle, ces tests sont sautés en local ; les contrôles automatiques les exigent (`EXIGER_BASE=1`). `npm run base:migrer` applique les migrations à la base de `DATABASE_URL`.
 
 Point de contrôle : `GET /api/v1/sante` répond `{ "etat": "ok" }`.
