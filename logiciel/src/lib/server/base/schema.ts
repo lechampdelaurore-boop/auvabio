@@ -596,3 +596,31 @@ export const indisponibiliteFerme = pgTable('indisponibilite_ferme', {
 	modifiePar: uuid('modifie_par'),
 	version: integer('version').notNull().default(1)
 });
+
+export const ETATS_PROPOSITION = [
+	'proposee',
+	'confirmee',
+	'refusee',
+	'expiree',
+	'a_refaire'
+] as const;
+
+/** Proposition d'action d'un assistant, à confirmer par une personne (F25-R12 ; D-065). */
+export const proposition = pgTable('proposition', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	accesId: uuid('acces_id')
+		.notNull()
+		.references(() => accesService.id),
+	action: text('action').notNull(),
+	parametres: jsonb('parametres').notNull(),
+	raison: text('raison'),
+	simulation: jsonb('simulation'),
+	etat: text('etat', { enum: ETATS_PROPOSITION }).notNull().default('proposee'),
+	proposeeLe: instant('proposee_le').notNull(),
+	expireLe: instant('expire_le').notNull(),
+	decideeLe: instant('decidee_le'),
+	decideePar: uuid('decidee_par').references(() => utilisateur.id),
+	motif: text('motif'),
+	resultat: jsonb('resultat'),
+	version: integer('version').notNull().default(1)
+});

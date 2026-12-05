@@ -4,6 +4,7 @@ import * as calendrier from './actions/calendrier';
 import * as exports from './actions/exports';
 import * as fermes from './actions/fermes';
 import * as produits from './actions/produits';
+import * as propositions from './actions/propositions';
 import * as requetes from './actions/requetes';
 import * as sites from './actions/sites';
 import * as socle from './actions/socle';
@@ -17,7 +18,8 @@ export const ACTIONS: readonly DefinitionAction[] = [
 	...Object.values(sites),
 	...Object.values(requetes),
 	...Object.values(stock),
-	...Object.values(calendrier)
+	...Object.values(calendrier),
+	...Object.values(propositions)
 ];
 
 const parNom = new Map(ACTIONS.map((action) => [action.nom, action]));
@@ -31,6 +33,16 @@ export function decrireCatalogue() {
 		description: action.description,
 		niveau: action.niveau,
 		ecriture: action.ecriture,
+		// Ce qu'un assistant obtient en l'appelant (F25-R27) : selon le niveau de son accès.
+		pour_un_assistant: action.personnesSeulement
+			? 'interdit : réservé à une personne'
+			: action.niveau === 4
+				? 'interdit : à faire par une personne, dans l’écran'
+				: !action.ecriture
+					? 'lecture'
+					: action.niveau === 3
+						? 'proposition à confirmer par une personne'
+						: 'exécution directe (brouillon ou préparation)',
 		roles: action.roles,
 		parametres: Object.fromEntries(
 			Object.entries(action.parametres).map(([nom, champ]) => [

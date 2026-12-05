@@ -2,7 +2,8 @@
 import type { Base } from '../base/connexion';
 import type { ContexteEcriture } from '../base/contexte';
 import { CleDejaUtilisee, executerUneFois } from '../base/demandes';
-import { journalAcces } from '../base/schema';
+import { journalAcces, proposition } from '../base/schema';
+import { tracer } from '../base/historique';
 import { Refus } from '../comptes/erreurs';
 import { ConflitDeVersion, Doublon, Introuvable, RegleNonRespectee } from '../base/objets';
 import type { Appelant, DefinitionAction } from './action';
@@ -15,6 +16,8 @@ export interface Demande {
 	parametres?: unknown;
 	simulation?: boolean;
 	cleDemande?: string;
+	/** Pourquoi un assistant propose l'action (F25-R12) : gardé comme une donnée, jamais comme une consigne. */
+	raison?: string;
 }
 
 export interface Reponse {
@@ -33,8 +36,12 @@ class FinDeSimulation extends Error {
 	}
 }
 
-/** Niveau maximal qu'un accès de service peut atteindre tant que les propositions à confirmer (F25-R12) n'existent pas. */
-export const NIVEAU_MAX_SANS_CONFIRMATION = 2;
+/** Une proposition non confirmée dans ce délai expire (F25, § 7). */
+export const DUREE_PROPOSITION_MS = 24 * 3_600_000;
+
+/** Une action de niveau 3 demandée par un assistant devient une proposition à confirmer (F25-R12, R27). */
+export const devientProposition = (action: DefinitionAction, appelant: Appelant) =>
+	appelant.type === 'acces' && action.ecriture && action.niveau === 3;
 
 async function tracerRefus(db: Base, appelant: Appelant, action: string, motif: string) {
 	await db.insert(journalAcces).values({
@@ -50,13 +57,13 @@ function verifierDroit(action: DefinitionAction, appelant: Appelant): string | n
 		return 'rôle sans droit sur cette action';
 	}
 	if (appelant.type === 'acces') {
+		if (action.personnesSeulement) {
+			return 'action réservée à une personne : un assistant ne confirme ni ne refuse (F25-R16)';
+		}
 		if (action.niveau === 4)
 			return 'action à fort enjeu : à faire par une personne, dans l’écran (F25-R13)';
 		if (action.niveau > appelant.niveau)
 			return `niveau ${action.niveau} exigé, accès de niveau ${appelant.niveau}`;
-		if (action.niveau > NIVEAU_MAX_SANS_CONFIRMATION) {
-			return 'action à faire confirmer par une personne : propositions pas encore disponibles (F25-R12)';
-		}
 	}
 	return null;
 }
@@ -111,7 +118,7 @@ export async function executerAction(
 			);
 			return { statut: 200, corps: { resultat } };
 		}
-		if (simulation) {
+		const simuler = async () => {
 			// Tout se fait dans une transaction annulée à la fin : rien n'est enregistré (F25-R25).
 			try {
 				await db.transaction(async (tx) => {
@@ -123,12 +130,12 @@ export async function executerAction(
 				});
 			} catch (e) {
 				if (e instanceof FinDeSimulation) {
-					const resultat = action.sansSecret ? action.sansSecret(e.resultat) : e.resultat;
-					return { statut: 200, corps: { simulation: true, resultat } };
+					return action.sansSecret ? action.sansSecret(e.resultat) : e.resultat;
 				}
 				throw e;
 			}
-		}
+		};
+		if (simulation) return { statut: 200, corps: { simulation: true, resultat: await simuler() } };
 		const cle = demande.cleDemande ?? '';
 		if (cle.length < 8 || cle.length > 200) {
 			return erreur(
@@ -136,6 +143,58 @@ export async function executerAction(
 				'cle_demande_manquante',
 				'toute écriture exige un en-tête « cle-demande » de 8 à 200 caractères (M-10)'
 			);
+		}
+		if (devientProposition(action, appelant)) {
+			// L'assistant n'exécute pas : il propose, avec l'effet tiré de la simulation (F25-R12, R25).
+			const effet = JSON.parse(JSON.stringify((await simuler()) ?? null)) as unknown;
+			const raison = demande.raison?.trim().slice(0, 1000) || null;
+			const fait = await executerUneFois(
+				db,
+				{ auteurId: appelant.id, cle, action: nom, contenu: { parametres, raison } },
+				async (tx) => {
+					const [cree] = await tx
+						.insert(proposition)
+						.values({
+							accesId: appelant.id,
+							action: nom,
+							parametres: JSON.parse(JSON.stringify(parametres)) as unknown,
+							raison,
+							simulation: effet,
+							proposeeLe: instant,
+							expireLe: new Date(instant.getTime() + DUREE_PROPOSITION_MS)
+						})
+						.returning();
+					await tracer(tx, contexte, {
+						objetType: 'proposition',
+						objetId: cree.id,
+						action: 'creation',
+						apres: { action: nom, parametres: cree.parametres, raison }
+					});
+					return {
+						statut: 202,
+						reponse: JSON.parse(
+							JSON.stringify({
+								proposition: {
+									id: cree.id,
+									action: nom,
+									etat: cree.etat,
+									expire_le: cree.expireLe
+								},
+								message:
+									'Proposition enregistrée : une personne autorisée doit la confirmer dans l’écran « Propositions à confirmer ».',
+								effet_attendu: effet
+							})
+						) as unknown
+					};
+				}
+			);
+			return {
+				statut: fait.statut,
+				corps: {
+					...(fait.reponse as Record<string, unknown>),
+					...(fait.rejouee ? { rejouee: true } : {})
+				}
+			};
 		}
 		let reponseComplete: unknown;
 		const fait = await executerUneFois(
@@ -160,25 +219,37 @@ export async function executerAction(
 				: { resultat: reponseComplete }
 		};
 	} catch (e) {
-		if (e instanceof Refus) {
-			await tracerRefus(db, appelant, nom, e.message);
-			return erreur(403, 'refus', e.message);
-		}
-		if (e instanceof CleDejaUtilisee) return erreur(409, 'cle_deja_utilisee', e.message);
-		if (e instanceof ConflitDeVersion) {
-			return {
-				statut: 409,
-				corps: { erreur: { code: 'conflit', message: e.message, actuelle: e.actuelle } }
-			};
-		}
-		if (e instanceof Doublon) {
-			return {
-				statut: 409,
-				corps: { erreur: { code: 'doublon', message: e.message, existant: e.existant ?? null } }
-			};
-		}
-		if (e instanceof Introuvable) return erreur(404, 'introuvable', e.message);
-		if (e instanceof RegleNonRespectee) return erreur(422, 'regle', e.message);
+		const reponse = await traduireErreur(db, appelant, nom, e);
+		if (reponse) return reponse;
 		throw e;
 	}
+}
+
+/** Traduit un refus métier en réponse claire ; null pour une erreur imprévue. */
+export async function traduireErreur(
+	db: Base,
+	appelant: Appelant,
+	nom: string,
+	e: unknown
+): Promise<Reponse | null> {
+	if (e instanceof Refus) {
+		await tracerRefus(db, appelant, nom, e.message);
+		return erreur(403, 'refus', e.message);
+	}
+	if (e instanceof CleDejaUtilisee) return erreur(409, 'cle_deja_utilisee', e.message);
+	if (e instanceof ConflitDeVersion) {
+		return {
+			statut: 409,
+			corps: { erreur: { code: 'conflit', message: e.message, actuelle: e.actuelle } }
+		};
+	}
+	if (e instanceof Doublon) {
+		return {
+			statut: 409,
+			corps: { erreur: { code: 'doublon', message: e.message, existant: e.existant ?? null } }
+		};
+	}
+	if (e instanceof Introuvable) return erreur(404, 'introuvable', e.message);
+	if (e instanceof RegleNonRespectee) return erreur(422, 'regle', e.message);
+	return null;
 }
