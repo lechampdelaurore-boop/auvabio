@@ -24,6 +24,7 @@ Toute modification de l'état du projet met les registres à jour dans la même 
 - API OTF : 8 requêtes par seconde au plus (indiqué oralement par OTF le 29/11/2026, à confirmer par écrit ; limite passée de 4 à 8 sur demande expresse de François, D-024), un jeton par ferme, lecture seule sans accord écrit d'OTF (accord oral du 29/11/2026 : aucune écriture réelle avant la confirmation écrite).
 
 ## Code (volet C)
+Tout le code va dans le dossier `logiciel/`, sous la mention « Copyright 2026 GAEC Le Champ de l'Aurore » (D-037, fichier NOTICE) ; aucun code hors de ce dossier. Les documents restent sous la mention AUVABIO.
 Un chantier à la fois ; une PR par point ouvert ; lint, typage, tests, build avant PR ; sorties collées ; fusion une à une après déploiement vérifié ; surveillance au plus toutes les 5 minutes.
 
 ## Style

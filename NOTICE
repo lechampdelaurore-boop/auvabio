@@ -1,0 +1,6 @@
+# Mentions de titulaire (qui possède quoi dans ce dépôt)
+
+- Dossier `logiciel/` (tout le code du logiciel Le Cageot) : Copyright 2026 GAEC Le Champ de l'Aurore, sous la licence de `logiciel/LICENSE` (PolyForm Shield 1.0.0). Décision D-037.
+- Tous les autres fichiers (registres, cahier des charges, procédures, cartes des outils, documents de coopération) : Copyright 2026 AUVABIO, sous la licence de `LICENSE` à la racine (PolyForm Shield 1.0.0). Décision D-004.
+
+Licence cible du code : GNU AGPL-3.0, pas encore en vigueur (D-028).

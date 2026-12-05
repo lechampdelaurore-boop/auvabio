@@ -187,3 +187,13 @@ Tranché par : François (5/12/2026, option recommandée).
 En essayant la maquette du nouveau Zandoly, François a donné vingt exigences, consignées dans docs/cahier-des-charges/exigences-maquette.md (E-01 à E-20). Les plus structurantes : le prix n'est jamais modifiable par la ferme (groupe prix, réponse à Q-004) ; la planification en cours n'est jamais modifiée par le producteur, la planification collective se fait par lots fixés par le conseil d'administration, répartis en réunion plénière sans règle automatique, avec requête d'aléa en pourcentage ; le type de caisse (PB, PH, GB, GH) est fixé par conditionnement ; la règle des 15 jours / 7 jours n'est ni appliquée ni affichée tant qu'elle n'est pas confirmée (Q-011 ouverte). Ces exigences l'emportent sur les fiches F01 à F25 en cas de contradiction, jusqu'à leur mise à jour.
 Raison : paroles de François en essayant la maquette (journal du 4/12/2026).
 Tranché par : François (4/12/2026).
+
+## D-037 — Le code du logiciel appartient au GAEC Le Champ de l'Aurore (5/12/2026)
+François décide que le code du logiciel (Le Cageot, volet C) appartient au **GAEC Le Champ de l'Aurore**, l'entreprise de François. Cela précise D-029 : « le code de François » est celui du GAEC. Mise en œuvre :
+- Tout le code se range dans le dossier `logiciel/`, qui a sa propre licence (`logiciel/LICENSE`, PolyForm Shield 1.0.0) avec la mention « Required Notice: Copyright 2026 GAEC Le Champ de l'Aurore ». Le fichier NOTICE, à la racine, dit quelle mention couvre quel fichier.
+- Les documents déjà publiés hors de `logiciel/` (registres, cahier des charges, procédures, cartes des outils) gardent la mention « Copyright 2026 AUVABIO » (fichier LICENSE à la racine) : en changer le titulaire suppose l'accord écrit de l'association (D-027, D-028).
+- La licence cible reste l'AGPL-3.0 (D-028) ; pour le dossier `logiciel/`, la bascule ne dépend plus que de la licence d'OTF, de l'avis d'un juriste et du « vas-y » de François.
+- La copropriété avec OTF pour le code fait ensemble (D-029) et l'option B (D-030) restent valables, avec le GAEC comme partie à la place de François à titre personnel.
+Points de vigilance signalés à François : (1) le dépôt public nomme désormais une ferme adhérente, par choix exprès de François (l'identifiant GitHub la nommait déjà) ; (2) si l'association finance des outils ou du temps de développement (forfait Claude demandé au bureau le 9/11/2026), la propriété du code par le GAEC est à écrire avec le bureau pour éviter un désaccord plus tard. Ce n'est pas un avis juridique.
+Raison : « je décide que le code m'appartient. Donc appartient à l'entreprise, le GAEC, le champ de l'aurore. »
+Tranché par : François (5/12/2026).
