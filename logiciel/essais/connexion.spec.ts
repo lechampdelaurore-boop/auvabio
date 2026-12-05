@@ -437,6 +437,34 @@ async function essayerReferentiels(page: Page, idAdam: string) {
 	expect(JSON.stringify(trouve.content)).toContain('Alouettes');
 	await assistant.close();
 
+	// Vigilance (D-067) : le même assistant demande tout exporter ; il est suspendu, l'alerte apparaît, la
+	// personne le réactive et l'alerte se ferme.
+	const exporter = await page.request.post('/api/v1/actions/export.complet', {
+		data: { parametres: {} },
+		headers: { authorization: `Bearer ${acces.resultat.cle_secrete}` }
+	});
+	expect(exporter.status()).toBe(403);
+	const suspendu = await page.request.post('/api/v1/actions/moi.lire', {
+		data: {},
+		headers: { authorization: `Bearer ${acces.resultat.cle_secrete}` }
+	});
+	expect(suspendu.status()).toBe(401);
+	await page.goto('/');
+	await page.getByRole('link', { name: 'Alertes et assistants' }).click();
+	const alerte = page.getByRole('article', { name: 'Alerte ouverte' });
+	await expect(alerte).toContainText('Assistant essai');
+	await expect(page.getByRole('region', { name: 'Accès des assistants' })).toContainText(
+		'suspendu'
+	);
+	await alerte.getByRole('button', { name: 'Réactiver l’assistant' }).click();
+	await expect(page.getByRole('status')).toContainText('Accès réactivé');
+	await expect(page.getByText('Aucune alerte ouverte.')).toBeVisible();
+	const revenu = await page.request.post('/api/v1/actions/moi.lire', {
+		data: {},
+		headers: { authorization: `Bearer ${acces.resultat.cle_secrete}` }
+	});
+	expect(revenu.status()).toBe(200);
+
 	await essayerReleveHorsLigne(page, appel, zoneId);
 	await page.goto('/');
 }

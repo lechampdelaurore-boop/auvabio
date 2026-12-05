@@ -190,6 +190,7 @@ export const fermesChangerEtat = definirAction({
 		'Change l’état d’une ferme : active, suspendue (ne peut plus offrir) ou sortie (lecture de son historique seulement).',
 	niveau: 3,
 	ecriture: true,
+	retrait: true,
 	roles: ['coordination'],
 	parametres: {
 		id: { type: 'uuid', obligatoire: true, description: 'Ferme' },

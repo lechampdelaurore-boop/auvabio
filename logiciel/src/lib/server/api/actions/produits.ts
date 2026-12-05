@@ -506,6 +506,7 @@ export const produitsDesactiver = definirAction({
 		'Désactive un produit : il sort des listes de saisie mais reste lisible dans l’historique et peut être réactivé (F01-R07).',
 	niveau: 3,
 	ecriture: true,
+	retrait: true,
 	roles: ['coordination'],
 	parametres: { id, version },
 	exemple: { id: UUID_EXEMPLE, version: 2 },

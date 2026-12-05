@@ -36,6 +36,7 @@ export const TABLES = [
 	'date_vente',
 	'indisponibilite_ferme',
 	'proposition',
+	'alerte',
 	'journal_acces',
 	'historique',
 	'reglage',

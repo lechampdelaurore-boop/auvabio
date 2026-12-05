@@ -32,6 +32,8 @@ export interface DefinitionAction<S extends Schema = Schema> {
 	parametres: S;
 	exemple: Record<string, unknown>;
 	executer: (ctx: ContexteAction, parametres: Parametres<S>) => Promise<unknown>;
+	/** Retire, annule ou désactive : compté pour la vigilance sur les assistants (F25-R19, D-067). */
+	retrait?: boolean;
 	/** Réservée à une personne : jamais appelée par un assistant, même en proposition (F25-R16). */
 	personnesSeulement?: boolean;
 	/** Réponse gardée pour un rejeu ou montrée en simulation : sans aucun secret (lien, clé). */

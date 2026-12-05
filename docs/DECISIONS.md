@@ -362,3 +362,19 @@ Lot 12 du découpage (D-042 ; F25-R07, R08, R10 ; premier-chantier-lots.md § 3 
 - **Pas encore fait** : « expliquer » (F25-R08 ; attend la répartition et les alertes), l'aide intégrée avec les procédures validées (F25-R26 : les procédures sont dans `docs/`, hors du logiciel ; à faire avec une copie contrôlée au moment du build), le regroupement des outils par fonction au-delà du préfixe du nom.
 Raison : choix de méthode sans enjeu métier, tranchés par l'option recommandée (instructions du projet, règle 4) ; essayés avec un vrai client MCP des deux révisions sur le jeu de base, plus un essai de bout en bout (clé d'un assistant, liste des outils, recherche).
 Tranché par : Claude, option recommandée (5/12/2026), dans le fil d'enchaînement lancé par François.
+
+## D-067 — Vigilance sur les assistants et premières alertes (5/12/2026)
+Reste du lot 0.4 (F25-R19, F25-T06, T14 ; F24-R01, R02 ; E3.5). Complète D-065 (propositions) et D-066 (connecteur).
+- **Suspension automatique** d'un accès de service, avec une **alerte**, quand il :
+  - demande l'**export de toutes les données** (refusé de toute façon) : tout de suite (F25-T06) ;
+  - fait ou propose plus de **20 retraits, annulations ou désactivations en une heure** : le 21e est refusé (F25-R19, F25-T14). Les actions concernées le disent au catalogue (« retrait ») : désactiver un produit, changer l'état d'une ferme, fermer ou annuler une date de vente, retirer une indisponibilité, annuler une requête ;
+  - reçoit **10 refus en une heure** (hors rôle, hors niveau, hors périmètre) ;
+  - voit **5 de ses propositions refusées en 24 heures** ;
+  - atteint son **quota d'appels du jour** (volume inhabituel ; les rafales restent seulement freinées, F25-T06) ;
+  - **écrit hors des heures habituelles**, si le bureau les a réglées (aucun contrôle par défaut ; la lecture reste permise).
+- Les seuils sont le réglage « securite.vigilance », réservé au bureau et à l'administration. 20 retraits par heure vient du cahier des charges ; 10 refus, 5 propositions refusées et l'absence d'heures habituelles sont des **valeurs de départ choisies par Claude**, à revoir à l'usage. Les comptes repartent de zéro à chaque réactivation de l'accès.
+- **Alertes** (début de F24) : chaque alerte a un **rôle destinataire** (ici l'administration) et un **suppléant** (le bureau), qui la voit quand elle reste ouverte plus de **4 heures** (réglage « alertes.delai_remontee_heures », valeur de départ choisie par Claude). Elle se **règle à la source** : réactiver ou révoquer l'assistant la ferme, au nom de la personne ; la **classer sans agir exige un motif** (F24-R02). Une alerte ne s'efface jamais et ne change plus une fois fermée. Un assistant ne lit ni ne classe les alertes.
+- **Écran « Alertes et assistants »** (`/alertes`, bureau et administration) : alertes ouvertes avec « Réactiver » ou « Révoquer » l'assistant, ou « Classer » avec un motif ; tableau des accès d'assistants (état, dernier appel, expiration, responsable ; jamais de clé). « Ma journée » montre aussi les alertes ouvertes d'une personne.
+- **Pas encore fait** : prévenir par message (courriel ou autre) en plus de l'écran ; les autres alertes de F24 (stock, retards…), qui viendront avec leurs écrans ; le rapport mensuel des assistants (F25-R23). Les quotas d'appels restent comptés dans la mémoire du serveur (D-052) : à revoir si l'on fait tourner plusieurs serveurs.
+Raison : choix de méthode et de sécurité sans enjeu métier, tranchés par l'option recommandée (instructions du projet, règle 4) ; F25-T06 et T14 essayés sur le jeu de base, avec la réactivation, la remontée au suppléant, le classement avec motif et les heures habituelles, plus un essai de bout en bout.
+Tranché par : Claude, option recommandée (5/12/2026), dans le fil d'enchaînement lancé par François.

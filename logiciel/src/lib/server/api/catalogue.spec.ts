@@ -19,7 +19,10 @@ describe('catalogue des actions (F25-R02, R27)', () => {
 		for (const action of ACTIONS.filter((a) =>
 			/^(utilisateurs|acces_service|export)\./.test(a.nom)
 		)) {
-			expect(action.niveau, action.nom).toBe(4);
+			// Les lectures de ces familles (la liste des accès, sans clé) restent réservées aux personnes.
+			if (action.ecriture || action.nom === 'export.complet')
+				expect(action.niveau, action.nom).toBe(4);
+			else expect(action.personnesSeulement, action.nom).toBe(true);
 		}
 	});
 

@@ -20,7 +20,7 @@ type Requete = { id: string; type: string; en_retard: boolean; etat: string };
 export const journeeResume = definirAction({
 	nom: 'journee.resume',
 	description:
-		'« Ma journée » : ce qui attend l’appelant selon son rôle : requêtes à contrôler (et en retard), ses requêtes renvoyées ou en brouillon, propositions d’assistants à décider, prochaines limites d’offres des sept jours à venir, indisponibilités en cours. Lecture seule.',
+		'« Ma journée » : ce qui attend l’appelant selon son rôle : requêtes à contrôler (et en retard), ses requêtes renvoyées ou en brouillon, propositions d’assistants et alertes à traiter (pour une personne), prochaines limites d’offres des sept jours à venir, indisponibilités en cours. Lecture seule.',
 	niveau: 1,
 	ecriture: false,
 	roles: TOUS_LES_ROLES,
@@ -28,24 +28,32 @@ export const journeeResume = definirAction({
 	exemple: {},
 	executer: async (ctx) => {
 		const aujourdhui = jourDeParis(ctx.instant);
-		const [aControler, miennes, propositions, dates, indisponibilites] = await Promise.all([
-			lire<Requete[]>(ctx, 'requetes.a_controler'),
-			lire<Requete[]>(ctx, 'requetes.lister_miennes'),
-			ctx.appelant.type === 'utilisateur'
-				? lire<{ id: string }[]>(ctx, 'propositions.lister', { etat: 'proposee' })
-				: Promise.resolve(null),
-			lire<
-				{
-					id: string;
-					jour: string;
-					tournee: string;
-					debouche: string;
-					limite_offres: Date;
-					offres_ouvertes: boolean;
-				}[]
-			>(ctx, 'calendrier.dates.lister', { du: aujourdhui, au: ajouterJours(aujourdhui, 7) }),
-			lire<unknown[]>(ctx, 'calendrier.indisponibilites.lister')
-		]);
+		const personne = ctx.appelant.type === 'utilisateur';
+		const [aControler, miennes, propositions, dates, indisponibilites, alertes] = await Promise.all(
+			[
+				lire<Requete[]>(ctx, 'requetes.a_controler'),
+				lire<Requete[]>(ctx, 'requetes.lister_miennes'),
+				personne
+					? lire<{ id: string }[]>(ctx, 'propositions.lister', { etat: 'proposee' })
+					: Promise.resolve(null),
+				lire<
+					{
+						id: string;
+						jour: string;
+						tournee: string;
+						debouche: string;
+						limite_offres: Date;
+						offres_ouvertes: boolean;
+					}[]
+				>(ctx, 'calendrier.dates.lister', { du: aujourdhui, au: ajouterJours(aujourdhui, 7) }),
+				lire<unknown[]>(ctx, 'calendrier.indisponibilites.lister'),
+				personne
+					? lire<{ id: string; type: string; message: string }[]>(ctx, 'alertes.lister', {
+							etat: 'ouverte'
+						})
+					: Promise.resolve(null)
+			]
+		);
 		return {
 			jour: aujourdhui,
 			roles: ctx.appelant.droits.roles,
@@ -73,7 +81,10 @@ export const journeeResume = definirAction({
 					debouche: d.debouche,
 					limite_offres: d.limite_offres
 				})),
-			indisponibilites_en_cours: indisponibilites ?? []
+			indisponibilites_en_cours: indisponibilites ?? [],
+			alertes_ouvertes: alertes
+				? alertes.slice(0, 20).map((a) => ({ id: a.id, type: a.type, message: a.message }))
+				: null
 		};
 	}
 });

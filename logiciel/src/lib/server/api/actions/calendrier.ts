@@ -386,6 +386,7 @@ export const calendrierDatesFermer = definirAction({
 		'Ferme ou annule une date de vente, avec un motif (intempéries, fermeture exceptionnelle…). La réponse liste les fermes et les clients à prévenir (vide tant que les offres et les commandes ne sont pas dans le logiciel).',
 	niveau: 3,
 	ecriture: true,
+	retrait: true,
 	roles: ['coordination'],
 	parametres: {
 		id: dateId,
@@ -475,6 +476,7 @@ export const calendrierIndisponibilitesRetirer = definirAction({
 		'Retire une indisponibilité (la ferme est de nouveau disponible) ; elle reste dans l’historique.',
 	niveau: 2,
 	ecriture: true,
+	retrait: true,
 	roles: ['ferme', 'coordination'],
 	parametres: {
 		id: { type: 'uuid', obligatoire: true, description: 'Indisponibilité' },
