@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 (modèle des données)
+- Ajout de docs/cahier-des-charges/modele-des-donnees.md : modèle des lots 0 à 4 figé, catalogue des actions de l'API avec niveaux d'autorisation, objets des lots 5 à 13 esquissés, correspondance avec la structure de Zandoly ; décision D-043 ; ROADMAP 9.5, cadre commun § 5, README et ETAT mis à jour.
+
 ## 2026-12-05 (découpage du premier chantier)
 - Ajout de docs/cahier-des-charges/premier-chantier-lots.md : lots 0 à 4 avant les retours sur la maquette, lots 5 à 13 après ; décision D-042 ; ROADMAP (étape 11, § 3.12), README du cahier des charges et ETAT mis à jour.
 
