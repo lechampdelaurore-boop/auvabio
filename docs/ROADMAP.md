@@ -25,6 +25,13 @@ Remarque du 28/11/2026 : l'étape 9 a été lancée avant la fin des étapes 1 �
 ## 3. Détail
 Pour chaque étape : objectif, livrable, critère de fin, dépendances, points ouverts, réglage. Règle : le réglage d'une étape se lit ici, dans le dépôt, avant tout lancement de fil ; un réglage différent se discute avec François **avant** de lancer.
 
+**Partage des rôles entre modèles (D-037, 5/12/2026).** La colonne « Modèle · effort » donne le réglage de l'étape ; en plus, dans chaque fil :
+- Toute réflexion, analyse, comparaison, recommandation, décision ou conclusion se fait en **Opus 5.5 · Élevé**, même dans une étape marquée Sonnet.
+- **Sonnet 5.5 · Moyen** sert seulement à rassembler des documents, mettre à jour des registres ou manipuler du texte, sans jugement.
+- Quand un travail mêle les deux : Sonnet rassemble **sans résumer** (chemins des fichiers et extraits exacts) ; Opus fait l'analyse et relit lui-même les sources pour tout point important.
+- Travail court : Opus fait tout seul (découper coûterait plus que cela ne rapporte).
+- Une étape marquée Sonnet qui comporte de l'analyse est signalée à François, qui décide du réglage avant le lancement ; la ligne n'est pas modifiée en silence.
+
 ### 3.1 Étape 1 — Inventaire des tâches des deux anciens cadres
 - Objectif : savoir qui faisait quoi, quand et avec quel outil, pour ne rien oublier dans les procédures et dans le module.
 - Livrable : un gabarit de questions, puis un tableau des tâches (tâche, fréquence, jour, outil, durée, qui la fait aujourd'hui, procédure écrite ou non), sans nom de personne dans le dépôt.

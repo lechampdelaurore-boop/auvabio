@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 (partage Sonnet / Opus)
+- Décision D-037 : partage des rôles entre Sonnet (rassembler, registres, texte) et Opus (toute analyse) ; ROADMAP § 3 (intro) et AGENTS.md mis à jour.
+
 ## 2026-12-05 (échange de commandes Socleo)
 - Ajout de docs/outils/echange-commandes-socleo.md : récit anonymisé d'une autre structure (commandes de Socleo à Socleo) et relevé des mécanismes d'échange documentés par Socleo (passerelle e-mail, API Circuit ouvert, copie de produits entre sites). Conclusion : lien sans API non démontré ; détail de la synchronisation des commandes entre sites à relire dans l'aide en ligne (non vérifié).
 
