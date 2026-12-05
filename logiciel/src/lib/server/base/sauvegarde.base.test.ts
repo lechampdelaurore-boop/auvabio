@@ -61,6 +61,15 @@ describe.skipIf(sansBase)('sauvegarde, restauration et export (lot 0.5)', () => 
 		await sql.end();
 	});
 
+	it('chaque table de la base est sauvegardée (sauf les sessions et le suivi des migrations)', async () => {
+		const lignes = await sql<{ nom: string }[]>`
+			SELECT tablename AS nom FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename`;
+		const oubliees = lignes
+			.map((l) => l.nom)
+			.filter((t) => !TABLES.includes(t) && !['session', 'migration_appliquee'].includes(t));
+		expect(oubliees).toEqual([]);
+	});
+
 	it('S0-12 : une sauvegarde restaurée dans une base vide redonne exactement les mêmes données', async () => {
 		const avant = await sauvegarder(sql);
 		const cle = randomBytes(32);

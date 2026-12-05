@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 (lot 1.2 : produits, conditionnements, caisses)
+- Décision D-055. `logiciel/migrations/0005_produits.sql` (familles, débouchés, emballages, conditionnements, produits planifiables, produits) ; `src/lib/server/referentiels/fiche.ts` (règles communes des fiches, reprises par les fermes) et `produits.ts` ; actions `familles.*`, `debouches.*`, `emballages.*`, `conditionnements.*`, `produits_planifiables.*`, `produits.lister`, `lire`, `creer`, `modifier`, `desactiver`, `reactiver` ; refus « règle » (422) ; sauvegarde étendue, avec un test qui vérifie que chaque table est sauvegardée ; tests S1-01, S1-02, S1-04, S1-06, F01-T05.
+- ROADMAP (étape 11), ETAT mis à jour.
+
 ## 2026-12-05 (lot 1.1 : fermes et secteurs)
 - Décision D-054. `logiciel/migrations/0004_fermes_secteurs.sql` (fermes, secteurs, liens des rôles et accès vers les fermes) ; `src/lib/server/referentiels/fermes.ts` ; `src/lib/server/base/objets.ts` (conflit de version, doublon, introuvable) ; actions `secteurs.lister`, `secteurs.creer`, `secteurs.modifier`, `fermes.lister`, `fermes.lire`, `fermes.creer`, `fermes.modifier`, `fermes.changer_etat` ; sauvegarde étendue aux nouvelles tables ; tests S1-05, S0-01, S0-10, F01-R08.
 - ROADMAP (étape 11), ETAT mis à jour.

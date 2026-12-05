@@ -27,6 +27,14 @@ export class Doublon extends Error {
 	}
 }
 
+/** Une règle propre à l'objet n'est pas respectée (ex. : produit au kilo sans poids par colis). */
+export class RegleNonRespectee extends Error {
+	constructor(message: string) {
+		super(message);
+		this.name = 'RegleNonRespectee';
+	}
+}
+
 export function exigerVersion<T extends { version: number }>(fiche: T, attendue: number) {
 	if (fiche.version !== attendue) throw new ConflitDeVersion(fiche);
 }

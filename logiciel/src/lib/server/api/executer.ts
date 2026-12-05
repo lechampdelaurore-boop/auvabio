@@ -4,7 +4,7 @@ import type { ContexteEcriture } from '../base/contexte';
 import { CleDejaUtilisee, executerUneFois } from '../base/demandes';
 import { journalAcces } from '../base/schema';
 import { Refus } from '../comptes/erreurs';
-import { ConflitDeVersion, Doublon, Introuvable } from '../base/objets';
+import { ConflitDeVersion, Doublon, Introuvable, RegleNonRespectee } from '../base/objets';
 import type { Appelant, DefinitionAction } from './action';
 import { trouverAction } from './catalogue';
 import { appelPermis } from './limites';
@@ -178,6 +178,7 @@ export async function executerAction(
 			};
 		}
 		if (e instanceof Introuvable) return erreur(404, 'introuvable', e.message);
+		if (e instanceof RegleNonRespectee) return erreur(422, 'regle', e.message);
 		throw e;
 	}
 }

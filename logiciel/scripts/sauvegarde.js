@@ -9,6 +9,12 @@ import { readFile, writeFile } from 'node:fs/promises';
 export const TABLES = [
 	'secteur',
 	'ferme',
+	'famille',
+	'debouche',
+	'emballage',
+	'conditionnement',
+	'produit_planifiable',
+	'produit',
 	'utilisateur',
 	'attribution_role',
 	'invitation',
