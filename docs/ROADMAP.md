@@ -3,17 +3,17 @@
 ## 1. Tableau des étapes
 | N° | Étape | Volet | Modèle · effort | État |
 |---|---|---|---|---|
-| 1 | Inventaire des tâches des deux anciens cadres (entretien avec les deux membres du bureau, un gabarit de questions) | B | Sonnet 5.5 · Moyen | à faire |
+| 1 | Inventaire des tâches des deux anciens cadres (entretien avec les deux membres du bureau, un gabarit de questions) | B | Opus 5.5 · Élevé | à faire |
 | 2 | Carte de Zandoly : scan complet des écrans et boutons, avec captures | A/B | Sonnet 5.5 · Moyen | en cours (carte avec positions faite le 14/11 ; captures et compte administrateur à faire) |
 | 3 | Carte de Socleo : idem | A/B | Sonnet 5.5 · Moyen | carte faite le 14/11 (docs/outils/socleo.md), aide lue en entier ; écrans de saisie, compte administrateur et captures à faire |
-| 3 bis | Carte d'OTF (vente) et comparatif avec le duo Zandoly + Socleo | C | Sonnet 5.5 · Moyen | cartes et comparatif faits le 14/11 (docs/outils/), documentation OTF lue en entier ; mesure des clics abandonnée (D-006) |
-| 4 | Procédures prioritaires (vente du jeudi, facturation, tournées, etc.), écrites avec captures | B | Sonnet 5.5 · Moyen | en cours : 5 procédures rédigées le 23/11, puis recoupées avec la documentation de Socleo et Zandoly le 23/11 (dont mercuriale, d'abord d'après les seules images) d'après les vidéos (docs/procedures/, « à vérifier », sans capture) ; restent vente du jeudi, tournées, site, captures |
-| 5 | Kit Romain : instructions + cartes + procédures, à charger dans son compte | A | Sonnet 5.5 · Moyen | à faire |
+| 3 bis | Carte d'OTF (vente) et comparatif avec le duo Zandoly + Socleo | C | Opus 5.5 · Élevé | cartes et comparatif faits le 14/11 (docs/outils/), documentation OTF lue en entier ; mesure des clics abandonnée (D-006) |
+| 4 | Procédures prioritaires (vente du jeudi, facturation, tournées, etc.), écrites avec captures | B | Opus 5.5 · Élevé | en cours : 5 procédures rédigées le 23/11, puis recoupées avec la documentation de Socleo et Zandoly le 23/11 (dont mercuriale, d'abord d'après les seules images) d'après les vidéos (docs/procedures/, « à vérifier », sans capture) ; restent vente du jeudi, tournées, site, captures |
+| 5 | Kit Romain : instructions + cartes + procédures, à charger dans son compte | A | Opus 5.5 · Élevé | à faire |
 | 6 | Fiches visuelles à afficher | B | Sonnet 5.5 · Moyen | à faire |
 | 7 | Veille des prix : sources, fréquence, format du rapport | A | Sonnet 5.5 · Moyen | à faire |
 | 8 | Recopie Zandoly → Socleo : étude de faisabilité (export, import, API) puis tableau prêt à saisir | A | Opus 5.5 · Élevé | à faire |
 | 9 | Cahier des charges du module collectif (planification collective, stock collectif) | C | Opus 5.5 · Élevé | en cours depuis le 28/11 : section 1 (fiabilité, D-010) et section 2 (voie technique, D-012) dans docs/cahier-des-charges-module-collectif.md ; détail des fonctions rédigé le 28/11 dans docs/cahier-des-charges/ (cadre commun, 24 fiches F01 à F24, 51 questions (dont une réglée) ouvertes, D-013, D-014) ; exigences de performance et principe « conçu pour travailler vite » ajoutés le 29/11 (cadre commun § 9 et 10, D-015, D-016) ; API d'abord et pilotage complet par un assistant IA ajoutés le 29/11 (fiche F25, D-017) ; douze ambitions, dont quatre prioritaires, puis huit de plus, ajoutées le 29/11 (cadre commun § 11, D-018, D-019) ; requêtes de saisie à contrôler (stock, colis non conformes, changements de disponibilité des fermes) ajoutées le 29/11 (cadre commun § 12, D-020 à D-022) ; exigences de conduite du service tirées de l'incident du 30/11 ajoutées (E7, D-034) ; restent les sous-étapes 9.2 à 9.9 (§ 3.9) |
-| 10 | Accès API OTF : questions à OTF, accord, démonstration | C | Sonnet 5.5 · Moyen | à faire ; questions prêtes (fiche principale § 2.5 et Q-029) |
+| 10 | Accès API OTF : questions à OTF, accord, démonstration | C | Opus 5.5 · Élevé | à faire ; questions prêtes (fiche principale § 2.5 et Q-029) |
 | 10 bis | Extraction complète des données de Socleo et de Zandoly (commandes, clients, produits, stocks, offres, planifications, historiques), en lecture seule, sauvegardées hors dépôt, puis plan de transfert vers le nouvel outil. Rien ne doit être perdu. | A/C | Opus 5.5 · Élevé | en cours : Zandoly extrait le 3/12/2026 (compte de ferme, puis compte coordinateur) : offres, planifications, stocks longue conservation, ventes, référentiels, historiques des fiches, mercuriale de chaque date, rapports répartition (par semaine) et planification, totaux contrôlés ; restent l'historique complet des modifications, les prix et le paramétrage (compte super-administrateur ou copie de la base par l'éditeur) ; Socleo à faire (dont les ventes après octobre 2026 et les clients) ; règles dans F23 |
 | 11 | Code du module, par tranches | C | Opus 5.5 · Élevé (à confirmer) | premier chantier décidé le 4/12 (D-033) : nouveau Zandoly indépendant + module de stock, sans lien avec Socleo, avant la fin de 9 et 10 sur demande de François ; reste le découpage ; découpage proposé au § 3.12 |
 
@@ -38,7 +38,7 @@ Pour chaque étape : objectif, livrable, critère de fin, dépendances, points o
 - Critère de fin : tableau relu par les deux membres du bureau qui ont reçu la passation, et par Romain.
 - Dépendances : aucune. Sert aux étapes 4, 5 et 9.2 (beaucoup de questions Q-xxx du cahier des charges peuvent être posées dans le même entretien).
 - Points ouverts : date de l'entretien ; qui y participe.
-- Réglage : Sonnet 5.5 · Moyen.
+- Réglage : Opus 5.5 · Élevé (changé le 5/12/2026, D-039 ; Sonnet seulement pour rassembler).
 
 ### 3.2 Étape 2 — Carte de Zandoly
 - Objectif : connaître chaque écran et chaque bouton, pour l'assistant de Romain et pour la reprise des données.
@@ -57,21 +57,21 @@ Pour chaque étape : objectif, livrable, critère de fin, dépendances, points o
 ### 3.4 Étape 3 bis — Carte d'OTF et comparatif
 - Fait le 14/11/2026 (docs/outils/otf-vente.md, comparatif.md, couverture.md). Mesure des clics abandonnée (D-006).
 - Reste : relecture de la référence détaillée des routes de l'API lors de l'étape 10.
-- Réglage : Sonnet 5.5 · Moyen.
+- Réglage : Opus 5.5 · Élevé (changé le 5/12/2026, D-039 ; Sonnet seulement pour rassembler).
 
 ### 3.5 Étape 4 — Procédures prioritaires
 - Objectif : écrire les procédures réelles, vérifiées sur le vrai outil, avec captures (hors dépôt).
 - Livrable : docs/procedures/ (cinq brouillons du 23/11, « à vérifier ») ; recoupement avec la documentation en attente de fusion (PR 9, D-009).
 - Critère de fin : chaque procédure essayée avec Romain sur le vrai outil, mention « à vérifier » retirée, date de dernière vérification.
 - Restent : vente du jeudi, tournées, site, captures.
-- Réglage : Sonnet 5.5 · Moyen.
+- Réglage : Opus 5.5 · Élevé (changé le 5/12/2026, D-039 ; Sonnet seulement pour rassembler).
 
 ### 3.6 Étape 5 — Kit de Romain
 - Objectif : un assistant court et sûr pour Romain (compte à 20 €), en lecture seule.
 - Livrable : instructions courtes, cartes et procédures validées, chargées dans son compte.
 - Critère de fin : Romain s'en sert sur une semaine réelle sans erreur bloquante.
 - Dépendances : étapes 2 à 4.
-- Réglage : Sonnet 5.5 · Moyen.
+- Réglage : Opus 5.5 · Élevé (changé le 5/12/2026, D-039 ; Sonnet seulement pour rassembler).
 
 ### 3.7 Étapes 6 et 7 — Fiches visuelles, veille des prix
 - Fiches : une page, gros caractères, pictogrammes, une tâche par fiche, dont « Que faire si le logiciel ne répond plus » (E4.4).
@@ -104,7 +104,7 @@ Réglage de toutes les sous-étapes : celui de l'étape 9, **Opus 5.5 · Élevé
 - Critère de fin : lien OTF (F21) confirmé point par point ; budget d'appels vérifié.
 - Points ouverts : interlocuteur chez OTF (à compléter) ; offre Gestion ou Pilotage (budget d'appels).
 - Méthode de coordination, ordre des questions et modèles : docs/cooperation-otf/ (brouillon du 30/11/2026, D-025).
-- Réglage : Sonnet 5.5 · Moyen.
+- Réglage : Opus 5.5 · Élevé (changé le 5/12/2026, D-039 ; Sonnet seulement pour rassembler).
 
 ### 3.11 Étape 10 bis — Extraction des données
 - Objectif et règles : F23 (D-005). Livrable : liste de contrôle des extractions, fichiers hors dépôt, totaux de contrôle.

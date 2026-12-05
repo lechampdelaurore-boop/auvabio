@@ -202,3 +202,8 @@ François décide que le code du logiciel (Le Cageot, volet C) appartient au **G
 Points de vigilance signalés à François : (1) le dépôt public nomme désormais une ferme adhérente, par choix exprès de François (l'identifiant GitHub la nommait déjà) ; (2) si l'association finance des outils ou du temps de développement (forfait Claude demandé au bureau le 9/11/2026), la propriété du code par le GAEC est à écrire avec le bureau pour éviter un désaccord plus tard. Ce n'est pas un avis juridique.
 Raison : « je décide que le code m'appartient. Donc appartient à l'entreprise, le GAEC, le champ de l'aurore. »
 Tranché par : François (5/12/2026).
+
+## D-039 — Étapes 1, 3 bis, 4, 5 et 10 de la roadmap passées en Opus 5.5 · Élevé (5/12/2026)
+Application de D-037 : ces cinq étapes comportent de l'analyse (synthèse de l'entretien, comparatif, recoupement des procédures, choix du contenu du kit, préparation de l'accord et de la démonstration OTF). Leur réglage passe de Sonnet 5.5 · Moyen à Opus 5.5 · Élevé ; Sonnet peut seulement rassembler les documents (chemins et extraits exacts) ou manipuler du texte.
+Raison : règle D-037.
+Tranché par : François (5/12/2026, « oui »).
