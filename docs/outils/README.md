@@ -34,3 +34,4 @@ Aucun identifiant, mot de passe, code, jeton, clé d'API, adresse électronique,
 - Compte de consultation : certains boutons de création ou de modification ne s'affichent pas. Un compte administrateur ou de coordination peut en montrer davantage.
 - Aucune capture d'écran n'est jointe (les écrans montrent des données réelles) ; des captures en données de test restent à faire.
 - Positions relevées surtout en haut de chaque écran (barres d'outils, filtres, menus). Les boutons au bout des lignes de données sont décrits par leur zone.
+- [echange-commandes-socleo.md](echange-commandes-socleo.md) : échange de commandes entre structures Socleo (5/12/2026, non vérifié).
