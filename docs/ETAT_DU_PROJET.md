@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 05/12/2026 : grille de séance pour les essais de la maquette par Romain et les producteurs (docs/cahier-des-charges/grille-seance-essais.md, D-046), sans relance. Tout le travail sur papier du premier chantier est fait ; le code attend la réponse de François sur la technique.
 - 05/12/2026 : scénarios de test en données fictives du premier chantier (docs/cahier-des-charges/scenarios/, D-045) ; type de caisse rattaché au produit dans le modèle.
 - 05/12/2026 : plan de reprise des données de Zandoly dans Le Cageot (docs/cahier-des-charges/plan-reprise-zandoly.md, D-044) ; totaux de contrôle réels calculés et rangés hors dépôt ; sept cas à trancher avant la reprise.
 - 05/12/2026 : modèle des données du premier chantier, version 1 (docs/cahier-des-charges/modele-des-donnees.md, D-043) : objets des lots 0 à 4 figés, catalogue des actions de l'API, correspondance avec la structure de Zandoly ; lots 5 à 13 esquissés.
@@ -12,7 +13,7 @@
 - Jusqu'au 04/12/2026 (D-033 : premier code = nouveau Zandoly indépendant avec stock, chemin A). Avant : 28/11/2026. Cahier des charges du module : section 1 « Fiabilité, sécurité et reprise après panne » (D-010, chiffres et coûts à valider par le bureau) et section 2 « Voie technique » (D-012) dans docs/cahier-des-charges-module-collectif.md ; détail de toutes les fonctions rédigé dans docs/cahier-des-charges/ (cadre commun, 25 fiches, 51 questions (dont une réglée) ouvertes, D-013, D-014), à valider ; exigences de performance (D-015) et principe « conçu pour travailler vite » (D-016) ajoutés le 29/11, ainsi que l'API d'abord et le pilotage complet par un assistant IA (fiche F25, D-017) et vingt ambitions, dont quatre prioritaires (cadre commun § 11, D-018, D-019), et le circuit des requêtes de saisie à contrôler, pour le stock, les colis non conformes et les changements de disponibilité des fermes (cadre commun § 12, D-020 à D-022). Exigences de conduite du service (E7, incident du 30/11) ajoutées le 30/11 (D-034). Première version courte : proposition du 29/11 dans docs/cahier-des-charges/premiere-version.md, alignée le 4/12 sur D-033 (§ 0 : ce que D-033 change, réserves, Q-057 reportée). Prochaine sous-étape : 9.2, faire répondre les questions (voir ROADMAP § 3.9). Avant : 23/11/2026. Cinq brouillons de procédures, recoupés le 23/11 avec la documentation de Socleo et Zandoly (tableau en bas de chacune, D-009) reconstituées d'après les vidéos laissées par les anciens cadres, dans docs/procedures/ (tous « à vérifier », sans capture). Dépôt public. Cartes de Zandoly, Socleo et OTF (vente) et comparatif déposés dans docs/outils/ (lecture seule, à vérifier avec Romain). Aide de Socleo (833 sections) et documentation d'OTF (49 pages) lues en entier le 14/11 ; liste de couverture dans docs/outils/couverture.md. Étape 1 (inventaire des tâches) reste à faire ; mesure des clics abandonnée (D-006).
 - Contexte : deux cadres licenciés, passation en une semaine à deux membres du bureau, informations perdues. Un nouvel employé, Romain, remplace les deux postes.
 - Volets : A (assistant Zandoly/Socleo, recopie, veille des prix), B (documentation), C (module sur mesure adossé à OTF).
-- Prochaine étape : volet C, grille de séance pour les essais de la maquette (Romain, producteurs) ; choix de la technique à faire valider par François avant tout code. Documentation : étape 1 (inventaire des tâches) ; sous-étape 9.2 (réponses aux questions), qui peut se faire dans le même entretien.
+- Prochaine étape : volet C, lot 0 du code (socle), dès que François a validé la technique ; choix de la technique à faire valider par François avant tout code. Documentation : étape 1 (inventaire des tâches) ; sous-étape 9.2 (réponses aux questions), qui peut se faire dans le même entretien.
 - Actions en attente de François : voir la liste en bas.
 
 ## Faits connus
@@ -40,6 +41,7 @@
 - Première version (D-033) : Q-057 (pilote ou démarrage de toutes les fermes à la fois) reste ouverte, à poser au bureau avant la mise en service.
 
 ## Journal
+- 05/12/2026 : grille de séance pour les essais de la maquette (D-046).
 - 05/12/2026 : scénarios de test du premier chantier (D-045) : jeu de base, 52 scénarios des lots 0 à 4, semaine type, jeu de performance, fichiers fictifs de reprise.
 - 05/12/2026 : plan de reprise des données de Zandoly (D-044) ; constats sur l'extraction (planifications au mois ou à la semaine, écarts de quantité restante sur quelques stocks de longue conservation, produits à rattacher) ; chiffres hors dépôt.
 - 05/12/2026 : modèle des données du premier chantier, version 1, et catalogue des actions de l'API (D-043).
