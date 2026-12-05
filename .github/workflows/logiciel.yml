@@ -24,6 +24,24 @@ jobs:
   verifier:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Base PostgreSQL jetable pour les tests (lot 0.2) : aucune donnée réelle, aucun mot de passe.
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: cageot
+          POSTGRES_DB: cageot_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cageot"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL_TEST: postgres://cageot@localhost:5432/cageot_test
+      EXIGER_BASE: '1'
     defaults:
       run:
         working-directory: logiciel

@@ -22,7 +22,19 @@ export default defineConfig({
 					name: 'server',
 					environment: 'node',
 					include: ['src/**/*.{test,spec}.{js,ts}'],
-					exclude: ['src/**/*.svelte.{test,spec}.{js,ts}']
+					exclude: ['src/**/*.svelte.{test,spec}.{js,ts}', 'src/**/*.base.test.ts']
+				}
+			},
+			{
+				// Tests sur une vraie base PostgreSQL (DATABASE_URL_TEST), un fichier après l'autre.
+				extends: './vite.config.ts',
+				test: {
+					name: 'base',
+					environment: 'node',
+					include: ['src/**/*.base.test.ts'],
+					globalSetup: ['src/lib/server/base/essais/preparer.ts'],
+					fileParallelism: false,
+					testTimeout: 15000
 				}
 			}
 		]

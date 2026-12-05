@@ -18,7 +18,9 @@
 		"format": "prettier --write .",
 		"test:unit": "vitest",
 		"test": "npm run test:unit -- --run",
-		"verifier": "npm run lint && npm run check && npm test && npm run build"
+		"verifier": "npm run lint && npm run check && npm test && npm run build",
+		"base:migrer": "node scripts/migrations.js",
+		"test:base": "vitest --run --project base"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
@@ -43,5 +45,9 @@
 	"description": "Le Cageot : outil de planification, d'offres et de stock pour un groupement de fermes (volet C du projet AUVABIO).",
 	"engines": {
 		"node": ">=22"
+	},
+	"dependencies": {
+		"drizzle-orm": "^0.45.4",
+		"postgres": "^4.2.0"
 	}
 }
