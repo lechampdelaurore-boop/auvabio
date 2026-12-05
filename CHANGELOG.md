@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 (lot 4 : calendrier en réglages)
+- Décision D-064. `logiciel/migrations/0011_calendrier.sql` (tournées types, règles datées non modifiables, débouchés et livraisons des fermes par secteur, jours fériés, dates de vente, indisponibilités) ; `src/lib/metier/jours.ts` (jours, heure de Paris, Pâques et jours fériés légaux) ; `src/lib/server/calendrier/` (règles, génération des dates, jours fériés, fermeture, indisponibilités ; génération automatique au plus une fois par heure) ; 15 actions `calendrier.*` au catalogue ; écran `/calendrier` et lien sur l'accueil ; calendrier fictif dans le jeu de base ; 7 tables ajoutées à la sauvegarde ; tests S4-01 à S4-06 sur le jeu de base et essai de bout en bout (tournée créée, dates engendrées, date annulée, indisponibilité).
+
 ## 2026-12-05 (lot 3.3 : relevé du bâtiment hors ligne)
 - Décision D-063. `logiciel/src/routes/batiment/` (relevé sur téléphone) ; `src/lib/batiment/` (file d'envoi, mémoire du téléphone, réduction des photos, appels de l'API) ; `src/service-worker/` (application ouverte sans réseau) ; manifeste et icônes dans `static/` ; lien sur l'accueil ; `npm run check` vérifie aussi le service ; tests S3-05, S3-16, S3-17 (file d'envoi) et essai de bout en bout coupé du réseau (trois relevés et une photo arrivés une seule fois).
 - ROADMAP (étape 11), ETAT mis à jour.

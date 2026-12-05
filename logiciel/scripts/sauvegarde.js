@@ -28,6 +28,13 @@ export const TABLES = [
 	'mouvement_stock',
 	'photo',
 	'justificatif_perte',
+	'tournee_type',
+	'tournee_regle',
+	'tournee_regle_debouche',
+	'tournee_regle_livraison',
+	'jour_ferie',
+	'date_vente',
+	'indisponibilite_ferme',
 	'journal_acces',
 	'historique',
 	'reglage',
@@ -49,7 +56,10 @@ const ORDRE = {
 	cle_demande: 'auteur_id, cle',
 	invitation: 'empreinte',
 	compteur_lot: 'annee',
-	mouvement_stock: 'numero'
+	mouvement_stock: 'numero',
+	tournee_regle_debouche: 'regle_id, debouche_id',
+	tournee_regle_livraison: 'regle_id, secteur_id',
+	jour_ferie: 'jour'
 };
 
 /**

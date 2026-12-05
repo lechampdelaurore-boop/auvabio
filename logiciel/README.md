@@ -38,3 +38,5 @@ Sauvegarde et restauration (format JSON ouvert, chiffré avec la clé de sauvega
 Point de contrôle : `GET /api/v1/sante` répond `{ "etat": "ok" }`.
 
 Relevé du bâtiment (D-063) : la page `/batiment` s'installe sur le téléphone (« Ajouter à l'écran d'accueil ») et s'ouvre sans réseau. L'ouvrir une fois avec du réseau avant d'entrer en chambre froide (copie du stock attendu). Les relevés restent sur le téléphone jusqu'à la réponse « reçu » du serveur. Le service du navigateur (`src/service-worker/`) ne garde que l'application, jamais une donnée ; il ne fonctionne qu'en HTTPS (ou sur `localhost`).
+
+Calendrier des ventes (D-064) : les dates de vente des semaines à venir s'engendrent seules, au plus une fois par heure, à l'occasion d'une visite du serveur (aucune tâche planifiée à installer). Le nombre de semaines se règle par `calendrier.semaines_avance` (4 par défaut).
