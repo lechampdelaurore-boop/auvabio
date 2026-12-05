@@ -153,6 +153,56 @@
 	</tbody>
 </table>
 
+{#if data.coordination}
+	<section class="bloc" aria-label="Livreurs extérieurs">
+		<h2>Livreurs extérieurs</h2>
+		<p class="aide">
+			Un lien pour un jour et une tournée, à transmettre au livreur : il y voit la tournée du jour,
+			sans compte. Le lien n’est montré qu’une fois et expire seul à minuit le soir de ce jour.
+		</p>
+		{#if form && 'lienLivreur' in form && form.lienLivreur}
+			<p class="succes" role="status">
+				Lien pour {form.pourLivreur} (à copier maintenant) :
+				<input readonly value={form.lienLivreur} aria-label="Lien du livreur" size="60" />
+			</p>
+		{/if}
+		<form method="POST" action="?/livreur" class="formulaire">
+			<input type="hidden" name="cle" value={`${data.cle}-livreur`} />
+			<label>Nom du livreur <input name="nom" required maxlength="80" /></label>
+			<label>Jour <input name="jour" type="date" required min={data.aujourdhui} /></label>
+			<label>
+				Tournée
+				<select name="tournee_id" required>
+					{#each data.tournees.filter((t) => t.actif) as t (t.id)}
+						<option value={t.id}>{t.nom}</option>
+					{/each}
+				</select>
+			</label>
+			<button type="submit">Créer le lien du livreur</button>
+		</form>
+		{#if data.livreurs.length}
+			<ul>
+				{#each data.livreurs as l (l.id)}
+					<li>
+						{l.jour} · {l.tournee} · {l.nom} : {l.etat === 'valable'
+							? 'valable'
+							: l.etat === 'expire'
+								? 'expiré'
+								: 'révoqué'} ({l.ouvertures} ouverture{l.ouvertures > 1 ? 's' : ''})
+						{#if l.etat === 'valable'}
+							<form method="POST" action="?/revoquerLivreur" class="en-ligne">
+								<input type="hidden" name="id" value={l.id} />
+								<input type="hidden" name="cle" value={`${data.cle}-rl-${l.id}`} />
+								<button type="submit" class="secondaire">Révoquer</button>
+							</form>
+						{/if}
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</section>
+{/if}
+
 {#if data.ferme || data.coordination}
 	<section class="bloc" aria-label="Indisponibilités">
 		<h2>Indisponibilités des fermes</h2>

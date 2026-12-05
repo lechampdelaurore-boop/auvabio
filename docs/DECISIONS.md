@@ -388,3 +388,12 @@ Reste du lot 0.3 (F02-R04, E3.1, E6.3). Lancé sur l'accord de François du 5/12
 - **Exception au principe « chaque geste d'écran est une action de l'API »** (F25-R01) : l'ajout d'une clé, comme la connexion, est une cérémonie entre le navigateur et la clé, qu'aucun programme ne peut faire à la place de la personne.
 Raison : choix de méthode sans enjeu métier, tranchés par l'option recommandée (instructions du projet, règle 4) ; essayé avec une clé imitée en logiciel (enregistrement, connexion, compteur rejoué, faux site, rôle exigeant la clé, clé perdue) et de bout en bout avec l'authentificateur virtuel du navigateur. Achat des clés et activation du réglage : au bureau, plus tard.
 Tranché par : Claude, option recommandée (5/12/2026), sur l'accord de François pour les petits chantiers.
+
+## D-069 — Accès du livreur extérieur (5/12/2026)
+F02-R07, F02-T03. Lancé sur l'accord de François du 5/12 (« lance les petits chantiers »).
+- **Un lien, pas un compte** : la coordination crée, dans l'écran « Calendrier des ventes », un lien pour **un jour et une tournée** et le transmet elle-même au livreur. Le lien n'est montré qu'une fois (seule son empreinte est gardée) ; il **expire seul à minuit (heure de Paris) le soir de ce jour** ; il peut être révoqué avant. Le livreur extérieur n'a ni mot de passe ni second facteur à installer pour une seule journée ; en échange, le lien ne donne qu'une lecture.
+- **Ce que voit le livreur** : la tournée du jour, pour chaque débouché : livraison des fermes par secteur (jour, heures, lieu) et fermes disponibles par leur nom court. Ni adresse, ni téléphone, ni prix, ni stock. Le nom saisi pour désigner le livreur est un libellé (« transporteur du jeudi »), jamais ses coordonnées.
+- **Refus** : jour passé, tournée sans date de vente ce jour-là, rôle autre que coordination, bureau ou administration ; un assistant ne crée ni ne révoque un lien. Le nombre d'ouvertures et la dernière ouverture sont gardés ; créations et révocations sont dans l'historique.
+- **Plus tard** : les gestes de chargement et de livraison (F16, F17) s'ajouteront à cette page quand leurs écrans existeront ; la liste des arrêts clients viendra avec les commandes (F07).
+Raison : choix de méthode sans enjeu métier, tranchés par l'option recommandée (instructions du projet, règle 4) ; F02-T03 essayé sur le jeu de base, plus un essai de bout en bout (lien créé, ouvert sans compte, révoqué, puis refusé).
+Tranché par : Claude, option recommandée (5/12/2026), sur l'accord de François pour les petits chantiers.

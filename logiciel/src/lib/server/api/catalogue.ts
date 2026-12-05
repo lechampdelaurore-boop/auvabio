@@ -6,6 +6,7 @@ import * as calendrier from './actions/calendrier';
 import * as cles from './actions/cles';
 import * as exports from './actions/exports';
 import * as fermes from './actions/fermes';
+import * as livreurs from './actions/livreurs';
 import * as produits from './actions/produits';
 import * as propositions from './actions/propositions';
 import * as requetes from './actions/requetes';
@@ -25,7 +26,8 @@ export const ACTIONS: readonly DefinitionAction[] = [
 	...Object.values(propositions),
 	...Object.values(assistant),
 	...Object.values(alertes),
-	...Object.values(cles)
+	...Object.values(cles),
+	...Object.values(livreurs)
 ];
 
 const parNom = new Map(ACTIONS.map((action) => [action.nom, action]));

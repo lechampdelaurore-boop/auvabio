@@ -422,6 +422,38 @@ async function essayerReferentiels(page: Page, idAdam: string) {
 	await page.getByRole('button', { name: 'Déclarer indisponible' }).click();
 	await expect(page.getByRole('region', { name: 'Indisponibilités' })).toContainText('Alouettes');
 
+	// Livreur extérieur (D-069) : un lien pour un jour et une tournée, ouvert sans compte, puis révoqué.
+	const aVenir = (await (
+		await appel('calendrier.dates.lister', {
+			du: new Date().toISOString().slice(0, 10),
+			au: new Date(Date.now() + 40 * 86_400_000).toISOString().slice(0, 10)
+		})
+	).json()) as { resultat: { jour: string; tournee: string; etat: string }[] };
+	const jourLivreur = aVenir.resultat.find(
+		(d) => d.tournee === 'T-MER' && d.etat === 'ouverte'
+	)!.jour;
+	const livreur = page.getByRole('region', { name: 'Livreurs extérieurs' });
+	await livreur.getByLabel('Nom du livreur').fill('Transporteur essai');
+	await livreur.getByLabel('Jour').fill(jourLivreur);
+	await livreur.getByLabel('Tournée').selectOption({ label: 'T-MER' });
+	await livreur.getByRole('button', { name: 'Créer le lien du livreur' }).click();
+	const lienLivreur = await page.getByLabel('Lien du livreur').inputValue();
+	expect(lienLivreur).toMatch(/\/livreur\/[A-Za-z0-9_-]+$/);
+	const vueLivreur = await page.context().browser()!.newContext();
+	const pageLivreur = await vueLivreur.newPage();
+	await pageLivreur.goto(lienLivreur);
+	await expect(pageLivreur.getByRole('heading', { level: 1 })).toContainText('Tournée T-MER');
+	await expect(pageLivreur.getByText(/Nord : .*07:00-09:00, Plateforme principale/)).toBeVisible();
+	await page.goto('/calendrier');
+	await page
+		.getByRole('region', { name: 'Livreurs extérieurs' })
+		.getByRole('button', { name: 'Révoquer' })
+		.click();
+	await expect(page.getByRole('status')).toContainText('Enregistré');
+	const refusLivreur = await pageLivreur.goto(lienLivreur);
+	expect(refusLivreur?.status()).toBe(410);
+	await vueLivreur.close();
+
 	// Proposition d'un assistant (F25-R12) : l'assistant propose de fermer une date ; rien ne change avant que
 	// la personne confirme dans l'écran « Propositions à confirmer ».
 	const acces = (await (
