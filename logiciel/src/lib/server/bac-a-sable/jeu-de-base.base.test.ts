@@ -74,6 +74,28 @@ describe.skipIf(sansBase)('bac à sable : jeu de base fictif (F25-R22)', () => {
 		expect(((await agir(claire, 'zones.lister')).corps.resultat as unknown[]).length).toBe(3);
 	});
 
+	it('contient le stock de départ (§ 1.5) : P1 16 colis, P4 40, P5 30, le lot vidé reste visible', async () => {
+		const claire = await appelant('Claire Coordination');
+		const niveaux = (await agir(claire, 'stock.niveaux')).corps.resultat as {
+			produit_id: string;
+			colis: number;
+			grammes: number | null;
+		}[];
+		const de = (p: string) => niveaux.find((n) => n.produit_id === jeu.ids[p]);
+		expect(de('P1')).toMatchObject({ colis: 16, grammes: 160_000 });
+		expect(de('P4')?.colis).toBe(40);
+		expect(de('P5')?.colis).toBe(30);
+		const lots = (await agir(claire, 'stock.lots.lister')).corps.resultat as {
+			id: string;
+			niveau: number;
+		}[];
+		expect(lots).toHaveLength(7);
+		expect(lots.find((l) => l.id === jeu.ids['L-7'])?.niveau).toBe(0);
+		const anne = await appelant('Anne Alouettes');
+		const siens = (await agir(anne, 'stock.lots.lister')).corps.resultat as { id: string }[];
+		expect(siens.map((l) => l.id).sort()).toEqual([jeu.ids['L-1'], jeu.ids['L-7']].sort());
+	});
+
 	it('S0-01 : Anne (Alouettes) ne lit que sa ferme ; F02-R05 : Paul aussi, avec son propre compte', async () => {
 		const anne = await appelant('Anne Alouettes');
 		const paul = await appelant('Paul Alouettes');
