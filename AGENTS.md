@@ -6,6 +6,7 @@ Ce fichier est lu au début de chaque conversation. Les instructions du projet (
 1. Lire ce fichier.
 2. Lire « Où on en est » en tête de docs/ETAT_DU_PROJET.md.
 3. Lire la ligne de la tâche dans docs/ROADMAP.md, dont la colonne « Modèle · effort » ; vérifier que la session actuelle la respecte, sinon s'arrêter et le dire.
+3 bis. Partage des rôles (D-037) : réflexion, analyse, comparaison, recommandation, décision = Opus 5.5 · Élevé ; Sonnet 5.5 · Moyen seulement pour rassembler (sans résumer : chemins et extraits exacts), mettre à jour des registres, manipuler du texte. Travail mixte : Sonnet rassemble, puis Opus analyse et relit les sources importantes. Travail court : Opus seul.
 4. Dire à François en deux lignes : l'étape, le point ouvert, le réglage recommandé.
 
 ## Registres
