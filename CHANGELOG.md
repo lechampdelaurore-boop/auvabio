@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 (scénarios de test)
+- Ajout de docs/cahier-des-charges/scenarios/ (README avec jeu de base et jeu de performance, lots-0-a-4.md, semaine-type.md) ; D-045 ; modèle des données corrigé (type de caisse porté par le produit) ; ROADMAP 9.3, README, ETAT.
+
 ## 2026-12-05 (plan de reprise de Zandoly)
 - Ajout de docs/cahier-des-charges/plan-reprise-zandoly.md (D-044) ; renvois dans F23, le modèle des données, le découpage en lots, le README ; ROADMAP 10 bis et ETAT mis à jour.
 

@@ -99,8 +99,7 @@ code (unique : PB, PH, GB, GH, et autres si besoin), nom (« petite basse »…)
 | nom | texte | « colis 10 kg », « botte de 6 »… |
 | unités par colis | entier | |
 | poids net par colis | entier (grammes) | |
-| emballage | lien vers Emballage | vide si **sans caisse** (sacs, filets, sachets…) |
-| caisse à préciser | booléen | vrai quand la norme ne dit rien (E-06) ; l'écran l'affiche « caisse à préciser » |
+Le type de caisse n'est **pas** porté par le conditionnement, car un même conditionnement (« colis 10 kg ») peut aller en caisse PH pour un produit et GH pour un autre : il est porté par le produit (ci-dessous).
 
 ### Produit (ce qui se vend)
 | Champ | Type | Contraintes |
@@ -112,6 +111,8 @@ code (unique : PB, PH, GB, GH, et autres si besoin), nom (« petite basse »…)
 | unité de stock | liste : kg, pièce | F01-R05 |
 | poids par colis | entier (grammes) | obligatoire pour l'unité kg |
 | zone par défaut | lien vers Zone | F01-R12 |
+| type de caisse | lien vers Emballage | fixé par la norme de l'association pour ce produit dans ce conditionnement (E-05, E-06) ; vide si **sans caisse** (sacs, filets, sachets…) |
+| caisse à préciser | booléen | vrai quand la norme ne dit rien (E-06) ; l'écran affiche « caisse à préciser » |
 | durée de conservation type | entier (jours) | sert à proposer la DLC ou la DDM |
 | géré par lot | booléen | vrai par défaut (F12-R01) |
 | actif | booléen | **jamais supprimé** (F01-R07) ; désactivation refusée s'il est dans une offre ouverte (F01-T03) |
