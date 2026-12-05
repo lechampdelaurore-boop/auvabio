@@ -382,6 +382,38 @@ async function essayerReferentiels(page: Page, idAdam: string) {
 	await page.getByRole('button', { name: 'Déclarer indisponible' }).click();
 	await expect(page.getByRole('region', { name: 'Indisponibilités' })).toContainText('Alouettes');
 
+	// Proposition d'un assistant (F25-R12) : l'assistant propose de fermer une date ; rien ne change avant que
+	// la personne confirme dans l'écran « Propositions à confirmer ».
+	const acces = (await (
+		await appel('acces_service.creer', { nom: 'Assistant essai', role: 'coordination', niveau: 3 })
+	).json()) as { resultat: { cle_secrete: string } };
+	const jour = (decalage: number) =>
+		new Date(Date.now() + decalage * 86_400_000).toISOString().slice(0, 10);
+	const listees = (await (
+		await appel('calendrier.dates.lister', { du: jour(0), au: jour(40) })
+	).json()) as { resultat: { id: string; version: number; etat: string }[] };
+	const ouverte = listees.resultat.find((d) => d.etat === 'ouverte');
+	expect(ouverte).toBeDefined();
+	const proposee = await page.request.post('/api/v1/actions/calendrier.dates.fermer', {
+		data: {
+			parametres: { id: ouverte?.id, version: ouverte?.version, etat: 'fermee', motif: 'grève' },
+			raison: 'Grève des transports annoncée.'
+		},
+		headers: {
+			authorization: `Bearer ${acces.resultat.cle_secrete}`,
+			'cle-demande': `essai-proposition-${Date.now()}`
+		}
+	});
+	expect(proposee.status()).toBe(202);
+	await page.goto('/');
+	await page.getByRole('link', { name: 'Propositions des assistants' }).click();
+	const carte = page.getByRole('article', { name: 'Proposition de Assistant essai' });
+	await expect(carte).toContainText('Grève des transports annoncée.');
+	await carte.getByRole('button', { name: 'Confirmer' }).click();
+	await expect(page.getByRole('status')).toContainText('Proposition confirmée');
+	await page.goto('/calendrier');
+	await expect(page.getByText('fermée (grève)')).toBeVisible();
+
 	await essayerReleveHorsLigne(page, appel, zoneId);
 	await page.goto('/');
 }

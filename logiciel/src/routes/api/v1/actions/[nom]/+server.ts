@@ -1,5 +1,5 @@
 // Point d'entrée unique des actions (F25-R01) : POST /api/v1/actions/<nom>
-// Corps JSON : { "parametres": { … }, "simulation": true|false } ; en-tête « cle-demande » pour toute écriture.
+// Corps JSON : { "parametres": { … }, "simulation": true|false, "raison": "…" } ; en-tête « cle-demande » pour toute écriture.
 // Authentification : session de l'écran, ou « Authorization: Bearer <clé d'accès de service> ».
 import { json } from '@sveltejs/kit';
 import { baseDeDonnees } from '#lib/server/application.js';
@@ -50,13 +50,15 @@ export const POST: RequestHandler = async ({ request, locals, params }) => {
 			{ status: 400, headers: sansCache }
 		);
 	}
-	const { parametres, simulation } = (corps ?? {}) as {
+	const { parametres, simulation, raison } = (corps ?? {}) as {
 		parametres?: unknown;
 		simulation?: unknown;
+		raison?: unknown;
 	};
 	const reponse = await executerAction(db, appelant, params.nom, {
 		parametres,
 		simulation: simulation === true,
+		raison: typeof raison === 'string' ? raison : undefined,
 		cleDemande: request.headers.get('cle-demande') ?? undefined
 	});
 	return json(reponse.corps, { status: reponse.statut, headers: sansCache });

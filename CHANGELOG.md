@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 (propositions à confirmer des assistants)
+- Décision D-065. `logiciel/migrations/0012_propositions.sql` (propositions, figées une fois décidées) ; `src/lib/server/api/executer.ts` (une action de niveau 3 demandée par un assistant devient une proposition, avec simulation) ; `src/lib/server/api/propositions.ts` et 3 actions `propositions.*` ; « pour_un_assistant » dans le catalogue ; champ « raison » dans l'API ; écran `/propositions` et lien sur l'accueil ; table ajoutée à la sauvegarde ; aide d'essai `base-neuve.ts` ; tests F25-T03, T04, T09, expiration, « à refaire », niveaux, rejeu ; essai de bout en bout.
+
 ## 2026-12-05 (lot 4 : calendrier en réglages)
 - Décision D-064. `logiciel/migrations/0011_calendrier.sql` (tournées types, règles datées non modifiables, débouchés et livraisons des fermes par secteur, jours fériés, dates de vente, indisponibilités) ; `src/lib/metier/jours.ts` (jours, heure de Paris, Pâques et jours fériés légaux) ; `src/lib/server/calendrier/` (règles, génération des dates, jours fériés, fermeture, indisponibilités ; génération automatique au plus une fois par heure) ; 15 actions `calendrier.*` au catalogue ; écran `/calendrier` et lien sur l'accueil ; calendrier fictif dans le jeu de base ; 7 tables ajoutées à la sauvegarde ; tests S4-01 à S4-06 sur le jeu de base et essai de bout en bout (tournée créée, dates engendrées, date annulée, indisponibilité).
 

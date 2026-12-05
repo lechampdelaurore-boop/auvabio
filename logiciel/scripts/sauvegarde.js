@@ -35,6 +35,7 @@ export const TABLES = [
 	'jour_ferie',
 	'date_vente',
 	'indisponibilite_ferme',
+	'proposition',
 	'journal_acces',
 	'historique',
 	'reglage',
