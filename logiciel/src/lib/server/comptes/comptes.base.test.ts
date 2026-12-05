@@ -9,6 +9,7 @@ import {
 	CLE_ESSAI,
 	codeMaintenant,
 	direction,
+	fermeFictive,
 	MOT_DE_PASSE,
 	personneFictive,
 	seConnecter,
@@ -33,8 +34,8 @@ describe.skipIf(sansBase)('comptes, rôles et connexion (lot 0.3)', () => {
 	const { sql, db } = ouvrirBaseDeTest();
 	afterAll(() => sql.end());
 
-	const alouettes = randomUUID();
-	const bouleau = randomUUID();
+	let alouettes: string;
+	let bouleau: string;
 	let adam: PersonneFictive;
 	let beatrice: PersonneFictive;
 	let claire: PersonneFictive;
@@ -43,6 +44,8 @@ describe.skipIf(sansBase)('comptes, rôles et connexion (lot 0.3)', () => {
 
 	beforeAll(async () => {
 		({ adam, beatrice } = await direction(db));
+		alouettes = await fermeFictive(db, 'Ferme des Alouettes');
+		bouleau = await fermeFictive(db, 'Ferme du Bouleau');
 		claire = await personneFictive(db, adam, 'Claire Coordination', { role: 'coordination' });
 		anne = await personneFictive(db, adam, 'Anne Alouettes', { role: 'ferme', fermeId: alouettes });
 		paul = await personneFictive(db, adam, 'Paul Alouettes', { role: 'ferme', fermeId: alouettes });
@@ -157,7 +160,7 @@ describe.skipIf(sansBase)('comptes, rôles et connexion (lot 0.3)', () => {
 	it(`bloque après ${SECURITE.echecsAvantBlocage} échecs en ${SECURITE.fenetreBlocageMinutes} minutes, même avec le bon mot de passe`, async () => {
 		const gaelle = await personneFictive(db, adam, 'Gaëlle Genêt', {
 			role: 'ferme',
-			fermeId: randomUUID()
+			fermeId: await fermeFictive(db)
 		});
 		for (let i = 0; i < SECURITE.echecsAvantBlocage; i++) {
 			expect(await connecter(db, gaelle.adresse, `essai-incorrect-${i}-xx`)).toEqual({
@@ -211,7 +214,7 @@ describe.skipIf(sansBase)('comptes, rôles et connexion (lot 0.3)', () => {
 			db,
 			adam.contexte,
 			{ nomAffiche: 'Iris', adresse },
-			{ role: 'ferme', fermeId: randomUUID() }
+			{ role: 'ferme', fermeId: await fermeFictive(db) }
 		);
 		const dans8Jours = new Date(Date.now() + 8 * 86_400_000);
 		await expect(

@@ -13,7 +13,13 @@ import {
 import { executerAction } from '../api/executer';
 import { droitsDe } from '../comptes/droits';
 import { adresseTest, codeErreur, ouvrirBaseDeTest, sansBase } from './essais/base-de-test';
-import { direction, personneFictive, seConnecter, type PersonneFictive } from './essais/fabrique';
+import {
+	direction,
+	fermeFictive,
+	personneFictive,
+	seConnecter,
+	type PersonneFictive
+} from './essais/fabrique';
 import { tracer } from './historique';
 import { changerReglage } from './reglages';
 import { journalAcces } from './schema';
@@ -30,7 +36,10 @@ describe.skipIf(sansBase)('sauvegarde, restauration et export (lot 0.5)', () => 
 	beforeAll(async () => {
 		({ adam, beatrice } = await direction(db));
 		claire = await personneFictive(db, adam, 'Claire Coordination', { role: 'coordination' });
-		await personneFictive(db, claire, 'Anne Alouettes', { role: 'ferme', fermeId: randomUUID() });
+		await personneFictive(db, claire, 'Anne Alouettes', {
+			role: 'ferme',
+			fermeId: await fermeFictive(db)
+		});
 		await seConnecter(db, claire);
 		await db.transaction((tx) =>
 			changerReglage(tx, claire.contexte, `essai.sauvegarde_${randomUUID().slice(0, 6)}`, {

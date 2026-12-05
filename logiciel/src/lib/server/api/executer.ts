@@ -4,6 +4,7 @@ import type { ContexteEcriture } from '../base/contexte';
 import { CleDejaUtilisee, executerUneFois } from '../base/demandes';
 import { journalAcces } from '../base/schema';
 import { Refus } from '../comptes/erreurs';
+import { ConflitDeVersion, Doublon, Introuvable } from '../base/objets';
 import type { Appelant, DefinitionAction } from './action';
 import { trouverAction } from './catalogue';
 import { appelPermis } from './limites';
@@ -164,6 +165,19 @@ export async function executerAction(
 			return erreur(403, 'refus', e.message);
 		}
 		if (e instanceof CleDejaUtilisee) return erreur(409, 'cle_deja_utilisee', e.message);
+		if (e instanceof ConflitDeVersion) {
+			return {
+				statut: 409,
+				corps: { erreur: { code: 'conflit', message: e.message, actuelle: e.actuelle } }
+			};
+		}
+		if (e instanceof Doublon) {
+			return {
+				statut: 409,
+				corps: { erreur: { code: 'doublon', message: e.message, existant: e.existant ?? null } }
+			};
+		}
+		if (e instanceof Introuvable) return erreur(404, 'introuvable', e.message);
 		throw e;
 	}
 }

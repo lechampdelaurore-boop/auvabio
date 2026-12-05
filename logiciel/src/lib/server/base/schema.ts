@@ -174,3 +174,35 @@ export const journalAcces = pgTable('journal_acces', {
 	resultat: text('resultat').notNull(),
 	instant: instant('instant').notNull().defaultNow()
 });
+
+// Lot 1.1 : secteurs et fermes (migrations/0004_fermes_secteurs.sql).
+
+const suivi = () => ({
+	creeLe: instant('cree_le').notNull().defaultNow(),
+	creePar: uuid('cree_par'),
+	modifieLe: instant('modifie_le').notNull().defaultNow(),
+	modifiePar: uuid('modifie_par'),
+	version: integer('version').notNull().default(1)
+});
+
+export const secteur = pgTable('secteur', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	nom: text('nom').notNull(),
+	actif: boolean('actif').notNull().default(true),
+	...suivi()
+});
+
+export const ETATS_FERME = ['active', 'suspendue', 'sortie'] as const;
+
+export const ferme = pgTable('ferme', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	nom: text('nom').notNull(),
+	nomCourt: text('nom_court').notNull(),
+	etat: text('etat', { enum: ETATS_FERME }).notNull().default('active'),
+	secteurId: uuid('secteur_id').references(() => secteur.id),
+	nomMasqueClients: boolean('nom_masque_clients').notNull().default(false),
+	refZandoly: text('ref_zandoly'),
+	refSocleo: text('ref_socleo'),
+	refOtf: text('ref_otf'),
+	...suivi()
+});

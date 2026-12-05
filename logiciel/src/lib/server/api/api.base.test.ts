@@ -2,7 +2,12 @@ import { randomUUID } from 'node:crypto';
 import { and, eq, like } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { ouvrirBaseDeTest, sansBase } from '../base/essais/base-de-test';
-import { direction, personneFictive, type PersonneFictive } from '../base/essais/fabrique';
+import {
+	direction,
+	fermeFictive,
+	personneFictive,
+	type PersonneFictive
+} from '../base/essais/fabrique';
 import {
 	accesService,
 	cleDemande,
@@ -26,7 +31,7 @@ describe.skipIf(sansBase)('API d’abord (lot 0.4)', () => {
 	let adam: PersonneFictive;
 	let beatrice: PersonneFictive;
 	let claire: PersonneFictive;
-	const alouettes = randomUUID();
+	let alouettes: string;
 
 	const personne = async (p: PersonneFictive): Promise<Appelant> => ({
 		type: 'utilisateur',
@@ -61,6 +66,7 @@ describe.skipIf(sansBase)('API d’abord (lot 0.4)', () => {
 
 	beforeAll(async () => {
 		({ adam, beatrice } = await direction(db));
+		alouettes = await fermeFictive(db, 'Ferme des Alouettes');
 		claire = await personneFictive(db, adam, 'Claire Coordination', { role: 'coordination' });
 	});
 
@@ -77,7 +83,7 @@ describe.skipIf(sansBase)('API d’abord (lot 0.4)', () => {
 	it('S0-08 : la simulation décrit le résultat sans rien enregistrer, ni montrer de secret', async () => {
 		const adresse = `saule.${randomUUID().slice(0, 8)}@exemple.invalid`;
 		const reponse = await executerAction(db, await personne(claire), 'utilisateurs.inviter', {
-			parametres: { nom_affiche: 'Ferme du Saule', adresse, role: 'ferme', ferme_id: randomUUID() },
+			parametres: { nom_affiche: 'Ferme du Saule', adresse, role: 'ferme', ferme_id: alouettes },
 			simulation: true
 		});
 		expect(reponse.statut).toBe(200);

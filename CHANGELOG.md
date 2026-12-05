@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 (lot 1.1 : fermes et secteurs)
+- Décision D-054. `logiciel/migrations/0004_fermes_secteurs.sql` (fermes, secteurs, liens des rôles et accès vers les fermes) ; `src/lib/server/referentiels/fermes.ts` ; `src/lib/server/base/objets.ts` (conflit de version, doublon, introuvable) ; actions `secteurs.lister`, `secteurs.creer`, `secteurs.modifier`, `fermes.lister`, `fermes.lire`, `fermes.creer`, `fermes.modifier`, `fermes.changer_etat` ; sauvegarde étendue aux nouvelles tables ; tests S1-05, S0-01, S0-10, F01-R08.
+- ROADMAP (étape 11), ETAT mis à jour.
+
 ## 2026-12-05 (lot 0.5 : sauvegarde, restauration, export)
 - Décision D-053. `logiciel/scripts/sauvegarde.js` (sauvegarde JSON chiffrée, restauration dans une base vide) ; action `export.complet` de l'API v1 ; tests S0-11 et S0-12 ; README (variable `CLE_SAUVEGARDE`).
 - ROADMAP (étape 11), ETAT mis à jour.
