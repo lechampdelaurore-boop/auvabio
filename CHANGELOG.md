@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 (lot 0.5 : sauvegarde, restauration, export)
+- Décision D-053. `logiciel/scripts/sauvegarde.js` (sauvegarde JSON chiffrée, restauration dans une base vide) ; action `export.complet` de l'API v1 ; tests S0-11 et S0-12 ; README (variable `CLE_SAUVEGARDE`).
+- ROADMAP (étape 11), ETAT mis à jour.
+
 ## 2026-12-05 (lot 0.4 : API d'abord)
 - Décision D-052. API v1 : `POST /api/v1/actions/<nom>` et `GET /api/v1/catalogue` ; actions du lot 0 : `moi.lire`, `historique.lire`, `reglages.lire`, `reglages.modifier`, `utilisateurs.inviter`, `utilisateurs.attribuer_role`, `utilisateurs.retirer`, `acces_service.creer`, `acces_service.suspendre`, `acces_service.reactiver`, `acces_service.revoquer`.
 - `logiciel/migrations/0003_acces_service.sql` ; `src/lib/server/api/` (paramètres, catalogue, exécution, limites d'appels) ; `src/lib/server/comptes/acces-service.ts` ; tests S0-07 à S0-09, F25-T05, F25-T13, F25-R13, R18.

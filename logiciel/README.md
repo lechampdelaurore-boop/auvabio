@@ -31,4 +31,6 @@ Essais de bout en bout (vrai serveur, vrai navigateur, base jetable) : `npm run 
 
 En production, définir aussi `ORIGIN` (adresse publique du site, exigée pour accepter les formulaires) et, pour créer le premier compte, `JETON_INSTALLATION` (une phrase secrète choisie par la personne qui installe) : la page `/installation` ne sert qu'une fois, puis disparaît.
 
+Sauvegarde et restauration (format JSON ouvert, chiffré avec la clé de sauvegarde de l'association `CLE_SAUVEGARDE`, distincte de `CLE_CHIFFREMENT` et gardée à part) : `node scripts/sauvegarde.js sauvegarder <fichier>`, puis, dans une base neuve aux mêmes migrations, `node scripts/sauvegarde.js restaurer <fichier>` (refusé si la base n'est pas vide). L'export complet sans secret, pour le bureau, est l'action `export.complet` de l'API.
+
 Point de contrôle : `GET /api/v1/sante` répond `{ "etat": "ok" }`.

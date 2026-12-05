@@ -16,7 +16,9 @@ describe('catalogue des actions (F25-R02, R27)', () => {
 	});
 
 	it('toute action qui change des droits ou des accès est de niveau 4 (F25-R13)', () => {
-		for (const action of ACTIONS.filter((a) => /^(utilisateurs|acces_service)\./.test(a.nom))) {
+		for (const action of ACTIONS.filter((a) =>
+			/^(utilisateurs|acces_service|export)\./.test(a.nom)
+		)) {
 			expect(action.niveau, action.nom).toBe(4);
 		}
 	});
