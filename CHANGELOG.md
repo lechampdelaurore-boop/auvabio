@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 (réglages roadmap)
+- D-039 : étapes 1, 3 bis, 4, 5 et 10 passées en Opus 5.5 · Élevé (tableau et § 3.1, 3.4, 3.5, 3.6, 3.10).
+
 ## 2026-12-05 (partage Sonnet / Opus)
 - Décision D-037 : partage des rôles entre Sonnet (rassembler, registres, texte) et Opus (toute analyse) ; ROADMAP § 3 (intro) et AGENTS.md mis à jour.
 
