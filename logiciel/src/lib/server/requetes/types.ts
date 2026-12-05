@@ -11,6 +11,15 @@ export interface LigneATraiter {
 	poidsGrammes: number | null;
 	nonTrouve: boolean;
 	theorique: number | null;
+	/** Précision de la personne qui contrôle (ferme d'un lot non prévu, écart en perte…). */
+	complement: Record<string, unknown> | null;
+}
+
+/** La requête d'une ligne, pour ce qui vaut pour toutes ses lignes. */
+export interface RequeteDeLaLigne {
+	id: string;
+	fermeId: string | null;
+	zoneId: string | null;
 }
 
 export interface TypeRequete {
@@ -27,8 +36,17 @@ export interface TypeRequete {
 		ex: Executant,
 		contexte: ContexteEcriture,
 		ligne: LigneATraiter,
-		saisieLe: Date
+		saisieLe: Date,
+		requete: RequeteDeLaLigne
 	) => Promise<void>;
+	/** Ce que la cible désigne, en clair pour la personne qui contrôle (« L-26-00001 · Carotte · Alouettes »). */
+	decrireCibles?: (ex: Executant, cibles: string[]) => Promise<Map<string, string>>;
+	/** Vérifie une précision de la personne qui contrôle avant de l'enregistrer ; refusée si absent. */
+	verifierComplement?: (
+		ex: Executant,
+		ligne: LigneATraiter,
+		complement: Record<string, unknown>
+	) => Promise<Record<string, unknown>>;
 }
 
 export interface ReglageControle {

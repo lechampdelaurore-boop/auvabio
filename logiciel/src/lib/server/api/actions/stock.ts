@@ -10,6 +10,8 @@ import {
 	tracerLot,
 	transferer
 } from '../../stock/stock';
+// Enregistre le type de requête « relevé de stock » (lot 3.2).
+import '../../stock/releve';
 import { definirAction, TOUS_LES_ROLES } from '../action';
 import { versApi } from './commun';
 

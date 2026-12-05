@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 (lot 3.2a : relevé de stock en requête)
+- Décision D-061. `logiciel/migrations/0009_complement_ligne.sql` (précision de la personne qui contrôle sur une ligne) ; `src/lib/server/stock/releve.ts` (type de requête « relevé de stock » : recalage, perte, lot non prévu) ; action `requetes.completer_ligne` ; lignes décrites en clair et doubles relevés signalés dans « À contrôler » ; écran `/requetes` (ferme d'un lot non prévu, « Valider en perte ») ; tests S3-04 à S3-10 (sans photo ni justificatif), S3-15, F12-T09.
+- ROADMAP (étape 11), ETAT mis à jour.
+
 ## 2026-12-05 (lot 3.1 : stock par lot et mouvements)
 - Décision D-060. `logiciel/migrations/0008_stock.sql` (compteur des numéros de lot, lots, mouvements non modifiables) ; `src/lib/server/stock/stock.ts` ; actions `stock.lots.lister`, `stock.niveaux`, `stock.lots.tracer`, `stock.lots.creer`, `stock.mouvements.enregistrer`, `stock.transferer` ; écran `/stock` et lien sur l'accueil ; sauvegarde étendue aux trois tables ; stock de départ (§ 1.5) dans le jeu de base du bac à sable ; tests S3-01, S3-02, S3-03, S3-12 (en partie), S3-13, S3-14, F12-T01, T04, T06, isolation des fermes ; essai de bout en bout étendu à l'écran du stock.
 - ROADMAP (étape 11), ETAT mis à jour.

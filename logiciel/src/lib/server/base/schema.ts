@@ -356,7 +356,9 @@ export const ligneRequete = pgTable('ligne_requete', {
 	controleeParType: text('controlee_par_type', { enum: ['utilisateur', 'acces'] }),
 	controleePar: uuid('controlee_par'),
 	controleeLe: instant('controlee_le'),
-	version: integer('version').notNull().default(1)
+	version: integer('version').notNull().default(1),
+	/** Précision de la personne qui contrôle (migrations/0009), lue par le type de la requête. */
+	complement: jsonb('complement').$type<Record<string, unknown>>()
 });
 
 // Lot 3.1 : stock par lot et mouvements (migrations/0008_stock.sql).

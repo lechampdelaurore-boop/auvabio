@@ -4,6 +4,7 @@ import { RegleNonRespectee } from '../../base/objets';
 import {
 	aControler,
 	annuler,
+	completerLigne,
 	corrigerLigne,
 	creerBrouillon,
 	envoyer,
@@ -294,4 +295,35 @@ export const requetesAControler = definirAction({
 	exemple: {},
 	executer: async ({ ex, contexte, appelant, instant }) =>
 		(await aControler(ex, contexte, appelant.droits, instant)).map(versRequete)
+});
+
+export const requetesCompleterLigne = definirAction({
+	nom: 'requetes.completer_ligne',
+	description:
+		'Précise une ligne en attente sans toucher à ce qui a été saisi : pour un relevé de stock, la ferme d’un lot non prévu (« ferme_id ») ou « en_perte »: true pour enregistrer l’écart en perte, avec un « motif ». Réservé à qui contrôle, jamais à l’auteur.',
+	niveau: 3,
+	ecriture: true,
+	roles: TOUS_LES_ROLES,
+	parametres: {
+		ligne_id: { type: 'uuid', obligatoire: true, description: 'Ligne' },
+		ferme_id: { type: 'uuid', description: 'Ferme du lot non prévu' },
+		en_perte: { type: 'booleen', description: 'Vrai : l’écart sera enregistré en perte' },
+		motif: { type: 'texte', longueurMax: 500, description: 'Motif (perte, recalage)' }
+	},
+	exemple: { ligne_id: UUID_EXEMPLE, ferme_id: UUID_EXEMPLE },
+	executer: async ({ ex, contexte, appelant, instant }, p) =>
+		versRequete(
+			await completerLigne(
+				ex,
+				contexte,
+				appelant.droits,
+				p.ligne_id,
+				{
+					...(p.ferme_id ? { ferme_id: p.ferme_id } : {}),
+					...(p.en_perte === undefined ? {} : { en_perte: p.en_perte }),
+					...(p.motif === undefined ? {} : { motif: p.motif })
+				},
+				instant
+			)
+		)
 });
