@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 05/12/2026 : lot 0.5 du code : sauvegarde chiffrée avec une clé de l'association, restauration essayée automatiquement à chaque PR (données identiques exigées), export complet sans secret pour le bureau, tracé (D-053). Le socle (lot 0) est complet, hors bac à sable (après le lot 1), propositions à confirmer pour les assistants et clé physique.
 - 05/12/2026 : lot 0.4 du code : API d'abord, avec catalogue des actions lisible, mode simulation, clé unique par écriture, accès des assistants en lecture seule par défaut, jamais d'action à fort enjeu par un assistant (D-052). La coordination peut inviter les membres de ferme et du bâtiment (correction de D-050).
 - 05/12/2026 : lot 0.3b du code : écrans de connexion en deux temps, d'activation par invitation et de premier compte, essai de bout en bout dans un vrai navigateur à chaque PR (D-051).
 - 05/12/2026 : lot 0.3a du code : comptes par invitation, rôles, connexion en deux temps (mot de passe puis code à usage unique), blocage après 5 échecs, retrait immédiat des accès, journal des accès non effaçable (D-050). Les écrans de connexion suivent au lot 0.3b.
@@ -47,6 +48,7 @@
 - Première version (D-033) : Q-057 (pilote ou démarrage de toutes les fermes à la fois) reste ouverte, à poser au bureau avant la mise en service.
 
 ## Journal
+- 05/12/2026 : lot 0.5 du code (sauvegarde, restauration, export, D-053).
 - 05/12/2026 : lot 0.4 du code (API d'abord, D-052).
 - 05/12/2026 : lot 0.3b du code (écrans de connexion, D-051).
 - 05/12/2026 : lot 0.3a du code (comptes, rôles, connexion, D-050).

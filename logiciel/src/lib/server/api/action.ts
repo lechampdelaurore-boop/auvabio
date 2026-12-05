@@ -1,5 +1,5 @@
 // Forme commune des actions de l'API (F25-R01, R02, R27).
-import type { Executant } from '../base/connexion';
+import type { Base, Executant } from '../base/connexion';
 import type { ContexteEcriture } from '../base/contexte';
 import type { Role } from '../base/schema';
 import type { Droits } from '../comptes/droits';
@@ -12,6 +12,8 @@ export type Appelant =
 
 export interface ContexteAction {
 	ex: Executant;
+	/** La base elle-même, hors de toute transaction (lectures d'ensemble comme l'export complet). */
+	base: Base;
 	appelant: Appelant;
 	contexte: ContexteEcriture;
 	instant: Date;

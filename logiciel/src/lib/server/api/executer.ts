@@ -105,7 +105,7 @@ export async function executerAction(
 	try {
 		if (!action.ecriture) {
 			const resultat = await action.executer(
-				{ ex: db, appelant, contexte, instant, simulation: false },
+				{ ex: db, base: db, appelant, contexte, instant, simulation: false },
 				parametres
 			);
 			return { statut: 200, corps: { resultat } };
@@ -115,7 +115,7 @@ export async function executerAction(
 			try {
 				await db.transaction(async (tx) => {
 					const resultat = await action.executer(
-						{ ex: tx, appelant, contexte, instant, simulation: true },
+						{ ex: tx, base: db, appelant, contexte, instant, simulation: true },
 						parametres
 					);
 					throw new FinDeSimulation(resultat);
@@ -142,7 +142,7 @@ export async function executerAction(
 			{ auteurId: appelant.id, cle, action: nom, contenu: parametres },
 			async (tx) => {
 				reponseComplete = await action.executer(
-					{ ex: tx, appelant, contexte, instant, simulation: false },
+					{ ex: tx, base: db, appelant, contexte, instant, simulation: false },
 					parametres
 				);
 				// Seule la réponse sans secret est gardée pour un rejeu.
