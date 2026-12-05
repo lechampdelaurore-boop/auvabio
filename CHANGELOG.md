@@ -1,7 +1,10 @@
 # Changelog
 
+## 2026-12-05 (partage Sonnet / Opus)
+- Décision D-037 : partage des rôles entre Sonnet (rassembler, registres, texte) et Opus (toute analyse) ; ROADMAP § 3 (intro) et AGENTS.md mis à jour.
+
 ## 2026-12-05 (propriété du code)
-- Décision D-037 : le code du logiciel appartient au GAEC Le Champ de l'Aurore. Ajout du dossier `logiciel/` (LICENSE avec la mention du GAEC, README), du fichier NOTICE à la racine, d'une règle dans AGENTS.md ; projet d'accord avec OTF (§ 0 et § 1) et README de coopération (§ 7) mis à jour. Aucun code écrit. Les documents gardent la mention AUVABIO.
+- Décision D-038 : le code du logiciel appartient au GAEC Le Champ de l'Aurore. Ajout du dossier `logiciel/` (LICENSE avec la mention du GAEC, README), du fichier NOTICE à la racine, d'une règle dans AGENTS.md ; projet d'accord avec OTF (§ 0 et § 1) et README de coopération (§ 7) mis à jour. Aucun code écrit. Les documents gardent la mention AUVABIO.
 
 ## 2026-12-05 (échange de commandes Socleo)
 - Ajout de docs/outils/echange-commandes-socleo.md : récit anonymisé d'une autre structure (commandes de Socleo à Socleo) et relevé des mécanismes d'échange documentés par Socleo (passerelle e-mail, API Circuit ouvert, copie de produits entre sites). Conclusion : lien sans API non démontré ; détail de la synchronisation des commandes entre sites à relire dans l'aide en ligne (non vérifié).

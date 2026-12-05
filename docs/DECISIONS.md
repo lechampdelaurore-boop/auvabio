@@ -188,7 +188,12 @@ En essayant la maquette du nouveau Zandoly, François a donné vingt exigences, 
 Raison : paroles de François en essayant la maquette (journal du 4/12/2026).
 Tranché par : François (4/12/2026).
 
-## D-037 — Le code du logiciel appartient au GAEC Le Champ de l'Aurore (5/12/2026)
+## D-037 — Partage des rôles entre Sonnet et Opus (5/12/2026)
+Toute réflexion, analyse, comparaison, recommandation, décision ou conclusion se fait en Opus 5.5 · Élevé. Sonnet 5.5 · Moyen sert seulement à rassembler des documents, mettre à jour des registres ou manipuler du texte sans jugement. Quand un travail mêle les deux, Sonnet rassemble sans résumer (chemins des fichiers et extraits exacts), puis Opus fait l'analyse et relit lui-même les sources pour tout point important. Pour un travail court, Opus fait tout seul. Un réglage différent de la roadmap se discute avec François avant le lancement du fil. Inscrit dans ROADMAP § 3 (intro), AGENTS.md et la règle 10 des instructions du projet.
+Raison : rassembler, c'est déjà choisir ce qui compte ; un résumé de Sonnet peut omettre un détail utile à l'analyse, et les erreurs d'analyse coûtent cher. Sonnet reste utile là où il y a peu de jugement et un coût de forfait moindre.
+Tranché par : François (5/12/2026, « je veux que tu inscrives cette règle »).
+
+## D-038 — Le code du logiciel appartient au GAEC Le Champ de l'Aurore (5/12/2026)
 François décide que le code du logiciel (Le Cageot, volet C) appartient au **GAEC Le Champ de l'Aurore**, l'entreprise de François. Cela précise D-029 : « le code de François » est celui du GAEC. Mise en œuvre :
 - Tout le code se range dans le dossier `logiciel/`, qui a sa propre licence (`logiciel/LICENSE`, PolyForm Shield 1.0.0) avec la mention « Required Notice: Copyright 2026 GAEC Le Champ de l'Aurore ». Le fichier NOTICE, à la racine, dit quelle mention couvre quel fichier.
 - Les documents déjà publiés hors de `logiciel/` (registres, cahier des charges, procédures, cartes des outils) gardent la mention « Copyright 2026 AUVABIO » (fichier LICENSE à la racine) : en changer le titulaire suppose l'accord écrit de l'association (D-027, D-028).

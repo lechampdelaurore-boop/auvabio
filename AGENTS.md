@@ -6,6 +6,7 @@ Ce fichier est lu au début de chaque conversation. Les instructions du projet (
 1. Lire ce fichier.
 2. Lire « Où on en est » en tête de docs/ETAT_DU_PROJET.md.
 3. Lire la ligne de la tâche dans docs/ROADMAP.md, dont la colonne « Modèle · effort » ; vérifier que la session actuelle la respecte, sinon s'arrêter et le dire.
+3 bis. Partage des rôles (D-037) : réflexion, analyse, comparaison, recommandation, décision = Opus 5.5 · Élevé ; Sonnet 5.5 · Moyen seulement pour rassembler (sans résumer : chemins et extraits exacts), mettre à jour des registres, manipuler du texte. Travail mixte : Sonnet rassemble, puis Opus analyse et relit les sources importantes. Travail court : Opus seul.
 4. Dire à François en deux lignes : l'étape, le point ouvert, le réglage recommandé.
 
 ## Registres
@@ -24,7 +25,7 @@ Toute modification de l'état du projet met les registres à jour dans la même 
 - API OTF : 8 requêtes par seconde au plus (indiqué oralement par OTF le 29/11/2026, à confirmer par écrit ; limite passée de 4 à 8 sur demande expresse de François, D-024), un jeton par ferme, lecture seule sans accord écrit d'OTF (accord oral du 29/11/2026 : aucune écriture réelle avant la confirmation écrite).
 
 ## Code (volet C)
-Tout le code va dans le dossier `logiciel/`, sous la mention « Copyright 2026 GAEC Le Champ de l'Aurore » (D-037, fichier NOTICE) ; aucun code hors de ce dossier. Les documents restent sous la mention AUVABIO.
+Tout le code va dans le dossier `logiciel/`, sous la mention « Copyright 2026 GAEC Le Champ de l'Aurore » (D-038, fichier NOTICE) ; aucun code hors de ce dossier. Les documents restent sous la mention AUVABIO.
 Un chantier à la fois ; une PR par point ouvert ; lint, typage, tests, build avant PR ; sorties collées ; fusion une à une après déploiement vérifié ; surveillance au plus toutes les 5 minutes.
 
 ## Style

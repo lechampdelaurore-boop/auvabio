@@ -3,20 +3,20 @@
 Statut : **projet de travail**, 30/11/2026, à la demande de François : un contrat clair de « qui fait quoi » entre OTF et lui, qui protège son travail et sa propriété intellectuelle. Rien n'est envoyé à OTF. Ce texte est une **trame de discussion**, pas un contrat prêt à signer : les clauses marquées ⚖ demandent un juriste (propriété intellectuelle, contrat). Aucun nom de personne : « le développeur d'OTF », « François ».
 
 ## 0. Deux points à régler avant d'écrire à OTF
-1. **Qui est la partie ?** **Réglé le 5/12/2026 (D-037)** : le code appartient au GAEC Le Champ de l'Aurore, l'entreprise de François ; il est rangé dans `logiciel/` sous la mention du GAEC. Les documents gardent la mention « Copyright AUVABIO ».
+1. **Qui est la partie ?** **Réglé le 5/12/2026 (D-038)** : le code appartient au GAEC Le Champ de l'Aurore, l'entreprise de François ; il est rangé dans `logiciel/` sous la mention du GAEC. Les documents gardent la mention « Copyright AUVABIO ».
 2. **Qui a écrit quoi ?** En droit français, l'auteur d'une œuvre en détient en principe les droits tant qu'il ne les cède pas **par écrit** ; une mention de copyright n'est pas une cession. Une partie du texte et du code est produite avec l'aide d'un assistant IA : le statut de ces contenus est une **question pour le juriste** ⚖. (Non vérifié : nous ne disposons d'aucune convention interne entre François et l'association.)
 
 **Décision D-027 (30/11/2026) :** l'outil n'appartiendra pas à l'association ; son code finira libre, en accès libre, sur le même principe qu'OTF (**non vérifié** : la licence d'OTF). Conséquences pour cet accord : la propriété et la licence ci-dessous sont à relire dans cette perspective ; la partie à l'accord est François (ou une autre entité à désigner), pas l'association ; la protection du travail passe alors par la **licence choisie**, les mentions d'auteur, la contrepartie (§ 4) et l'accord avec OTF, et non par un droit exclusif. Licence libre : AGPL-3.0, bascule après la licence d'OTF connue et l'avis d'un juriste (D-028) ; les fichiers déjà « Copyright AUVABIO » ne peuvent être relicenciés que par leur titulaire ⚖.
 
 ## 1. Parties et objet
-- Parties : OTF (l'éditeur) et le GAEC Le Champ de l'Aurore (D-037).
+- Parties : OTF (l'éditeur) et le GAEC Le Champ de l'Aurore (D-038).
 - Objet : un module complémentaire à OTF, relié par son API, pour la planification et le stock collectifs des fermes ; une preuve de concept d'abord, puis, si elle réussit, une suite à définir.
 - Hors objet : toute modification du code d'OTF (voie 1 du cahier des charges, § 2.2) ; elle exigerait un autre accord ⚖.
 
 ## 1 bis. Voie technique et propriété (décision D-032)
 Voie retenue : **preuve de concept en module séparé relié par l'API (voie 1)**, puis, **en accord avec OTF, intégration des fonctions dans OTF (voie 3)** ; la copie modifiée du code d'OTF (voie 2) est écartée.
 Conséquences à écrire dans l'accord ⚖ :
-- **Voie 1** : le code de François reste au GAEC Le Champ de l'Aurore (D-037) ; le lien avec OTF est le contrat d'échange.
+- **Voie 1** : le code de François reste au GAEC Le Champ de l'Aurore (D-038) ; le lien avec OTF est le contrat d'échange.
 - **Passage en voie 3** : conditionné à un accord écrit d'OTF. Le code destiné à entrer dans OTF doit être listé à l'avance (quel dossier, quelles fonctions) ; pour chaque morceau, dire s'il **reste à François et est concédé sous licence**, devient **commun** (D-029) ou est **cédé** à OTF, et contre quelle contrepartie (§ 4, D-030). Sans cette liste, ce qui est mêlé au code d'OTF devient difficile à reprendre.
 - **Maintenance, sécurité, conformité** : en voie 3 portées par OTF (c'est l'avantage), à condition que l'accord le dise (§ 4 bis).
 - **Plan B** : si la voie 3 n'aboutit pas, le module séparé continue en voie 1, avec ses données propres (E2.3).
