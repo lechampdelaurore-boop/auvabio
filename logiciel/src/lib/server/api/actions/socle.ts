@@ -86,7 +86,7 @@ export const reglagesLire = definirAction({
 export const reglagesModifier = definirAction({
 	nom: 'reglages.modifier',
 	description:
-		'Donne une nouvelle valeur à un réglage, à partir d’une date ; l’ancienne valeur reste dans l’historique. Les réglages « securite.… » sont réservés au bureau et à l’administration.',
+		'Donne une nouvelle valeur à un réglage, à partir d’une date ; l’ancienne valeur reste dans l’historique. Les réglages « securite.… » et « controle.… » (règles du contrôle des saisies) sont réservés au bureau et à l’administration.',
 	niveau: 3,
 	ecriture: true,
 	roles: ['coordination', 'bureau', 'administration'],
@@ -101,8 +101,10 @@ export const reglagesModifier = definirAction({
 	},
 	exemple: { cle: 'controle.releve.seuil_ecart', valeur: { pourcent: 10 } },
 	executer: async ({ ex, appelant, contexte, instant }, p) => {
-		if (p.cle.startsWith('securite.') && !aLeRole(appelant.droits, 'bureau', 'administration')) {
-			throw new Refus('réglage de sécurité réservé au bureau et à l’administration');
+		// Sécurité, et règles du contrôle des saisies (CTRL-09) : réservées au bureau et à l'administration.
+		const reserve = p.cle.startsWith('securite.') || p.cle.startsWith('controle.');
+		if (reserve && !aLeRole(appelant.droits, 'bureau', 'administration')) {
+			throw new Refus('réglage réservé au bureau et à l’administration');
 		}
 		const id = await changerReglage(
 			ex,

@@ -1,0 +1,89 @@
+// « À contrôler » et « Mes requêtes » (CTRL-12, lot 2, D-059) : chaque bouton appelle une action du catalogue.
+import { randomUUID } from 'node:crypto';
+import { fail, redirect } from '@sveltejs/kit';
+import { baseDeDonnees } from '#lib/server/application.js';
+import { executerAction } from '#lib/server/api/executer.js';
+import { appelantDeLaSession } from '#lib/server/web/appelant.js';
+import { champ } from '#lib/server/web/formulaires.js';
+import { messageDeRefus } from '#lib/server/web/referentiels.js';
+import { TOUS_LES_ROLES } from '#lib/server/api/action.js';
+import type { Actions, PageServerLoad } from './$types';
+
+export interface LigneVue {
+	id: string;
+	numero: number;
+	cible: string;
+	quantite: number | null;
+	non_trouve: boolean;
+	theorique: number | null;
+	ecart: number | null;
+	couleur: string;
+	etat: string;
+	commentaire_controle: string | null;
+}
+export interface RequeteVue {
+	id: string;
+	version: number;
+	type: string;
+	etat: string;
+	saisie_le: string;
+	en_retard: boolean;
+	commentaire: string | null;
+	lignes: LigneVue[];
+}
+
+export const load: PageServerLoad = async ({ locals, url }) => {
+	const appelant = appelantDeLaSession(locals, TOUS_LES_ROLES);
+	const db = baseDeDonnees();
+	const lire = async (action: string) => {
+		const r = await executerAction(db, appelant, action, { parametres: {} });
+		return r.statut === 200 ? (r.corps.resultat as RequeteVue[]) : [];
+	};
+	const [aControler, miennes] = await Promise.all([
+		lire('requetes.a_controler'),
+		lire('requetes.lister_miennes')
+	]);
+	return { aControler, miennes, cle: randomUUID(), fait: url.searchParams.get('fait') };
+};
+
+async function agir(
+	locals: App.Locals,
+	request: Request,
+	action: string,
+	parametres: (d: FormData) => Record<string, unknown>
+) {
+	const appelant = appelantDeLaSession(locals, TOUS_LES_ROLES);
+	const donnees = await request.formData();
+	const reponse = await executerAction(baseDeDonnees(), appelant, action, {
+		parametres: parametres(donnees),
+		cleDemande: champ(donnees, 'cle') || randomUUID()
+	});
+	if (reponse.statut !== 200)
+		return fail(reponse.statut, { erreur: messageDeRefus(reponse.corps) });
+	redirect(303, `?fait=${encodeURIComponent(action)}`);
+}
+
+const requete = (d: FormData) => ({ id: champ(d, 'id'), version: Number(champ(d, 'version')) });
+
+export const actions: Actions = {
+	validerSansEcart: ({ locals, request }) =>
+		agir(locals, request, 'requetes.valider_lignes', (d) => ({ ...requete(d), sans_ecart: true })),
+	validerLigne: ({ locals, request }) =>
+		agir(locals, request, 'requetes.valider_lignes', (d) => ({
+			...requete(d),
+			lignes: [champ(d, 'ligne_id')]
+		})),
+	renvoyerLigne: ({ locals, request }) =>
+		agir(locals, request, 'requetes.renvoyer_ligne', (d) => ({
+			ligne_id: champ(d, 'ligne_id'),
+			commentaire: champ(d, 'commentaire')
+		})),
+	corrigerLigne: ({ locals, request }) =>
+		agir(locals, request, 'requetes.corriger_ligne', (d) =>
+			champ(d, 'non_trouve') === 'oui'
+				? { ligne_id: champ(d, 'ligne_id'), non_trouve: true }
+				: { ligne_id: champ(d, 'ligne_id'), quantite: Number(champ(d, 'quantite')) }
+		),
+	envoyer: ({ locals, request }) => agir(locals, request, 'requetes.envoyer', requete),
+	annuler: ({ locals, request }) => agir(locals, request, 'requetes.annuler', requete)
+};

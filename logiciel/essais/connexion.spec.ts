@@ -181,5 +181,10 @@ async function essayerReferentiels(page: Page, idAdam: string) {
 	).toBeVisible();
 	await page.getByRole('button', { name: /Importer pour de bon/ }).click();
 	await expect(page.getByRole('status')).toContainText('Import terminé');
+
+	// Écran des requêtes (lot 2) : vide tant qu'aucune saisie n'est envoyée.
+	await page.goto('/');
+	await page.getByRole('link', { name: 'Requêtes' }).click();
+	await expect(page.getByText('Rien à contrôler.')).toBeVisible();
 	await page.goto('/');
 }
