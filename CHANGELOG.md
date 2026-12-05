@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 (lot 0.3a : comptes, rôles, connexion)
+- Décision D-050. `logiciel/migrations/0002_comptes_roles.sql` (comptes, rôles, invitations, sessions, journal des accès non effaçable) ; `src/lib/server/securite/` (empreinte des mots de passe, codes à usage unique, chiffrement, jetons) ; `src/lib/server/comptes/` (droits, invitation, attribution et retrait des rôles, connexion en deux temps, sessions, premier compte) et leurs tests sur les scénarios S0-01 à S0-05.
+- ROADMAP (étape 11), ETAT mis à jour ; README du logiciel.
+
 ## 2026-12-05 (kit de l'assistant de Romain)
 - Ajout de docs/kit-romain/ : README (contenu, installation, mise à jour, message type à Romain), instructions.md, 0-reperes-auvabio-modele.md, 1-zandoly.md, 2-socleo.md, 3-procedures.md ; décision D-049.
 - AGENTS.md (registres), ROADMAP (étape 5), ETAT mis à jour.

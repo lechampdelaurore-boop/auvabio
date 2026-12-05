@@ -1,7 +1,9 @@
-// Tables du socle, en miroir exact de migrations/0001_socle_historique.sql.
+// Tables du socle, en miroir exact des migrations SQL de logiciel/migrations/.
 // Les migrations SQL font foi ; les tests sur une vraie base vérifient que les deux concordent.
 import {
 	bigint,
+	boolean,
+	date,
 	integer,
 	jsonb,
 	pgTable,
@@ -57,3 +59,84 @@ export const cleDemande = pgTable(
 );
 
 export type ActionHistorique = (typeof historique.$inferInsert)['action'];
+
+// Lot 0.3 : comptes, rôles, sessions, journal des accès (migrations/0002_comptes_roles.sql).
+
+export const ROLES = ['ferme', 'coordination', 'batiment', 'bureau', 'administration'] as const;
+export type Role = (typeof ROLES)[number];
+
+export const utilisateur = pgTable('utilisateur', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	nomAffiche: text('nom_affiche').notNull(),
+	adresse: text('adresse').notNull(),
+	motDePasse: text('mot_de_passe'),
+	secondFacteurChiffre: text('second_facteur_chiffre'),
+	secondFacteurDernierPas: bigint('second_facteur_dernier_pas', { mode: 'number' }),
+	etat: text('etat', { enum: ['invite', 'actif', 'suspendu', 'retire'] })
+		.notNull()
+		.default('invite'),
+	dernierAcces: instant('dernier_acces'),
+	creeLe: instant('cree_le').notNull().defaultNow(),
+	creePar: uuid('cree_par'),
+	modifieLe: instant('modifie_le').notNull().defaultNow(),
+	modifiePar: uuid('modifie_par'),
+	version: integer('version').notNull().default(1)
+});
+
+export const attributionRole = pgTable('attribution_role', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	utilisateurId: uuid('utilisateur_id')
+		.notNull()
+		.references(() => utilisateur.id),
+	role: text('role', { enum: ROLES }).notNull(),
+	fermeId: uuid('ferme_id'),
+	droitSaisieControle: boolean('droit_saisie_controle').notNull().default(false),
+	du: date('du', { mode: 'string' }).notNull().defaultNow(),
+	au: date('au', { mode: 'string' }),
+	creeLe: instant('cree_le').notNull().defaultNow(),
+	creePar: uuid('cree_par'),
+	retireLe: instant('retire_le'),
+	retirePar: uuid('retire_par')
+});
+
+export const invitation = pgTable('invitation', {
+	empreinte: text('empreinte').primaryKey(),
+	utilisateurId: uuid('utilisateur_id')
+		.notNull()
+		.references(() => utilisateur.id),
+	expireLe: instant('expire_le').notNull(),
+	utiliseeLe: instant('utilisee_le'),
+	creeLe: instant('cree_le').notNull().defaultNow()
+});
+
+export const session = pgTable('session', {
+	empreinte: text('empreinte').primaryKey(),
+	utilisateurId: uuid('utilisateur_id')
+		.notNull()
+		.references(() => utilisateur.id),
+	etape: text('etape', { enum: ['second_facteur', 'ouverte'] }).notNull(),
+	creeLe: instant('cree_le').notNull().defaultNow(),
+	expireLe: instant('expire_le').notNull(),
+	derniereActivite: instant('derniere_activite').notNull().defaultNow(),
+	fermeeLe: instant('fermee_le')
+});
+
+export const journalAcces = pgTable('journal_acces', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	numero: bigint('numero', { mode: 'number' }).generatedAlwaysAsIdentity().unique(),
+	utilisateurId: uuid('utilisateur_id').references(() => utilisateur.id),
+	action: text('action', {
+		enum: [
+			'connexion',
+			'echec_connexion',
+			'deconnexion',
+			'invitation',
+			'activation',
+			'changement_droit',
+			'retrait_acces',
+			'export'
+		]
+	}).notNull(),
+	resultat: text('resultat').notNull(),
+	instant: instant('instant').notNull().defaultNow()
+});

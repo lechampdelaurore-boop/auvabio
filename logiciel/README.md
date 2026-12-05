@@ -25,4 +25,6 @@ Image de conteneur : `docker build -t le-cageot .` puis `docker run -p 3000:3000
 
 Tests sur une vraie base : définir `DATABASE_URL_TEST` (une base PostgreSQL de test, vidée à chaque lancement, jamais une base réelle), puis `npm test`. Sans elle, ces tests sont sautés en local ; les contrôles automatiques les exigent (`EXIGER_BASE=1`). `npm run base:migrer` applique les migrations à la base de `DATABASE_URL`.
 
+Variables de l'installation (saisies par la personne qui installe, jamais au dépôt) : `DATABASE_URL` (adresse de la base) et `CLE_CHIFFREMENT` (32 octets aléatoires en base64, par exemple `openssl rand -base64 32`), qui chiffre les secrets du second facteur. Perdre cette clé oblige chaque personne à relier de nouveau son application d'authentification.
+
 Point de contrôle : `GET /api/v1/sante` répond `{ "etat": "ok" }`.
