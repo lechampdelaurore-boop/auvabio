@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 05/12/2026 : lot 0.4 du code : API d'abord, avec catalogue des actions lisible, mode simulation, clé unique par écriture, accès des assistants en lecture seule par défaut, jamais d'action à fort enjeu par un assistant (D-052). La coordination peut inviter les membres de ferme et du bâtiment (correction de D-050).
 - 05/12/2026 : lot 0.3b du code : écrans de connexion en deux temps, d'activation par invitation et de premier compte, essai de bout en bout dans un vrai navigateur à chaque PR (D-051).
 - 05/12/2026 : lot 0.3a du code : comptes par invitation, rôles, connexion en deux temps (mot de passe puis code à usage unique), blocage après 5 échecs, retrait immédiat des accès, journal des accès non effaçable (D-050). Les écrans de connexion suivent au lot 0.3b.
 - 05/12/2026 : kit de l'assistant de Romain prêt (étape 5, volet A, D-049) : instructions courtes et trois aide-mémoires dans docs/kit-romain/ ; version complète avec adresses et heures, prête à charger, hors dépôt. Lecture seule : l'assistant explique, Romain agit. Toutes les procédures restent « à vérifier ». Reste à le charger dans le compte de Romain, puis une semaine réelle d'essai.
@@ -46,6 +47,7 @@
 - Première version (D-033) : Q-057 (pilote ou démarrage de toutes les fermes à la fois) reste ouverte, à poser au bureau avant la mise en service.
 
 ## Journal
+- 05/12/2026 : lot 0.4 du code (API d'abord, D-052).
 - 05/12/2026 : lot 0.3b du code (écrans de connexion, D-051).
 - 05/12/2026 : lot 0.3a du code (comptes, rôles, connexion, D-050).
 - 05/12/2026 : kit de l'assistant de Romain (D-049) : instructions, aide-mémoires Zandoly et Socleo, versions courtes des cinq procédures, modèle de repères ; relu contre les sources (seize imprécisions et deux oublis corrigés, dont le total trompeur de la mercuriale de Zandoly et le rapprochement des offres du formulaire de secours).

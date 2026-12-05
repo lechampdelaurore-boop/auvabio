@@ -48,6 +48,14 @@ test('premier compte, activation, connexion en deux temps, déconnexion', async 
 	await expect(page.getByText('Bonjour Adam Admin.')).toBeVisible();
 	await expect(page.getByText('Vos rôles : Administration, Bureau.')).toBeVisible();
 
+	// Les écrans et l'API ne font qu'un (F25-R01) : la même session appelle l'API.
+	const moi = await page.request.post('/api/v1/actions/moi.lire', { data: {} });
+	expect(moi.status()).toBe(200);
+	expect(((await moi.json()) as { resultat: { roles: string[] } }).resultat.roles.sort()).toEqual([
+		'administration',
+		'bureau'
+	]);
+
 	const temoin = (await context.cookies()).find((c) => c.name === 'cageot_session');
 	expect(temoin?.httpOnly).toBe(true);
 	expect(temoin?.sameSite).toBe('Lax');
@@ -59,6 +67,20 @@ test('premier compte, activation, connexion en deux temps, déconnexion', async 
 
 	const installation = await page.goto('/installation');
 	expect(installation?.status()).toBe(404);
+});
+
+test('API : catalogue public, actions refusées sans connexion', async ({ request }) => {
+	const catalogue = await request.get('/api/v1/catalogue');
+	expect(catalogue.status()).toBe(200);
+	const { actions } = (await catalogue.json()) as { actions: { nom: string }[] };
+	expect(actions.map((a) => a.nom)).toContain('reglages.modifier');
+	const anonyme = await request.post('/api/v1/actions/moi.lire', { data: {} });
+	expect(anonyme.status()).toBe(401);
+	const fausseCle = await request.post('/api/v1/actions/moi.lire', {
+		data: {},
+		headers: { authorization: 'Bearer cageot_cle_inventee' }
+	});
+	expect(fausseCle.status()).toBe(401);
 });
 
 test('en-têtes de protection sur chaque page', async ({ request }) => {

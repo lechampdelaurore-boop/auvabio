@@ -153,7 +153,9 @@ export async function retirerAcces(
 	instant = new Date()
 ) {
 	const auteur = await droitsDeLAuteur(ex, contexte, instant);
-	if (!peutRetirerAcces(auteur)) throw new Refus('droit insuffisant pour retirer des accès');
+	if (!peutRetirerAcces(auteur, await droitsDe(ex, utilisateurId, instant))) {
+		throw new Refus('droit insuffisant pour retirer ces accès');
+	}
 	if (auteur.utilisateurId === utilisateurId) throw new Refus('on ne retire pas ses propres accès');
 	await ex.transaction(async (tx) => {
 		const [avant] = await tx
