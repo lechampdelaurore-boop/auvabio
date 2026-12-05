@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 05/12/2026 : lot 0.3a du code : comptes par invitation, rôles, connexion en deux temps (mot de passe puis code à usage unique), blocage après 5 échecs, retrait immédiat des accès, journal des accès non effaçable (D-050). Les écrans de connexion suivent au lot 0.3b.
 - 05/12/2026 : kit de l'assistant de Romain prêt (étape 5, volet A, D-049) : instructions courtes et trois aide-mémoires dans docs/kit-romain/ ; version complète avec adresses et heures, prête à charger, hors dépôt. Lecture seule : l'assistant explique, Romain agit. Toutes les procédures restent « à vérifier ». Reste à le charger dans le compte de Romain, puis une semaine réelle d'essai.
 - 05/12/2026 : lot 0.2 du code : base PostgreSQL avec migrations, historique et réglages que la base elle-même interdit de modifier ou d'effacer, clé unique par demande pour qu'un envoi rejoué n'ait d'effet qu'une fois (D-048) ; tests sur une vraie base dans les contrôles automatiques.
 - 05/12/2026 : technique du Cageot validée par François, sans aucun frais pendant le développement (D-047) ; lot 0.1 du code : squelette de l'application dans `logiciel/` (page d'accueil, point de contrôle `/api/v1/sante`, premier calcul « colis + kilos » testé, Dockerfile) et contrôles automatiques sur GitHub Actions.
@@ -44,6 +45,7 @@
 - Première version (D-033) : Q-057 (pilote ou démarrage de toutes les fermes à la fois) reste ouverte, à poser au bureau avant la mise en service.
 
 ## Journal
+- 05/12/2026 : lot 0.3a du code (comptes, rôles, connexion, D-050).
 - 05/12/2026 : kit de l'assistant de Romain (D-049) : instructions, aide-mémoires Zandoly et Socleo, versions courtes des cinq procédures, modèle de repères ; relu contre les sources (seize imprécisions et deux oublis corrigés, dont le total trompeur de la mercuriale de Zandoly et le rapprochement des offres du formulaire de secours).
 - 05/12/2026 : lot 0.2 du code (base et historique, D-048).
 - 05/12/2026 : technique validée (D-047) ; lot 0.1 du code (squelette et contrôles automatiques).
