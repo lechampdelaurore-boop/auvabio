@@ -1,5 +1,9 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { VERSION_API } from '#lib/version.js';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
 </script>
 
 <svelte:head>
@@ -8,17 +12,26 @@
 
 <h1>Le Cageot</h1>
 
-<section class="bloc">
-	<p>
-		Logiciel commun de planification et de stock pour un groupement de producteurs. Il est prévu
-		pour être relié directement à Ouvre ta ferme (commercialisation, facturation).
-	</p>
-	<p>
-		Version de développement : aucune donnée réelle. Les écrans arriveront lot par lot (voir le
-		découpage dans le cahier des charges).
-	</p>
-	<p class="discret">Interface de programmation : {VERSION_API}</p>
-</section>
+{#if data.personne}
+	<section class="bloc">
+		<p>Bonjour {data.personne.nom}.</p>
+		<p>Vos rôles : {data.personne.roles.join(', ')}.</p>
+		<p>Les écrans arriveront lot par lot.</p>
+		<form method="POST" action="/deconnexion">
+			<button type="submit" class="secondaire">Se déconnecter</button>
+		</form>
+	</section>
+{:else}
+	<section class="bloc">
+		<p>
+			Logiciel commun de planification et de stock pour un groupement de producteurs. Il est prévu
+			pour être relié directement à Ouvre ta ferme (commercialisation, facturation).
+		</p>
+		<p>Version de développement : aucune donnée réelle.</p>
+		<p><a class="bouton" href={resolve('/connexion')}>Se connecter</a></p>
+		<p class="discret">Interface de programmation : {VERSION_API}</p>
+	</section>
+{/if}
 
 <style>
 	.discret {

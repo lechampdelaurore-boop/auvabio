@@ -27,4 +27,8 @@ Tests sur une vraie base : définir `DATABASE_URL_TEST` (une base PostgreSQL de 
 
 Variables de l'installation (saisies par la personne qui installe, jamais au dépôt) : `DATABASE_URL` (adresse de la base) et `CLE_CHIFFREMENT` (32 octets aléatoires en base64, par exemple `openssl rand -base64 32`), qui chiffre les secrets du second facteur. Perdre cette clé oblige chaque personne à relier de nouveau son application d'authentification.
 
+Essais de bout en bout (vrai serveur, vrai navigateur, base jetable) : `npm run build`, puis `DATABASE_URL_E2E=… npm run test:bout`.
+
+En production, définir aussi `ORIGIN` (adresse publique du site, exigée pour accepter les formulaires) et, pour créer le premier compte, `JETON_INSTALLATION` (une phrase secrète choisie par la personne qui installe) : la page `/installation` ne sert qu'une fois, puis disparaît.
+
 Point de contrôle : `GET /api/v1/sante` répond `{ "etat": "ok" }`.

@@ -41,6 +41,8 @@ jobs:
           --health-retries 10
     env:
       DATABASE_URL_TEST: postgres://cageot@localhost:5432/cageot_test
+      # Les essais de bout en bout passent après les tests et repartent d'une base vidée.
+      DATABASE_URL_E2E: postgres://cageot@localhost:5432/cageot_test
       EXIGER_BASE: '1'
     defaults:
       run:
@@ -61,5 +63,9 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
+      - name: Navigateur des essais de bout en bout
+        run: npx playwright install --with-deps chromium
+      - name: Essais de bout en bout
+        run: npm run test:bout -- --reporter=line
       - name: Image Docker
         run: docker build -t le-cageot:essai .
