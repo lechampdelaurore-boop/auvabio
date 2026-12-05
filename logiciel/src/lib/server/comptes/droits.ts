@@ -64,10 +64,11 @@ export function peutVoirFerme(droits: Droits, fermeId: string): boolean {
 }
 
 /**
- * Qui peut donner quel rôle (D-050, en attendant la matrice validée par le bureau, F02 § 4.1) :
- * « bureau » seulement par le bureau, « administration » seulement par l'administration,
- * les autres rôles par le bureau ou l'administration ; le droit S seulement par le bureau (F02-R13).
- * Personne d'autre ne touche aux comptes : un coordinateur ne donne aucun rôle (F02-T04).
+ * Qui peut donner quel rôle (D-050 corrigée par D-052, en attendant la matrice validée par le bureau, F02 § 4.1,
+ * et conformément au catalogue des actions, modèle des données § 7) :
+ * « bureau » seulement par le bureau, « administration » seulement par l'administration ;
+ * « coordination » par le bureau ou l'administration ; « ferme » et « bâtiment » aussi par la coordination ;
+ * le droit S seulement par le bureau (F02-R13). La coordination ne donne jamais « bureau » (F02-T04).
  */
 export function peutAttribuer(auteur: Droits, role: Role, droitSaisieControle: boolean): boolean {
 	if (droitSaisieControle && !aLeRole(auteur, 'bureau')) return false;
@@ -76,9 +77,18 @@ export function peutAttribuer(auteur: Droits, role: Role, droitSaisieControle: b
 			return aLeRole(auteur, 'bureau');
 		case 'administration':
 			return aLeRole(auteur, 'administration');
-		default:
+		case 'coordination':
 			return aLeRole(auteur, 'bureau', 'administration');
+		default:
+			return aLeRole(auteur, 'bureau', 'administration', 'coordination');
 	}
 }
 
-export const peutRetirerAcces = (auteur: Droits) => aLeRole(auteur, 'bureau', 'administration');
+/** Retrait des accès : bureau et administration pour tous ; coordination pour les seuls membres de ferme et du bâtiment. */
+export function peutRetirerAcces(auteur: Droits, cible: Droits): boolean {
+	if (aLeRole(auteur, 'bureau', 'administration')) return true;
+	return (
+		aLeRole(auteur, 'coordination') &&
+		cible.roles.every((role) => role === 'ferme' || role === 'batiment')
+	);
+}

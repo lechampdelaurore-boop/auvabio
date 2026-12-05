@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-05 (lot 0.4 : API d'abord)
+- Décision D-052. API v1 : `POST /api/v1/actions/<nom>` et `GET /api/v1/catalogue` ; actions du lot 0 : `moi.lire`, `historique.lire`, `reglages.lire`, `reglages.modifier`, `utilisateurs.inviter`, `utilisateurs.attribuer_role`, `utilisateurs.retirer`, `acces_service.creer`, `acces_service.suspendre`, `acces_service.reactiver`, `acces_service.revoquer`.
+- `logiciel/migrations/0003_acces_service.sql` ; `src/lib/server/api/` (paramètres, catalogue, exécution, limites d'appels) ; `src/lib/server/comptes/acces-service.ts` ; tests S0-07 à S0-09, F25-T05, F25-T13, F25-R13, R18.
+- ROADMAP (étape 11), ETAT mis à jour.
+
 ## 2026-12-05 (lot 0.3b : écrans de connexion)
 - Décision D-051. `logiciel/src/routes/` : connexion, code, déconnexion, activation par invitation, premier compte (`/installation`), accueil connecté ; `hooks.server.ts` (session, en-têtes de protection) ; `logiciel/essais/` et `playwright.config.ts` : essai de bout en bout, lancé par les contrôles automatiques.
 - ROADMAP (étape 11), ETAT mis à jour ; README du logiciel (variables `ORIGIN`, `JETON_INSTALLATION`).

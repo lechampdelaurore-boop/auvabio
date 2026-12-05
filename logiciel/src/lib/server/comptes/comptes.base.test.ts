@@ -64,7 +64,7 @@ describe.skipIf(sansBase)('comptes, rôles et connexion (lot 0.3)', () => {
 		expect(fermesVisibles(sessionClaire!.droits)).toBe('toutes');
 	});
 
-	it('S0-03 : la coordination ne donne aucun rôle, et surtout pas « bureau »', async () => {
+	it('S0-03 : la coordination ne donne jamais « bureau », ni « coordination »', async () => {
 		await expect(
 			attribuerRole(db, claire.contexte, anne.id, { role: 'bureau' })
 		).rejects.toBeInstanceOf(Refus);
@@ -81,6 +81,18 @@ describe.skipIf(sansBase)('comptes, rôles et connexion (lot 0.3)', () => {
 			.from(utilisateur)
 			.where(eq(utilisateur.adresse, 'ugo@exemple.invalid'));
 		expect(ugo).toBeUndefined();
+	});
+
+	it('la coordination invite les membres de ferme et du bâtiment, sans droit S, et peut les retirer', async () => {
+		const denis = await personneFictive(db, claire, 'Denis Dolmen', {
+			role: 'ferme',
+			fermeId: bouleau
+		});
+		await expect(
+			attribuerRole(db, claire.contexte, denis.id, { role: 'batiment', droitSaisieControle: true })
+		).rejects.toBeInstanceOf(Refus);
+		await retirerAcces(db, claire.contexte, denis.id);
+		await expect(retirerAcces(db, claire.contexte, adam.id)).rejects.toBeInstanceOf(Refus);
 	});
 
 	it("F02-R06, R13 : l'administration ne donne ni « bureau » ni le droit S ; le bureau, oui", async () => {
@@ -179,7 +191,7 @@ describe.skipIf(sansBase)('comptes, rôles et connexion (lot 0.3)', () => {
 		const bastien = await personneFictive(db, adam, 'Bastien Retrait', { role: 'batiment' });
 		const jeton = await seConnecter(db, bastien);
 		expect(await lireSession(db, jeton)).not.toBeNull();
-		await expect(retirerAcces(db, claire.contexte, bastien.id)).rejects.toBeInstanceOf(Refus);
+		await expect(retirerAcces(db, anne.contexte, bastien.id)).rejects.toBeInstanceOf(Refus);
 		await retirerAcces(db, adam.contexte, bastien.id);
 		expect(await lireSession(db, jeton)).toBeNull();
 		expect(await connecter(db, bastien.adresse, MOT_DE_PASSE)).toEqual({ statut: 'refus' });

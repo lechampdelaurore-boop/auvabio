@@ -121,10 +121,42 @@ export const session = pgTable('session', {
 	fermeeLe: instant('fermee_le')
 });
 
+// Lot 0.4 : accès de service (migrations/0003_acces_service.sql).
+
+export interface LimitesAppels {
+	par_seconde: number;
+	par_minute: number;
+	par_jour: number;
+}
+
+export const accesService = pgTable('acces_service', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	nom: text('nom').notNull(),
+	responsableId: uuid('responsable_id')
+		.notNull()
+		.references(() => utilisateur.id),
+	role: text('role', { enum: ROLES }).notNull(),
+	fermeId: uuid('ferme_id'),
+	niveau: integer('niveau').notNull().default(1),
+	limites: jsonb('limites').$type<LimitesAppels>().notNull(),
+	empreinteSecret: text('empreinte_secret').notNull().unique(),
+	etat: text('etat', { enum: ['actif', 'suspendu', 'revoque'] })
+		.notNull()
+		.default('actif'),
+	expireLe: instant('expire_le').notNull(),
+	dernierAppel: instant('dernier_appel'),
+	creeLe: instant('cree_le').notNull().defaultNow(),
+	creePar: uuid('cree_par').references(() => utilisateur.id),
+	modifieLe: instant('modifie_le').notNull().defaultNow(),
+	modifiePar: uuid('modifie_par'),
+	version: integer('version').notNull().default(1)
+});
+
 export const journalAcces = pgTable('journal_acces', {
 	id: uuid('id').primaryKey().defaultRandom(),
 	numero: bigint('numero', { mode: 'number' }).generatedAlwaysAsIdentity().unique(),
 	utilisateurId: uuid('utilisateur_id').references(() => utilisateur.id),
+	accesId: uuid('acces_id').references(() => accesService.id),
 	action: text('action', {
 		enum: [
 			'connexion',
@@ -134,7 +166,9 @@ export const journalAcces = pgTable('journal_acces', {
 			'activation',
 			'changement_droit',
 			'retrait_acces',
-			'export'
+			'export',
+			'refus_action',
+			'acces_service'
 		]
 	}).notNull(),
 	resultat: text('resultat').notNull(),
