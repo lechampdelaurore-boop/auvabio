@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 (lot 12 : connecteur pour assistant, lecture seule)
+- Décision D-066. `logiciel/src/lib/server/connecteur/mcp.ts` (serveur MCP : actions de lecture du rôle en outils) et route `/mcp` (clé d'accès de service exigée) ; actions `journee.resume` et `recherche.lancer` (`src/lib/server/api/actions/assistant.ts`) ; dépendances `@modelcontextprotocol/server` 2.4.0 et, pour les essais, `@modelcontextprotocol/client` 2.4.0 ; tests avec un vrai client des deux révisions du protocole ; essai de bout en bout ; README.
+
 ## 2026-12-05 (propositions à confirmer des assistants)
 - Décision D-065. `logiciel/migrations/0012_propositions.sql` (propositions, figées une fois décidées) ; `src/lib/server/api/executer.ts` (une action de niveau 3 demandée par un assistant devient une proposition, avec simulation) ; `src/lib/server/api/propositions.ts` et 3 actions `propositions.*` ; « pour_un_assistant » dans le catalogue ; champ « raison » dans l'API ; écran `/propositions` et lien sur l'accueil ; table ajoutée à la sauvegarde ; aide d'essai `base-neuve.ts` ; tests F25-T03, T04, T09, expiration, « à refaire », niveaux, rejeu ; essai de bout en bout.
 

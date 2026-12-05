@@ -26,6 +26,7 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
+		"@modelcontextprotocol/client": "2.4.0",
 		"@playwright/test": "1.63.0",
 		"@sveltejs/adapter-node": "^6.0.2",
 		"@sveltejs/kit": "^3.2.0",
@@ -51,6 +52,7 @@
 		"node": ">=22"
 	},
 	"dependencies": {
+		"@modelcontextprotocol/server": "2.4.0",
 		"drizzle-orm": "^0.45.4",
 		"postgres": "^4.2.0"
 	}
