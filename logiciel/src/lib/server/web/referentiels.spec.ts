@@ -32,4 +32,18 @@ describe('écrans des référentiels (lot 1.4)', () => {
 		vide.set('nom', '');
 		expect(parametresDuFormulaire('familles.creer', vide)).toEqual({});
 	});
+
+	it('S0-13 : les boutons de l’écran des requêtes correspondent aussi à des actions du catalogue', () => {
+		for (const nom of [
+			'requetes.a_controler',
+			'requetes.lister_miennes',
+			'requetes.valider_lignes',
+			'requetes.renvoyer_ligne',
+			'requetes.corriger_ligne',
+			'requetes.envoyer',
+			'requetes.annuler'
+		]) {
+			expect(trouverAction(nom), nom).toBeDefined();
+		}
+	});
 });

@@ -3,6 +3,7 @@ import type { DefinitionAction } from './action';
 import * as exports from './actions/exports';
 import * as fermes from './actions/fermes';
 import * as produits from './actions/produits';
+import * as requetes from './actions/requetes';
 import * as sites from './actions/sites';
 import * as socle from './actions/socle';
 
@@ -11,7 +12,8 @@ export const ACTIONS: readonly DefinitionAction[] = [
 	...Object.values(exports),
 	...Object.values(fermes),
 	...Object.values(produits),
-	...Object.values(sites)
+	...Object.values(sites),
+	...Object.values(requetes)
 ];
 
 const parNom = new Map(ACTIONS.map((action) => [action.nom, action]));

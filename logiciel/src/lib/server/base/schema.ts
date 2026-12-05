@@ -308,3 +308,53 @@ export const produit = pgTable('produit', {
 	refOtf: text('ref_otf'),
 	...suivi()
 });
+
+// Lot 2 : circuit des requêtes (migrations/0007_requetes.sql).
+
+export const ETATS_REQUETE = [
+	'brouillon',
+	'envoyee',
+	'validee_en_partie',
+	'renvoyee',
+	'validee',
+	'annulee'
+] as const;
+export const ETATS_LIGNE = ['en_attente', 'validee', 'renvoyee', 'a_refaire'] as const;
+
+export const requete = pgTable('requete', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	type: text('type').notNull(),
+	etat: text('etat', { enum: ETATS_REQUETE }).notNull().default('brouillon'),
+	auteurType: text('auteur_type', { enum: ['utilisateur', 'acces'] }).notNull(),
+	auteurId: uuid('auteur_id').notNull(),
+	fermeId: uuid('ferme_id').references(() => ferme.id),
+	zoneId: uuid('zone_id').references(() => zone.id),
+	saisieLe: instant('saisie_le').notNull(),
+	recueLe: instant('recue_le').notNull().defaultNow(),
+	envoyeeLe: instant('envoyee_le'),
+	cleAppareil: text('cle_appareil'),
+	commentaire: text('commentaire'),
+	creeLe: instant('cree_le').notNull().defaultNow(),
+	modifieLe: instant('modifie_le').notNull().defaultNow(),
+	version: integer('version').notNull().default(1)
+});
+
+export const ligneRequete = pgTable('ligne_requete', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	requeteId: uuid('requete_id')
+		.notNull()
+		.references(() => requete.id),
+	numero: integer('numero').notNull(),
+	cible: text('cible').notNull(),
+	quantite: integer('quantite'),
+	poidsGrammes: integer('poids_grammes'),
+	nonTrouve: boolean('non_trouve').notNull().default(false),
+	saisieLe: instant('saisie_le').notNull(),
+	theorique: integer('theorique'),
+	etat: text('etat', { enum: ETATS_LIGNE }).notNull().default('en_attente'),
+	commentaireControle: text('commentaire_controle'),
+	controleeParType: text('controlee_par_type', { enum: ['utilisateur', 'acces'] }),
+	controleePar: uuid('controlee_par'),
+	controleeLe: instant('controlee_le'),
+	version: integer('version').notNull().default(1)
+});

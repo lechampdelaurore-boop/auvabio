@@ -21,6 +21,8 @@ export const TABLES = [
 	'attribution_role',
 	'invitation',
 	'acces_service',
+	'requete',
+	'ligne_requete',
 	'journal_acces',
 	'historique',
 	'reglage',

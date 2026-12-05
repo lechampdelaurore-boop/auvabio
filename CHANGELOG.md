@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 (lot 2 : circuit des requêtes)
+- Décision D-059. `logiciel/migrations/0007_requetes.sql` (requêtes, lignes) ; `src/lib/server/requetes/` (types de requête, circuit commun) ; actions `requetes.types`, `creer_brouillon`, `modifier_brouillon`, `corriger_ligne`, `envoyer`, `annuler`, `valider_lignes`, `renvoyer_ligne`, `lire`, `lister_miennes`, `a_controler` ; réglages `controle.…` réservés au bureau et à l'administration ; écran `/requetes` ; tests S2-01 à S2-08, CTRL-07, E-30.
+- ROADMAP (étape 11), ETAT mis à jour.
+
 ## 2026-12-05 (bac à sable)
 - Décision D-058. `logiciel/src/lib/server/bac-a-sable/jeu-de-base.ts` (jeu de base fictif) ; `logiciel/scripts/bac-a-sable.ts` et commande `npm run bac-a-sable` ; `tsx` ajouté aux outils de développement ; tests du jeu de base (S0-01, S0-08, F02-R05) et F25-T11 (liste des noms réels hors dépôt) ; README du logiciel.
 - ROADMAP (étape 11), ETAT mis à jour.
