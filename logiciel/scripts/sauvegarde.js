@@ -7,6 +7,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 /** Tables, dans l'ordre où les restaurer (une table après celles qu'elle désigne). Les sessions ne sont pas gardées. */
 export const TABLES = [
+	'secteur',
+	'ferme',
 	'utilisateur',
 	'attribution_role',
 	'invitation',

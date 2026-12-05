@@ -5,7 +5,7 @@ import { attribuerRole, inviter, type NouveauRole } from '../../comptes/comptes'
 import { chiffrer } from '../../securite/chiffrement';
 import { empreinteMotDePasse } from '../../securite/mot-de-passe';
 import { nouveauSecret } from '../../securite/second-facteur';
-import { attributionRole, utilisateur } from '../schema';
+import { attributionRole, ferme, utilisateur } from '../schema';
 import {
 	connecter,
 	confirmerSecondFacteur,
@@ -120,4 +120,13 @@ export async function seConnecter(db: Base, personne: PersonneFictive, instant =
 	);
 	if (second.statut !== 'ouverte') throw new Error(`second facteur refusé : ${second.statut}`);
 	return premier.jeton;
+}
+
+/** Ferme fictive écrite directement en base, au nom court unique (20 caractères au plus). */
+export async function fermeFictive(db: Base, nom = 'Ferme fictive') {
+	const [creee] = await db
+		.insert(ferme)
+		.values({ nom, nomCourt: `${nom.split(' ').at(-1)!.slice(0, 11)}-${randomUUID().slice(0, 8)}` })
+		.returning({ id: ferme.id });
+	return creee.id;
 }
