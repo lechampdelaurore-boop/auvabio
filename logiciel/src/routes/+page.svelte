@@ -17,6 +17,7 @@
 		<p>Bonjour {data.personne.nom}.</p>
 		<p>Vos rôles : {data.personne.roles.join(', ')}.</p>
 		<p><a class="bouton" href={resolve('/stock')}>Stock</a></p>
+		<p><a class="bouton" href={resolve('/batiment')}>Relevé du bâtiment (téléphone)</a></p>
 		<p><a class="bouton" href={resolve('/requetes')}>Requêtes</a></p>
 		{#if data.personne.referentiels}
 			<p><a class="bouton" href={resolve('/referentiels')}>Référentiels</a></p>

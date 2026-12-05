@@ -1,6 +1,6 @@
 // Parcours complet, en données fictives : premier compte, activation, connexion en deux temps, déconnexion.
 import { readFile } from 'node:fs/promises';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type APIResponse, type Page } from '@playwright/test';
 import { codePourPas, pasDeTemps } from '../src/lib/server/securite/second-facteur';
 
 const ADRESSE = 'adam@exemple.invalid';
@@ -105,6 +105,87 @@ test('en-têtes de protection sur chaque page', async ({ request }) => {
 	expect(reponse.headers()['x-content-type-options']).toBe('nosniff');
 });
 
+/** Une photo PNG d'un pixel, pour l'appareil photo simulé. */
+const PIXEL = Buffer.from(
+	'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+	'base64'
+);
+
+/**
+ * Relevé du bâtiment sans réseau (lot 3.3, E-30, CTRL-08) : la page s'ouvre en chambre froide, trois relevés et
+ * une photo restent sur le téléphone, même après un rechargement, puis partent une seule fois au retour du réseau.
+ */
+async function essayerReleveHorsLigne(
+	page: Page,
+	appel: (action: string, parametres: Record<string, unknown>) => Promise<APIResponse>,
+	zoneId: string
+) {
+	const produits = (await (await appel('produits.lister', {})).json()) as {
+		resultat: { id: string; libelle: string }[];
+	};
+	const fermes = (await (await appel('fermes.lister', {})).json()) as {
+		resultat: { id: string }[];
+	};
+	const cree = await appel('stock.lots.creer', {
+		produit_id: produits.resultat.find((p) => p.libelle === 'Carotte, colis 10 kg')?.id,
+		ferme_id: fermes.resultat[0].id,
+		quantite: 6,
+		zone_id: zoneId
+	});
+	expect(cree.status()).toBe(200);
+	const { numero } = ((await cree.json()) as { resultat: { numero: string } }).resultat;
+
+	await page.goto('/batiment');
+	await expect(page.getByText(/Stock attendu copié le/)).toBeVisible();
+	await page.evaluate(async () => {
+		await navigator.serviceWorker.ready;
+	});
+	await page.reload();
+	await expect(page.getByText(/Stock attendu copié le/)).toBeVisible();
+
+	// Chambre froide : plus de réseau. La page se rouvre quand même.
+	await page.context().setOffline(true);
+	await page.reload();
+	await expect(page.getByText(/Stock attendu copié le/)).toBeVisible();
+	const compteur = page.getByRole('status');
+	for (const [i, colis] of ['5', '6', '4'].entries()) {
+		await page.getByLabel(`Colis comptés, lot ${numero}`).fill(colis);
+		if (i === 0) {
+			await page.getByLabel(`Photo du lot ${numero}`).setInputFiles({
+				name: 'photo.png',
+				mimeType: 'image/png',
+				buffer: PIXEL
+			});
+			await expect(page.getByText('Photo (1)')).toBeVisible();
+		}
+		await page.getByRole('button', { name: 'Enregistrer le relevé' }).click();
+		await expect(compteur).toContainText(`${i + 1} relevé`);
+	}
+	await expect(compteur).toContainText('3 relevés et 1 photo en attente d’envoi');
+	// Rien n'est effacé, même si la page se recharge sans réseau.
+	await page.reload();
+	await expect(page.getByRole('status')).toContainText('3 relevés et 1 photo en attente d’envoi');
+
+	await page.context().setOffline(false);
+	await page.getByRole('button', { name: 'Envoyer maintenant' }).click();
+	await expect(page.getByRole('status')).toContainText('Tout est envoyé', { timeout: 15_000 });
+
+	const miennes = (await (await appel('requetes.lister_miennes', {})).json()) as {
+		resultat: { id: string; type: string; etat: string; lignes: { quantite: number }[] }[];
+	};
+	const releves = miennes.resultat.filter((q) => q.type === 'releve_stock');
+	expect(releves).toHaveLength(3);
+	expect(releves.every((q) => q.etat === 'envoyee')).toBe(true);
+	expect(releves.map((q) => q.lignes[0].quantite).sort()).toEqual([4, 5, 6]);
+	const photos: number[] = [];
+	for (const q of releves) {
+		const r = await appel('stock.photos.lister', { requete_id: q.id });
+		photos.push(((await r.json()) as { resultat: unknown[] }).resultat.length);
+	}
+	expect(photos.sort()).toEqual([0, 0, 1]);
+	await page.goto('/');
+}
+
 /** Écrans des référentiels (lot 1.4) : chaque bouton passe par une action du catalogue. */
 async function essayerReferentiels(page: Page, idAdam: string) {
 	// Adam se donne le rôle « coordination » pour l'essai (données fictives).
@@ -174,9 +255,9 @@ async function essayerReferentiels(page: Page, idAdam: string) {
 	const site = (await (await appel('sites.creer', { nom: 'Plateforme principale' })).json()) as {
 		resultat: { id: string };
 	};
-	expect(
-		(await appel('zones.creer', { site_id: site.resultat.id, nom: 'Chambre froide' })).status()
-	).toBe(200);
+	const zone = await appel('zones.creer', { site_id: site.resultat.id, nom: 'Chambre froide' });
+	expect(zone.status()).toBe(200);
+	const zoneId = ((await zone.json()) as { resultat: { id: string } }).resultat.id;
 	await page.goto('/referentiels/produits/import');
 	const csv = (await readFile(new URL('./donnees/produits-fictifs.csv', import.meta.url), 'utf8'))
 		.replaceAll(' {s}', '')
@@ -264,5 +345,7 @@ async function essayerReferentiels(page: Page, idAdam: string) {
 	await page.getByRole('button', { name: 'J’ai relu' }).click();
 	await page.getByRole('button', { name: 'Envoyer à la ferme' }).click();
 	await expect(page.getByRole('heading', { name: /envoyé à la ferme/ })).toBeVisible();
+
+	await essayerReleveHorsLigne(page, appel, zoneId);
 	await page.goto('/');
 }
