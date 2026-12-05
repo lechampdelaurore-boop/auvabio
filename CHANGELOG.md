@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 (lot 3.1 : stock par lot et mouvements)
+- Décision D-060. `logiciel/migrations/0008_stock.sql` (compteur des numéros de lot, lots, mouvements non modifiables) ; `src/lib/server/stock/stock.ts` ; actions `stock.lots.lister`, `stock.niveaux`, `stock.lots.tracer`, `stock.lots.creer`, `stock.mouvements.enregistrer`, `stock.transferer` ; écran `/stock` et lien sur l'accueil ; sauvegarde étendue aux trois tables ; stock de départ (§ 1.5) dans le jeu de base du bac à sable ; tests S3-01, S3-02, S3-03, S3-12 (en partie), S3-13, S3-14, F12-T01, T04, T06, isolation des fermes ; essai de bout en bout étendu à l'écran du stock.
+- ROADMAP (étape 11), ETAT mis à jour.
+
 ## 2026-12-05 (lot 2 : circuit des requêtes)
 - Décision D-059. `logiciel/migrations/0007_requetes.sql` (requêtes, lignes) ; `src/lib/server/requetes/` (types de requête, circuit commun) ; actions `requetes.types`, `creer_brouillon`, `modifier_brouillon`, `corriger_ligne`, `envoyer`, `annuler`, `valider_lignes`, `renvoyer_ligne`, `lire`, `lister_miennes`, `a_controler` ; réglages `controle.…` réservés au bureau et à l'administration ; écran `/requetes` ; tests S2-01 à S2-08, CTRL-07, E-30.
 - ROADMAP (étape 11), ETAT mis à jour.

@@ -15,7 +15,7 @@ import {
 	type Role
 } from '../base/schema';
 import { DUREE_ACCES_JOURS, LIMITES_PAR_DEFAUT, PREFIXE_SECRET } from '../comptes/acces-service';
-import { droitsDe } from '../comptes/droits';
+import { dateDeParis, droitsDe } from '../comptes/droits';
 import { empreinteJeton, nouveauJeton } from '../securite/jetons';
 
 const DUREE_INVITATION_JOURS = 7;
@@ -131,6 +131,17 @@ const PRODUITS = [
 		'Chambre froide',
 		'piece'
 	]
+] as const;
+
+/** Stock de départ (§ 1.5) : lot, produit, ferme, type, jours avant le lundi 8 h, colis entrés, DLC (jours après). */
+const STOCK_DE_DEPART = [
+	['L-1', 'P1', 'Alouettes', 'courte_duree', 6, 6, undefined],
+	['L-2', 'P1', 'Bouleau', 'courte_duree', 4, 10, undefined],
+	['L-3', 'P3', 'Combe', 'courte_duree', 3, 8, undefined],
+	['L-4', 'P4', 'Dolmen', 'longue_conservation', 53, 40, undefined],
+	['L-5', 'P5', 'Écureuils', 'longue_conservation', 48, 30, undefined],
+	['L-6', 'P6', 'Genêt', 'courte_duree', 1, 4, 3],
+	['L-7', 'P2', 'Alouettes', 'courte_duree', 12, 3, undefined]
 ] as const;
 
 export interface JeuDeBase {
@@ -281,6 +292,30 @@ export async function chargerJeuDeBase(db: Base, instant = new Date()): Promise<
 			})
 		).id;
 	}
+
+	// Stock de départ (§ 1.5). Le chargement tient lieu de « lundi 8 h » : chaque lot entre autant de jours
+	// avant l'instant du chargement que dans le scénario avant le lundi 7/12 (numéros donnés par le logiciel).
+	const ilYa = (jours: number) => new Date(instant.getTime() - jours * 86_400_000);
+	for (const [code, produit, ferme, typeStock, jours, colis, dlcDans] of STOCK_DE_DEPART) {
+		const entre = ilYa(jours);
+		const cree = await agir(claire, 'stock.lots.creer', {
+			produit_id: ids[produit],
+			ferme_id: ids[ferme],
+			quantite: colis,
+			type_stock: typeStock,
+			prend_effet_le: entre.toISOString(),
+			...(dlcDans === undefined ? {} : { limite_le: dateDeParis(ilYa(-dlcDans)) })
+		});
+		ids[code] = cree.id;
+	}
+	// L-7 a été vidé deux jours avant le lundi.
+	await agir(claire, 'stock.mouvements.enregistrer', {
+		lot_id: ids['L-7'],
+		type: 'sortie',
+		quantite: 3,
+		motif: 'expédition',
+		prend_effet_le: ilYa(2).toISOString()
+	});
 
 	// Assistant A : accès de service de la coordination, niveau 1 (lire), sous la responsabilité d'Adam.
 	const cleAssistant = PREFIXE_SECRET + nouveauJeton();

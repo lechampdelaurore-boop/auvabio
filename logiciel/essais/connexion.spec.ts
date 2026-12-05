@@ -186,5 +186,55 @@ async function essayerReferentiels(page: Page, idAdam: string) {
 	await page.goto('/');
 	await page.getByRole('link', { name: 'Requêtes' }).click();
 	await expect(page.getByText('Rien à contrôler.')).toBeVisible();
+
+	// Écran du stock (lot 3.1) : faire entrer un lot, enregistrer une sortie, retrouver le lot.
+	const secteur = (await (await appel('secteurs.creer', { nom: 'Nord' })).json()) as {
+		resultat: { id: string };
+	};
+	expect(
+		(
+			await appel('fermes.creer', {
+				nom: 'Ferme des Alouettes',
+				nom_court: 'Alouettes',
+				secteur_id: secteur.resultat.id
+			})
+		).status()
+	).toBe(200);
+	await page.goto('/');
+	await page.getByRole('link', { name: 'Stock' }).click();
+	await expect(page.getByText('Aucun lot.')).toBeVisible();
+	const entree = page.locator('form[action="?/entrer"]');
+	await entree.locator('select[name="produit_id"]').selectOption({ label: 'Carotte, colis 10 kg' });
+	await entree.locator('select[name="ferme_id"]').selectOption({ label: 'Alouettes' });
+	await entree.locator('input[name="quantite"]').fill('10');
+	await page.getByRole('button', { name: 'Faire entrer' }).click();
+	await expect(page.getByRole('status')).toContainText('Enregistré');
+	const lot = page.getByRole('row', { name: /Carotte, colis 10 kg/ });
+	await expect(lot.getByRole('cell').nth(7)).toHaveText('10');
+	const numero = (await lot.getByRole('button').first().textContent())?.trim() ?? '';
+	expect(numero).toMatch(/^L-\d{2}-\d{5}$/);
+	await lot.getByLabel(`Colis du lot ${numero}`).fill('4');
+	await lot.getByLabel(`Motif du lot ${numero}`).fill('expédition');
+	await lot.getByRole('button', { name: 'Enregistrer' }).click();
+	await expect(
+		page
+			.getByRole('row', { name: /Carotte, colis 10 kg/ })
+			.getByRole('cell')
+			.nth(7)
+	).toHaveText('6');
+	// Trop de colis : refus clair, rien ne change.
+	await page
+		.getByRole('row', { name: /Carotte, colis 10 kg/ })
+		.getByLabel(`Colis du lot ${numero}`)
+		.fill('7');
+	await page
+		.getByRole('row', { name: /Carotte, colis 10 kg/ })
+		.getByRole('button', { name: 'Enregistrer' })
+		.click();
+	await expect(page.getByRole('alert')).toContainText('pas assez de colis');
+	await page.goto(`/stock?lot=${numero}`);
+	const trace = page.getByRole('region', { name: 'Traçabilité du lot' });
+	await expect(trace).toContainText(`Lot ${numero}`);
+	await expect(trace).toContainText('sortie (-4), « expédition »');
 	await page.goto('/');
 }

@@ -23,6 +23,9 @@ export const TABLES = [
 	'acces_service',
 	'requete',
 	'ligne_requete',
+	'compteur_lot',
+	'lot',
+	'mouvement_stock',
 	'journal_acces',
 	'historique',
 	'reglage',
@@ -42,7 +45,9 @@ const ORDRE = {
 	journal_acces: 'numero',
 	historique: 'numero',
 	cle_demande: 'auteur_id, cle',
-	invitation: 'empreinte'
+	invitation: 'empreinte',
+	compteur_lot: 'annee',
+	mouvement_stock: 'numero'
 };
 
 /**
@@ -113,7 +118,7 @@ export async function restaurer(sql, sauvegarde) {
 				[JSON.stringify(lignes)]
 			);
 		}
-		for (const table of ['journal_acces', 'historique']) {
+		for (const table of ['journal_acces', 'historique', 'mouvement_stock']) {
 			await tx.unsafe(
 				`SELECT setval(pg_get_serial_sequence('${table}', 'numero'), coalesce((SELECT max(numero) FROM ${table}), 0) + 1, false)`
 			);

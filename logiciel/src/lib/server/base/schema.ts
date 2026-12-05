@@ -358,3 +358,74 @@ export const ligneRequete = pgTable('ligne_requete', {
 	controleeLe: instant('controlee_le'),
 	version: integer('version').notNull().default(1)
 });
+
+// Lot 3.1 : stock par lot et mouvements (migrations/0008_stock.sql).
+
+export const TYPES_STOCK = [
+	'courte_duree',
+	'longue_conservation',
+	'achat_revente',
+	'transit'
+] as const;
+export const ORIGINES_LOT = [
+	'reception',
+	'trouve_au_releve',
+	'reprise_zandoly',
+	'declaration_longue_conservation',
+	'saisie_directe'
+] as const;
+export const TYPES_MOUVEMENT = [
+	'entree',
+	'sortie',
+	'transfert',
+	'recalage',
+	'perte',
+	'retour_ferme',
+	'correction'
+] as const;
+
+export const compteurLot = pgTable('compteur_lot', {
+	annee: integer('annee').primaryKey(),
+	dernier: integer('dernier').notNull()
+});
+
+export const lot = pgTable('lot', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	numero: text('numero').notNull(),
+	produitId: uuid('produit_id')
+		.notNull()
+		.references(() => produit.id),
+	fermeId: uuid('ferme_id')
+		.notNull()
+		.references(() => ferme.id),
+	typeStock: text('type_stock', { enum: TYPES_STOCK }).notNull().default('courte_duree'),
+	entreLe: date('entre_le', { mode: 'string' }).notNull(),
+	limiteLe: date('limite_le', { mode: 'string' }),
+	zoneId: uuid('zone_id').references(() => zone.id),
+	origine: text('origine', { enum: ORIGINES_LOT }).notNull().default('saisie_directe'),
+	campagne: text('campagne'),
+	palox: integer('palox'),
+	commentaire: text('commentaire'),
+	quantiteInitiale: integer('quantite_initiale').notNull(),
+	poidsInitialGrammes: integer('poids_initial_grammes'),
+	...suivi()
+});
+
+export const mouvementStock = pgTable('mouvement_stock', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	numero: bigint('numero', { mode: 'number' }).generatedAlwaysAsIdentity().unique(),
+	lotId: uuid('lot_id')
+		.notNull()
+		.references(() => lot.id),
+	type: text('type', { enum: TYPES_MOUVEMENT }).notNull(),
+	quantite: integer('quantite').notNull(),
+	poidsGrammes: integer('poids_grammes'),
+	prendEffetLe: instant('prend_effet_le').notNull(),
+	motif: text('motif'),
+	ligneRequeteId: uuid('ligne_requete_id').references(() => ligneRequete.id),
+	zoneDepartId: uuid('zone_depart_id').references(() => zone.id),
+	zoneArriveeId: uuid('zone_arrivee_id').references(() => zone.id),
+	auteurType: text('auteur_type', { enum: ['utilisateur', 'acces', 'systeme'] }).notNull(),
+	auteurId: uuid('auteur_id'),
+	creeLe: instant('cree_le').notNull().defaultNow()
+});
