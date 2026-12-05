@@ -19,7 +19,7 @@ Clients (commandent en ligne) ; coordination et commercial (saisissent les comma
 | N° | Règle | Source |
 |---|---|---|
 | F07-R01 | Une commande = client × date de livraison ; elle porte son **origine** (boutique OTF, boutique du module, saisie, récurrence F08, import) et, s'il y a lieu, le numéro de bon de commande du client | [D] ; [S] |
-| F07-R02 | **Où commande le client** : dans la boutique OTF de l'association, et le module lit les ventes (voie 2) ; ou dans un écran de commande du module, qui transmet ensuite les ventes à OTF pour la facture ; choix ouvert | fiche principale § 2 ; Q-018, Q-029 |
+| F07-R02 | **Où commande le client** : dans la boutique OTF de l'association, et le module lit les ventes (voie 1, D-032) ; ou dans un écran de commande du module, qui transmet ensuite les ventes à OTF pour la facture ; choix ouvert | fiche principale § 2 ; Q-018, Q-029 |
 | F07-R03 | Le client ne peut commander que ce qui figure dans la mercuriale publiée de son débouché, jusqu'à l'heure de fermeture (F03-R05) | [C] ; [S] |
 | F07-R04 | Chaque ligne garde : quantité commandée, quantité attribuée (F09), quantité livrée (F17), poids réel, prix client et son origine (mercuriale, remise, prix d'appel d'offres) | [D] Socleo ; [S] |
 | F07-R05 | Une commande reçue par e-mail ou téléphone est saisie par la coordination dans le même écran que la boutique, en choisissant le client puis en tapant les quantités ; le numéro de bon du client est demandé pour les clients qui en ont un | [C] ; [S] |

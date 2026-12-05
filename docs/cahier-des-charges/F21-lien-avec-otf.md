@@ -1,6 +1,6 @@
 # F21 — Lien avec OTF
 
-Statut : **brouillon à valider**. Cette fiche tient lieu de section 5 de la fiche principale (« Liens avec OTF et accès API »). Elle vaut pour les deux voies de la section 2 : en voie 2, ce « branchement » parle à l'API ; en voie 1, le même contrat est branché à l'intérieur du code d'OTF (principe d'architecture, § 2.4). Marques de source : [README](README.md) § 1.2. Sources : docs/outils/otf-vente.md (§ 5, documentation de l'API lue en entier le 14/11/2026).
+Statut : **brouillon à valider**. Cette fiche tient lieu de section 5 de la fiche principale (« Liens avec OTF et accès API »). Elle vaut pour les voies de la section 2 (numérotation de D-032) : en voie 1, ce « branchement » parle à l'API ; en voie 3, le même contrat est branché à l'intérieur du code d'OTF (principe d'architecture, § 2.4). Marques de source : [README](README.md) § 1.2. Sources : docs/outils/otf-vente.md (§ 5, documentation de l'API lue en entier le 14/11/2026).
 
 ## 1. Objectif
 Échanger avec OTF **juste ce qu'il faut**, dans le respect strict de ses règles (quotas, lecture seule sans accord écrit, un jeton par ferme), sans jamais dépendre d'OTF pour continuer à travailler (E2.3), et sans jamais créer de doublon.

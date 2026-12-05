@@ -108,7 +108,7 @@ Où ils vivent : **décision de François (30/11/2026, question A, précisée le
 ## 7. Licence et propriété : points à poser (pas un avis juridique)
 Situation connue : notre dépôt est public sous PolyForm Shield 1.0.0, Copyright AUVABIO [C] (D-004). Elle autorise l'usage, l'étude et la modification, mais pas la revente ni l'offre d'un service concurrent.
 Points à poser à OTF :
-1. **Licence du code d'OTF** et droit de le modifier ou de publier des extensions (cahier § 2.5, question 1) : **non vérifié** ; c'est ce qui sépare la voie 1 (modifier OTF) de la voie 2 (module à part).
+1. **Licence du code d'OTF** et droit de le modifier ou de publier des extensions (cahier § 2.5, question 1) : **non vérifié** ; c'est ce qui sépare la voie 1 (module à part) des voies 2 et 3 (dans le code d'OTF), numérotation de D-032.
 2. **Conditions d'utilisation de l'API** : usage pour une association, un module qui sert plusieurs fermes, stockage d'une copie locale des données.
 3. **Propriété du code et des contrats** : notre code appartient au GAEC Le Champ de l'Aurore (D-038, dossier `logiciel/`) ; le contrat d'échange est-il un document commun ou le nôtre ? Si OTF écrit un jour une partie, une ligne par auteur dans un fichier NOTICE (modèle du cas d'origine).
 4. **Données** : les données des fermes et des clients restent à leurs propriétaires ; qui est responsable de quoi quand elles passent par l'API (RGPD) ?
@@ -122,7 +122,7 @@ Points à poser à OTF :
 3. **Quotas** : 8 requêtes par seconde confirmées ? combien par minute et par jour selon l'offre ? *Recommandation : demander le chiffre par jour de l'offre Gestion avant tout calcul.*
 4. **Offre** : abonnement unique pour l'association ou un par ferme ? un jeton par ferme toujours exigé ? *Recommandation : une structure pour l'association, une par ferme qui le souhaite.*
 5. **Test** : existe-t-il une structure de démonstration ? *Recommandation : l'exiger avant toute écriture.*
-6. **Licence du code** : droit de modifier, d'héberger, de publier des extensions ? *Recommandation : voie 2 (module à part) tant que la réponse n'est pas claire.*
+6. **Licence du code** : droit de modifier, d'héberger, de publier des extensions ? *Recommandation : voie 1 (module à part) tant que la réponse n'est pas claire.*
 7. **Changements** : préavis, journal des versions, interlocuteur en cas de panne ? *Recommandation : demander un préavis écrit et une adresse de signalement.*
 8. **OAuth2** : accès d'application pour plusieurs structures possible ? *Recommandation : oui si possible, pour ne plus dépendre d'une clé personnelle.*
 9. **Feuille de route d'OTF** : prévoit-il de développer lui-même une planification ou un stock collectifs ? *Recommandation : poser la question franchement pour ne pas construire en double.*

@@ -52,7 +52,7 @@ La vente (commandes des clients, factures, tournées) est aujourd'hui dans Socle
 
 **Recommandation : chemin A.** Il soulage vite, il ne met pas les livraisons en danger, il ne dépend de personne d'autre que nous, et tout ce qu'il construit sert au chemin B, qui devient l'étape 3. Le chemin B d'emblée reviendrait à refaire le « grand projet » sous un autre nom. Question pour François : Q-052.
 
-Remarque sur la voie technique (D-012, point ouvert) : le chemin A est forcément un logiciel à part (voie 2), puisqu'il fonctionne sans OTF. Le choix reste ouvert pour la suite, mais la première version penche de ce côté. À dire clairement au moment de la décision.
+Remarque sur la voie technique : le chemin A est forcément un logiciel à part, puisqu'il fonctionne sans OTF ; c'est la voie 1 de D-032 (numérotation alignée le 5/12/2026, D-040 ; ce paragraphe disait « voie 2 » selon l'ancienne numérotation de la fiche principale). La suite (voie 3, intégration dans OTF avec son développeur) reste conditionnée à l'accord écrit d'OTF.
 
 ## 4. Vérification préalable, avant tout code (Q-021)
 D'après son aide, Socleo a un service « disponibilités par fournisseur » : chaque ferme saisit sa quantité, le coordinateur voit la somme et la reporte, avec un prix par fournisseur et par période [D]. C'est très proche de l'offre hebdomadaire de Zandoly. Nous ne savons pas s'il est activé chez nous, ni pourquoi l'association utilise deux outils.

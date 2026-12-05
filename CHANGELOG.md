@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-05 (remise en ordre des registres)
+- ROADMAP § 2 : le premier chantier de code (D-033) est autorisé avant la fin des étapes 9 et 10, à ses conditions (choix de la technique par François, lots un à un, écrans en attente des retours non codés) ; tableau : étape 11, sous-étapes 9.1, 9.4 et 9.7 mises à jour ; § 3.12 : remarque sur le premier chantier.
+- Numérotation des voies techniques alignée sur D-032 (D-040) : fiche principale § 2.1, 2.2, 2.4 ; F07, F21, cadre commun, première version, méthode de coordination avec OTF.
+- Exigences E-21 à E-31 de la maquette reportées (exigences-maquette.md, D-041), dont le bâtiment hors ligne (E-30).
+- ETAT_DU_PROJET : « Où on en est », prochaine étape et actions en attente remis à jour.
+
 ## 2026-12-05 (réglages roadmap)
 - D-039 : étapes 1, 3 bis, 4, 5 et 10 passées en Opus 5.5 · Élevé (tableau et § 3.1, 3.4, 3.5, 3.6, 3.10).
 
