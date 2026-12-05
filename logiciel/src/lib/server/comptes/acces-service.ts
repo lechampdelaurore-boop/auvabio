@@ -12,6 +12,7 @@ import {
 	type Role
 } from '../base/schema';
 import { empreinteJeton, nouveauJeton } from '../securite/jetons';
+import { fermerAlertesDe } from './alertes';
 import { aLeRole, droitsDe, peutAttribuer, type Droits } from './droits';
 import { Refus } from './erreurs';
 
@@ -120,6 +121,37 @@ export async function changerEtatAccesService(
 		action: 'acces_service',
 		resultat: etat
 	});
+	// Réactiver ou révoquer règle à la source l'alerte d'une suspension automatique (F24-R02, D-067).
+	if (etat !== 'suspendu') {
+		await fermerAlertesDe(
+			ex,
+			contexte,
+			{ type: 'acces_service', id },
+			etat === 'actif' ? 'accès réactivé' : 'accès révoqué',
+			auteur.utilisateurId,
+			instant
+		);
+	}
+}
+
+/** Les accès de service, pour le bureau et l'administration : jamais leur secret ni son empreinte. */
+export async function listerAccesService(ex: Executant) {
+	return ex
+		.select({
+			id: accesService.id,
+			nom: accesService.nom,
+			role: accesService.role,
+			fermeId: accesService.fermeId,
+			niveau: accesService.niveau,
+			etat: accesService.etat,
+			expireLe: accesService.expireLe,
+			dernierAppel: accesService.dernierAppel,
+			responsable: utilisateur.nomAffiche,
+			version: accesService.version
+		})
+		.from(accesService)
+		.innerJoin(utilisateur, eq(utilisateur.id, accesService.responsableId))
+		.orderBy(accesService.nom);
 }
 
 export interface AccesAuthentifie {

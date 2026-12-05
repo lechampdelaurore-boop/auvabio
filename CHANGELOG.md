@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 (vigilance sur les assistants, premières alertes)
+- Décision D-067. `logiciel/migrations/0013_alertes.sql` (alertes, figées une fois fermées ; index de comptage) ; `src/lib/server/comptes/vigilance.ts` (suspension automatique et seuils « securite.vigilance ») et `alertes.ts` (destinataire, suppléant, remontée, réglée à la source, classement avec motif) ; appels dans `api/executer.ts` et au refus d'une proposition ; marque « retrait » au catalogue ; actions `alertes.lister`, `alertes.classer`, `acces_service.lister` ; alertes dans « ma journée » ; écran `/alertes` et lien sur l'accueil ; table ajoutée à la sauvegarde ; tests F25-T06, T14 et suivants ; essai de bout en bout.
+
 ## 2026-12-05 (lot 12 : connecteur pour assistant, lecture seule)
 - Décision D-066. `logiciel/src/lib/server/connecteur/mcp.ts` (serveur MCP : actions de lecture du rôle en outils) et route `/mcp` (clé d'accès de service exigée) ; actions `journee.resume` et `recherche.lancer` (`src/lib/server/api/actions/assistant.ts`) ; dépendances `@modelcontextprotocol/server` 2.4.0 et, pour les essais, `@modelcontextprotocol/client` 2.4.0 ; tests avec un vrai client des deux révisions du protocole ; essai de bout en bout ; README.
 

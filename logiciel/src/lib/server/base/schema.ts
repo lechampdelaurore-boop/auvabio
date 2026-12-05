@@ -624,3 +624,23 @@ export const proposition = pgTable('proposition', {
 	resultat: jsonb('resultat'),
 	version: integer('version').notNull().default(1)
 });
+
+export const ETATS_ALERTE = ['ouverte', 'traitee', 'classee'] as const;
+
+/** Alerte pour un rôle, avec suppléant ; réglée à la source, jamais effacée (F24-R01, R02 ; D-067). */
+export const alerte = pgTable('alerte', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	type: text('type').notNull(),
+	message: text('message').notNull(),
+	objetType: text('objet_type').notNull(),
+	objetId: uuid('objet_id').notNull(),
+	details: jsonb('details').notNull().default({}),
+	destinataire: text('destinataire', { enum: ROLES }).notNull(),
+	suppleant: text('suppleant', { enum: ROLES }),
+	etat: text('etat', { enum: ETATS_ALERTE }).notNull().default('ouverte'),
+	creeeLe: instant('creee_le').notNull(),
+	fermeeLe: instant('fermee_le'),
+	fermeePar: uuid('fermee_par').references(() => utilisateur.id),
+	motif: text('motif'),
+	version: integer('version').notNull().default(1)
+});

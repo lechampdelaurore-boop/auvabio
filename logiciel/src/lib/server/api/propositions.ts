@@ -1,6 +1,7 @@
 // Propositions à confirmer (F25-R12, R16, R21 ; D-065) : une personne autorisée confirme ou refuse, action par
 // action, ce qu'un assistant a proposé. L'action confirmée s'exécute avec les droits de cette personne et reste
 // tracée au nom de l'assistant, avec la personne qui a confirmé.
+import { apresPropositionRefusee } from '../comptes/vigilance';
 import { and, desc, eq, inArray } from 'drizzle-orm';
 import type { Executant } from '../base/connexion';
 import type { ContexteEcriture } from '../base/contexte';
@@ -210,5 +211,15 @@ export async function refuserProposition(
 	const etat = etatA(p, instant);
 	if (etat !== 'proposee')
 		throw new RegleNonRespectee(`proposition déjà ${etat.replace('_', ' ')}`);
-	return decider(ex, contexte, p, { etat: 'refusee', motif: propre }, appelant.id, instant);
+	const decidee = await decider(
+		ex,
+		contexte,
+		p,
+		{ etat: 'refusee', motif: propre },
+		appelant.id,
+		instant
+	);
+	// Vigilance (F25-R19) : trop de propositions refusées en 24 heures suspendent l'assistant.
+	await apresPropositionRefusee(ex, p.accesId, instant);
+	return decidee;
 }

@@ -15,6 +15,8 @@ export interface Demande {
 	cle: string;
 	action: string;
 	contenu: unknown;
+	/** Heure de la demande (par défaut, celle de la base) : sert à compter les demandes récentes (F25-R19). */
+	instant?: Date;
 }
 
 export interface Resultat<R> {
@@ -40,7 +42,8 @@ export async function executerUneFois<R>(
 				auteurId: demande.auteurId,
 				cle: demande.cle,
 				action: demande.action,
-				empreinte: signature
+				empreinte: signature,
+				...(demande.instant ? { instant: demande.instant } : {})
 			})
 			.onConflictDoNothing()
 			.returning({ cle: cleDemande.cle });

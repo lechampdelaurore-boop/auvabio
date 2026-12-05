@@ -22,6 +22,11 @@ export function appelPermis(cle: string, limites: LimitesAppels, maintenant = Da
 	return true;
 }
 
+/** Vrai si le quota du jour est atteint (volume inhabituel, F25-R19), et non une simple rafale. */
+export function quotaDuJourAtteint(cle: string, limites: LimitesAppels, maintenant = Date.now()) {
+	return (appels.get(cle) ?? []).filter((t) => maintenant - t < JOUR).length >= limites.par_jour;
+}
+
 export function oublierAppels() {
 	appels.clear();
 }

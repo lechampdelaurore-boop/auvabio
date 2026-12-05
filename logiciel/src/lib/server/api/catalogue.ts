@@ -1,5 +1,6 @@
 // Catalogue des actions de l'API (F25-R02), version v1. Chaque geste d'écran y correspond (F25-R01).
 import type { DefinitionAction } from './action';
+import * as alertes from './actions/alertes';
 import * as assistant from './actions/assistant';
 import * as calendrier from './actions/calendrier';
 import * as exports from './actions/exports';
@@ -21,7 +22,8 @@ export const ACTIONS: readonly DefinitionAction[] = [
 	...Object.values(stock),
 	...Object.values(calendrier),
 	...Object.values(propositions),
-	...Object.values(assistant)
+	...Object.values(assistant),
+	...Object.values(alertes)
 ];
 
 const parNom = new Map(ACTIONS.map((action) => [action.nom, action]));
@@ -60,3 +62,8 @@ export function decrireCatalogue() {
 		exemple: action.exemple
 	}));
 }
+
+/** Actions qui retirent, annulent ou désactivent, comptées par la vigilance sur les assistants (F25-R19). */
+export const ACTIONS_DE_RETRAIT: readonly string[] = ACTIONS.filter((a) => a.retrait).map(
+	(a) => a.nom
+);

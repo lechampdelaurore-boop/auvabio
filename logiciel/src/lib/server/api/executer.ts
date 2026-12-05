@@ -7,8 +7,9 @@ import { tracer } from '../base/historique';
 import { Refus } from '../comptes/erreurs';
 import { ConflitDeVersion, Doublon, Introuvable, RegleNonRespectee } from '../base/objets';
 import type { Appelant, DefinitionAction } from './action';
-import { trouverAction } from './catalogue';
-import { appelPermis } from './limites';
+import { ACTIONS_DE_RETRAIT, trouverAction } from './catalogue';
+import { appelPermis, quotaDuJourAtteint } from './limites';
+import { apresRefus, avantEcriture, suspendreAutomatiquement } from '../comptes/vigilance';
 import { lireParametres, ParametresInvalides } from './parametres';
 import type { LimitesAppels } from '../base/schema';
 
@@ -43,13 +44,23 @@ export const DUREE_PROPOSITION_MS = 24 * 3_600_000;
 export const devientProposition = (action: DefinitionAction, appelant: Appelant) =>
 	appelant.type === 'acces' && action.ecriture && action.niveau === 3;
 
-async function tracerRefus(db: Base, appelant: Appelant, action: string, motif: string) {
+async function tracerRefus(
+	db: Base,
+	appelant: Appelant,
+	action: string,
+	motif: string,
+	instant: Date,
+	vigilance = true
+) {
 	await db.insert(journalAcces).values({
 		utilisateurId: appelant.type === 'utilisateur' ? appelant.id : null,
 		accesId: appelant.type === 'acces' ? appelant.id : null,
 		action: 'refus_action',
-		resultat: `${action} : ${motif}`.slice(0, 300)
+		resultat: `${action} : ${motif}`.slice(0, 300),
+		instant
 	});
+	// Vigilance (F25-R19) : un assistant refusé trop souvent, ou qui demande tout exporter, est suspendu.
+	if (vigilance && appelant.type === 'acces') await apresRefus(db, appelant.id, action, instant);
 }
 
 function verifierDroit(action: DefinitionAction, appelant: Appelant): string | null {
@@ -86,12 +97,26 @@ export async function executerAction(
 			instant.getTime()
 		)
 	) {
+		const limites = appelant.limites ?? { par_seconde: 5, par_minute: 100, par_jour: 2000 };
+		if (quotaDuJourAtteint(appelant.id, limites, instant.getTime())) {
+			// Volume inhabituel (F25-R19) : le quota du jour atteint suspend l'accès.
+			await suspendreAutomatiquement(
+				db,
+				appelant.id,
+				{
+					type: 'volume_inhabituel',
+					message: `quota du jour atteint (${limites.par_jour} appels)`,
+					details: { par_jour: limites.par_jour }
+				},
+				instant
+			);
+		}
 		return erreur(429, 'trop_d_appels', 'limite d’appels atteinte : réessayer plus tard');
 	}
 
 	const motif = verifierDroit(action, appelant);
 	if (motif) {
-		await tracerRefus(db, appelant, nom, motif);
+		await tracerRefus(db, appelant, nom, motif, instant);
 		return erreur(403, 'refus', motif);
 	}
 
@@ -144,13 +169,21 @@ export async function executerAction(
 				'toute écriture exige un en-tête « cle-demande » de 8 à 200 caractères (M-10)'
 			);
 		}
+		if (appelant.type === 'acces') {
+			// Vigilance (F25-R19) : hors des heures habituelles, ou un retrait de trop dans l'heure.
+			const arret = await avantEcriture(db, appelant.id, action, ACTIONS_DE_RETRAIT, instant);
+			if (arret) {
+				await tracerRefus(db, appelant, nom, arret, instant, false);
+				return erreur(403, 'acces_suspendu', arret);
+			}
+		}
 		if (devientProposition(action, appelant)) {
 			// L'assistant n'exécute pas : il propose, avec l'effet tiré de la simulation (F25-R12, R25).
 			const effet = JSON.parse(JSON.stringify((await simuler()) ?? null)) as unknown;
 			const raison = demande.raison?.trim().slice(0, 1000) || null;
 			const fait = await executerUneFois(
 				db,
-				{ auteurId: appelant.id, cle, action: nom, contenu: { parametres, raison } },
+				{ auteurId: appelant.id, cle, action: nom, contenu: { parametres, raison }, instant },
 				async (tx) => {
 					const [cree] = await tx
 						.insert(proposition)
@@ -199,7 +232,7 @@ export async function executerAction(
 		let reponseComplete: unknown;
 		const fait = await executerUneFois(
 			db,
-			{ auteurId: appelant.id, cle, action: nom, contenu: parametres },
+			{ auteurId: appelant.id, cle, action: nom, contenu: parametres, instant },
 			async (tx) => {
 				reponseComplete = await action.executer(
 					{ ex: tx, base: db, appelant, contexte, instant, simulation: false },
@@ -219,7 +252,7 @@ export async function executerAction(
 				: { resultat: reponseComplete }
 		};
 	} catch (e) {
-		const reponse = await traduireErreur(db, appelant, nom, e);
+		const reponse = await traduireErreur(db, appelant, nom, e, instant);
 		if (reponse) return reponse;
 		throw e;
 	}
@@ -230,10 +263,11 @@ export async function traduireErreur(
 	db: Base,
 	appelant: Appelant,
 	nom: string,
-	e: unknown
+	e: unknown,
+	instant = new Date()
 ): Promise<Reponse | null> {
 	if (e instanceof Refus) {
-		await tracerRefus(db, appelant, nom, e.message);
+		await tracerRefus(db, appelant, nom, e.message, instant);
 		return erreur(403, 'refus', e.message);
 	}
 	if (e instanceof CleDejaUtilisee) return erreur(409, 'cle_deja_utilisee', e.message);

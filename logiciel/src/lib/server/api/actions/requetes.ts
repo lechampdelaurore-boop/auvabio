@@ -196,6 +196,7 @@ export const requetesAnnuler = definirAction({
 	description: 'Annule sa propre requête, tant qu’aucune ligne n’est validée.',
 	niveau: 2,
 	ecriture: true,
+	retrait: true,
 	roles: TOUS_LES_ROLES,
 	parametres: { id, version },
 	exemple: { id: UUID_EXEMPLE, version: 2 },
