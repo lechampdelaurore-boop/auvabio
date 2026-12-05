@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 (lot 1.4 : écrans des référentiels)
+- Décision D-057. `logiciel/src/routes/referentiels/` (menu, écran générique par référentiel, import de produits) ; `src/lib/server/web/referentiels.ts` (description des écrans, formulaires tirés du catalogue) et `appelant.ts` ; composant `src/lib/composants/Champs.svelte` ; lien « Référentiels » sur l'accueil ; empreinte de l'import insensible aux fins de ligne ; essai de bout en bout étendu ; test S0-13.
+- ROADMAP (étape 11), ETAT mis à jour.
+
 ## 2026-12-05 (lot 1.3 : sites, zones, import de produits)
 - Décision D-056. `logiciel/migrations/0006_sites_zones.sql` (sites, zones, zone par défaut des produits) ; `src/lib/server/referentiels/sites.ts` et `import-produits.ts` ; `src/lib/metier/csv.ts` (lecture des tableaux CSV) et `lireKilos` ; actions `sites.*`, `zones.*`, `produits.importer` ; fichier fictif `logiciel/essais/donnees/produits-fictifs.csv` ; tests S0-06, S1-08.
 - ROADMAP (étape 11), ETAT mis à jour.

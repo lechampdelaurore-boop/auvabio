@@ -569,13 +569,15 @@ export const produitsImporter = definirAction({
 		csv: 'produit_planifiable;libelle;conditionnement;poids_colis_kg;caisse\nCarotte;Carotte, colis 10 kg;colis 10 kg;10;PH'
 	},
 	executer: async ({ ex, contexte, simulation }, p) => {
-		const attendue = empreinte({ csv: p.csv });
+		// Fins de ligne ramenées à une seule forme : un formulaire web les change en route.
+		const csv = p.csv.replace(/\r\n?/g, '\n');
+		const attendue = empreinte({ csv });
 		if (!simulation && p.empreinte !== attendue) {
 			throw new RegleNonRespectee(
 				'faites d’abord la simulation de ce fichier, puis relancez avec l’empreinte qu’elle donne'
 			);
 		}
-		const bilan = await importerProduits(ex, contexte, p.csv);
+		const bilan = await importerProduits(ex, contexte, csv);
 		return { ...bilan, empreinte: attendue };
 	}
 });
