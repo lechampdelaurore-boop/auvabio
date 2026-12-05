@@ -1,0 +1,129 @@
+// Outils de départ utiles à un assistant comme à une personne (F25-R08, VITE-M1 ; lot 12, D-066) : « ma
+// journée » et « chercher ». Ils ne font que lire, en composant d'autres actions de lecture du catalogue avec
+// les droits de l'appelant : rien de plus que ce qu'il pourrait lire action par action.
+import { ajouterJours, jourDeParis } from '../../../metier/jours';
+import { RegleNonRespectee } from '../../base/objets';
+import { definirAction, TOUS_LES_ROLES, type ContexteAction } from '../action';
+import { trouverAction } from '../catalogue';
+import { lireParametres } from '../parametres';
+
+/** Une autre action de lecture, avec les droits de l'appelant ; null si son rôle ne la permet pas. */
+async function lire<T>(ctx: ContexteAction, nom: string, parametres: Record<string, unknown> = {}) {
+	const action = trouverAction(nom);
+	if (!action || action.ecriture || action.niveau !== 1) return null;
+	if (!action.roles.some((r) => ctx.appelant.droits.roles.includes(r))) return null;
+	return (await action.executer(ctx, lireParametres(action.parametres, parametres))) as T;
+}
+
+type Requete = { id: string; type: string; en_retard: boolean; etat: string };
+
+export const journeeResume = definirAction({
+	nom: 'journee.resume',
+	description:
+		'« Ma journée » : ce qui attend l’appelant selon son rôle : requêtes à contrôler (et en retard), ses requêtes renvoyées ou en brouillon, propositions d’assistants à décider, prochaines limites d’offres des sept jours à venir, indisponibilités en cours. Lecture seule.',
+	niveau: 1,
+	ecriture: false,
+	roles: TOUS_LES_ROLES,
+	parametres: {},
+	exemple: {},
+	executer: async (ctx) => {
+		const aujourdhui = jourDeParis(ctx.instant);
+		const [aControler, miennes, propositions, dates, indisponibilites] = await Promise.all([
+			lire<Requete[]>(ctx, 'requetes.a_controler'),
+			lire<Requete[]>(ctx, 'requetes.lister_miennes'),
+			ctx.appelant.type === 'utilisateur'
+				? lire<{ id: string }[]>(ctx, 'propositions.lister', { etat: 'proposee' })
+				: Promise.resolve(null),
+			lire<
+				{
+					id: string;
+					jour: string;
+					tournee: string;
+					debouche: string;
+					limite_offres: Date;
+					offres_ouvertes: boolean;
+				}[]
+			>(ctx, 'calendrier.dates.lister', { du: aujourdhui, au: ajouterJours(aujourdhui, 7) }),
+			lire<unknown[]>(ctx, 'calendrier.indisponibilites.lister')
+		]);
+		return {
+			jour: aujourdhui,
+			roles: ctx.appelant.droits.roles,
+			requetes_a_controler: aControler
+				? {
+						nombre: aControler.length,
+						en_retard: aControler.filter((q) => q.en_retard).length,
+						ids: aControler.slice(0, 20).map((q) => q.id)
+					}
+				: null,
+			mes_requetes_a_reprendre: miennes
+				? miennes
+						.filter((q) => q.etat === 'brouillon' || q.etat === 'renvoyee')
+						.slice(0, 20)
+						.map((q) => ({ id: q.id, type: q.type, etat: q.etat }))
+				: null,
+			propositions_a_decider: propositions ? propositions.length : null,
+			prochaines_limites_offres: (dates ?? [])
+				.filter((d) => d.offres_ouvertes)
+				.slice(0, 10)
+				.map((d) => ({
+					date_vente_id: d.id,
+					livraison: d.jour,
+					tournee: d.tournee,
+					debouche: d.debouche,
+					limite_offres: d.limite_offres
+				})),
+			indisponibilites_en_cours: indisponibilites ?? []
+		};
+	}
+});
+
+const normaliser = (texte: string) => texte.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+export const rechercheLancer = definirAction({
+	nom: 'recherche.lancer',
+	description:
+		'Chercher : trois lettres suffisent. Cherche dans les fermes (nom et nom court), les produits (libellé) et les lots (numéro), parmi ce que l’appelant peut voir. Sans accents ni majuscules. Lecture seule.',
+	niveau: 1,
+	ecriture: false,
+	roles: TOUS_LES_ROLES,
+	parametres: {
+		texte: { type: 'texte', obligatoire: true, longueurMax: 60, description: 'Texte cherché' }
+	},
+	exemple: { texte: 'car' },
+	executer: async (ctx, p) => {
+		const cherche = normaliser(p.texte.trim());
+		if (cherche.length < 3) throw new RegleNonRespectee('trois lettres au moins');
+		const contient = (...champs: (string | null | undefined)[]) =>
+			champs.some((c) => c && normaliser(c).includes(cherche));
+		const [fermes, produits, lots] = await Promise.all([
+			lire<{ id: string; nom: string; nom_court: string; etat: string }[]>(ctx, 'fermes.lister'),
+			lire<{ id: string; libelle: string; actif: boolean }[]>(ctx, 'produits.lister'),
+			lire<{ id: string; numero: string; produit: string; ferme: string; niveau: number }[]>(
+				ctx,
+				'stock.lots.lister',
+				{ masquer_vides: false }
+			)
+		]);
+		return {
+			fermes: (fermes ?? [])
+				.filter((f) => contient(f.nom, f.nom_court))
+				.slice(0, 20)
+				.map((f) => ({ id: f.id, nom: f.nom, nom_court: f.nom_court, etat: f.etat })),
+			produits: (produits ?? [])
+				.filter((x) => contient(x.libelle))
+				.slice(0, 20)
+				.map((x) => ({ id: x.id, libelle: x.libelle, actif: x.actif })),
+			lots: (lots ?? [])
+				.filter((l) => contient(l.numero))
+				.slice(0, 20)
+				.map((l) => ({
+					id: l.id,
+					numero: l.numero,
+					produit: l.produit,
+					ferme: l.ferme,
+					niveau: l.niveau
+				}))
+		};
+	}
+});

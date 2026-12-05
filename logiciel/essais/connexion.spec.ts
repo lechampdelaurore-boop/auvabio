@@ -1,5 +1,6 @@
 // Parcours complet, en données fictives : premier compte, activation, connexion en deux temps, déconnexion.
 import { readFile } from 'node:fs/promises';
+import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { expect, test, type APIResponse, type Page } from '@playwright/test';
 import { codePourPas, pasDeTemps } from '../src/lib/server/securite/second-facteur';
 
@@ -97,6 +98,12 @@ test('API : catalogue public, actions refusées sans connexion', async ({ reques
 		headers: { authorization: 'Bearer cageot_cle_inventee' }
 	});
 	expect(fausseCle.status()).toBe(401);
+	// Connecteur pour assistant (D-066) : rien sans clé d'accès de service.
+	const mcpAnonyme = await request.post('/mcp', {
+		data: { jsonrpc: '2.0', id: 1, method: 'tools/list' }
+	});
+	expect(mcpAnonyme.status()).toBe(401);
+	expect(mcpAnonyme.headers()['www-authenticate']).toBe('Bearer');
 });
 
 test('en-têtes de protection sur chaque page', async ({ request }) => {
@@ -413,6 +420,22 @@ async function essayerReferentiels(page: Page, idAdam: string) {
 	await expect(page.getByRole('status')).toContainText('Proposition confirmée');
 	await page.goto('/calendrier');
 	await expect(page.getByText('fermée (grève)')).toBeVisible();
+
+	// Le même assistant lit par le connecteur MCP (D-066), avec sa clé : des outils de lecture seulement.
+	const transport = new StreamableHTTPClientTransport(new URL('/mcp', page.url()), {
+		requestInit: { headers: { authorization: `Bearer ${acces.resultat.cle_secrete}` } }
+	});
+	const assistant = new Client({ name: 'assistant-essai', version: '1.0.0' });
+	await assistant.connect(transport);
+	const outils = (await assistant.listTools()).tools.map((t) => t.name);
+	expect(outils).toContain('journee_resume');
+	expect(outils).not.toContain('calendrier_dates_fermer');
+	const trouve = await assistant.callTool({
+		name: 'recherche_lancer',
+		arguments: { texte: 'alouet' }
+	});
+	expect(JSON.stringify(trouve.content)).toContain('Alouettes');
+	await assistant.close();
 
 	await essayerReleveHorsLigne(page, appel, zoneId);
 	await page.goto('/');

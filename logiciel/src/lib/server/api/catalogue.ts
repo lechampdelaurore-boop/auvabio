@@ -1,5 +1,6 @@
 // Catalogue des actions de l'API (F25-R02), version v1. Chaque geste d'écran y correspond (F25-R01).
 import type { DefinitionAction } from './action';
+import * as assistant from './actions/assistant';
 import * as calendrier from './actions/calendrier';
 import * as exports from './actions/exports';
 import * as fermes from './actions/fermes';
@@ -19,7 +20,8 @@ export const ACTIONS: readonly DefinitionAction[] = [
 	...Object.values(requetes),
 	...Object.values(stock),
 	...Object.values(calendrier),
-	...Object.values(propositions)
+	...Object.values(propositions),
+	...Object.values(assistant)
 ];
 
 const parNom = new Map(ACTIONS.map((action) => [action.nom, action]));
