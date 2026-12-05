@@ -8,7 +8,7 @@
 | 3 | Carte de Socleo : idem | A/B | Sonnet 5.5 · Moyen | carte faite le 14/11 (docs/outils/socleo.md), aide lue en entier ; écrans de saisie, compte administrateur et captures à faire |
 | 3 bis | Carte d'OTF (vente) et comparatif avec le duo Zandoly + Socleo | C | Opus 5.5 · Élevé | cartes et comparatif faits le 14/11 (docs/outils/), documentation OTF lue en entier ; mesure des clics abandonnée (D-006) |
 | 4 | Procédures prioritaires (vente du jeudi, facturation, tournées, etc.), écrites avec captures | B | Opus 5.5 · Élevé | en cours : 5 procédures rédigées le 23/11, puis recoupées avec la documentation de Socleo et Zandoly le 23/11 (dont mercuriale, d'abord d'après les seules images) d'après les vidéos (docs/procedures/, « à vérifier », sans capture) ; restent vente du jeudi, tournées, site, captures |
-| 5 | Kit Romain : instructions + cartes + procédures, à charger dans son compte | A | Opus 5.5 · Élevé | à faire |
+| 5 | Kit Romain : instructions + cartes + procédures, à charger dans son compte | A | Opus 5.5 · Élevé | kit prêt le 5/12 (docs/kit-romain/, D-049 ; version complète hors dépôt) ; reste : le charger dans le compte de Romain, puis une semaine réelle d'essai ; procédures encore toutes « à vérifier » |
 | 6 | Fiches visuelles à afficher | B | Sonnet 5.5 · Moyen | à faire |
 | 7 | Veille des prix : sources, fréquence, format du rapport | A | Sonnet 5.5 · Moyen | à faire |
 | 8 | Recopie Zandoly → Socleo : étude de faisabilité (export, import, API) puis tableau prêt à saisir | A | Opus 5.5 · Élevé | à faire |
@@ -75,7 +75,7 @@ Pour chaque étape : objectif, livrable, critère de fin, dépendances, points o
 
 ### 3.6 Étape 5 — Kit de Romain
 - Objectif : un assistant court et sûr pour Romain (compte à 20 €), en lecture seule.
-- Livrable : instructions courtes, cartes et procédures validées, chargées dans son compte.
+- Livrable : instructions courtes, cartes et procédures validées, chargées dans son compte. Fait le 5/12/2026 : docs/kit-romain/ (D-049), version complète prête à charger hors dépôt ; les procédures y figurent en version courte, toutes « à vérifier » (aucune n'est encore validée).
 - Critère de fin : Romain s'en sert sur une semaine réelle sans erreur bloquante.
 - Dépendances : étapes 2 à 4.
 - Réglage : Opus 5.5 · Élevé (changé le 5/12/2026, D-039 ; Sonnet seulement pour rassembler).

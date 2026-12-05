@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 (kit de l'assistant de Romain)
+- Ajout de docs/kit-romain/ : README (contenu, installation, mise à jour, message type à Romain), instructions.md, 0-reperes-auvabio-modele.md, 1-zandoly.md, 2-socleo.md, 3-procedures.md ; décision D-049.
+- AGENTS.md (registres), ROADMAP (étape 5), ETAT mis à jour.
+
 ## 2026-12-05 (lot 0.2 : base et historique)
 - Décision D-048. `logiciel/migrations/0001_socle_historique.sql` (historique, réglages datés, clés de demande, protections de la base) ; `logiciel/scripts/migrations.js` ; modules `src/lib/server/base/` (connexion, historique, réglages, demandes à exécution unique) et leurs tests sur une vraie base ; contrôles automatiques avec une base PostgreSQL jetable ; Dockerfile qui applique les migrations au démarrage ; README.
 - ROADMAP (étape 11), ETAT mis à jour.

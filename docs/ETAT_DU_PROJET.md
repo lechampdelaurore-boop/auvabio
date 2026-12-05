@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 05/12/2026 : kit de l'assistant de Romain prêt (étape 5, volet A, D-049) : instructions courtes et trois aide-mémoires dans docs/kit-romain/ ; version complète avec adresses et heures, prête à charger, hors dépôt. Lecture seule : l'assistant explique, Romain agit. Toutes les procédures restent « à vérifier ». Reste à le charger dans le compte de Romain, puis une semaine réelle d'essai.
 - 05/12/2026 : lot 0.2 du code : base PostgreSQL avec migrations, historique et réglages que la base elle-même interdit de modifier ou d'effacer, clé unique par demande pour qu'un envoi rejoué n'ait d'effet qu'une fois (D-048) ; tests sur une vraie base dans les contrôles automatiques.
 - 05/12/2026 : technique du Cageot validée par François, sans aucun frais pendant le développement (D-047) ; lot 0.1 du code : squelette de l'application dans `logiciel/` (page d'accueil, point de contrôle `/api/v1/sante`, premier calcul « colis + kilos » testé, Dockerfile) et contrôles automatiques sur GitHub Actions.
 - 05/12/2026 : grille de séance pour les essais de la maquette par Romain et les producteurs (docs/cahier-des-charges/grille-seance-essais.md, D-046), sans relance. Tout le travail sur papier du premier chantier est fait ; le code attend la réponse de François sur la technique.
@@ -34,7 +35,7 @@
 - Interlocuteur chez OTF pour l'API.
 
 ## Actions en attente de François
-- Créer le compte Claude de Romain (François ou l'association).
+- Créer le compte Claude de Romain (François ou l'association), puis y charger le kit (docs/kit-romain/README.md, version complète dans l'espace privé du projet) et envoyer à Romain le message type.
 - Fournir l'accès aux deux logiciels pour le scan (il se connecte lui-même ; Claude ne voit aucun mot de passe).
 - Relire le détail des fonctions (docs/cahier-des-charges/) et transmettre les questions ouvertes à Romain, au bureau, à l'expert-comptable et à OTF.
 - Obtenir d'OTF une confirmation écrite (par exemple un courriel) de l'accord oral du 29/11/2026 pour l'écriture par l'API et de la limite de 8 requêtes par seconde, avec le périmètre et les quotas par jour (Q-051, D-024).
@@ -43,6 +44,7 @@
 - Première version (D-033) : Q-057 (pilote ou démarrage de toutes les fermes à la fois) reste ouverte, à poser au bureau avant la mise en service.
 
 ## Journal
+- 05/12/2026 : kit de l'assistant de Romain (D-049) : instructions, aide-mémoires Zandoly et Socleo, versions courtes des cinq procédures, modèle de repères ; relu contre les sources (seize imprécisions et deux oublis corrigés, dont le total trompeur de la mercuriale de Zandoly et le rapprochement des offres du formulaire de secours).
 - 05/12/2026 : lot 0.2 du code (base et historique, D-048).
 - 05/12/2026 : technique validée (D-047) ; lot 0.1 du code (squelette et contrôles automatiques).
 - 05/12/2026 : grille de séance pour les essais de la maquette (D-046).

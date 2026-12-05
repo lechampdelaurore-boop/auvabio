@@ -16,6 +16,7 @@ Ce fichier est lu au début de chaque conversation. Les instructions du projet (
 - CHANGELOG.md : ce qui a changé et quand.
 - docs/procedures/ : procédures métier avec captures. docs/fiches/ : fiches visuelles à afficher.
 - docs/outils/zandoly.md et docs/outils/socleo.md : cartes de chaque outil (écrans, boutons, à quoi ils servent).
+- docs/kit-romain/ : kit de l'assistant de Romain (D-049). Toute modification d'une procédure ou d'une carte d'outil met à jour sa version courte dans ce dossier, dans la même PR ; la version complète (avec adresses et heures) se régénère hors dépôt.
 Toute modification de l'état du projet met les registres à jour dans la même PR (ou le même commit tant que le dépôt n'existe pas).
 
 ## Sécurité (absolue)
