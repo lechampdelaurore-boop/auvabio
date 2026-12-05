@@ -21,7 +21,8 @@
 		"verifier": "npm run lint && npm run check && npm test && npm run build",
 		"base:migrer": "node scripts/migrations.js",
 		"test:base": "vitest --run --project base",
-		"test:bout": "playwright test"
+		"test:bout": "playwright test",
+		"bac-a-sable": "tsx scripts/bac-a-sable.ts"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
@@ -38,6 +39,7 @@
 		"prettier-plugin-svelte": "^4.1.1",
 		"svelte": "^5.57.3",
 		"svelte-check": "^4.7.8",
+		"tsx": "4.23.15",
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.72.2",
 		"vite": "^8.3.8",

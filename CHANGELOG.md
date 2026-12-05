@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 (bac à sable)
+- Décision D-058. `logiciel/src/lib/server/bac-a-sable/jeu-de-base.ts` (jeu de base fictif) ; `logiciel/scripts/bac-a-sable.ts` et commande `npm run bac-a-sable` ; `tsx` ajouté aux outils de développement ; tests du jeu de base (S0-01, S0-08, F02-R05) et F25-T11 (liste des noms réels hors dépôt) ; README du logiciel.
+- ROADMAP (étape 11), ETAT mis à jour.
+
 ## 2026-12-05 (lot 1.4 : écrans des référentiels)
 - Décision D-057. `logiciel/src/routes/referentiels/` (menu, écran générique par référentiel, import de produits) ; `src/lib/server/web/referentiels.ts` (description des écrans, formulaires tirés du catalogue) et `appelant.ts` ; composant `src/lib/composants/Champs.svelte` ; lien « Référentiels » sur l'accueil ; empreinte de l'import insensible aux fins de ligne ; essai de bout en bout étendu ; test S0-13.
 - ROADMAP (étape 11), ETAT mis à jour.
