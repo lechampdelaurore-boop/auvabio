@@ -24,8 +24,19 @@ export interface LotVue {
 	niveau: number;
 	version: number;
 }
+export interface JustificatifVue {
+	id: string;
+	version: number;
+	etat: string;
+	texte: string;
+	numero: string;
+	ferme: string;
+	mouvement_id: string;
+	envoye_le: string | null;
+}
 export interface TraceVue {
 	lot: LotVue & { origine: string };
+	photos: { id: string; prise_le: string }[];
 	mouvements: {
 		id: string;
 		type: string;
@@ -49,7 +60,8 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	const recherche = (url.searchParams.get('lot') ?? '').trim();
 	const coordination = appelant.droits.roles.includes('coordination');
 
-	const [lots, trace, zones, produits, fermes] = await Promise.all([
+	const membreDeFerme = appelant.droits.roles.includes('ferme');
+	const [lots, trace, zones, produits, fermes, justificatifs] = await Promise.all([
 		lire<LotVue[]>('stock.lots.lister', {
 			...(a ? { a: (a < new Date() ? a : new Date()).toISOString() } : {}),
 			masquer_vides: masquerVides
@@ -61,8 +73,17 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 			: Promise.resolve(null),
 		coordination
 			? lire<{ id: string; nom_court: string; etat: string }[]>('fermes.lister')
+			: Promise.resolve(null),
+		// Une ferme voit les justificatifs qu'elle a reçus (E-28).
+		membreDeFerme && !coordination
+			? lire<JustificatifVue[]>('stock.justificatifs.lister', { etat: 'envoye' })
 			: Promise.resolve(null)
 	]);
+	// La coordination voit ceux du lot recherché.
+	const duLot =
+		coordination && trace
+			? await lire<JustificatifVue[]>('stock.justificatifs.lister', { lot_id: trace.lot.id })
+			: null;
 	return {
 		lots: lots ?? [],
 		jour,
@@ -71,6 +92,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 		trace,
 		coordination,
 		zones: zones ?? [],
+		justificatifs: duLot ?? justificatifs ?? [],
 		produits: (produits ?? []).map((p) => ({ id: p.id, nom: p.libelle })),
 		fermes: (fermes ?? [])
 			.filter((f) => f.etat !== 'sortie')
@@ -94,7 +116,12 @@ async function agir(
 	});
 	if (reponse.statut !== 200)
 		return fail(reponse.statut, { erreur: messageDeRefus(reponse.corps) });
-	redirect(303, `?fait=${encodeURIComponent(action)}`);
+	// Après un geste sur la fiche d'un lot, on y revient.
+	const lot = champ(donnees, 'lot');
+	redirect(
+		303,
+		`?${lot ? `lot=${encodeURIComponent(lot)}&` : ''}fait=${encodeURIComponent(action)}`
+	);
 }
 
 const facultatif = (valeur: string) => (valeur.trim() ? valeur.trim() : undefined);
@@ -115,6 +142,26 @@ export const actions: Actions = {
 			type: champ(d, 'type'),
 			quantite: Number(champ(d, 'quantite')),
 			motif: facultatif(champ(d, 'motif'))
+		})),
+	preparerJustificatif: ({ locals, request }) =>
+		agir(locals, request, 'stock.justificatifs.preparer', (d) => ({
+			mouvement_id: champ(d, 'mouvement_id')
+		})),
+	modifierJustificatif: ({ locals, request }) =>
+		agir(locals, request, 'stock.justificatifs.modifier', (d) => ({
+			id: champ(d, 'id'),
+			version: Number(champ(d, 'version')),
+			texte: champ(d, 'texte')
+		})),
+	relireJustificatif: ({ locals, request }) =>
+		agir(locals, request, 'stock.justificatifs.relire', (d) => ({
+			id: champ(d, 'id'),
+			version: Number(champ(d, 'version'))
+		})),
+	envoyerJustificatif: ({ locals, request }) =>
+		agir(locals, request, 'stock.justificatifs.envoyer', (d) => ({
+			id: champ(d, 'id'),
+			version: Number(champ(d, 'version'))
 		})),
 	transferer: ({ locals, request }) =>
 		agir(locals, request, 'stock.transferer', (d) => ({

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 (lot 3.2b : photos du relevé et justificatif de perte)
+- Décision D-062. `logiciel/migrations/0010_photos_justificatifs.sql` (photos non modifiables, justificatifs de perte) ; `src/lib/server/stock/photos.ts`, `justificatifs.ts`, `cibles.ts` ; actions `stock.photos.ajouter`, `stock.photos.lister`, `stock.justificatifs.preparer`, `modifier`, `relire`, `envoyer` (niveau 4), `lister` ; photos dans la fiche d'un lot ; adresse `/photos/<id>` ; écrans `/stock` (photos, justificatif) et `/requetes` (vignettes) ; sauvegarde étendue ; tests S3-04 (photo), S3-09 à S3-12 ; essai de bout en bout étendu au justificatif.
+- ROADMAP (étape 11), ETAT mis à jour.
+
 ## 2026-12-05 (lot 3.2a : relevé de stock en requête)
 - Décision D-061. `logiciel/migrations/0009_complement_ligne.sql` (précision de la personne qui contrôle sur une ligne) ; `src/lib/server/stock/releve.ts` (type de requête « relevé de stock » : recalage, perte, lot non prévu) ; action `requetes.completer_ligne` ; lignes décrites en clair et doubles relevés signalés dans « À contrôler » ; écran `/requetes` (ferme d'un lot non prévu, « Valider en perte ») ; tests S3-04 à S3-10 (sans photo ni justificatif), S3-15, F12-T09.
 - ROADMAP (étape 11), ETAT mis à jour.

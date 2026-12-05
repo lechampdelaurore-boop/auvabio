@@ -1,7 +1,8 @@
 // Actions du stock par lot (lot 3.1 ; D-060). Lecture : chacun selon les fermes qu'il voit (F02-R02).
 // Écriture directe : la coordination seule, au niveau 3 (valider). Le bâtiment passe par une requête (lot 3.2).
 import { RegleNonRespectee } from '../../base/objets';
-import { ORIGINES_LOT, TYPES_STOCK } from '../../base/schema';
+import { lireRequete } from '../../requetes/requetes';
+import { ETATS_JUSTIFICATIF, ORIGINES_LOT, TYPES_PHOTO, TYPES_STOCK } from '../../base/schema';
 import {
 	creerLot,
 	enregistrerMouvement,
@@ -10,6 +11,14 @@ import {
 	tracerLot,
 	transferer
 } from '../../stock/stock';
+import {
+	envoyerJustificatif,
+	listerJustificatifs,
+	modifierJustificatif,
+	preparerJustificatif,
+	relireJustificatif
+} from '../../stock/justificatifs';
+import { ajouterPhoto, listerPhotos } from '../../stock/photos';
 // Enregistre le type de requête « relevé de stock » (lot 3.2).
 import '../../stock/releve';
 import { definirAction, TOUS_LES_ROLES } from '../action';
@@ -97,6 +106,7 @@ export const stockLotsTracer = definirAction({
 		return {
 			lot: versApi(t.lot),
 			mouvements: t.mouvements.map(versApi),
+			photos: (await listerPhotos(ex, { lotId: t.lot.id })).map(versApi),
 			historique: t.historique.map(versApi)
 		};
 	}
@@ -234,4 +244,159 @@ export const stockTransferer = definirAction({
 	exemple: { lot_id: UUID_EXEMPLE, version: 1, zone_id: UUID_EXEMPLE },
 	executer: async ({ ex, contexte, instant }, p) =>
 		versApi(await transferer(ex, contexte, p.lot_id, p.version, p.zone_id, instant))
+});
+
+export const stockPhotosAjouter = definirAction({
+	nom: 'stock.photos.ajouter',
+	description:
+		'Joint une photo (JPEG, PNG ou WebP, réduite à 300 Ko au plus par le téléphone, en base 64) à une ligne de relevé ou à un lot. Elle suit le lot (E-27). La « cle_appareil » évite un doublon si l’envoi est rejoué.',
+	niveau: 2,
+	ecriture: true,
+	roles: ['batiment', 'coordination'],
+	parametres: {
+		ligne_id: { type: 'uuid', description: 'Ligne du relevé' },
+		lot_id: { type: 'uuid', description: 'Lot' },
+		contenu: {
+			type: 'texte',
+			obligatoire: true,
+			longueurMax: 420_000,
+			description: 'Photo en base 64'
+		},
+		type_mime: { type: 'liste', valeurs: TYPES_PHOTO, description: 'Format annoncé' },
+		prise_le: { type: 'instant', description: 'Moment de la prise de vue' },
+		cle_appareil: {
+			type: 'texte',
+			longueurMax: 200,
+			description: 'Clé unique tirée par l’appareil'
+		}
+	},
+	exemple: {
+		ligne_id: UUID_EXEMPLE,
+		contenu: '/9j/4AAQSkZJRg…',
+		cle_appareil: 'telephone-2c9f-photo-1'
+	},
+	executer: async ({ ex, contexte, appelant, instant }, p) =>
+		versApi(
+			await ajouterPhoto(
+				ex,
+				contexte,
+				appelant.droits,
+				{
+					ligneId: p.ligne_id,
+					lotId: p.lot_id,
+					contenu: p.contenu,
+					typeMime: p.type_mime,
+					priseLe: p.prise_le,
+					cleAppareil: p.cle_appareil
+				},
+				instant
+			)
+		)
+});
+
+export const stockPhotosLister = definirAction({
+	nom: 'stock.photos.lister',
+	description:
+		'Photos d’un lot ou d’une requête (sans leur contenu) ; chacune se lit à l’adresse /photos/<id>, pour qui a le droit de voir le lot ou la requête.',
+	niveau: 1,
+	ecriture: false,
+	roles: TOUS_LES_ROLES,
+	parametres: {
+		lot_id: { type: 'uuid', description: 'Lot' },
+		requete_id: { type: 'uuid', description: 'Requête (relevé)' }
+	},
+	exemple: { lot_id: UUID_EXEMPLE },
+	executer: async ({ ex, appelant, contexte, instant }, p) => {
+		if (!p.lot_id === !p.requete_id) {
+			throw new RegleNonRespectee('donnez soit « lot_id », soit « requete_id »');
+		}
+		if (p.lot_id) {
+			// Même visibilité que le lot lui-même (une ferme : ses lots seulement).
+			await tracerLot(ex, appelant.droits, p.lot_id, instant);
+			return (await listerPhotos(ex, { lotId: p.lot_id })).map(versApi);
+		}
+		const q = await lireRequete(ex, contexte, appelant.droits, p.requete_id ?? '', instant);
+		return (await listerPhotos(ex, { ligneIds: q.lignes.map((l) => l.id) })).map(versApi);
+	}
+});
+
+const justificatif = { type: 'uuid', obligatoire: true, description: 'Justificatif' } as const;
+const versionJustificatif = {
+	type: 'entier',
+	obligatoire: true,
+	min: 1,
+	description: 'Version lue'
+} as const;
+
+export const stockJustificatifsPreparer = definirAction({
+	nom: 'stock.justificatifs.preparer',
+	description:
+		'Prépare en brouillon le justificatif d’une perte pour la ferme : lot, produit, attendu, compté, perte en colis et en kilos, constat, photos. Rien ne part : il faut le relire, puis l’envoyer dans l’écran.',
+	niveau: 2,
+	ecriture: true,
+	roles: ['coordination'],
+	parametres: {
+		mouvement_id: { type: 'uuid', obligatoire: true, description: 'Mouvement de perte' }
+	},
+	exemple: { mouvement_id: UUID_EXEMPLE },
+	executer: async ({ ex, contexte }, p) =>
+		versApi(await preparerJustificatif(ex, contexte, p.mouvement_id))
+});
+
+export const stockJustificatifsModifier = definirAction({
+	nom: 'stock.justificatifs.modifier',
+	description:
+		'Corrige le texte d’un justificatif non envoyé ; il redevient un brouillon à relire.',
+	niveau: 2,
+	ecriture: true,
+	roles: ['coordination'],
+	parametres: {
+		id: justificatif,
+		version: versionJustificatif,
+		texte: { type: 'texte', obligatoire: true, longueurMax: 4000, description: 'Texte' }
+	},
+	exemple: { id: UUID_EXEMPLE, version: 1, texte: 'Justificatif de perte…' },
+	executer: async ({ ex, contexte, instant }, p) =>
+		versApi(await modifierJustificatif(ex, contexte, p.id, p.version, p.texte, instant))
+});
+
+export const stockJustificatifsRelire = definirAction({
+	nom: 'stock.justificatifs.relire',
+	description: 'Marque le justificatif comme relu : il peut alors être envoyé.',
+	niveau: 3,
+	ecriture: true,
+	roles: ['coordination'],
+	parametres: { id: justificatif, version: versionJustificatif },
+	exemple: { id: UUID_EXEMPLE, version: 1 },
+	executer: async ({ ex, contexte, instant }, p) =>
+		versApi(await relireJustificatif(ex, contexte, p.id, p.version, instant))
+});
+
+export const stockJustificatifsEnvoyer = definirAction({
+	nom: 'stock.justificatifs.envoyer',
+	description:
+		'Envoie à la ferme un justificatif relu : il paraît dans son espace. Action à fort enjeu (niveau 4) : jamais par un assistant.',
+	niveau: 4,
+	ecriture: true,
+	roles: ['coordination'],
+	parametres: { id: justificatif, version: versionJustificatif },
+	exemple: { id: UUID_EXEMPLE, version: 2 },
+	executer: async ({ ex, contexte, instant }, p) =>
+		versApi(await envoyerJustificatif(ex, contexte, p.id, p.version, instant))
+});
+
+export const stockJustificatifsLister = definirAction({
+	nom: 'stock.justificatifs.lister',
+	description:
+		'Justificatifs de perte : tous pour la coordination, le bureau et l’administration ; pour une ferme, ceux qui lui ont été envoyés.',
+	niveau: 1,
+	ecriture: false,
+	roles: ['ferme', 'coordination', 'bureau', 'administration'],
+	parametres: {
+		lot_id: { type: 'uuid', description: 'Seulement ce lot' },
+		etat: { type: 'liste', valeurs: ETATS_JUSTIFICATIF, description: 'Seulement cet état' }
+	},
+	exemple: {},
+	executer: async ({ ex, appelant }, p) =>
+		(await listerJustificatifs(ex, appelant.droits, { lotId: p.lot_id, etat: p.etat })).map(versApi)
 });

@@ -3,6 +3,7 @@
 import {
 	bigint,
 	boolean,
+	customType,
 	date,
 	integer,
 	jsonb,
@@ -430,4 +431,51 @@ export const mouvementStock = pgTable('mouvement_stock', {
 	auteurType: text('auteur_type', { enum: ['utilisateur', 'acces', 'systeme'] }).notNull(),
 	auteurId: uuid('auteur_id'),
 	creeLe: instant('cree_le').notNull().defaultNow()
+});
+
+// Lot 3.2b : photos et justificatifs de perte (migrations/0010_photos_justificatifs.sql).
+
+const octets = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => 'bytea' });
+
+export const TYPES_PHOTO = ['image/jpeg', 'image/png', 'image/webp'] as const;
+
+export const photo = pgTable('photo', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	ligneRequeteId: uuid('ligne_requete_id').references(() => ligneRequete.id),
+	lotId: uuid('lot_id').references(() => lot.id),
+	typeMime: text('type_mime', { enum: TYPES_PHOTO }).notNull(),
+	octets: octets('octets').notNull(),
+	empreinte: text('empreinte').notNull(),
+	priseLe: instant('prise_le').notNull(),
+	cleAppareil: text('cle_appareil').unique(),
+	auteurType: text('auteur_type', { enum: ['utilisateur', 'acces', 'systeme'] }).notNull(),
+	auteurId: uuid('auteur_id'),
+	creeLe: instant('cree_le').notNull().defaultNow()
+});
+
+export const ETATS_JUSTIFICATIF = ['brouillon', 'relu', 'envoye'] as const;
+
+export const justificatifPerte = pgTable('justificatif_perte', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	mouvementId: uuid('mouvement_id')
+		.notNull()
+		.unique()
+		.references(() => mouvementStock.id),
+	lotId: uuid('lot_id')
+		.notNull()
+		.references(() => lot.id),
+	fermeId: uuid('ferme_id')
+		.notNull()
+		.references(() => ferme.id),
+	texte: text('texte').notNull(),
+	etat: text('etat', { enum: ETATS_JUSTIFICATIF }).notNull().default('brouillon'),
+	reluPar: uuid('relu_par'),
+	reluLe: instant('relu_le'),
+	envoyePar: uuid('envoye_par'),
+	envoyeLe: instant('envoye_le'),
+	creeLe: instant('cree_le').notNull().defaultNow(),
+	creePar: uuid('cree_par'),
+	modifieLe: instant('modifie_le').notNull().defaultNow(),
+	modifiePar: uuid('modifie_par'),
+	version: integer('version').notNull().default(1)
 });
