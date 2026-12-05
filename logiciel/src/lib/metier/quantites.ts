@@ -44,3 +44,11 @@ export function formaterQuantite(grammes: number, poidsParColisGrammes: number):
 	if (colis === 0) return formaterKilos(reste);
 	return `${texteColis} + ${formaterKilos(reste)}`;
 }
+
+/** Lit un poids écrit en kilos (« 4,8 », « 10 », « 0.25 ») en grammes entiers, sans nombre à virgule flottante. */
+export function lireKilos(texte: string): number {
+	const propre = texte.trim().replace(/\s/g, '');
+	const forme = /^(\d{1,6})(?:[.,](\d{1,3}))?$/.exec(propre);
+	if (!forme) throw new QuantiteInvalide(`« ${texte} » n’est pas un poids en kilos (ex. : 4,8).`);
+	return Number(forme[1]) * 1000 + Number((forme[2] ?? '').padEnd(3, '0'));
+}

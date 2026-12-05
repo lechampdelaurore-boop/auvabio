@@ -8,7 +8,8 @@ import {
 	emballage,
 	famille,
 	produit,
-	produitPlanifiable
+	produitPlanifiable,
+	zone
 } from '../base/schema';
 import { fiche, texteOuRien } from './fiche';
 
@@ -139,6 +140,7 @@ export const produits = fiche(produit, {
 		emballage_id: p.emballageId,
 		caisse_a_preciser: p.caisseAPreciser,
 		conservation_jours: p.conservationJours,
+		zone_defaut_id: p.zoneDefautId,
 		gere_par_lot: p.gereParLot,
 		actif: p.actif,
 		ref_zandoly: p.refZandoly,
@@ -232,6 +234,8 @@ export function listerProduits(
 			codeEmballage: emballage.code,
 			caisseAPreciser: produit.caisseAPreciser,
 			conservationJours: produit.conservationJours,
+			zoneDefautId: produit.zoneDefautId,
+			zoneDefaut: zone.nom,
 			gereParLot: produit.gereParLot,
 			actif: produit.actif,
 			refZandoly: produit.refZandoly,
@@ -245,6 +249,7 @@ export function listerProduits(
 		.innerJoin(conditionnement, eq(conditionnement.id, produit.conditionnementId))
 		.leftJoin(debouche, eq(debouche.id, produit.deboucheId))
 		.leftJoin(emballage, eq(emballage.id, produit.emballageId))
+		.leftJoin(zone, eq(zone.id, produit.zoneDefautId))
 		.where(
 			and(
 				filtre.tout || filtre.id ? undefined : eq(produit.actif, true),
