@@ -1,0 +1,20 @@
+import type { PageServerLoad } from './$types';
+
+const LIBELLES = {
+	ferme: 'Ferme',
+	coordination: 'Coordination',
+	batiment: 'Bâtiment (chauffeur-livreur)',
+	bureau: 'Bureau',
+	administration: 'Administration'
+} as const;
+
+export const load: PageServerLoad = ({ locals }) => {
+	const session = locals.session;
+	if (!session) return { personne: null };
+	return {
+		personne: {
+			nom: session.utilisateur.nomAffiche,
+			roles: session.droits.roles.map((role) => LIBELLES[role])
+		}
+	};
+};

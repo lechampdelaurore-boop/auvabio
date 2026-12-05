@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 (lot 0.3b : écrans de connexion)
+- Décision D-051. `logiciel/src/routes/` : connexion, code, déconnexion, activation par invitation, premier compte (`/installation`), accueil connecté ; `hooks.server.ts` (session, en-têtes de protection) ; `logiciel/essais/` et `playwright.config.ts` : essai de bout en bout, lancé par les contrôles automatiques.
+- ROADMAP (étape 11), ETAT mis à jour ; README du logiciel (variables `ORIGIN`, `JETON_INSTALLATION`).
+
 ## 2026-12-05 (lot 0.3a : comptes, rôles, connexion)
 - Décision D-050. `logiciel/migrations/0002_comptes_roles.sql` (comptes, rôles, invitations, sessions, journal des accès non effaçable) ; `src/lib/server/securite/` (empreinte des mots de passe, codes à usage unique, chiffrement, jetons) ; `src/lib/server/comptes/` (droits, invitation, attribution et retrait des rôles, connexion en deux temps, sessions, premier compte) et leurs tests sur les scénarios S0-01 à S0-05.
 - ROADMAP (étape 11), ETAT mis à jour ; README du logiciel.

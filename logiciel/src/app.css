@@ -55,3 +55,67 @@ textarea {
 	/* 16 px au moins : sinon l'iPhone zoome sur le champ. */
 	font-size: 16px;
 }
+
+.formulaire {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	max-width: 26rem;
+}
+
+.formulaire label {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	font-weight: 500;
+}
+
+input {
+	padding: 0.6rem 0.7rem;
+	border: 1px solid #c9c9c9;
+	border-radius: 4px;
+}
+
+button,
+.bouton {
+	display: inline-block;
+	background: var(--vert);
+	color: #fff;
+	border: 0;
+	border-radius: 4px;
+	padding: 0.75rem 1.1rem;
+	font-size: 1rem;
+	text-decoration: none;
+	cursor: pointer;
+	min-height: 44px;
+}
+
+button.secondaire {
+	background: #fff;
+	color: var(--vert);
+	border: 1px solid var(--vert);
+}
+
+.erreur {
+	color: #a12b1f;
+	background: #fdecea;
+	padding: 0.6rem 0.8rem;
+	border-radius: 4px;
+}
+
+.succes {
+	color: var(--vert);
+	background: var(--vert-clair);
+	padding: 0.6rem 0.8rem;
+	border-radius: 4px;
+}
+
+.cle {
+	font-family: ui-monospace, monospace;
+	font-size: 1.1rem;
+	letter-spacing: 0.08em;
+	word-break: break-all;
+	background: var(--fond);
+	padding: 0.6rem;
+	border-radius: 4px;
+}
