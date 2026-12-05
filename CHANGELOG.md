@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 (découpage du premier chantier)
+- Ajout de docs/cahier-des-charges/premier-chantier-lots.md : lots 0 à 4 avant les retours sur la maquette, lots 5 à 13 après ; décision D-042 ; ROADMAP (étape 11, § 3.12), README du cahier des charges et ETAT mis à jour.
+
 ## 2026-12-05 (remise en ordre des registres)
 - ROADMAP § 2 : le premier chantier de code (D-033) est autorisé avant la fin des étapes 9 et 10, à ses conditions (choix de la technique par François, lots un à un, écrans en attente des retours non codés) ; tableau : étape 11, sous-étapes 9.1, 9.4 et 9.7 mises à jour ; § 3.12 : remarque sur le premier chantier.
 - Numérotation des voies techniques alignée sur D-032 (D-040) : fiche principale § 2.1, 2.2, 2.4 ; F07, F21, cadre commun, première version, méthode de coordination avec OTF.
