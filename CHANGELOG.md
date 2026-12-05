@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 (plan de reprise de Zandoly)
+- Ajout de docs/cahier-des-charges/plan-reprise-zandoly.md (D-044) ; renvois dans F23, le modèle des données, le découpage en lots, le README ; ROADMAP 10 bis et ETAT mis à jour.
+
 ## 2026-12-05 (modèle des données)
 - Ajout de docs/cahier-des-charges/modele-des-donnees.md : modèle des lots 0 à 4 figé, catalogue des actions de l'API avec niveaux d'autorisation, objets des lots 5 à 13 esquissés, correspondance avec la structure de Zandoly ; décision D-043 ; ROADMAP 9.5, cadre commun § 5, README et ETAT mis à jour.
 
