@@ -70,7 +70,7 @@ Fonctions écartées ou reportées : voir le cadre commun, § 4.3.
 
 **Première version courte et utile** (proposition du 29/11/2026 ; chemin A retenu le 4/12/2026 avec un périmètre élargi, D-033, voir son § 0) : [premiere-version.md](premiere-version.md). Elle dit quelles règles de ces fiches seraient construites d'abord, ce qui est reporté et pourquoi.
 
-**Premier chantier de code, découpage en lots** (5/12/2026, D-042) : [premier-chantier-lots.md](premier-chantier-lots.md).
+**Premier chantier de code, découpage en lots** (5/12/2026, D-042) : [premier-chantier-lots.md](premier-chantier-lots.md). **Modèle des données** de ce chantier, avec le catalogue des actions de l'API (5/12/2026, D-043) : [modele-des-donnees.md](modele-des-donnees.md).
 
 **Exigences issues de la maquette** (4 et 5/12/2026, E-01 à E-31, D-036, D-041) : [exigences-maquette.md](exigences-maquette.md). Elles l'emportent sur les fiches en cas de contradiction.
 

@@ -93,6 +93,8 @@ Valable dans toutes les voies de la section 2 de la fiche principale (numérotat
 Tant qu'OTF n'a pas autorisé l'écriture par écrit (accord oral du 29/11/2026, D-024, confirmation écrite à obtenir), le module **lit** OTF et **prépare** des fichiers d'import qu'un humain vérifie et importe (règle 5 des instructions du projet).
 
 ## 5. Modèle des données commun (première version, à figer à l'étape 9.5)
+Pour le premier chantier (D-033), le modèle figé est dans [modele-des-donnees.md](modele-des-donnees.md) (D-043) ; il l'emporte sur ce tableau en cas d'écart.
+
 Chaque objet a un identifiant interne, une date de création, l'auteur, et un historique non effaçable des modifications (E1.6). Aucune suppression définitive : suppression « douce » de 90 jours au moins.
 
 | Objet | Ce que c'est | Champs principaux | Liens |
