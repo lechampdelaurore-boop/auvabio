@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 (échange de commandes Socleo)
+- Ajout de docs/outils/echange-commandes-socleo.md : récit anonymisé d'une autre structure (commandes de Socleo à Socleo) et relevé des mécanismes d'échange documentés par Socleo (passerelle e-mail, API Circuit ouvert, copie de produits entre sites). Conclusion : lien sans API non démontré ; détail de la synchronisation des commandes entre sites à relire dans l'aide en ligne (non vérifié).
+
 ## 2026-12-05
 - Exigences de François issues de la maquette (E-01 à E-20) reportées au dépôt : docs/cahier-des-charges/exigences-maquette.md ; décision D-036 ; Q-004 (prix) et sens des codes de Q-014 réglés. Fiches F01 à F25 non réécrites : les exigences l'emportent en cas de contradiction.
 
