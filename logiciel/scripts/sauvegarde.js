@@ -26,6 +26,8 @@ export const TABLES = [
 	'compteur_lot',
 	'lot',
 	'mouvement_stock',
+	'photo',
+	'justificatif_perte',
 	'journal_acces',
 	'historique',
 	'reglage',

@@ -7,32 +7,11 @@ import type { Executant } from '../base/connexion';
 import { RegleNonRespectee } from '../base/objets';
 import { ferme, lot, produit } from '../base/schema';
 import { enregistrerTypeRequete, type LigneATraiter } from '../requetes/types';
+import { lireCible } from './cibles';
+import { rattacherPhotos } from './photos';
 import { creerLot, enregistrerMouvement, niveauDuLot } from './stock';
 
 export const RELEVE_STOCK = 'releve_stock';
-const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
-const NOUVEAU = new RegExp(`^nouveau:(${UUID})(?::(${UUID}))?$`, 'i');
-const NUMERO = /^L-\d{2}-\d{5,}$/i;
-
-type Cible =
-	| { genre: 'lot'; numero: string }
-	| { genre: 'nouveau'; produitId: string; fermeId: string | null };
-
-export function lireCible(cible: string): Cible {
-	const c = cible.trim();
-	if (NUMERO.test(c)) return { genre: 'lot', numero: c.toUpperCase() };
-	const m = NOUVEAU.exec(c);
-	if (m)
-		return {
-			genre: 'nouveau',
-			produitId: m[1].toLowerCase(),
-			fermeId: m[2]?.toLowerCase() ?? null
-		};
-	throw new RegleNonRespectee(
-		`« ${c.slice(0, 40)} » : un numéro de lot (L-26-00001) ou un lot non prévu (nouveau:<produit>) est attendu`
-	);
-}
-
 async function lotParNumero(ex: Executant, numero: string) {
 	const [l] = await ex.select().from(lot).where(eq(lot.numero, numero));
 	if (!l) throw new RegleNonRespectee(`le lot ${numero} n’existe pas`);
@@ -92,7 +71,7 @@ enregistrerTypeRequete({
 				);
 			}
 			if (compte <= 0) throw new RegleNonRespectee('un lot non prévu entre avec au moins un colis');
-			await creerLot(
+			const cree = await creerLot(
 				ex,
 				contexte,
 				{
@@ -108,6 +87,8 @@ enregistrerTypeRequete({
 				},
 				saisieLe
 			);
+			// Les photos prises au relevé suivent le lot (E-27).
+			await rattacherPhotos(ex, ligne.id, cree.id);
 			return;
 		}
 		const l = await lotParNumero(ex, c.numero);

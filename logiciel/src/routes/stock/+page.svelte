@@ -27,6 +27,11 @@
 			dateStyle: 'short',
 			timeStyle: 'short'
 		});
+	const ETATS_JUSTIFICATIF: Record<string, string> = {
+		brouillon: 'brouillon, à relire',
+		relu: 'relu, prêt à envoyer',
+		envoye: 'envoyé à la ferme'
+	};
 	const total = $derived(data.lots.reduce((n, l) => n + l.niveau, 0));
 </script>
 
@@ -69,18 +74,81 @@
 				le {jour(data.trace.lot.entre_le)} · {data.trace.lot.zone ?? 'zone à préciser'} ·
 				<strong>{data.trace.lot.niveau} colis</strong>
 			</p>
+			{#if data.trace.photos.length}
+				<p class="photos">
+					{#each data.trace.photos as ph (ph.id)}
+						<a href={resolve('/photos/[id]', { id: ph.id })} target="_blank" rel="noopener">
+							<img
+								src={resolve('/photos/[id]', { id: ph.id })}
+								alt={`Photo du ${heure(ph.prise_le)}`}
+								loading="lazy"
+							/>
+						</a>
+					{/each}
+				</p>
+			{/if}
 			<ul>
 				{#each data.trace.mouvements as m (m.id)}
 					<li>
 						{heure(m.prend_effet_le)} : {MOUVEMENTS[m.type]}{m.quantite !== 0
 							? ` (${m.quantite > 0 ? '+' : ''}${m.quantite})`
 							: ''}{m.motif ? `, « ${m.motif} »` : ''}
+						{#if data.coordination && m.type === 'perte' && !data.justificatifs.some((j) => j.mouvement_id === m.id)}
+							<form method="POST" action="?/preparerJustificatif" class="en-ligne">
+								<input type="hidden" name="mouvement_id" value={m.id} />
+								<input type="hidden" name="lot" value={data.recherche} />
+								<input type="hidden" name="cle" value={`${data.cle}-j-${m.id}`} />
+								<button type="submit" class="secondaire petit">Justificatif pour la ferme</button>
+							</form>
+						{/if}
 					</li>
 				{/each}
 			</ul>
+			{#if data.coordination}
+				{#each data.justificatifs as j (j.id)}
+					<form method="POST" class="justificatif" aria-label="Justificatif de perte">
+						<h3>Justificatif de perte · {ETATS_JUSTIFICATIF[j.etat]}</h3>
+						<input type="hidden" name="id" value={j.id} />
+						<input type="hidden" name="version" value={j.version} />
+						<input type="hidden" name="lot" value={data.recherche} />
+						<input type="hidden" name="cle" value={`${data.cle}-jv-${j.id}-${j.version}`} />
+						<textarea
+							name="texte"
+							rows="7"
+							readonly={j.etat === 'envoye'}
+							aria-label="Texte du justificatif">{j.texte}</textarea
+						>
+						{#if j.etat !== 'envoye'}
+							<p class="gestes-justificatif">
+								<button type="submit" formaction="?/modifierJustificatif" class="secondaire petit">
+									Enregistrer le texte
+								</button>
+								{#if j.etat === 'brouillon'}
+									<button type="submit" formaction="?/relireJustificatif" class="petit">
+										J’ai relu
+									</button>
+								{:else}
+									<button type="submit" formaction="?/envoyerJustificatif" class="petit">
+										Envoyer à la ferme
+									</button>
+								{/if}
+							</p>
+						{/if}
+					</form>
+				{/each}
+			{/if}
 		{:else}
 			<p>Aucun lot « {data.recherche} » parmi ceux que vous pouvez voir.</p>
 		{/if}
+	</section>
+{/if}
+
+{#if !data.coordination && data.justificatifs.length}
+	<section class="bloc" aria-label="Justificatifs de perte reçus">
+		<h2>Justificatifs de perte reçus</h2>
+		{#each data.justificatifs as j (j.id)}
+			<pre class="texte">{j.texte}</pre>
+		{/each}
 	</section>
 {/if}
 
@@ -227,6 +295,29 @@
 		text-decoration: underline;
 		cursor: pointer;
 		font: inherit;
+	}
+	.photos img {
+		width: 6rem;
+		height: 6rem;
+		object-fit: cover;
+		margin-right: 0.4rem;
+		border-radius: 3px;
+	}
+	.justificatif textarea {
+		width: 100%;
+		font: inherit;
+	}
+	.texte {
+		white-space: pre-wrap;
+		font: inherit;
+		background: #fff;
+		padding: 0.6rem;
+	}
+	.gestes-justificatif,
+	.en-ligne {
+		display: inline-flex;
+		gap: 0.4rem;
+		align-items: center;
 	}
 	.vide {
 		color: #777;

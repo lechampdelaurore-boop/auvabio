@@ -57,7 +57,25 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 					: []
 			)
 		: [];
-	return { aControler, miennes, fermes, cle: randomUUID(), fait: url.searchParams.get('fait') };
+	// Photos prises au relevé, rangées ligne par ligne pour la personne qui contrôle (E-27).
+	const photos: Record<string, string[]> = {};
+	for (const q of aControler.filter((x) => x.type === 'releve_stock')) {
+		const r = await executerAction(db, appelant, 'stock.photos.lister', {
+			parametres: { requete_id: q.id }
+		});
+		if (r.statut !== 200) continue;
+		for (const p of r.corps.resultat as { id: string; ligne_requete_id: string | null }[]) {
+			if (p.ligne_requete_id) (photos[p.ligne_requete_id] ??= []).push(p.id);
+		}
+	}
+	return {
+		aControler,
+		miennes,
+		fermes,
+		photos,
+		cle: randomUUID(),
+		fait: url.searchParams.get('fait')
+	};
 };
 
 async function agir(

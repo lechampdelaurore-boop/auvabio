@@ -60,6 +60,16 @@
 						<td>{l.numero}</td>
 						<td>
 							{l.libelle}
+							{#each data.photos[l.id] ?? [] as photo (photo)}
+								<a href={resolve('/photos/[id]', { id: photo })} target="_blank" rel="noopener">
+									<img
+										class="vignette"
+										src={resolve('/photos/[id]', { id: photo })}
+										alt={`Photo de la ligne ${l.numero}`}
+										loading="lazy"
+									/>
+								</a>
+							{/each}
 							{#if l.autres_saisies > 0}
 								<span class="retard" role="note">
 									aussi compté dans {l.autres_saisies} autre{l.autres_saisies > 1 ? 's' : ''} relevé{l.autres_saisies >
@@ -233,6 +243,14 @@
 		min-height: 0;
 		padding: 0.3rem 0.6rem;
 		font-size: 0.9rem;
+	}
+	.vignette {
+		width: 3.5rem;
+		height: 3.5rem;
+		object-fit: cover;
+		vertical-align: middle;
+		margin-left: 0.3rem;
+		border-radius: 3px;
 	}
 	.invisible {
 		position: absolute;

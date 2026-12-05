@@ -6,6 +6,16 @@ import { codePourPas, pasDeTemps } from '../src/lib/server/securite/second-facte
 const ADRESSE = 'adam@exemple.invalid';
 const MOT_DE_PASSE = 'mot-de-passe-fictif-essai';
 
+/**
+ * Le code change toutes les 30 s : s'il reste moins de 5 s dans le pas en cours, on attend le suivant, pour que
+ * le code tapé soit encore valable quand le serveur le vérifie (l'essai échouait parfois à la bascule).
+ */
+async function pasStable(page: Page) {
+	const reste = 30_000 - (Date.now() % 30_000);
+	if (reste < 5_000) await page.waitForTimeout(reste + 200);
+	return pasDeTemps(new Date());
+}
+
 test('premier compte, activation, connexion en deux temps, déconnexion', async ({
 	page,
 	context
@@ -23,7 +33,7 @@ test('premier compte, activation, connexion en deux temps, déconnexion', async 
 	const secret = (await page.getByLabel('Clé à recopier').textContent())?.trim() ?? '';
 	expect(secret).toMatch(/^[A-Z2-7]{32}$/);
 	// Le pas précédent (accepté) à l'activation laisse le pas courant libre pour la connexion.
-	await page.getByLabel('Code').fill(codePourPas(secret, pasDeTemps(new Date()) - 1));
+	await page.getByLabel('Code').fill(codePourPas(secret, (await pasStable(page)) - 1));
 	await page.getByRole('button', { name: 'Activer mon compte' }).click();
 	await expect(page).toHaveURL(/\/connexion\?active/);
 	await expect(page.getByRole('status')).toContainText('Votre compte est prêt');
@@ -44,7 +54,7 @@ test('premier compte, activation, connexion en deux temps, déconnexion', async 
 	await page.getByLabel('Code').fill('000000');
 	await page.getByRole('button', { name: 'Se connecter' }).click();
 	await expect(page.getByRole('alert')).toContainText('Code incorrect');
-	await page.getByLabel('Code').fill(codePourPas(secret, pasDeTemps(new Date())));
+	await page.getByLabel('Code').fill(codePourPas(secret, await pasStable(page)));
 	await page.getByRole('button', { name: 'Se connecter' }).click();
 	await expect(page.getByText('Bonjour Adam Admin.')).toBeVisible();
 	await expect(page.getByText('Vos rôles : Administration, Bureau.')).toBeVisible();
@@ -67,6 +77,9 @@ test('premier compte, activation, connexion en deux temps, déconnexion', async 
 	await expect(page).toHaveURL(/\/connexion$/);
 	await page.goto('/');
 	await expect(page.getByRole('link', { name: 'Se connecter' })).toBeVisible();
+
+	const photo = await page.request.get('/photos/6f1c2b0a-1d2e-4c3b-9a8f-0e1d2c3b4a59');
+	expect(photo.status()).toBe(401);
 
 	const installation = await page.goto('/installation');
 	expect(installation?.status()).toBe(404);
@@ -236,5 +249,20 @@ async function essayerReferentiels(page: Page, idAdam: string) {
 	const trace = page.getByRole('region', { name: 'Traçabilité du lot' });
 	await expect(trace).toContainText(`Lot ${numero}`);
 	await expect(trace).toContainText('sortie (-4), « expédition »');
+
+	// Perte, puis justificatif pour la ferme : brouillon, relu, envoyé (E-28).
+	const ligneLot = page.getByRole('row', { name: /Carotte, colis 10 kg/ });
+	await ligneLot.getByLabel(`Mouvement du lot ${numero}`).selectOption('perte');
+	await ligneLot.getByLabel(`Colis du lot ${numero}`).fill('1');
+	await ligneLot.getByLabel(`Motif du lot ${numero}`).fill('colis écrasé');
+	await ligneLot.getByRole('button', { name: 'Enregistrer' }).click();
+	await expect(page.getByRole('status')).toContainText('Enregistré');
+	await page.goto(`/stock?lot=${numero}`);
+	await page.getByRole('button', { name: 'Justificatif pour la ferme' }).click();
+	const texte = page.getByLabel('Texte du justificatif');
+	await expect(texte).toHaveValue(/Perte : 1 colis, soit 10 kg\./);
+	await page.getByRole('button', { name: 'J’ai relu' }).click();
+	await page.getByRole('button', { name: 'Envoyer à la ferme' }).click();
+	await expect(page.getByRole('heading', { name: /envoyé à la ferme/ })).toBeVisible();
 	await page.goto('/');
 }
