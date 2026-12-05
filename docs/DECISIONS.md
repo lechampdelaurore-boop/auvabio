@@ -183,3 +183,7 @@ D-033 prévoit que notre outil tienne le stock du bâtiment. Or les sorties de s
 Raison : aucune saisie en plus et aucun risque pour les tournées.
 Tranché par : François (5/12/2026, option recommandée).
 
+## D-036 — Exigences de François issues de la maquette : prix commun, planification collective par lots, type de caisse, règle 15/7 non appliquée (4/12/2026)
+En essayant la maquette du nouveau Zandoly, François a donné vingt exigences, consignées dans docs/cahier-des-charges/exigences-maquette.md (E-01 à E-20). Les plus structurantes : le prix n'est jamais modifiable par la ferme (groupe prix, réponse à Q-004) ; la planification en cours n'est jamais modifiée par le producteur, la planification collective se fait par lots fixés par le conseil d'administration, répartis en réunion plénière sans règle automatique, avec requête d'aléa en pourcentage ; le type de caisse (PB, PH, GB, GH) est fixé par conditionnement ; la règle des 15 jours / 7 jours n'est ni appliquée ni affichée tant qu'elle n'est pas confirmée (Q-011 ouverte). Ces exigences l'emportent sur les fiches F01 à F25 en cas de contradiction, jusqu'à leur mise à jour.
+Raison : paroles de François en essayant la maquette (journal du 4/12/2026).
+Tranché par : François (4/12/2026).

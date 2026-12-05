@@ -33,6 +33,7 @@
 - Première version (D-033) : Q-057 (pilote ou démarrage de toutes les fermes à la fois) reste ouverte, à poser au bureau avant la mise en service.
 
 ## Journal
+- 05/12/2026 : vingt exigences de François issues de la maquette reportées au cahier des charges (docs/cahier-des-charges/exigences-maquette.md, D-036) : prix commun jamais modifiable par la ferme, planification collective par lots, type de caisse, règle 15/7 non appliquée. Fiches à mettre à jour au fil des lots.
 - 05/12/2026 : sorties de stock : tant que la répartition reste dans Socleo, le relevé validé du chauffeur-livreur recale le stock de notre outil (D-035).
 - 04/12/2026 : proposition de première version alignée sur D-033 (premiere-version.md § 0) : Q-052 réglée (chemin A), Q-053 à Q-055 sans objet pour le premier chantier, réserve notée sur les sorties de stock tant que la répartition reste dans Socleo.
 - 04/12/2026 : type de caisse (PB, PH, GB, GH) de chaque produit relevé sur les fiches d'agréage MAGASINS (docs/referentiels/agreage-caisses.md, norme seule) ; rapprochement avec les 761 produits actifs de Zandoly fait hors dépôt, produits sans fiche listés à part. À vérifier avec Romain.
