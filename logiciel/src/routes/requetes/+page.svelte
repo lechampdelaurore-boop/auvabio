@@ -57,7 +57,19 @@
 			<tbody>
 				{#each q.lignes as l (l.id)}
 					<tr>
-						<td>{l.numero}</td><td>{l.cible}</td><td>{saisie(l)}</td><td>{l.theorique ?? '—'}</td>
+						<td>{l.numero}</td>
+						<td>
+							{l.libelle}
+							{#if l.autres_saisies > 0}
+								<span class="retard" role="note">
+									aussi compté dans {l.autres_saisies} autre{l.autres_saisies > 1 ? 's' : ''} relevé{l.autres_saisies >
+									1
+										? 's'
+										: ''} : choisissez
+								</span>
+							{/if}
+						</td>
+						<td>{saisie(l)}</td><td>{l.theorique ?? '—'}</td>
 						<td><span class={`ecart ${l.couleur}`}>{signe(l.ecart)}</span></td>
 						<td>{ETATS[l.etat]}</td>
 						<td class="actions">
@@ -67,8 +79,42 @@
 									<input type="hidden" name="version" value={q.version} />
 									<input type="hidden" name="ligne_id" value={l.id} />
 									<input type="hidden" name="cle" value={`${data.cle}-v-${l.id}`} />
-									<button type="submit" class="petit">Valider la ligne {l.numero}</button>
+									<button type="submit" class="petit">
+										{l.cible.startsWith('nouveau:')
+											? 'Valider l’entrée, ligne'
+											: 'Valider la ligne'}
+										{l.numero}
+									</button>
 								</form>
+								{#if l.cible.startsWith('nouveau:')}
+									<form method="POST" action="?/choisirFerme">
+										<input type="hidden" name="ligne_id" value={l.id} />
+										<input type="hidden" name="cle" value={`${data.cle}-f-${l.id}`} />
+										<select
+											name="ferme_id"
+											required
+											aria-label={`Ferme du lot non prévu, ligne ${l.numero}`}
+										>
+											{#each data.fermes as f (f.id)}
+												<option value={f.id} selected={l.complement?.ferme_id === f.id}>
+													{f.nom}
+												</option>
+											{/each}
+										</select>
+										<button type="submit" class="secondaire petit">Choisir la ferme</button>
+									</form>
+								{:else if l.ecart !== null && l.ecart < 0}
+									<form method="POST" action="?/validerEnPerte">
+										<input type="hidden" name="ligne_id" value={l.id} />
+										<input type="hidden" name="cle" value={`${data.cle}-p-${l.id}`} />
+										<input
+											name="motif"
+											aria-label={`Motif de la perte, ligne ${l.numero}`}
+											placeholder="Motif de la perte"
+										/>
+										<button type="submit" class="secondaire petit">Valider en perte</button>
+									</form>
+								{/if}
 								<form method="POST" action="?/renvoyerLigne">
 									<input type="hidden" name="ligne_id" value={l.id} />
 									<input type="hidden" name="cle" value={`${data.cle}-r-${l.id}`} />
@@ -104,7 +150,7 @@
 		<ul>
 			{#each q.lignes as l (l.id)}
 				<li>
-					Ligne {l.numero} : {l.cible}, {saisie(l)} · {ETATS[l.etat]}
+					Ligne {l.numero} : {l.libelle}, {saisie(l)} · {ETATS[l.etat]}
 					{#if l.commentaire_controle}<em> « {l.commentaire_controle} »</em>{/if}
 					{#if l.etat === 'renvoyee' || l.etat === 'a_refaire'}
 						<form method="POST" action="?/corrigerLigne" class="en-ligne">

@@ -13,6 +13,9 @@ export interface LigneVue {
 	id: string;
 	numero: number;
 	cible: string;
+	libelle: string;
+	autres_saisies: number;
+	complement: Record<string, unknown> | null;
 	quantite: number | null;
 	non_trouve: boolean;
 	theorique: number | null;
@@ -43,7 +46,18 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 		lire('requetes.a_controler'),
 		lire('requetes.lister_miennes')
 	]);
-	return { aControler, miennes, cle: randomUUID(), fait: url.searchParams.get('fait') };
+	// Fermes proposées pour un lot non prévu (E-25) : seulement s'il y en a un à préciser.
+	const nonPrevu = aControler.some((q) => q.lignes.some((l) => l.cible.startsWith('nouveau:')));
+	const fermes = nonPrevu
+		? await executerAction(db, appelant, 'fermes.lister', { parametres: {} }).then((r) =>
+				r.statut === 200
+					? (r.corps.resultat as { id: string; nom_court: string; etat: string }[])
+							.filter((f) => f.etat !== 'sortie')
+							.map((f) => ({ id: f.id, nom: f.nom_court }))
+					: []
+			)
+		: [];
+	return { aControler, miennes, fermes, cle: randomUUID(), fait: url.searchParams.get('fait') };
 };
 
 async function agir(
@@ -84,6 +98,35 @@ export const actions: Actions = {
 				? { ligne_id: champ(d, 'ligne_id'), non_trouve: true }
 				: { ligne_id: champ(d, 'ligne_id'), quantite: Number(champ(d, 'quantite')) }
 		),
+	choisirFerme: ({ locals, request }) =>
+		agir(locals, request, 'requetes.completer_ligne', (d) => ({
+			ligne_id: champ(d, 'ligne_id'),
+			ferme_id: champ(d, 'ferme_id')
+		})),
+	validerEnPerte: async ({ locals, request }) => {
+		// Deux gestes du catalogue : préciser « en perte » avec le motif, puis valider la ligne (E-28).
+		const appelant = appelantDeLaSession(locals, TOUS_LES_ROLES);
+		const d = await request.formData();
+		const db = baseDeDonnees();
+		const cle = champ(d, 'cle') || randomUUID();
+		const precise = await executerAction(db, appelant, 'requetes.completer_ligne', {
+			parametres: {
+				ligne_id: champ(d, 'ligne_id'),
+				en_perte: true,
+				motif: champ(d, 'motif').trim() || undefined
+			},
+			cleDemande: `${cle}-p`
+		});
+		if (precise.statut !== 200)
+			return fail(precise.statut, { erreur: messageDeRefus(precise.corps) });
+		const q = precise.corps.resultat as { id: string; version: number };
+		const valide = await executerAction(db, appelant, 'requetes.valider_lignes', {
+			parametres: { id: q.id, version: q.version, lignes: [champ(d, 'ligne_id')] },
+			cleDemande: `${cle}-v`
+		});
+		if (valide.statut !== 200) return fail(valide.statut, { erreur: messageDeRefus(valide.corps) });
+		redirect(303, '?fait=perte');
+	},
 	envoyer: ({ locals, request }) => agir(locals, request, 'requetes.envoyer', requete),
 	annuler: ({ locals, request }) => agir(locals, request, 'requetes.annuler', requete)
 };

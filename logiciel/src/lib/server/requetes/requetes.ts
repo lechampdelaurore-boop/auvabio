@@ -410,7 +410,7 @@ export async function validerLignes(
 				aRefaire.push(l.numero);
 				continue;
 			}
-			await type.appliquer(tx, contexte, l, l.saisieLe);
+			await type.appliquer(tx, contexte, l, l.saisieLe, q);
 			await tx
 				.update(ligneRequete)
 				.set({
@@ -484,6 +484,51 @@ export async function renvoyerLigne(
 	});
 }
 
+/**
+ * Précise une ligne en attente sans toucher à la saisie (D-061) : la ferme d'un lot non prévu, ou « valider
+ * l'écart en perte ». Réservé à qui contrôle (jamais l'auteur) ; tracé avec l'avant et l'après.
+ */
+export async function completerLigne(
+	ex: Executant,
+	contexte: ContexteEcriture,
+	droits: Droits,
+	ligneId: string,
+	complement: Record<string, unknown>,
+	instant = new Date()
+) {
+	return ex.transaction(async (tx) => {
+		const [l] = await tx
+			.select()
+			.from(ligneRequete)
+			.where(eq(ligneRequete.id, ligneId))
+			.for('update');
+		if (!l) throw new Introuvable('ligne de requête');
+		const q = await verrouiller(tx, l.requeteId);
+		const { type } = await exigerControleur(tx, contexte, droits, q, instant);
+		if (l.etat !== 'en_attente')
+			throw new RegleNonRespectee('seule une ligne en attente se précise');
+		if (!type.verifierComplement) {
+			throw new RegleNonRespectee('ce type de requête ne se précise pas');
+		}
+		const nouveau = await type.verifierComplement(tx, l, {
+			...(l.complement ?? {}),
+			...complement
+		});
+		await tx
+			.update(ligneRequete)
+			.set({ complement: nouveau, version: l.version + 1 })
+			.where(eq(ligneRequete.id, ligneId));
+		await tracer(tx, contexte, {
+			objetType: 'ligne_requete',
+			objetId: ligneId,
+			action: 'modification',
+			avant: { complement: l.complement },
+			apres: { requete_id: q.id, numero: l.numero, complement: nouveau }
+		});
+		return decrire(q, await lignesDe(tx, q.id), await reglageControle(tx, type, instant), instant);
+	});
+}
+
 /** Annule une requête dont aucune ligne n'a été validée (seule la personne qui a saisi). */
 export async function annuler(
 	ex: Executant,
@@ -528,10 +573,55 @@ export async function lireRequete(
 		aLeRole(droits, 'bureau', 'administration') ||
 		(q.fermeId !== null && peutVoirFerme(droits, q.fermeId));
 	if (!voit) throw new Refus('requête d’une autre personne');
-	return decrire(q, await lignesDe(ex, id), reglage, instant);
+	const lignes = await lignesDe(ex, id);
+	return decrire(
+		q,
+		lignes,
+		reglage,
+		instant,
+		await libellesDe(
+			ex,
+			q.type,
+			lignes.map((l) => l.cible)
+		),
+		await enAttenteAilleurs(ex, q.type, lignes)
+	);
 }
 
-function decrire(q: Requete, lignes: Ligne[], reglage: ReglageControle, instant: Date) {
+/** Nombre de lignes en attente, toutes requêtes du même type confondues, pour chaque cible des lignes données. */
+async function enAttenteAilleurs(ex: Executant, code: string, lignes: Ligne[]) {
+	const cibles = [...new Set(lignes.filter((l) => l.etat === 'en_attente').map((l) => l.cible))];
+	if (cibles.length === 0) return new Map<string, number>();
+	const comptes = await ex
+		.select({ cible: ligneRequete.cible, n: sql<number>`count(*)::int` })
+		.from(ligneRequete)
+		.innerJoin(requete, eq(requete.id, ligneRequete.requeteId))
+		.where(
+			and(
+				eq(requete.type, code),
+				eq(ligneRequete.etat, 'en_attente'),
+				inArray(ligneRequete.cible, cibles)
+			)
+		)
+		.groupBy(ligneRequete.cible);
+	return new Map(comptes.map((c) => [`${code}|${c.cible}`, c.n]));
+}
+
+/** Libellés en clair des cibles, quand le type sait les donner ; sinon la cible elle-même. */
+async function libellesDe(ex: Executant, code: string, cibles: string[]) {
+	const type = typeRequete(code);
+	if (!type?.decrireCibles || cibles.length === 0) return new Map<string, string>();
+	return type.decrireCibles(ex, [...new Set(cibles)]);
+}
+
+function decrire(
+	q: Requete,
+	lignes: Ligne[],
+	reglage: ReglageControle,
+	instant: Date,
+	libelles = new Map<string, string>(),
+	autres = new Map<string, number>()
+) {
 	const enRetard =
 		q.envoyeeLe !== null &&
 		lignes.some((l) => l.etat === 'en_attente') &&
@@ -541,7 +631,14 @@ function decrire(q: Requete, lignes: Ligne[], reglage: ReglageControle, instant:
 		enRetard,
 		lignes: lignes.map((l) => {
 			const ecart = ecartDe(l);
-			return { ...l, ecart, couleur: couleurDe(ecart, reglage.seuilEcart) };
+			return {
+				...l,
+				libelle: libelles.get(l.cible) ?? l.cible,
+				ecart,
+				couleur: couleurDe(ecart, reglage.seuilEcart),
+				// Même cible en attente dans une autre requête (deux relevés du même lot, E-30) : à départager.
+				autresSaisies: l.etat === 'en_attente' ? (autres.get(`${q.type}|${l.cible}`) ?? 1) - 1 : 0
+			};
 		})
 	};
 }
@@ -604,11 +701,28 @@ async function decrireListe(ex: Executant, liste: Requete[], instant: Date) {
 		const siennes = lignes.filter((l) => l.requeteId === q.id);
 		resultat.push(
 			reglage
-				? decrire(q, siennes, reglage, instant)
+				? decrire(
+						q,
+						siennes,
+						reglage,
+						instant,
+						await libellesDe(
+							ex,
+							q.type,
+							siennes.map((l) => l.cible)
+						),
+						await enAttenteAilleurs(ex, q.type, siennes)
+					)
 				: {
 						...q,
 						enRetard: false,
-						lignes: siennes.map((l) => ({ ...l, ecart: null, couleur: 'gris' }))
+						lignes: siennes.map((l) => ({
+							...l,
+							libelle: l.cible,
+							ecart: null,
+							couleur: 'gris',
+							autresSaisies: 0
+						}))
 					}
 		);
 	}
