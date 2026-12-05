@@ -285,4 +285,4 @@ Chaque geste d'écran correspond à une action (F25-R01, F25-T01). Colonne « Ni
 | offre (+ lignes de produit) | Offre reprise (lecture) | |
 | longue conservation (+ commandes de stock long) | Lot de type « longue conservation » + mouvements | quantité restante = niveau de départ |
 | commande | à décider (rôle des « commandes » à confirmer avec Romain) | les ventes s'y arrêtent le 30/10/2026 |
-Le détail (champ par champ, totaux de contrôle) va dans le plan de reprise (F23).
+Le détail (ordre, transformations, contrôles) est dans le [plan de reprise](plan-reprise-zandoly.md) ; les totaux de contrôle réels sont tenus hors dépôt.
