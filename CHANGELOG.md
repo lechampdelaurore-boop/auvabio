@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 (accès du livreur extérieur)
+- Décision D-069. `logiciel/migrations/0015_acces_livreur.sql` ; `src/lib/server/calendrier/livreur.ts` (création, liste, révocation, ouverture du lien) ; actions `livreurs.acces.creer`, `livreurs.acces.lister`, `livreurs.acces.revoquer` ; page publique `/livreur/<lien>` (sans compte, non indexée) ; section « Livreurs extérieurs » dans le calendrier ; table ajoutée à la sauvegarde (empreinte jamais exportée) ; tests F02-T03 et suivants ; essai de bout en bout.
+
 ## 2026-12-05 (clé physique)
 - Décision D-068. `logiciel/migrations/0014_cle_physique.sql` (clés publiques, défi de session, journal) ; `src/lib/server/comptes/cle-physique.ts` (enregistrement, connexion, rôles qui exigent la clé, retrait) ; code refusé quand la clé est exigée (`connexion.ts`) ; actions `cles_physiques.lister` et `cles_physiques.retirer` ; écran « Mon compte » (`/compte`) et bouton « Utiliser ma clé physique » au second temps ; dépendances `@simplewebauthn/server` 14.1.0 et, pour le navigateur, `@simplewebauthn/browser` 14.0.0 ; clé imitée en logiciel pour les essais ; table ajoutée à la sauvegarde ; essai de bout en bout avec l'authentificateur virtuel de Chromium.
 

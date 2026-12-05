@@ -70,6 +70,14 @@ export interface IndisponibiliteVue {
 	motif: string | null;
 }
 type Choix = { id: string; nom: string };
+export interface AccesLivreurVue {
+	id: string;
+	nom: string;
+	jour: string;
+	tournee: string;
+	etat: 'valable' | 'expire' | 'revoque';
+	ouvertures: number;
+}
 
 export const load: PageServerLoad = async ({ locals, url }) => {
 	const appelant = appelantDeLaSession(locals, TOUS_LES_ROLES);
@@ -88,7 +96,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	const feriesModifiables = coordination || roles.includes('bureau');
 	const ferme = roles.includes('ferme');
 
-	const [dates, tournees, feries, indisponibilites, fermes, debouches, secteurs, sites] =
+	const [dates, tournees, feries, indisponibilites, fermes, debouches, secteurs, sites, livreurs] =
 		await Promise.all([
 			lire<DateVue[]>('calendrier.dates.lister', { du, au }),
 			coordination ? lire<TourneeVue[]>('calendrier.tournees.lister') : Promise.resolve(null),
@@ -102,7 +110,8 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 				: Promise.resolve(null),
 			coordination ? lire<Choix[]>('debouches.lister') : Promise.resolve(null),
 			coordination ? lire<Choix[]>('secteurs.lister') : Promise.resolve(null),
-			coordination ? lire<Choix[]>('sites.lister') : Promise.resolve(null)
+			coordination ? lire<Choix[]>('sites.lister') : Promise.resolve(null),
+			coordination ? lire<AccesLivreurVue[]>('livreurs.acces.lister') : Promise.resolve(null)
 		]);
 	return {
 		du,
@@ -118,6 +127,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 		debouches: debouches ?? [],
 		secteurs: secteurs ?? [],
 		sites: sites ?? [],
+		livreurs: livreurs ?? [],
 		coordination,
 		feriesModifiables,
 		ferme,
@@ -177,6 +187,27 @@ function regleDuFormulaire(d: FormData) {
 }
 
 export const actions: Actions = {
+	// Le lien du livreur n'est montré qu'une fois : il revient dans la réponse du formulaire, jamais dans l'adresse.
+	livreur: async ({ locals, request, url }) => {
+		const appelant = appelantDeLaSession(locals, TOUS_LES_ROLES);
+		const d = await request.formData();
+		const r = await executerAction(baseDeDonnees(), appelant, 'livreurs.acces.creer', {
+			parametres: {
+				nom: champ(d, 'nom'),
+				jour: champ(d, 'jour'),
+				tournee_id: champ(d, 'tournee_id')
+			},
+			cleDemande: champ(d, 'cle') || randomUUID()
+		});
+		if (r.statut !== 200) return fail(r.statut, { erreur: messageDeRefus(r.corps) });
+		const cree = r.corps.resultat as { lien: string | null; nom: string; jour: string };
+		return {
+			lienLivreur: cree.lien ? new URL(cree.lien, url.origin).toString() : null,
+			pourLivreur: `${cree.nom}, ${cree.jour}`
+		};
+	},
+	revoquerLivreur: ({ locals, request }) =>
+		agir(locals, request, 'livreurs.acces.revoquer', (d) => ({ id: champ(d, 'id') })),
 	fermer: ({ locals, request }) =>
 		agir(locals, request, 'calendrier.dates.fermer', (d) => ({
 			id: champ(d, 'id'),

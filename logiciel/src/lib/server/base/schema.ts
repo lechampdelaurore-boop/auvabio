@@ -665,3 +665,23 @@ export const clePhysique = pgTable('cle_physique', {
 	retireeLe: instant('retiree_le'),
 	retireePar: uuid('retiree_par').references(() => utilisateur.id)
 });
+
+/** Accès du livreur extérieur : un jour, une tournée, expire seul (F02-R07 ; D-069). */
+export const accesLivreur = pgTable('acces_livreur', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	nom: text('nom').notNull(),
+	jour: date('jour', { mode: 'string' }).notNull(),
+	tourneeId: uuid('tournee_id')
+		.notNull()
+		.references(() => tourneeType.id),
+	empreinte: text('empreinte').notNull().unique(),
+	expireLe: instant('expire_le').notNull(),
+	creeLe: instant('cree_le').notNull(),
+	creePar: uuid('cree_par')
+		.notNull()
+		.references(() => utilisateur.id),
+	revoqueLe: instant('revoque_le'),
+	revoquePar: uuid('revoque_par').references(() => utilisateur.id),
+	ouvertures: integer('ouvertures').notNull().default(0),
+	derniereOuverture: instant('derniere_ouverture')
+});

@@ -36,6 +36,7 @@ export const TABLES = [
 	'jour_ferie',
 	'date_vente',
 	'indisponibilite_ferme',
+	'acces_livreur',
 	'proposition',
 	'alerte',
 	'journal_acces',
@@ -48,6 +49,7 @@ export const TABLES = [
 const SECRETS = {
 	utilisateur: ['mot_de_passe', 'second_facteur_chiffre', 'second_facteur_dernier_pas'],
 	acces_service: ['empreinte_secret'],
+	acces_livreur: ['empreinte'],
 	invitation: '*',
 	cle_demande: '*'
 };

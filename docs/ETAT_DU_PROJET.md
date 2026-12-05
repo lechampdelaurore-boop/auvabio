@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 05/12/2026 : accès du livreur extérieur : la coordination lui envoie un lien pour un jour et une tournée ; il y voit la tournée sans compte ; le lien expire seul à minuit ou se révoque (D-069). Le code s'arrête ici jusqu'aux retours de François sur la maquette (écrans offre, planification par lots, prix, rapports, étiquette).
 - 05/12/2026 : clé physique : chacun peut ajouter une clé (USB ou sans contact) dans « Mon compte » et s'en servir au second temps de la connexion ; le bureau pourra la rendre obligatoire pour le bureau et l'administration par un réglage, après avoir acheté les clés (D-068).
 - 05/12/2026 : vigilance sur les assistants : un assistant qui demande tout exporter, enchaîne les retraits, se fait souvent refuser, abuse des appels ou écrit hors des heures réglées est suspendu tout seul ; l'administration (puis le bureau) le voit dans l'écran « Alertes et assistants » et le réactive ou le révoque, ce qui ferme l'alerte (D-067).
 - 05/12/2026 : lot 12 du code : connecteur pour assistant IA (standard MCP, adresse `/mcp`), en lecture seule ; un assistant s'y branche avec la clé de son accès de service, saisie par la personne responsable, et ne lit que ce que son rôle permet ; outils « ma journée » et « chercher » ; aucune écriture par ce chemin (D-066).
