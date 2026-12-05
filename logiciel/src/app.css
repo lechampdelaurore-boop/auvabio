@@ -1,0 +1,57 @@
+/* Charte reprise d'Ouvre ta ferme (maquette v4) ; polices du système, rien chargé de l'extérieur. */
+:root {
+	--vert: #0b694d;
+	--vert-clair: #e7f1ee;
+	--fond: #f8f8f8;
+	--texte: #222;
+	--anthracite: #2f3437;
+	font-family:
+		system-ui,
+		-apple-system,
+		'Segoe UI',
+		Roboto,
+		sans-serif;
+	color: var(--texte);
+	background: var(--fond);
+}
+
+body {
+	margin: 0;
+}
+
+.barre {
+	background: var(--anthracite);
+	color: #fff;
+	padding: 0.75rem 1rem;
+}
+
+.barre .nom {
+	font-weight: 600;
+	font-size: 1.1rem;
+}
+
+main {
+	max-width: 48rem;
+	margin: 0 auto;
+	padding: 1.5rem 1rem;
+}
+
+.bloc {
+	background: #fff;
+	border-radius: 6px;
+	box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
+	padding: 1.25rem;
+	margin-bottom: 1rem;
+}
+
+h1 {
+	color: var(--vert);
+	font-weight: 300;
+}
+
+input,
+select,
+textarea {
+	/* 16 px au moins : sinon l'iPhone zoome sur le champ. */
+	font-size: 16px;
+}

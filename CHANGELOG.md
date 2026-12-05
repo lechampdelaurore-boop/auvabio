@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-05 (lot 0.1 : squelette du Cageot)
+- Décision D-047 : technique (TypeScript, SvelteKit, PostgreSQL), aucun frais pendant le développement, contrôles automatiques dans `.github/workflows/logiciel.yml`.
+- `logiciel/` : squelette de l'application (page d'accueil, `/api/v1/sante`, calcul « colis + kilos » et ses tests, Dockerfile, README avec les commandes).
+- AGENTS.md, ROADMAP (étape 11), ETAT mis à jour.
+
 ## 2026-12-05 (grille de séance)
 - Ajout de docs/cahier-des-charges/grille-seance-essais.md (D-046) ; ROADMAP 9.4, README, ETAT.
 

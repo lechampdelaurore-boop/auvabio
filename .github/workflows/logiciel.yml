@@ -1,0 +1,47 @@
+# Contrôles du logiciel Le Cageot (D-047) : lint, typage, tests, build, image.
+# Gratuit pour un dépôt public. Aucun secret utilisé.
+name: logiciel
+
+on:
+  pull_request:
+    paths:
+      - 'logiciel/**'
+      - '.github/workflows/logiciel.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'logiciel/**'
+      - '.github/workflows/logiciel.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: logiciel-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: logiciel
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: logiciel/package-lock.json
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Typage
+        run: npm run check
+      - name: Tests
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Image Docker
+        run: docker build -t le-cageot:essai .
