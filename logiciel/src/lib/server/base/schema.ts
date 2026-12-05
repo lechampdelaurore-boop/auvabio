@@ -206,3 +206,82 @@ export const ferme = pgTable('ferme', {
 	refOtf: text('ref_otf'),
 	...suivi()
 });
+
+// Lot 1.2 : produits et ce qui les décrit (migrations/0005_produits.sql).
+
+export const famille = pgTable('famille', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	nom: text('nom').notNull(),
+	ordre: integer('ordre').notNull().default(0),
+	actif: boolean('actif').notNull().default(true),
+	...suivi()
+});
+
+export const debouche = pgTable('debouche', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	code: text('code').notNull(),
+	nom: text('nom').notNull(),
+	ordre: integer('ordre').notNull().default(0),
+	actif: boolean('actif').notNull().default(true),
+	...suivi()
+});
+
+export const emballage = pgTable('emballage', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	code: text('code').notNull(),
+	nom: text('nom').notNull(),
+	contenance: text('contenance'),
+	consigneCentimes: integer('consigne_centimes'),
+	actif: boolean('actif').notNull().default(true),
+	...suivi()
+});
+
+export const conditionnement = pgTable('conditionnement', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	nom: text('nom').notNull(),
+	unitesParColis: integer('unites_par_colis'),
+	poidsNetGrammes: integer('poids_net_grammes'),
+	actif: boolean('actif').notNull().default(true),
+	...suivi()
+});
+
+export const UNITES_PLANIFICATION = ['colis', 'kg', 'piece'] as const;
+
+export const produitPlanifiable = pgTable('produit_planifiable', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	nom: text('nom').notNull(),
+	familleId: uuid('famille_id')
+		.notNull()
+		.references(() => famille.id),
+	unitePlanification: text('unite_planification', { enum: UNITES_PLANIFICATION })
+		.notNull()
+		.default('colis'),
+	actif: boolean('actif').notNull().default(true),
+	refZandoly: text('ref_zandoly'),
+	...suivi()
+});
+
+export const UNITES_STOCK = ['kg', 'piece'] as const;
+
+export const produit = pgTable('produit', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	produitPlanifiableId: uuid('produit_planifiable_id')
+		.notNull()
+		.references(() => produitPlanifiable.id),
+	conditionnementId: uuid('conditionnement_id')
+		.notNull()
+		.references(() => conditionnement.id),
+	deboucheId: uuid('debouche_id').references(() => debouche.id),
+	libelle: text('libelle').notNull(),
+	uniteStock: text('unite_stock', { enum: UNITES_STOCK }).notNull().default('kg'),
+	poidsColisGrammes: integer('poids_colis_grammes'),
+	emballageId: uuid('emballage_id').references(() => emballage.id),
+	caisseAPreciser: boolean('caisse_a_preciser').notNull().default(false),
+	conservationJours: integer('conservation_jours'),
+	gereParLot: boolean('gere_par_lot').notNull().default(true),
+	actif: boolean('actif').notNull().default(true),
+	refZandoly: text('ref_zandoly'),
+	refSocleo: text('ref_socleo'),
+	refOtf: text('ref_otf'),
+	...suivi()
+});
