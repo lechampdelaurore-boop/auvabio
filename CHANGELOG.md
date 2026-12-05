@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 (lot 3.3 : relevé du bâtiment hors ligne)
+- Décision D-063. `logiciel/src/routes/batiment/` (relevé sur téléphone) ; `src/lib/batiment/` (file d'envoi, mémoire du téléphone, réduction des photos, appels de l'API) ; `src/service-worker/` (application ouverte sans réseau) ; manifeste et icônes dans `static/` ; lien sur l'accueil ; `npm run check` vérifie aussi le service ; tests S3-05, S3-16, S3-17 (file d'envoi) et essai de bout en bout coupé du réseau (trois relevés et une photo arrivés une seule fois).
+- ROADMAP (étape 11), ETAT mis à jour.
+
 ## 2026-12-05 (lot 3.2b : photos du relevé et justificatif de perte)
 - Décision D-062. `logiciel/migrations/0010_photos_justificatifs.sql` (photos non modifiables, justificatifs de perte) ; `src/lib/server/stock/photos.ts`, `justificatifs.ts`, `cibles.ts` ; actions `stock.photos.ajouter`, `stock.photos.lister`, `stock.justificatifs.preparer`, `modifier`, `relire`, `envoyer` (niveau 4), `lister` ; photos dans la fiche d'un lot ; adresse `/photos/<id>` ; écrans `/stock` (photos, justificatif) et `/requetes` (vignettes) ; sauvegarde étendue ; tests S3-04 (photo), S3-09 à S3-12 ; essai de bout en bout étendu au justificatif.
 - ROADMAP (étape 11), ETAT mis à jour.

@@ -36,3 +36,5 @@ Bac à sable (F25-R22) : `DATABASE_URL_BAC_A_SABLE=… npm run bac-a-sable` reme
 Sauvegarde et restauration (format JSON ouvert, chiffré avec la clé de sauvegarde de l'association `CLE_SAUVEGARDE`, distincte de `CLE_CHIFFREMENT` et gardée à part) : `node scripts/sauvegarde.js sauvegarder <fichier>`, puis, dans une base neuve aux mêmes migrations, `node scripts/sauvegarde.js restaurer <fichier>` (refusé si la base n'est pas vide). L'export complet sans secret, pour le bureau, est l'action `export.complet` de l'API.
 
 Point de contrôle : `GET /api/v1/sante` répond `{ "etat": "ok" }`.
+
+Relevé du bâtiment (D-063) : la page `/batiment` s'installe sur le téléphone (« Ajouter à l'écran d'accueil ») et s'ouvre sans réseau. L'ouvrir une fois avec du réseau avant d'entrer en chambre froide (copie du stock attendu). Les relevés restent sur le téléphone jusqu'à la réponse « reçu » du serveur. Le service du navigateur (`src/service-worker/`) ne garde que l'application, jamais une donnée ; il ne fonctionne qu'en HTTPS (ou sur `localhost`).
