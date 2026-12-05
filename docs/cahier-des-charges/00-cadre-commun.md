@@ -80,7 +80,7 @@ Planification commune (F04), offres des fermes (F05), mercuriale et disponibilit
 | « Commandes groupées » que les fermes paient (pense-bête) | sens inconnu : achats groupés d'intrants ? | [C] pense-bête ; Q-026 |
 
 ### 4.4 Qui tient quelle donnée (répartition provisoire, D-014)
-Valable dans les deux voies de la section 2 de la fiche principale, à revoir après les réponses d'OTF (Q-029).
+Valable dans toutes les voies de la section 2 de la fiche principale (numérotation de D-032), à revoir après les réponses d'OTF (Q-029).
 | Donnée | Tenue par | Copie dans l'autre | Source |
 |---|---|---|---|
 | Clients, groupes de clients, coordonnées | OTF | module : copie en lecture (F21) | [S] |

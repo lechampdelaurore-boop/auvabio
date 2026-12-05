@@ -168,22 +168,27 @@ Si le bureau veut retenir une piste, elle passe dans les exigences (section 1.3)
 
 ## 2. Choix de la voie technique et démarche de cadrage
 
-### 2.1 Pas de code avant la fin du cadrage
-François a décidé (28/11/2026) : **aucun code pour l'instant**. Nous cadrons d'abord le projet. Les tâches de cadrage ci-dessous ne produisent que des documents (règles, modèle, scénarios, maquettes).
+### 2.1 Cadrage d'abord, puis premier chantier de code
+François avait décidé (28/11/2026) : **aucun code pour l'instant**, le temps de cadrer le projet. Le 4/12/2026, il a lancé un premier chantier de code avant la fin du cadrage : un « nouveau Zandoly » indépendant, avec le stock collectif (D-033). Ce chantier se fait par lots, un à la fois (ROADMAP étape 11), après le choix de la technique par François ; les écrans qui attendent les retours sur la maquette ne sont pas codés avant ces retours. Les tâches de cadrage ci-dessous continuent en parallèle.
 
-### 2.2 Choix ouvert : deux voies possibles
-Nous ne savons pas encore laquelle prendre. **Le choix reste un point ouvert**, à trancher après les réponses du développeur d'OTF (2.5).
+### 2.2 Les voies techniques (numérotation de D-032)
+Trois voies ont été examinées ; la numérotation est celle de D-032 (alignée le 5/12/2026, D-040) :
+- **voie 1** : logiciel à part, relié à OTF par l'API ;
+- **voie 2** : copie modifiée du code d'OTF ; **écartée** (D-032) ;
+- **voie 3** : fonctions ajoutées dans OTF lui-même, avec son développeur.
 
-| | Voie 1 : modifier le code d'OTF | Voie 2 : logiciel à part relié à OTF par l'API |
+**Choix fait (D-032)** : la preuve de concept se fait en voie 1 ; ensuite, en accord avec le développeur d'OTF, voie 3 ; la voie 1 reste le plan B. Le premier chantier de code (D-033) est en voie 1, sans lien avec OTF au départ.
+
+| | Voie 1 : logiciel à part relié à OTF par l'API | Voies 2 et 3 : dans le code d'OTF |
 |---|---|---|
-| Principe | Nous partons du code d'OTF et y ajoutons le module | Notre module est indépendant et échange avec OTF par son API |
-| Points à vérifier | Licence du code d'OTF ; droit de le modifier et de le redistribuer | Quotas d'appels (8 requêtes par seconde au plus, indiqué oralement par OTF le 29/11/2026, à confirmer par écrit ; offre Gestion limitée à 100 appels par jour à vérifier) ; lecture seule tant qu'OTF n'autorise pas l'écriture par écrit (accord oral du 29/11/2026, D-024) |
-| Vigilance | Suivre chacune de leurs mises à jour et les réappliquer à nos changements | Dépendre de ce que l'API permet réellement |
-| Fiabilité | Notre module partagerait les pannes d'OTF, ce qui est contraire à E2.3 (autonomie si OTF est en panne) | Compatible avec E2.3 : le module garde ses données propres |
+| Principe | Notre module est indépendant et échange avec OTF par son API | Le module est ajouté au code d'OTF : par une copie modifiée (voie 2, écartée) ou avec son développeur (voie 3) |
+| Points à vérifier | Quotas d'appels (8 requêtes par seconde au plus, indiqué oralement par OTF le 29/11/2026, à confirmer par écrit ; offre Gestion limitée à 100 appels par jour à vérifier) ; lecture seule tant qu'OTF n'autorise pas l'écriture par écrit (accord oral du 29/11/2026, D-024) | Licence du code d'OTF ; droit de le modifier et de le redistribuer ; accord écrit d'OTF pour la voie 3 |
+| Vigilance | Dépendre de ce que l'API permet réellement | Voie 2 : suivre chacune de leurs mises à jour et les réappliquer à nos changements ; voie 3 : propriété du code intégré (D-029, D-030) |
+| Fiabilité | Compatible avec E2.3 : le module garde ses données propres | Le module partagerait les pannes d'OTF, ce qui est contraire à E2.3 (autonomie si OTF est en panne), sauf garde-fous à convenir avec OTF |
 
 Remarque : les exigences de la section 1 (autonomie si OTF tombe, sauvegardes propres, export complet) s'appliquent aux deux voies.
 
-Argument ajouté le 29/11/2026 (D-023) : la disponibilité de la boutique où commandent les clients doit suivre **aussitôt** chaque changement validé (une ferme qui baisse son offre en cours de vente, un colis refusé). Voie 2 avec la boutique d'OTF : il faut écrire les disponibilités par l'API (accord oral d'OTF le 29/11/2026, confirmation écrite à obtenir, D-024) avec un budget d'appels suffisant ; voie 2 avec la boutique du module : pas d'écriture dans OTF pour cela ; voie 1 : la question ne se pose pas de la même façon. Détail : [F06-R15](cahier-des-charges/F06-mercuriale-et-disponibilites.md) et [F21-R19](cahier-des-charges/F21-lien-avec-otf.md).
+Argument ajouté le 29/11/2026 (D-023) : la disponibilité de la boutique où commandent les clients doit suivre **aussitôt** chaque changement validé (une ferme qui baisse son offre en cours de vente, un colis refusé). Voie 1 avec la boutique d'OTF : il faut écrire les disponibilités par l'API (accord oral d'OTF le 29/11/2026, confirmation écrite à obtenir, D-024) avec un budget d'appels suffisant ; voie 1 avec la boutique du module : pas d'écriture dans OTF pour cela ; voie 3 : la question ne se pose pas de la même façon. Détail : [F06-R15](cahier-des-charges/F06-mercuriale-et-disponibilites.md) et [F21-R19](cahier-des-charges/F21-lien-avec-otf.md).
 
 ### 2.3 Démarche de cadrage commune aux deux voies
 Ces travaux servent quelle que soit la voie ; ils sont sans risque et sans code :
@@ -194,7 +199,7 @@ Ces travaux servent quelle que soit la voie ; ils sont sans risque et sans code 
 Les règles réelles viennent des procédures reconstituées (docs/procedures/), à vérifier avec Romain et le bureau. Aucune donnée réelle dans le dépôt : scénarios et maquettes en données fictives.
 
 ### 2.4 Principe d'architecture
-Le **cœur métier** (calculs et règles) est écrit à part, sans dépendre d'OTF. Tout ce qui touche OTF passe par **un seul « branchement »** : voie 2, il parle à l'API ; voie 1, il greffe le même cœur dans le code d'OTF. Ainsi, une grande partie du travail est conservée quelle que soit la voie, et la section 1 (reprise après panne) est plus facile à tenir.
+Le **cœur métier** (calculs et règles) est écrit à part, sans dépendre d'OTF. Tout ce qui touche OTF passe par **un seul « branchement »** : voie 1, il parle à l'API ; voie 3, il greffe le même cœur dans le code d'OTF. Ainsi, une grande partie du travail est conservée quelle que soit la voie, et la section 1 (reprise après panne) est plus facile à tenir.
 
 ### 2.5 Questions à poser au développeur d'OTF
 1. Sous quelle licence est le code d'OTF ? Avons-nous le droit de le modifier, de l'héberger nous-mêmes, d'en publier des extensions ?
