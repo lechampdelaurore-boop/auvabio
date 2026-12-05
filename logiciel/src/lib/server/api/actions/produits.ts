@@ -20,19 +20,12 @@ import {
 	type ProduitListe
 } from '../../referentiels/produits';
 import { definirAction, TOUS_LES_ROLES } from '../action';
+import { versApi } from './commun';
+import { empreinte } from '../../base/json-canonique';
+import { importerProduits } from '../../referentiels/import-produits';
+import { RegleNonRespectee } from '../../base/objets';
 
 const UUID_EXEMPLE = '6f1c2b0a-1d2e-4c3b-9a8f-0e1d2c3b4a59';
-const SUIVI = new Set(['creeLe', 'creePar', 'modifieLe', 'modifiePar']);
-
-/** Fiche telle que l'API la rend : noms de champs en snake_case, sans les champs de suivi internes. */
-function versApi(fiche: object) {
-	return Object.fromEntries(
-		Object.entries(fiche)
-			.filter(([cle]) => !SUIVI.has(cle))
-			.map(([cle, valeur]) => [cle.replace(/[A-Z]/g, (m) => `_${m.toLowerCase()}`), valeur])
-	);
-}
-
 const versProduit = (p: ProduitListe) => ({ ...versApi(p), caisse: caisseAffichee(p) });
 
 const id = { type: 'uuid', obligatoire: true, description: 'Fiche' } as const;
@@ -395,6 +388,10 @@ const champsProduit = {
 		max: 3650,
 		description: 'Durée de conservation type, en jours'
 	},
+	zone_defaut_id: {
+		type: 'uuid',
+		description: 'Zone où le produit est rangé quand rien d’autre n’est dit (F01-R12)'
+	},
 	gere_par_lot: { type: 'booleen', description: 'Géré par lot (vrai par défaut)' },
 	ref_zandoly: { type: 'texte', longueurMax: 60, description: 'Ancienne référence Zandoly' },
 	ref_socleo: { type: 'texte', longueurMax: 60, description: 'Ancienne référence Socleo' },
@@ -467,6 +464,7 @@ export const produitsCreer = definirAction({
 			emballageId: p.emballage_id,
 			caisseAPreciser: p.caisse_a_preciser,
 			conservationJours: p.conservation_jours,
+			zoneDefautId: p.zone_defaut_id,
 			gereParLot: p.gere_par_lot,
 			...refsProduit({ refZandoly: p.ref_zandoly, refSocleo: p.ref_socleo, refOtf: p.ref_otf })
 		});
@@ -494,6 +492,7 @@ export const produitsModifier = definirAction({
 			// Choisir un type de caisse lève « caisse à préciser » (E-06).
 			caisseAPreciser: p.emballage_id ? false : p.caisse_a_preciser,
 			conservationJours: p.conservation_jours,
+			zoneDefautId: p.zone_defaut_id,
 			gereParLot: p.gere_par_lot,
 			...refsProduit({ refZandoly: p.ref_zandoly, refSocleo: p.ref_socleo, refOtf: p.ref_otf })
 		});
@@ -542,5 +541,41 @@ export const produitsReactiver = definirAction({
 			{ action: 'desarchivage' }
 		);
 		return lireProduit(ex, p.id);
+	}
+});
+
+export const produitsImporter = definirAction({
+	nom: 'produits.importer',
+	description:
+		'Importe une liste de produits depuis un tableau CSV (colonnes : produit_planifiable, libelle, conditionnement, et au choix debouche, unite_stock, poids_colis_kg, caisse, zone, conservation_jours, ref_zandoly, ref_socleo, ref_otf). Toujours en simulation d’abord : la simulation dit ce qui serait créé et les cas à trancher, et donne une empreinte ; l’import réel exige cette empreinte, pour le même fichier. Rien n’est créé pour une ligne à trancher.',
+	niveau: 3,
+	ecriture: true,
+	roles: ['coordination', 'administration'],
+	parametres: {
+		csv: {
+			type: 'texte',
+			obligatoire: true,
+			longueurMax: 2_000_000,
+			description: 'Contenu du fichier CSV (séparateur « ; » ou « , »), avec sa ligne d’en-tête'
+		},
+		empreinte: {
+			type: 'texte',
+			longueurMax: 64,
+			description:
+				'Empreinte rendue par la simulation du même fichier (obligatoire hors simulation)'
+		}
+	},
+	exemple: {
+		csv: 'produit_planifiable;libelle;conditionnement;poids_colis_kg;caisse\nCarotte;Carotte, colis 10 kg;colis 10 kg;10;PH'
+	},
+	executer: async ({ ex, contexte, simulation }, p) => {
+		const attendue = empreinte({ csv: p.csv });
+		if (!simulation && p.empreinte !== attendue) {
+			throw new RegleNonRespectee(
+				'faites d’abord la simulation de ce fichier, puis relancez avec l’empreinte qu’elle donne'
+			);
+		}
+		const bilan = await importerProduits(ex, contexte, p.csv);
+		return { ...bilan, empreinte: attendue };
 	}
 });

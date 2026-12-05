@@ -1,0 +1,11 @@
+produit_planifiable;libelle;conditionnement;debouche;unite_stock;poids_colis_kg;caisse;zone;conservation_jours;ref_zandoly
+Carotte {s};Carotte, colis 10 kg;colis 10 kg {s};;kg;10;PH{S};Chambre froide {s};30;
+Carotte {s};Carotte, colis 5 kg;colis 5 kg {s};;kg;5;PB{S};Chambre froide {s};30;ZF-{s}-02
+Poireau {s};Poireau, colis 5 kg;colis 5 kg {s};;kg;5;GB{S};Chambre froide {s};21;ZF-{s}-03
+Courge butternut {s};Butternut, colis 10 kg;colis 10 kg {s};;kg;10;GH{S};Chambre chaude {s};90;ZF-{s}-04
+Pomme de terre {s};Pomme de terre, sac 25 kg;sac 25 kg {s};;kg;25;sans caisse;Entrepôt {s};120;ZF-{s}-05
+Laitue {s};Laitue, colis de 12 pièces;colis de 12 pièces {s};;pièce;4,8;;Chambre froide {s};5;ZF-{s}-06
+Carotte {s};Carotte, colis 10 kg, restauration collective;colis 10 kg {s};restauration_{s};kg;10;GH{S};Chambre froide {s};30;ZF-{s}-07
+Poireau {s};Poireau, colis 10 kg;colis 10 kg {s};;kg;10;GH{S};Chambre froide {s};21;ZF-{s}-08
+Courge butternut {s};Butternut, colis 5 kg;colis 5 kg {s};;kg;5;PH{S};Chambre chaude {s};90;ZF-{s}-09
+Topinambour {s};Topinambour, colis 5 kg;colis 5 kg {s};;kg;5;PB{S};Chambre froide {s};30;ZF-{s}-10

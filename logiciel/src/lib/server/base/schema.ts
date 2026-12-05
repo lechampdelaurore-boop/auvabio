@@ -261,6 +261,28 @@ export const produitPlanifiable = pgTable('produit_planifiable', {
 	...suivi()
 });
 
+export const ROLES_SITE = ['principale', 'secondaire', 'rendez_vous'] as const;
+
+// Lot 1.3 : sites et zones (migrations/0006_sites_zones.sql).
+export const site = pgTable('site', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	nom: text('nom').notNull(),
+	role: text('role', { enum: ROLES_SITE }).notNull().default('principale'),
+	actif: boolean('actif').notNull().default(true),
+	...suivi()
+});
+
+export const zone = pgTable('zone', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	siteId: uuid('site_id')
+		.notNull()
+		.references(() => site.id),
+	nom: text('nom').notNull(),
+	ordreReleve: integer('ordre_releve').notNull().default(0),
+	actif: boolean('actif').notNull().default(true),
+	...suivi()
+});
+
 export const UNITES_STOCK = ['kg', 'piece'] as const;
 
 export const produit = pgTable('produit', {
@@ -278,6 +300,7 @@ export const produit = pgTable('produit', {
 	emballageId: uuid('emballage_id').references(() => emballage.id),
 	caisseAPreciser: boolean('caisse_a_preciser').notNull().default(false),
 	conservationJours: integer('conservation_jours'),
+	zoneDefautId: uuid('zone_defaut_id').references(() => zone.id),
 	gereParLot: boolean('gere_par_lot').notNull().default(true),
 	actif: boolean('actif').notNull().default(true),
 	refZandoly: text('ref_zandoly'),

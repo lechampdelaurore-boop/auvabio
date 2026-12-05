@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 (lot 1.3 : sites, zones, import de produits)
+- Décision D-056. `logiciel/migrations/0006_sites_zones.sql` (sites, zones, zone par défaut des produits) ; `src/lib/server/referentiels/sites.ts` et `import-produits.ts` ; `src/lib/metier/csv.ts` (lecture des tableaux CSV) et `lireKilos` ; actions `sites.*`, `zones.*`, `produits.importer` ; fichier fictif `logiciel/essais/donnees/produits-fictifs.csv` ; tests S0-06, S1-08.
+- ROADMAP (étape 11), ETAT mis à jour.
+
 ## 2026-12-05 (lot 1.2 : produits, conditionnements, caisses)
 - Décision D-055. `logiciel/migrations/0005_produits.sql` (familles, débouchés, emballages, conditionnements, produits planifiables, produits) ; `src/lib/server/referentiels/fiche.ts` (règles communes des fiches, reprises par les fermes) et `produits.ts` ; actions `familles.*`, `debouches.*`, `emballages.*`, `conditionnements.*`, `produits_planifiables.*`, `produits.lister`, `lire`, `creer`, `modifier`, `desactiver`, `reactiver` ; refus « règle » (422) ; sauvegarde étendue, avec un test qui vérifie que chaque table est sauvegardée ; tests S1-01, S1-02, S1-04, S1-06, F01-T05.
 - ROADMAP (étape 11), ETAT mis à jour.

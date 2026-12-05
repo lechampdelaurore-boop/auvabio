@@ -13,6 +13,8 @@ export const TABLES = [
 	'debouche',
 	'emballage',
 	'conditionnement',
+	'site',
+	'zone',
 	'produit_planifiable',
 	'produit',
 	'utilisateur',
