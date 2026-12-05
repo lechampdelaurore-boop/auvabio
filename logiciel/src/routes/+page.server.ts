@@ -14,7 +14,10 @@ export const load: PageServerLoad = ({ locals }) => {
 	return {
 		personne: {
 			nom: session.utilisateur.nomAffiche,
-			roles: session.droits.roles.map((role) => LIBELLES[role])
+			roles: session.droits.roles.map((role) => LIBELLES[role]),
+			referentiels: session.droits.roles.some(
+				(r) => r === 'coordination' || r === 'bureau' || r === 'administration'
+			)
 		}
 	};
 };

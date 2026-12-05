@@ -1,5 +1,6 @@
 // Parcours complet, en données fictives : premier compte, activation, connexion en deux temps, déconnexion.
-import { expect, test } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import { expect, test, type Page } from '@playwright/test';
 import { codePourPas, pasDeTemps } from '../src/lib/server/securite/second-facteur';
 
 const ADRESSE = 'adam@exemple.invalid';
@@ -56,6 +57,8 @@ test('premier compte, activation, connexion en deux temps, déconnexion', async 
 		'bureau'
 	]);
 
+	await essayerReferentiels(page, ((await moi.json()) as { resultat: { id: string } }).resultat.id);
+
 	const temoin = (await context.cookies()).find((c) => c.name === 'cageot_session');
 	expect(temoin?.httpOnly).toBe(true);
 	expect(temoin?.sameSite).toBe('Lax');
@@ -88,3 +91,95 @@ test('en-têtes de protection sur chaque page', async ({ request }) => {
 	expect(reponse.headers()['x-frame-options']).toBe('DENY');
 	expect(reponse.headers()['x-content-type-options']).toBe('nosniff');
 });
+
+/** Écrans des référentiels (lot 1.4) : chaque bouton passe par une action du catalogue. */
+async function essayerReferentiels(page: Page, idAdam: string) {
+	// Adam se donne le rôle « coordination » pour l'essai (données fictives).
+	const role = await page.request.post('/api/v1/actions/utilisateurs.attribuer_role', {
+		data: { parametres: { utilisateur_id: idAdam, role: 'coordination' } },
+		headers: { 'cle-demande': `essai-role-${Date.now()}` }
+	});
+	expect(role.status()).toBe(200);
+
+	await page.goto('/');
+	await page.getByRole('link', { name: 'Référentiels' }).click();
+	await page.getByRole('link', { name: 'Familles' }).click();
+	await page.getByLabel('Nom *').fill('Racines');
+	await page.getByRole('button', { name: 'Ajouter' }).click();
+	await expect(page.getByRole('status')).toContainText('Enregistré');
+	await expect(page.getByRole('cell', { name: 'Racines' })).toBeVisible();
+
+	await page.goto('/referentiels/produits-planifiables');
+	await page.getByLabel('Nom (« Carotte ») *').fill('Carotte');
+	await page.getByLabel('Famille *').selectOption({ label: 'Racines' });
+	await page.getByRole('button', { name: 'Ajouter' }).click();
+	await expect(page.getByRole('cell', { name: 'Carotte' })).toBeVisible();
+
+	await page.goto('/referentiels/conditionnements');
+	await page.getByLabel(/Nom \(« colis 10 kg »/).fill('colis 10 kg');
+	await page.getByLabel('Poids net par colis, en grammes').fill('10000');
+	await page.getByRole('button', { name: 'Ajouter' }).click();
+	await expect(page.getByRole('cell', { name: 'colis 10 kg' })).toBeVisible();
+
+	await page.goto('/referentiels/emballages');
+	await page.getByLabel(/Code en majuscules/).fill('PH');
+	await page.getByLabel(/Nom \(« petite haute »/).fill('Petite haute');
+	await page.getByRole('button', { name: 'Ajouter' }).click();
+	await expect(page.getByRole('cell', { name: 'Petite haute' })).toBeVisible();
+
+	await page.goto('/referentiels/produits');
+	const ajouterCarotte = async () => {
+		await page.getByLabel('Produit planifiable (« Carotte ») *').selectOption({ label: 'Carotte' });
+		await page
+			.getByLabel('Conditionnement (« colis 10 kg ») *')
+			.selectOption({ label: 'colis 10 kg' });
+		await page.getByLabel(/^Ce qui le distingue/).fill('Carotte, colis 10 kg');
+		await page.getByLabel(/^Poids par colis/).fill('10000');
+		await page.getByLabel(/^Type de caisse/).selectOption({ label: 'PH (Petite haute)' });
+		await page.getByRole('button', { name: 'Ajouter' }).click();
+	};
+	await ajouterCarotte();
+	const ligne = page.getByRole('row', { name: /Carotte, colis 10 kg/ });
+	await expect(ligne).toContainText('PH');
+	// S1-01 à l'écran : le doublon est refusé avec un message clair.
+	await ajouterCarotte();
+	await expect(page.getByRole('alert')).toContainText('Ce produit existe déjà');
+
+	// S1-04 à l'écran : désactiver, puis réactiver.
+	await page.goto('/referentiels/produits');
+	await ligne.getByRole('button', { name: 'Désactiver' }).click();
+	await expect(ligne).toContainText('non');
+	await ligne.getByRole('button', { name: 'Réactiver' }).click();
+	await expect(ligne).toContainText('oui');
+
+	// Import : simulation d'abord, puis import pour de bon. La zone du fichier fictif doit exister.
+	const appel = (action: string, parametres: Record<string, unknown>) =>
+		page.request.post(`/api/v1/actions/${action}`, {
+			data: { parametres },
+			headers: { 'cle-demande': `essai-${action}-${Date.now()}` }
+		});
+	const site = (await (await appel('sites.creer', { nom: 'Plateforme principale' })).json()) as {
+		resultat: { id: string };
+	};
+	expect(
+		(await appel('zones.creer', { site_id: site.resultat.id, nom: 'Chambre froide' })).status()
+	).toBe(200);
+	await page.goto('/referentiels/produits/import');
+	const csv = (await readFile(new URL('./donnees/produits-fictifs.csv', import.meta.url), 'utf8'))
+		.replaceAll(' {s}', '')
+		.replaceAll('{s}', 'e2e')
+		.replaceAll('{S}', '');
+	await page.getByLabel('Fichier CSV').setInputFiles({
+		name: 'produits.csv',
+		mimeType: 'text/csv',
+		buffer: Buffer.from(csv)
+	});
+	await page.getByRole('button', { name: 'Simuler l’import' }).click();
+	await expect(page.getByText('Simulation : rien n’a été écrit')).toBeVisible();
+	await expect(
+		page.getByText(/Ligne 2 \(Carotte, colis 10 kg\) : ce produit existe déjà/)
+	).toBeVisible();
+	await page.getByRole('button', { name: /Importer pour de bon/ }).click();
+	await expect(page.getByRole('status')).toContainText('Import terminé');
+	await page.goto('/');
+}

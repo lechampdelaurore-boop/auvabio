@@ -163,8 +163,9 @@ describe.skipIf(sansBase)('sites, zones et import de produits (lot 1.3)', () => 
 		});
 		expect(autreFichier.statut).toBe(422);
 
+		// Un formulaire web renvoie le fichier avec d'autres fins de ligne : c'est toujours le même fichier.
 		const r = await agir(claire, 'produits.importer', {
-			csv: fichier,
+			csv: fichier.replace(/\n/g, '\r\n'),
 			empreinte: simulation.empreinte
 		});
 		expect(r.statut).toBe(200);
