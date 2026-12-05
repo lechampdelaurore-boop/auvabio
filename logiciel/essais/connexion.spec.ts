@@ -346,6 +346,42 @@ async function essayerReferentiels(page: Page, idAdam: string) {
 	await page.getByRole('button', { name: 'Envoyer à la ferme' }).click();
 	await expect(page.getByRole('heading', { name: /envoyé à la ferme/ })).toBeVisible();
 
+	// Calendrier des ventes (lot 4) : créer une tournée, engendrer ses dates, annuler une date, déclarer une
+	// indisponibilité.
+	expect(
+		(await appel('debouches.creer', { code: 'magasin', nom: 'Magasin', ordre: 1 })).status()
+	).toBe(200);
+	await page.goto('/');
+	await page.getByRole('link', { name: 'Calendrier des ventes' }).click();
+	await expect(page.getByText('Aucune date de vente sur cette période.')).toBeVisible();
+	await page.getByText('Nouvelle tournée').click();
+	const nouvelle = page.locator('form[action="?/creerTournee"]');
+	await nouvelle.locator('input[name="nom"]').fill('T-MER');
+	await nouvelle.locator('select[name="jour_livraison"]').selectOption({ label: 'mercredi' });
+	await nouvelle.getByRole('checkbox', { name: 'Magasin', exact: true }).check();
+	await nouvelle.getByRole('checkbox', { name: 'Nord', exact: true }).check();
+	await nouvelle
+		.getByLabel('Jour de livraison des fermes, Nord, nouvelle tournée')
+		.selectOption('-1');
+	await page.getByRole('button', { name: 'Créer la tournée' }).click();
+	await expect(page.getByRole('status')).toContainText('Enregistré');
+	await expect(page.getByRole('heading', { name: 'T-MER' })).toBeVisible();
+	await page.getByRole('button', { name: 'Engendrer les dates maintenant' }).click();
+	const premiere = page.getByRole('row', { name: /T-MER/ }).first();
+	await expect(premiere).toContainText('offres ouvertes');
+	await expect(premiere).toContainText(/Nord : \w+ \d+\/\d+, 07:00-09:00, Plateforme principale/);
+	await premiere.locator('select[name="etat"]').selectOption('annulee');
+	await premiere.locator('input[name="motif"]').fill('route coupée');
+	await premiere.getByRole('button', { name: 'Valider' }).click();
+	await expect(page.getByRole('row', { name: /T-MER/ }).first()).toContainText(
+		'annulée (route coupée)'
+	);
+	const indispo = page.locator('form[action="?/declarer"]');
+	await indispo.locator('input[name="du"]').fill('2027-07-01');
+	await indispo.locator('input[name="au"]').fill('2027-07-15');
+	await page.getByRole('button', { name: 'Déclarer indisponible' }).click();
+	await expect(page.getByRole('region', { name: 'Indisponibilités' })).toContainText('Alouettes');
+
 	await essayerReleveHorsLigne(page, appel, zoneId);
 	await page.goto('/');
 }

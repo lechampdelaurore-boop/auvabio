@@ -144,6 +144,13 @@ const STOCK_DE_DEPART = [
 	['L-7', 'P2', 'Alouettes', 'courte_duree', 12, 3, undefined]
 ] as const;
 
+/** Tournées du § 1.4 : nom, jour de livraison (1 = lundi), limite des offres (jours avant, heure), bon de commande. */
+const TOURNEES = [
+	['T-LUN', 1, 3, '10:00', '16:00', ['magasin']],
+	['T-MER', 3, 2, '12:00', '18:00', ['magasin', 'restauration_collective']],
+	['T-JEU', 4, 2, '12:00', '18:00', ['magasin', 'transformation']]
+] as const;
+
 export interface JeuDeBase {
 	/** Identifiants des fiches créées, par nom court ou code (P1…). */
 	ids: Record<string, string>;
@@ -292,6 +299,35 @@ export async function chargerJeuDeBase(db: Base, instant = new Date()): Promise<
 			})
 		).id;
 	}
+
+	// Calendrier (§ 1.4) : trois tournées, valables dès le jour du chargement ; jours fériés de l'année et de la
+	// suivante réglés sur « avancer » ; dates engendrées pour les semaines à venir.
+	const jourDuChargement = dateDeParis(instant);
+	const livraisons = [
+		{ secteur_id: ids.Nord, jour_relatif: 0, debut: '07:00', fin: '09:00', site_id: ids.site },
+		{ secteur_id: ids.Est, jour_relatif: 0, debut: '07:00', fin: '09:00', site_id: ids.site },
+		{ secteur_id: ids.Sud, jour_relatif: -1, debut: '14:00', fin: '17:00', site_id: ids.site }
+	];
+	for (const [nom, jour, limiteJours, limiteHeure, bonHeure, debouches] of TOURNEES) {
+		ids[nom] = (
+			await agir(claire, 'calendrier.tournees.creer', {
+				nom,
+				valable_du: jourDuChargement,
+				jour_livraison: jour,
+				limite_offres_jours: limiteJours,
+				limite_offres_heure: limiteHeure,
+				bon_commande_jours: limiteJours,
+				bon_commande_heure: bonHeure,
+				debouches: debouches.map((d) => ids[d]),
+				livraisons
+			})
+		).id;
+	}
+	const annee = Number(jourDuChargement.slice(0, 4));
+	for (const a of [annee, annee + 1]) {
+		await agir(claire, 'calendrier.jours_feries.remplir_annee', { annee: a, regle: 'avancer' });
+	}
+	await agir(claire, 'calendrier.dates.generer', {});
 
 	// Stock de départ (§ 1.5). Le chargement tient lieu de « lundi 8 h » : chaque lot entre autant de jours
 	// avant l'instant du chargement que dans le scénario avant le lundi 7/12 (numéros donnés par le logiciel).

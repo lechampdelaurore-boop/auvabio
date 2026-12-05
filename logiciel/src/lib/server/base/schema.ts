@@ -9,7 +9,9 @@ import {
 	jsonb,
 	pgTable,
 	primaryKey,
+	smallint,
 	text,
+	time,
 	timestamp,
 	uuid
 } from 'drizzle-orm/pg-core';
@@ -473,6 +475,121 @@ export const justificatifPerte = pgTable('justificatif_perte', {
 	reluLe: instant('relu_le'),
 	envoyePar: uuid('envoye_par'),
 	envoyeLe: instant('envoye_le'),
+	creeLe: instant('cree_le').notNull().defaultNow(),
+	creePar: uuid('cree_par'),
+	modifieLe: instant('modifie_le').notNull().defaultNow(),
+	modifiePar: uuid('modifie_par'),
+	version: integer('version').notNull().default(1)
+});
+
+// Lot 4 : calendrier des ventes en réglages (migrations/0011_calendrier.sql).
+
+export const tourneeType = pgTable('tournee_type', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	nom: text('nom').notNull(),
+	actif: boolean('actif').notNull().default(true),
+	creeLe: instant('cree_le').notNull().defaultNow(),
+	creePar: uuid('cree_par'),
+	modifieLe: instant('modifie_le').notNull().defaultNow(),
+	modifiePar: uuid('modifie_par'),
+	version: integer('version').notNull().default(1)
+});
+
+export const tourneeRegle = pgTable('tournee_regle', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	tourneeId: uuid('tournee_id')
+		.notNull()
+		.references(() => tourneeType.id),
+	valableDu: date('valable_du', { mode: 'string' }).notNull(),
+	jourLivraison: smallint('jour_livraison').notNull(),
+	limiteOffresJours: smallint('limite_offres_jours').notNull(),
+	limiteOffresHeure: time('limite_offres_heure').notNull(),
+	bonCommandeJours: smallint('bon_commande_jours').notNull(),
+	bonCommandeHeure: time('bon_commande_heure').notNull(),
+	creeLe: instant('cree_le').notNull().defaultNow(),
+	creePar: uuid('cree_par')
+});
+
+export const tourneeRegleDebouche = pgTable(
+	'tournee_regle_debouche',
+	{
+		regleId: uuid('regle_id')
+			.notNull()
+			.references(() => tourneeRegle.id),
+		deboucheId: uuid('debouche_id')
+			.notNull()
+			.references(() => debouche.id)
+	},
+	(t) => [primaryKey({ columns: [t.regleId, t.deboucheId] })]
+);
+
+export const tourneeRegleLivraison = pgTable(
+	'tournee_regle_livraison',
+	{
+		regleId: uuid('regle_id')
+			.notNull()
+			.references(() => tourneeRegle.id),
+		secteurId: uuid('secteur_id')
+			.notNull()
+			.references(() => secteur.id),
+		jourRelatif: smallint('jour_relatif').notNull(),
+		debut: time('debut').notNull(),
+		fin: time('fin').notNull(),
+		siteId: uuid('site_id')
+			.notNull()
+			.references(() => site.id)
+	},
+	(t) => [primaryKey({ columns: [t.regleId, t.secteurId] })]
+);
+
+export const REGLES_FERIE = ['avancer', 'reculer', 'supprimer'] as const;
+
+export const jourFerie = pgTable('jour_ferie', {
+	jour: date('jour', { mode: 'string' }).primaryKey(),
+	nom: text('nom').notNull(),
+	regle: text('regle', { enum: REGLES_FERIE }).notNull(),
+	creeLe: instant('cree_le').notNull().defaultNow(),
+	creePar: uuid('cree_par'),
+	modifieLe: instant('modifie_le').notNull().defaultNow(),
+	modifiePar: uuid('modifie_par'),
+	version: integer('version').notNull().default(1)
+});
+
+export const ETATS_DATE_VENTE = ['ouverte', 'fermee', 'annulee'] as const;
+
+export const dateVente = pgTable('date_vente', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	jour: date('jour', { mode: 'string' }).notNull(),
+	tourneeId: uuid('tournee_id')
+		.notNull()
+		.references(() => tourneeType.id),
+	regleId: uuid('regle_id')
+		.notNull()
+		.references(() => tourneeRegle.id),
+	deboucheId: uuid('debouche_id')
+		.notNull()
+		.references(() => debouche.id),
+	jourPrevu: date('jour_prevu', { mode: 'string' }).notNull(),
+	limiteOffres: instant('limite_offres').notNull(),
+	bonCommande: instant('bon_commande').notNull(),
+	etat: text('etat', { enum: ETATS_DATE_VENTE }).notNull().default('ouverte'),
+	motif: text('motif'),
+	creeLe: instant('cree_le').notNull().defaultNow(),
+	creePar: uuid('cree_par'),
+	modifieLe: instant('modifie_le').notNull().defaultNow(),
+	modifiePar: uuid('modifie_par'),
+	version: integer('version').notNull().default(1)
+});
+
+export const indisponibiliteFerme = pgTable('indisponibilite_ferme', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	fermeId: uuid('ferme_id')
+		.notNull()
+		.references(() => ferme.id),
+	du: date('du', { mode: 'string' }).notNull(),
+	au: date('au', { mode: 'string' }).notNull(),
+	motif: text('motif'),
+	retireeLe: instant('retiree_le'),
 	creeLe: instant('cree_le').notNull().defaultNow(),
 	creePar: uuid('cree_par'),
 	modifieLe: instant('modifie_le').notNull().defaultNow(),
