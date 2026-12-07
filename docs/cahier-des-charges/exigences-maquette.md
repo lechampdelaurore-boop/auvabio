@@ -1,4 +1,4 @@
-# Exigences de François issues de l'essai de la maquette (4 et 5/12/2026)
+# Exigences de François issues de l'essai de la maquette (4, 5 et 7/12/2026)
 
 Statut : **exigences données par François en essayant la maquette du nouveau Zandoly** ; à intégrer aux fiches concernées au fil des lots de code. Aucune donnée réelle. Le journal d'origine est tenu hors dépôt (la maquette aussi) ; ce fichier en est la trace au dépôt. Les écarts avec les fiches F01 à F25 sont signalés ci-dessous : **en cas de contradiction, ces exigences l'emportent**, jusqu'à mise à jour des fiches.
 
@@ -9,6 +9,11 @@ Statut : **exigences données par François en essayant la maquette du nouveau Z
 - **Règle des 15 jours / 7 jours (E-20)** : rien ne l'applique ni ne l'affiche tant que François ne l'a pas confirmée (Q-011 reste ouverte ; F12-R06, F12-T03).
 - **Offre pour toute livraison ouverte (E-21, E-22)** : la ferme choisit n'importe quelle date, puis le débouché ; un rappel du calendrier (heure limite, bon de commande, livraison) s'affiche. Précise F05 et F06 ; le calendrier devient un réglage de la coordination (à confirmer).
 - **Bâtiment hors ligne (E-30)** : toute la partie bâtiment fonctionne sans réseau (chambres froides) ; ce qui est saisi part tout seul au retour du réseau. Exigence technique forte, à traiter dès le lot du stock. Précise F11-R13, F12 et le cadre commun (exigences techniques).
+- **Répartition et commandes (E-32, D-077)** : jamais dans Le Cageot ; la maquette ne montre plus ces écrans (v21). Les bons de commande des fermes restent dans Socleo (E-46, à confirmer par François).
+- **Date d'une offre (E-38)** : c'est toujours le jour où la ferme livre la plateforme, comme dans les outils actuels. Précise E-22.
+- **Texte sur téléphone (E-36)** : 15 points pour le texte courant, 13 pour les précisions, dans l'espace ferme et au bâtiment. Modifie E-01 pour le téléphone seulement.
+- **Prix affiché (E-35, E-37)** : le libellé complet « Prix de vente client HT, commission incluse » une fois par écran ; le total de l'offre en euros dit que la commission est dedans. Nuance E-04.
+- **Validation d'une offre (E-44)** : la coordination peut valider avant l'heure limite, mais la ferme garde la main jusqu'à l'heure limite ; une modification remet l'offre « à valider ». Conforme à F05-R03.
 - **Commandes de stock (E-18, E-19)** : bloc distinct dans « Mes commandes » de la ferme, avec réponse « Je livrerai » ou « Je ne peux pas » et rappel des horaires (14 h à 17 h, lundi ou jeudi, plateforme principale, à confirmer ; seule source : le pense-bête V3).
 
 ## Série 1 (close le 4/12, 23 h)
@@ -52,6 +57,32 @@ Statut : **exigences données par François en essayant la maquette du nouveau Z
 | E-30 | (5/12) **Toute la partie bâtiment doit fonctionner hors ligne**, car le réseau capte mal dans les chambres froides. Ce qui est saisi sans réseau (relevé, lots non prévus, photos) est gardé sur le téléphone et envoyé tout seul au retour du réseau. | F12, F02 (appareils), cadre commun (exigences techniques) | à décrire au cahier des charges ; la maquette ne le simule pas. Faisable (application web installable, mémoire du téléphone, file d'envoi) ; points à trancher au cahier des charges : chargement du stock attendu avant d'entrer en chambre froide, deux relevés du même lot faits hors ligne (François, 5/12 : on part du principe qu'une seule personne fait le relevé à la fois ; prévoir seulement un avertissement si cela arrivait), durée de garde des données avant envoi (recommandation acceptée par défaut le 5/12, François n'ayant pas d'avis : garder sans limite jusqu'à l'envoi réussi, jamais d'effacement automatique ; compteur « en attente d'envoi » bien visible ; alerte au chauffeur-livreur et à la coordination si rien n'est parti au bout de 24 h), conservation des photos sur iPhone (installer l'application sur l'écran d'accueil) |
 | E-31 | (5/12) L'accueil précise que Le Cageot est **prévu pour être relié directement à Ouvre ta ferme**, pour toute la partie commercialisation et facturation. À rapprocher de D-033 (« connexion OTF décidée plus tard ») : l'intention est posée, la manière (API ou intégration) reste à décider. | cadre commun, F25, D-033 | fait (v20, 5/12) ; les écrans mercuriale et commandes parlent encore de Socleo (situation actuelle) |
 
+
+## Série 3 (7/12/2026, réponses de François à la revue critique de la maquette v20)
+
+Les numéros de propositions et de questions renvoient à la revue critique de la v20, tenue hors dépôt comme la maquette. La v21, publiée le 7/12/2026, applique ce qui est marqué « fait ».
+
+| N° | Exigence (paroles de François, ou accord donné à une recommandation) | Fiches touchées | État dans la maquette |
+|---|---|---|---|
+| E-32 | La **répartition** des commandes entre les fermes ne sera jamais dans Le Cageot : aujourd'hui dans Socleo, demain dans la partie d'OTF, « puisque ça implique de la facturation après ». Retirer de la maquette les écrans « Commandes » et « Répartition ». | F07, F09, F10 ; D-035, D-077 | fait (v21) : écrans, menus, raccourcis et tâche d'essai retirés ; « Mes commandes » de la ferme ne garde que les commandes de stock |
+| E-33 | Contrôle du relevé (proposition n° 2, accord) : un écart se **recale** par défaut ; « **Valider en perte** » demande un motif, et lui seul propose le justificatif pour la ferme. | F12, F13, F14 ; D-061, D-062 | fait (v21) ; liste des motifs à valider. Le code suit déjà cette règle (D-061) |
+| E-34 | Un lien vers une offre ouvre **cette** offre, dans « Mes offres » comme dans « Changer ma disponibilité » (propositions n° 17 et 18, accord). | F05 | fait (v21) |
+| E-35 | Le total de l'offre en euros reste affiché, mais « il faut préciser qu'il y a la commission dedans ». | F05, F19 ; E-04 | fait (v21) |
+| E-36 | **Texte plus grand sur téléphone** (accord) : 15 points pour le texte courant, 13 pour les précisions. La charte reste inchangée sur ordinateur. | cadre commun (ergonomie) ; modifie E-01 pour le téléphone | fait (v21) : espace ferme et bâtiment |
+| E-37 | Le libellé « Prix de vente client HT, commission incluse » s'écrit **une fois par écran** (en tête de liste et dans le bandeau des totaux) ; « prix client » sur chaque ligne (accord). | F05 ; nuance E-04 | fait (v21) |
+| E-38 | La date d'une offre est **toujours le jour où la ferme livre la plateforme**, « afin que ce soit raccord avec ce qu'ils utilisent actuellement ». | F03, F05 ; précise E-22 ; Q-002 | fait (v21) : « Quel jour livrez-vous la plateforme ? » ; les données du calendrier de la maquette ne sont pas revues |
+| E-39 | L'ordre réel entre offres, mercuriale et commandes (tournée du lundi) sera **tranché par l'employé de la coordination, après contrôle**. Pas de relance. | F03, F06 | en attente de sa réponse |
+| E-40 | Débouchés ouverts par tournée : un tableau réglable par la coordination, rempli au départ d'après le pense-bête V3, validé par l'employé de la coordination (accord). Ne proposer à la ferme que les débouchés ouverts ce jour-là. | F03 ; D-064 | à faire (version suivante) |
+| E-41 | Garder le débouché « **Maraîchers** » de Zandoly (accord). Ce qu'il recouvre reste à préciser (Q-037). | F05 ; Q-037 | à faire (version suivante) |
+| E-42 | Plus d'alerte « vendre en premier » liée à l'âge ; afficher l'âge du lot et trier du plus ancien au plus récent (accord). | F12-R06 ; E-20 | fait (v21) |
+| E-43 | Commande de stock aux fermes : une **proposition au prorata, modifiable à la main** par la coordination avant l'envoi (accord). | F12-R08 | à faire (version suivante) |
+| E-44 | La coordination peut valider une offre avant l'heure limite, mais **la ferme garde la main jusqu'à l'heure limite** ; si elle modifie, l'offre repasse « à valider » (accord). | F05-R03 | à faire (version suivante ; touche le parcours « Changer ma disponibilité ») |
+| E-45 | En réunion plénière, **seule la coordination** supprime ou modifie un lot de planification, avec une confirmation, « Annuler » pendant 10 minutes et une trace (accord). | F04 ; E-13 ; P05 | à faire (version suivante) |
+| E-46 | Les bons de commande des fermes restent dans Socleo, comme aujourd'hui ; une phrase le dit dans « Mes commandes ». **Tranché par Claude** (recommandation de la question 4 de la revue), **à confirmer par François**. | F10 ; D-077 | fait (v21) |
+
+Restes de la v21 qui supposent encore que Le Cageot connaît les commandes des clients, à revoir avec la réponse attendue pour E-39 : colonne « Commandé » de la mercuriale ; « déjà commandé » et compensation dans le changement de disponibilité ; vue « Planifié, offert, vendu » ; lignes « Vendu à… » dans l'histoire d'un lot ; onglet « Prévisions » du stock.
+
+La v21 a été essayée en simulation (téléphone et ordinateur), pas sur un vrai téléphone.
 
 Questions encore ouvertes dans la maquette (non tranchées) : parts autres que lot entier ou demi-lot côté ferme ; lots par débouché ou communs ; planifier en colis, en kg ou les deux ; un prix par débouché ou un seul ; qui saisit les prix.
 

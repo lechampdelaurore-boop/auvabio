@@ -27,7 +27,7 @@ Règles de la liste :
 | Q-022 | D'où viennent les « ventes » du rapport répartition de Zandoly, et qui les met à jour ? | R | F04, F23 | saisie manuelle ponctuelle ; le module les calcule tout seul | |
 | Q-027 | Comment les fermes reçoivent-elles aujourd'hui leurs bons de commande et les rappels (courriel, SMS, messagerie de groupe) ? Lisent-elles leurs bons dans Socleo ? | R | F03, F10, F24 | courriel + message court renvoyant à l'espace adhérent | |
 | Q-034 | Qu'est-ce qu'une ferme a le droit de voir des autres : la mercuriale complète, les prix des autres, la planification totale par produit, des totaux anonymes ? | B | F02, F06, F19, F22 | totaux anonymes seulement ; ni nom ni prix des autres fermes | |
-| Q-037 | Que recouvre le débouché « maraîchers » (ventes entre fermes adhérentes ?) ; une offre doit-elle être faite par débouché ou une fois pour tous ? | B, R | F01, F05 | une offre par débouché, comme dans Zandoly | |
+| Q-037 | Que recouvre le débouché « maraîchers » (ventes entre fermes adhérentes ?) ; une offre doit-elle être faite par débouché ou une fois pour tous ? | B, R | F01, F05 | une offre par débouché, comme dans Zandoly || en partie, 7/12/2026, François : le débouché est gardé (E-41) ; ce qu'il recouvre reste à préciser |
 
 ## 3. Produits, stock, qualité
 | N° | Question | À qui | Fonctions | Recommandation provisoire | Réponse |
