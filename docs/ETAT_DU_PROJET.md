@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 07/12/2026 (nuit) : la vente n'avait aucun secours si Socleo (puis OTF) tombe ; exigence ajoutée (D-076, E7.11) : photo du soir hors de l'outil, formulaire de commande de secours pour les clients, bons de livraison de secours, facturation différée. À construire (hors code du module, sur tableur comme le formulaire d'offres de secours).
 - 07/12/2026 (nuit) : plan de reprise des données de Zandoly mis à jour avec la copie complète de la base (D-075) : aucun secret ni adresse électronique lu dans la copie (liste fermée des tables et colonnes) ; la répétition générale partira de la copie, remontée dans une base jetable sans accès depuis Internet ; même format d'entrée que l'extraction ; ventes reprises en totaux (quantité et montant) ; prix gardés comme repère pour le groupe prix ; paramétrage de Zandoly relu une fois (huitième cas à trancher) ; dernière copie complète à demander à l'éditeur à la fin de l'abonnement.
 - 07/12/2026 (fin de soirée) : sécurité allégée par François (D-074) : deux clés physiques en tout ; la copie au bâtiment se fait sur le serveur de stockage que l'association possède déjà ; un seul disque hors ligne, gardé chez un membre du bureau et mis à jour chaque mois. Achats ponctuels ramenés à environ 240 €.
 - 07/12/2026 (soir) : point budgétaire du Cageot fait (document de travail hors dépôt) : hébergement complet en France d'environ 62 à 81 € HT par mois ; avec la maintenance et l'astreinte, environ 3 500 à 6 400 € HT par an selon le niveau. Décisions de François : pas d'audit de sécurité extérieur, quatre contrôles gratuits à la place (D-070) ; écarts d'inventaire et casse à la charge de l'association (D-071) ; formulaire du bureau abandonné, le bureau ne reçoit que les questions d'argent (D-072) ; délégation de Romain sur les prix et veille des prix confiée à son assistant (D-073).
@@ -59,6 +60,7 @@
 - Interlocuteur chez OTF pour l'API : identifié, c'est le développeur d'OTF (désigné par sa fonction, D-025).
 
 ## Actions en attente de François
+- Secours de la vente (D-076) : demander au support de Socleo l'accès à son API (gratuit) pour la photo du soir ; la clé est saisie par vous ou la personne habilitée, jamais par Claude. Ensuite seulement, construire le formulaire de commande de secours.
 - Créer le compte Claude de Romain (François ou l'association), puis y charger le kit (docs/kit-romain/README.md, version complète dans l'espace privé du projet) et envoyer à Romain le message type.
 - Recueillir les retours de Romain et des adhérents sur la maquette (lien déjà envoyé), puis les transmettre avec les siens : ils débloquent les lots 5 à 13 du code.
 - Se connecter à Socleo pour son extraction en lecture seule (étape 10 bis ; il se connecte lui-même, Claude ne voit aucun mot de passe). Fait pour Zandoly le 3/12/2026.
@@ -71,6 +73,7 @@
 - Première version (D-033) : Q-057 (pilote ou démarrage de toutes les fermes à la fois) reste ouverte, à poser au bureau avant la mise en service.
 
 ## Journal
+- 07/12/2026 : D-076 (secours de la vente) ; E7.5, E7.11 et § 1.4 du cahier des charges.
 - 07/12/2026 : D-075, plan de reprise de Zandoly mis à jour avec la copie complète de la base ; F23 § 3 et § 9, premier-chantier-lots.md, modele-des-donnees.md et grille-seance-essais.md corrigés.
 - 07/12/2026 : D-074 (deux clés physiques, copie au bâtiment sur le serveur de stockage existant, un seul disque hors ligne) ; E1.2, E6.3, E6.6, § 1.4, § 1.5 et § 1.7 corrigés.
 - 07/12/2026 : point budgétaire et décisions D-070 à D-073 ; cahier des charges corrigé (E2.3 : 8 requêtes par seconde ; E6.4 et E7.9 : contrôles sans audit extérieur ; § 1.5 : coût d'hébergement ; § 1.8 : coût de la région SecNumCloud).

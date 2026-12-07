@@ -444,3 +444,12 @@ La copie complète de la base de Zandoly, fournie par l'éditeur (sauvegarde sta
 - Corrigés au passage : F23 § 3 et § 9, premier-chantier-lots.md (lot 13, commandes), modele-des-donnees.md (stock de départ = inventaire, ventes après le 30/10), grille-seance-essais.md (commandes).
 Raison : étape 10 bis ; choix de méthode sans enjeu métier, tranchés par l'option recommandée (instructions du projet, règle 4) ; la sécurité suit les règles absolues du projet (aucun secret ni adresse électronique vu par Claude) ; les cas métier restent à la coordination et à Romain.
 Tranché par : Claude, option recommandée (7/12/2026), sur la demande de François de mettre à jour le plan de reprise avec la copie complète.
+
+## D-076 — Secours de la vente si l'outil de vente tombe (7/12/2026)
+Constat de François (7/12/2026) : Zandoly a un secours (formulaire d'offres sur tableur), la vente n'en a aucun, ni avec Socleo aujourd'hui ni avec OTF demain. La grande majorité des commandes des clients arrive par le site marchand de Socleo (François, 7/12).
+- Nouvelle exigence E7.11 du cahier des charges : photo du soir hors de l'outil de vente (catalogue et prix, clients, commandes à venir, en lecture seule) ; formulaire de commande de secours pour les clients, prêt d'avance et fermé hors incident ; feuille de commandes pour la coordination ; bons de livraison de secours ; facturation différée avec une seule saisie au retour ; essai deux fois par an.
+- Ce qui presse (commandes, préparation, livraison) passe en secours ; la facturation attend.
+- Les données de la photo du soir sont des données réelles : espace privé seulement, jamais au dépôt. La clé de l'API de l'outil de vente est saisie par la personne habilitée ; Claude ne la voit pas.
+- Plus tard : écran « commandes de secours » dans le module, hébergé ailleurs que l'outil de vente, à décider après les retours sur la maquette.
+Raison : continuité de la vente (E7.5 ne couvrait que la semaine de saisie).
+Tranché par : Claude, option recommandée (7/12/2026), en réponse à la question de François sur le secours de la vente ; modifiable par François.
