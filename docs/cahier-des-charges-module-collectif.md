@@ -45,7 +45,7 @@ Ces chiffres sont des points de départ. Plus on monte, plus c'est cher : le bur
 **E2. Continuer à travailler en cas de panne**
 - E2.1 **Mode hors ligne** : le module garde sur l'appareil une copie locale des commandes, du stock et des tournées du jour et du lendemain. La saisie reste possible sans internet ; elle est renvoyée au retour de la connexion, avec une règle claire si deux personnes ont modifié la même chose (conflit signalé, jamais écrasé en silence).
 - E2.2 **Plan papier automatique** : chaque matin, et chaque fois que la préparation change, le module produit en PDF les bons de préparation, les tournées et les coordonnées utiles du jour. Le PDF est déposé sur le poste du bâtiment et envoyé par courriel à au moins deux personnes. Il suffit à charger les camions même si tout est en panne.
-- E2.3 **Autonomie vis-à-vis d'OTF** : si OTF ne répond plus ou si son quota d'appels est atteint, le module continue avec ses données propres et se resynchronise ensuite, sans doublon (échanges rejouables sans effet double). Rappel : la limite de 4 requêtes par seconde et la lecture seule tant qu'OTF n'a pas autorisé l'écriture par écrit restent obligatoires.
+- E2.3 **Autonomie vis-à-vis d'OTF** : si OTF ne répond plus ou si son quota d'appels est atteint, le module continue avec ses données propres et se resynchronise ensuite, sans doublon (échanges rejouables sans effet double). Rappel : la limite de 8 requêtes par seconde (D-024, à confirmer par écrit) et la lecture seule tant qu'OTF n'a pas autorisé l'écriture par écrit restent obligatoires.
 - E2.4 **Autonomie vis-à-vis de l'hébergeur** : une copie complète du module et de ses données peut être relancée sur un autre hébergeur ou sur une machine de l'association, avec un mode d'emploi testé (voir E5.3).
 - E2.5 Mises à jour sans coupure en période de tournées ; jamais de mise en ligne un jour de préparation sans accord du bureau ; retour en arrière possible en quelques minutes.
 
@@ -75,7 +75,7 @@ Ces chiffres sont des points de départ. Plus on monte, plus c'est cher : le bur
 - E6.1 **Deuxième serveur toujours prêt**, dans une autre ville, qui prend le relais tout seul en quelques minutes si le premier tombe. **À valider par le bureau (budget : environ deux fois l'hébergement).**
 - E6.2 **Sauvegarde toutes les heures, et si possible en continu**, au lieu d'une seule par nuit : au pire quelques minutes de saisie perdues.
 - E6.3 **Clés de sécurité physiques** (petites clés USB, environ 50 € pièce, au moins 2 par personne pour avoir une clé de rechange) pour les comptes du bureau et de l'administrateur, à la place du code sur le téléphone.
-- E6.4 **Audit de sécurité par un professionnel extérieur** avant la mise en service, puis chaque année. **À valider par le bureau (budget : quelques centaines à quelques milliers d'euros par audit).**
+- E6.4 **Contrôles de sécurité avant la mise en service, sans audit extérieur payant** (D-070, 7/12/2026) : 1) analyses automatiques à chaque modification (dépendances, code, secrets oubliés) ; 2) scan d'attaque automatique du logiciel avec un outil libre (OWASP ZAP) sur l'environnement d'essai ; 3) relecture de sécurité indépendante du code par une session de Claude qui ne l'a pas écrit, avec compte rendu daté ; 4) diagnostic MonAideCyber de l'ANSSI pour l'organisation de l'association, si elle est éligible. L'audit par un professionnel extérieur (4 000 à 6 000 € HT pour un audit ciblé, 8 000 à 12 000 € pour un audit complet, prix indicatifs relevés le 7/12/2026) est écarté pour son coût ; il pourra être repris si un assureur le demande ou si d'autres groupements en partagent le coût.
 - E6.5 **Exercice de panne deux fois par an** : on coupe le logiciel exprès et l'équipe travaille avec le plan de secours ; compte rendu daté et corrections suivies.
 - E6.6 **Copie hors ligne tournante** : un disque débranché, rangé chez un membre du bureau et échangé chaque mois ; aucun pirate ne peut l'atteindre. Deux disques en alternance.
 - E6.7 **4G de secours au bâtiment** (environ 10 € par mois) si la ligne internet tombe, avec bascule automatique du routeur.
@@ -90,7 +90,7 @@ Retour d'expérience anonymisé. Le lundi 30/11/2026, en pleine semaine de saisi
 - E7.6 **Contact d'urgence joignable et page d'état.** Au moins deux personnes d'astreinte, avec un numéro de téléphone, un jour de saisie et de tournée (désignées par le bureau, § 1.7). Une **page d'état du service** publique, hébergée ailleurs que le service lui-même, indique en clair : tout va bien / incident en cours / maintenance prévue, avec l'historique des incidents. Un incident est annoncé aux utilisateurs dans l'heure, puis une explication écrite après la reprise (cause, durée, mesures prises).
 - E7.7 **Certificats, adresses et noms de domaine surveillés.** Alerte 30 jours avant l'expiration d'un certificat de sécurité ou d'un nom de domaine ; renouvellement automatique ; une ancienne adresse redirige pendant au moins 12 mois en conservant la page demandée et la connexion ; aucun site (module, vitrine, page d'état) n'affiche d'erreur de certificat.
 - E7.8 **Sortie des données à tout moment** (rappel d'E5.4), y compris **pendant** un incident : l'export des offres, du stock et des tournées se fait depuis la copie locale ou la sauvegarde, sans passer par le service en panne. Les fermes peuvent aussi exporter leurs propres données.
-- E7.9 **Cybersécurité qui tient la route.** En plus d'E3 et E6.4 : relecture de sécurité de chaque changement avant mise en ligne (deux paires d'yeux) ; séparation des environnements (test, réel) avec des données fictives en test ; secrets jamais dans le code ; journal d'accès et alertes (E3.5) ; mise à jour des dépendances suivie ; procédure d'incident de sécurité écrite (qui coupe, qui prévient les fermes, délai de notification RGPD de 72 h à la CNIL quand des données personnelles sont touchées ⚖). Audit extérieur (E6.4) avant la mise en service.
+- E7.9 **Cybersécurité qui tient la route.** En plus d'E3 et E6.4 : relecture de sécurité de chaque changement avant mise en ligne (deux paires d'yeux) ; séparation des environnements (test, réel) avec des données fictives en test ; secrets jamais dans le code ; journal d'accès et alertes (E3.5) ; mise à jour des dépendances suivie ; procédure d'incident de sécurité écrite (qui coupe, qui prévient les fermes, délai de notification RGPD de 72 h à la CNIL quand des données personnelles sont touchées ⚖). Contrôles de sécurité de E6.4 avant la mise en service.
 - E7.10 **Engagements de service avec tout prestataire.** Les mêmes exigences (E7.1 à E7.8) sont demandées par écrit à OTF et à tout hébergeur : préavis de changement, contact d'urgence, page d'état, export des données, droit de sortie. Voir le projet d'accord, § 5 bis (docs/cooperation-otf/).
 
 ### 1.4 Scénarios de panne à prévoir (tableau de réflexion)
@@ -112,7 +112,7 @@ Retour d'expérience anonymisé. Le lundi 30/11/2026, en pleine semaine de saisi
 ### 1.5 Coût estimé (à vérifier par devis)
 Estimations de François et de Claude, **non vérifiées** :
 Socle (E1 à E5) :
-- Hébergement et sauvegardes supplémentaires : environ 5 à 15 € par mois en plus de l'hébergement prévu (environ 5 $ par mois).
+- Hébergement complet en France (service réel, environnement de test, sauvegardes chez un second fournisseur, surveillance) : environ 62 à 81 € HT par mois selon le niveau, d'après les tarifs publics relevés le 7/12/2026 ; le chiffre de 35 € HT par mois de D-047 ne couvrait que le service réel. L'ancien chiffre de 5 $ par mois est abandonné (D-047).
 - Un disque de sauvegarde au bâtiment : environ 100 € une fois (à renouveler tous les 4 à 5 ans).
 - Alertes SMS et sonde : souvent gratuites à ce volume, à vérifier.
 Mesures renforcées (E6) :
@@ -120,7 +120,7 @@ Mesures renforcées (E6) :
 - Clés de sécurité : environ 50 € pièce ; pour 4 personnes avec une clé de rechange chacune, environ 400 €.
 - 4G de secours : environ 10 € par mois, plus un routeur d'environ 100 à 200 € (à vérifier).
 - Deux disques hors ligne en alternance : environ 100 à 200 € une fois.
-- **À valider par le bureau** : deuxième serveur, environ le double de l'hébergement ; audit externe, quelques centaines à quelques milliers d'euros, à chaque audit.
+- **À valider par le bureau** : deuxième serveur, environ le double de l'hébergement. Audit externe écarté pour son coût (D-070).
 - Exercices de panne : du temps, pas d'achat.
 
 Temps de mise en place et d'exercice annuel : en bénévolat ou en maintenance, à chiffrer.
@@ -144,7 +144,7 @@ Ces coûts s'ajoutent à OTF Gestion (120 € par an HT) et aux comptes Claude d
 3. Choisir le deuxième fournisseur de sauvegarde et l'emplacement du disque du bâtiment.
 4. Confirmer le budget (voir 1.5) après devis.
 5. Faire relire par une personne compétente en sécurité avant la mise en service.
-6. Décider du deuxième serveur de bascule (E6.1) et de l'audit externe (E6.4) : budget à valider.
+6. Décider du deuxième serveur de bascule (E6.1) : budget à valider. L'audit externe est écarté (D-070).
 7. Désigner qui garde le disque hors ligne et qui l'échange chaque mois (E6.6).
 8. Valider le préavis de 7 jours, les créneaux protégés et la page d'état hébergée à part (E7.1, E7.2, E7.6) ; désigner les deux personnes d'astreinte avec un numéro joignable (E7.6).
 
@@ -154,9 +154,9 @@ François a demandé (28/11/2026) de **noter** ces pistes sans les inclure dans 
 | Piste | Ce que cela apporte | Coût et limites (estimations) |
 |---|---|---|
 | Trois serveurs dans trois villes qui se surveillent et se remplacent sans perdre une saisie | Aucune perte de saisie, même si un serveur tombe | Environ 50 à 150 € par mois, soit 600 à 1 800 € par an, plus plusieurs jours de mise en place et un entretien compétent (quelques centaines d'euros par an si payé). Le serveur de bascule E6.1 apporte déjà l'essentiel. |
-| Hébergeur certifié « SecNumCloud » (label de sécurité de l'État français) | Niveau de sécurité administratif | Environ 5 000 à 15 000 € par an ou plus, souvent avec contrat ou minimum de commande : plus que nos logiciels actuels (8 000 à 9 000 € par an). |
+| Hébergeur certifié « SecNumCloud » (label de sécurité de l'État français) | Niveau de sécurité administratif | Correction du 7/12/2026 : chez Scalingo, la région qui s'appuie sur l'infrastructure SecNumCloud de son fournisseur coûte 20 % de plus que la région standard (tarifs publics). L'ancienne estimation de 5 000 à 15 000 € par an visait un service complet qualifié ; elle reste à vérifier pour ce cas. |
 | Surveillance de sécurité 24 h sur 24 par une société spécialisée | Détection d'intrusion et réaction la nuit | Coût non estimé, à demander en devis. |
-| Test d'intrusion (professionnels payés pour essayer de pirater le logiciel) | Failles trouvées avant les pirates | Coût non estimé ; complète l'audit E6.4. |
+| Test d'intrusion (professionnels payés pour essayer de pirater le logiciel) | Failles trouvées avant les pirates | 8 000 à 12 000 € HT pour une application à plusieurs rôles avec API (prix indicatifs 2026) ; écarté pour son coût (D-070). |
 | Chiffrement de bout en bout (même l'hébergeur ne peut pas lire les données) | Confidentialité maximale | Peu d'hébergement en plus, mais 2 à 4 semaines de développement. Le serveur ne pourrait plus calculer mercuriale, rapports, factures ni alertes de rupture ; la perte de la clé entraînerait la perte définitive de toutes les données ; l'échange avec OTF serait plus compliqué. |
 | **Chiffrement des sauvegardes avec une clé de l'association**, gardée en deux exemplaires par deux membres du bureau | Une sauvegarde volée est illisible ; le logiciel fonctionne normalement | Coût proche de zéro. Déjà couvert en principe par E1.4 et E5 ; à confirmer s'il faut le préciser. |
 | Assurance cyber | Couvre des pertes et donne accès à des experts en cas d'attaque | Quelques centaines d'euros par an. |

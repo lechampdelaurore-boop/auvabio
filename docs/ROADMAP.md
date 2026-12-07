@@ -10,7 +10,7 @@
 | 4 | Procédures prioritaires (vente du jeudi, facturation, tournées, etc.), écrites avec captures | B | Opus 5.5 · Élevé | en cours : 5 procédures rédigées le 23/11, puis recoupées avec la documentation de Socleo et Zandoly le 23/11 (dont mercuriale, d'abord d'après les seules images) d'après les vidéos (docs/procedures/, « à vérifier », sans capture) ; restent vente du jeudi, tournées, site, captures |
 | 5 | Kit Romain : instructions + cartes + procédures, à charger dans son compte | A | Opus 5.5 · Élevé | kit prêt le 5/12 (docs/kit-romain/, D-049 ; version complète hors dépôt) ; reste : le charger dans le compte de Romain, puis une semaine réelle d'essai ; procédures encore toutes « à vérifier » |
 | 6 | Fiches visuelles à afficher | B | Sonnet 5.5 · Moyen | à faire |
-| 7 | Veille des prix : sources, fréquence, format du rapport | A | Sonnet 5.5 · Moyen | à faire |
+| 7 | Veille des prix : sources, fréquence, format du rapport | A | Sonnet 5.5 · Moyen | à faire ; précisée le 7/12 (D-073) : protocole de relevés et récapitulatif avec prix et suggestions, selon les règles de l'association, à définir avec Romain, qui le construira sans doute lui-même avec son Claude |
 | 8 | Recopie Zandoly → Socleo : étude de faisabilité (export, import, API) puis tableau prêt à saisir | A | Opus 5.5 · Élevé | à faire |
 | 9 | Cahier des charges du module collectif (planification collective, stock collectif) | C | Opus 5.5 · Élevé | en cours depuis le 28/11 : section 1 (fiabilité, D-010) et section 2 (voie technique, D-012) dans docs/cahier-des-charges-module-collectif.md ; détail des fonctions rédigé le 28/11 dans docs/cahier-des-charges/ (cadre commun, 24 fiches F01 à F24, 51 questions (dont une réglée) ouvertes, D-013, D-014) ; exigences de performance et principe « conçu pour travailler vite » ajoutés le 29/11 (cadre commun § 9 et 10, D-015, D-016) ; API d'abord et pilotage complet par un assistant IA ajoutés le 29/11 (fiche F25, D-017) ; douze ambitions, dont quatre prioritaires, puis huit de plus, ajoutées le 29/11 (cadre commun § 11, D-018, D-019) ; requêtes de saisie à contrôler (stock, colis non conformes, changements de disponibilité des fermes) ajoutées le 29/11 (cadre commun § 12, D-020 à D-022) ; exigences de conduite du service tirées de l'incident du 30/11 ajoutées (E7, D-034) ; restent les sous-étapes 9.2 à 9.9 (§ 3.9) ; au 7/12/2026 : 25 fiches (F01 à F25) et 57 questions (Q-001 à Q-057) |
 | 10 | Accès API OTF : questions à OTF, accord, démonstration | C | Opus 5.5 · Élevé | à faire ; questions prêtes (fiche principale § 2.5 et Q-029) |
@@ -82,7 +82,7 @@ Pour chaque étape : objectif, livrable, critère de fin, dépendances, points o
 
 ### 3.7 Étapes 6 et 7 — Fiches visuelles, veille des prix
 - Fiches : une page, gros caractères, pictogrammes, une tâche par fiche, dont « Que faire si le logiciel ne répond plus » (E4.4).
-- Veille des prix : sources, fréquence, format du rapport (volet A, hors module).
+- Veille des prix : sources, fréquence, format du rapport (volet A, hors module). Précision du 7/12/2026 (D-073) : Romain a une délégation sur les prix dans certaines limites ; la veille sera un protocole de relevés qui lui donne un récapitulatif avec prix et suggestions selon les règles de l'association, à définir avec lui et le bureau ; il le construira sans doute lui-même avec son assistant.
 - Réglage : Sonnet 5.5 · Moyen.
 
 ### 3.8 Étape 8 — Recopie Zandoly → Socleo
