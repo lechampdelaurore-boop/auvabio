@@ -40,9 +40,9 @@ Taille estimée : **12 à 14 PR** (lot 0 : 5, lot 1 : 3, lot 2 : 1, lot 3 : 3, l
 | 10. Rapports | rapports de planification et de répartition, exports | savoir lesquels servent et d'où viennent les ventes du rapport de répartition (Q-022) |
 | 11. Étiquette de lot | étiquette à code-barres imprimée par la coordination (E-23) | format et imprimante |
 | 12. Connecteur pour assistant IA | connecteur en lecture seule (F25-R07, R08, R26) | après les lots 0 à 4 ; aucun blocage métier |
-| 13. Reprise et mise en service | reprise des données de Zandoly (F23, [plan de reprise](plan-reprise-zandoly.md)), travail en parallèle, arrêt de Zandoly | copie complète de la base demandée à l'éditeur, Q-057 (pilote), accord du bureau |
+| 13. Reprise et mise en service | reprise des données de Zandoly (F23, [plan de reprise](plan-reprise-zandoly.md)), travail en parallèle, arrêt de Zandoly | copie complète de la base reçue le 6/12/2026 et vérifiée (D-075) ; Q-057 (pilote), accord du bureau |
 
-Les « commandes » de Zandoly (D-033) ne sont pas découpées : les ventes s'y arrêtent le 30/10/2026 et leur rôle actuel est à confirmer avec Romain avant tout code.
+Les « commandes » de Zandoly (D-033) ne sont pas découpées : elles continuent après le 30/10/2026 (la copie complète de la base du 5/12/2026 en contient jusqu'à début décembre, D-075) et leur rôle actuel est à confirmer avec Romain avant tout code.
 
 ## 4. Ce qui n'est pas dans ce chantier
 Lien avec Socleo (D-033 : recopie manuelle, tableau prêt à saisir) ; lien avec OTF (D-032, D-033 : attend l'accord écrit d'OTF) ; règle des 15 jours / 7 jours (E-20, Q-011) ; répartition des commandes entre les fermes (reste dans Socleo, D-035).

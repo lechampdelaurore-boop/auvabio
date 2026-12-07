@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07 (plan de reprise de Zandoly et copie complète)
+- docs/DECISIONS.md : D-075.
+- docs/cahier-des-charges/plan-reprise-zandoly.md : copie complète de la base reçue et vérifiée (§ 2), usage de la copie (§ 2.1), principe 7 (aucun secret ne sort de la copie), lignes 9 à 16 de la correspondance (ventes en montant, prix, historique, paramétrage), huitième cas à trancher, outil de reprise (liste fermée des colonnes), répétition générale et bascule (dernière copie).
+- docs/cahier-des-charges/F23-reprise-des-donnees.md (§ 3, § 9), premier-chantier-lots.md (lot 13, commandes), modele-des-donnees.md (stock de départ, ventes), grille-seance-essais.md (commandes).
+- docs/ROADMAP.md : étape 10 bis. docs/ETAT_DU_PROJET.md : où on en est, journal.
+
 ## 2026-12-07 (clés et sauvegardes)
 - docs/DECISIONS.md : D-074 (deux clés physiques, copie au bâtiment sur le serveur de stockage existant, un seul disque hors ligne).
 - docs/cahier-des-charges-module-collectif.md : E1.2, E6.3, E6.6, § 1.4 (panne du serveur de stockage), § 1.5 (coûts), § 1.7. docs/ETAT_DU_PROJET.md : où on en est, journal.
