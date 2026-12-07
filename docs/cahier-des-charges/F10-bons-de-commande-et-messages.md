@@ -2,6 +2,8 @@
 
 Statut : **brouillon à valider**. Marques de source : [README](README.md) § 1.2.
 
+> **Périmètre (D-077, 7/12/2026)** : les bons de commande aux fermes et les messages d'aléa aux clients découlent de la répartition, donc côté outil de vente (Socleo aujourd'hui, OTF demain), pas dans Le Cageot. Le Cageot pourra montrer à chaque ferme ce que l'outil de vente lui a attribué, si OTF le lui transmet (à voir avec OTF, F21). Cette fiche reste au cahier des charges comme exigences de l'association pour la partie OTF.
+
 ## 1. Objectif
 Envoyer à chaque ferme, à l'heure prévue, un **bon de commande clair** (quoi, combien, quel étiquetage, où et quand livrer), et prévenir les clients d'un manque ou d'un changement, avec des modèles de message et une trace de tout ce qui est parti.
 

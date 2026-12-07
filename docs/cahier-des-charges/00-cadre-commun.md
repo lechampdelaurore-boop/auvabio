@@ -86,7 +86,8 @@ Valable dans toutes les voies de la section 2 de la fiche principale (numérotat
 | Clients, groupes de clients, coordonnées | OTF | module : copie en lecture (F21) | [S] |
 | Produits vendus (catalogue de vente, prix client) | OTF | module : référentiel commun avec correspondance (F01, F19) | [S] |
 | Ventes facturées, factures clients, encaissements, comptabilité | OTF | module : lecture des ventes (F21) | [S] |
-| Fermes, planification, offres, mercuriale, répartition, bons de commande aux fermes | module | OTF : rien, ou la ferme comme « tiers » fournisseur | [S] |
+| Fermes, planification, offres, mercuriale | module | OTF : rien, ou la ferme comme « tiers » fournisseur | [S] |
+| Commandes des clients, répartition entre les fermes, bons de commande aux fermes (D-077) | outil de vente : Socleo aujourd'hui, OTF demain | module : lecture des attributions, si OTF les transmet ; OTF lit dans le module les offres, la planification et le stock | D-077 |
 | Stock, lots, DLC, inventaires, pertes | module | OTF : mouvements de stock si l'écriture est autorisée (Q-029) | [S] |
 | Tournées, préparation, livraison, caisses consignées | module | — | [S] |
 | Marge, relevés et paiements des fermes | module | OTF : écritures comptables par import ou saisie, selon l'expert-comptable (Q-009, Q-010) | [S] |
@@ -264,7 +265,7 @@ François valide le 29/11/2026 douze ambitions (puis huit de plus, § 11.4) prop
 | N° | Ambition | Priorité | Où c'est écrit | Questions |
 |---|---|---|---|---|
 | AMB-01 | **Prévisions** : manques et surplus annoncés plusieurs semaines à l'avance | par étapes | F04-R08, F04-R12 | Q-006 |
-| AMB-02 | **Répartition équitable et transparente** : règle écrite, appliquée automatiquement, chaque ferme voit pourquoi elle a reçu sa part | **prioritaire** | F09-R03 à R15, F09-R27, F09-R28 | Q-006, Q-034 |
+| AMB-02 | **Répartition équitable et transparente** : règle écrite, appliquée automatiquement, chaque ferme voit pourquoi elle a reçu sa part (**côté OTF, D-077** : exigence de l'association pour la partie OTF) | **prioritaire** | F09-R03 à R15, F09-R27, F09-R28 | Q-006, Q-034 |
 | AMB-03 | **Veille des prix intégrée** : nos prix à côté des prix du marché | par étapes | F19-R14 ; collecte au volet A | Q-042 |
 | AMB-04 | **Bilan de campagne par ferme**, en une page, prêt pour l'assemblée générale | par étapes | F22-R18 | Q-034 |
 | AMB-05 | **Espace de chaque ferme sur téléphone** : offre en deux minutes, commandes à préparer, relevés, paiements | **prioritaire** | F02-R09, F02-R12, F05, F10, F20 | Q-038 |

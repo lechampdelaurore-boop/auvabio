@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-07 (répartition côté outil de vente)
+- docs/DECISIONS.md : D-077. docs/cahier-des-charges/ : F07, F08, F09, F10 (périmètre), F21 § 4.3 (deux échanges ajoutés), 00-cadre-commun.md § 4.4 et AMB-02, README.md, premiere-version.md § 7 et § 9. docs/ROADMAP.md § 3.12 (T2). docs/cooperation-otf/README.md § 8 (question 19). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-07 (secours de la vente)
 - docs/DECISIONS.md : D-076 (et sa forme : classeur Google Sheets de l'association). docs/cahier-des-charges-module-collectif.md : E7.5, E7.11 (avec la forme retenue), § 1.4. docs/ETAT_DU_PROJET.md : où on en est, action de François, journal.
 

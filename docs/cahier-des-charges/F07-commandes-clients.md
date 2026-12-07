@@ -2,6 +2,8 @@
 
 Statut : **brouillon à valider**. Marques de source : [README](README.md) § 1.2. Dépend du choix de la voie technique (fiche principale § 2) et des réponses d'OTF (Q-029).
 
+> **Périmètre (D-077, 7/12/2026)** : les commandes des clients sont prises dans l'outil de vente (Socleo aujourd'hui, OTF demain), pas dans Le Cageot. Elles nourrissent la répartition, qui est aussi côté outil de vente. Cette fiche reste au cahier des charges comme exigences de l'association pour la partie OTF.
+
 ## 1. Objectif
 Recevoir toutes les commandes des clients pour une date de vente, quelle que soit leur origine (boutique en ligne, e-mail, téléphone, appel d'offres, commande récurrente), les contrôler, et les tenir prêtes pour la répartition (F09), la préparation (F16) et la facturation (F20).
 

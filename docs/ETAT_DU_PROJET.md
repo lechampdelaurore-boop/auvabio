@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 07/12/2026 (nuit) : la répartition des commandes entre les fermes ne sera jamais dans Le Cageot : Socleo aujourd'hui, la partie d'OTF demain, parce qu'elle mène à la facturation (D-077). Les commandes des clients et les bons de commande suivent. Le Cageot fournira à OTF, en lecture, les offres, la planification par lots et le stock (point à traiter avec le développeur d'OTF). La maquette n'est pas encore corrigée (choix de François en attente).
 - 07/12/2026 (nuit) : la vente n'avait aucun secours si Socleo (puis OTF) tombe ; exigence ajoutée (D-076, E7.11) : photo du soir hors de l'outil, formulaire de commande de secours pour les clients, bons de livraison de secours, facturation différée. À construire (hors code du module, sur tableur comme le formulaire d'offres de secours).
 - 07/12/2026 (nuit) : plan de reprise des données de Zandoly mis à jour avec la copie complète de la base (D-075) : aucun secret ni adresse électronique lu dans la copie (liste fermée des tables et colonnes) ; la répétition générale partira de la copie, remontée dans une base jetable sans accès depuis Internet ; même format d'entrée que l'extraction ; ventes reprises en totaux (quantité et montant) ; prix gardés comme repère pour le groupe prix ; paramétrage de Zandoly relu une fois (huitième cas à trancher) ; dernière copie complète à demander à l'éditeur à la fin de l'abonnement.
 - 07/12/2026 (fin de soirée) : sécurité allégée par François (D-074) : deux clés physiques en tout ; la copie au bâtiment se fait sur le serveur de stockage que l'association possède déjà ; un seul disque hors ligne, gardé chez un membre du bureau et mis à jour chaque mois. Achats ponctuels ramenés à environ 240 €.
@@ -73,6 +74,7 @@
 - Première version (D-033) : Q-057 (pilote ou démarrage de toutes les fermes à la fois) reste ouverte, à poser au bureau avant la mise en service.
 
 ## Journal
+- 07/12/2026 : D-077 (la répartition, les commandes des clients et les bons de commande sont côté outil de vente, jamais dans Le Cageot) ; F07 à F10, F21, cadre commun § 4.4 et AMB-02, README des fiches, première version, ROADMAP (T2).
 - 07/12/2026 : D-076 (secours de la vente) ; E7.5, E7.11 et § 1.4 du cahier des charges.
 - 07/12/2026 : D-075, plan de reprise de Zandoly mis à jour avec la copie complète de la base ; F23 § 3 et § 9, premier-chantier-lots.md, modele-des-donnees.md et grille-seance-essais.md corrigés.
 - 07/12/2026 : D-074 (deux clés physiques, copie au bâtiment sur le serveur de stockage existant, un seul disque hors ligne) ; E1.2, E6.3, E6.6, § 1.4, § 1.5 et § 1.7 corrigés.

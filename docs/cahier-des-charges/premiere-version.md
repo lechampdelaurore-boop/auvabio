@@ -113,9 +113,9 @@ La répartition, les bons de commande, les tournées et les factures se font com
 ## 7. Ce que la première version ne fait pas, et pourquoi
 | Reporté | Fiches | Pourquoi | Quand |
 |---|---|---|---|
-| Planification commune et proposition de répartition au prorata | F04, F09 (calcul seulement) | la planification se saisit une fois par campagne ; le prorata a besoin des ventes de la semaine, qui sont dans Socleo | étape 2 |
+| Planification commune et proposition de répartition au prorata (D-077 : le calcul de répartition est côté outil de vente ; Le Cageot fournit les données) | F04, F09 (calcul seulement) | la planification se saisit une fois par campagne ; le prorata a besoin des ventes de la semaine, qui sont dans Socleo | étape 2 |
 | Commandes des clients, commandes récurrentes | F07, F08 | elles restent dans Socleo, puis iront dans OTF | étape 3 |
-| Répartition complète, bons de commande et messages | F09, F10 | n'ont de sens que si les commandes sont chez nous | étape 3 |
+| Répartition complète, bons de commande et messages | F09, F10 | n'ont de sens que si les commandes sont chez nous | étape 3 ; **D-077 : jamais dans Le Cageot**, côté OTF |
 | Réception, lots, traçabilité complète, inventaire avec enquête, non-conformités | F11 à F14 | le stock officiel reste dans Socleo tant que la vente y est | étape 3 |
 | Tournées, préparation, livraison, caisses | F15 à F18 | Socleo le fait ; aucun gain rapide sans tout refaire | étape 3 ou après |
 | Prix, marge, relevés et paiement des fermes | F19, F20 | dépend de décisions juridiques et comptables (Q-009, Q-010) | étape 3 |
@@ -158,7 +158,7 @@ Bilan : la première version demande une douzaine de réponses, contre 51 pour l
 |---|---|---|---|
 | 1. Première version | offres, mercuriale, relevé de stock, à côté de Socleo | recopie réduite ou supprimée ; plus de papier pour le stock (sous réserve, § 6.4) | une partie de T0, T1 et T3 |
 | 2. Planification et aide à la répartition | planification commune (F04), proposition de prorata affichée à la coordination, qui l'applique dans Socleo ; lecture des commandes de Socleo par fichier ou par API | plus de feuille de brouillon ; **Zandoly peut s'arrêter**, après l'extraction de ses données (D-005) | T6 (planification), T2 (calcul) |
-| 3. La vente dans OTF | commandes, répartition complète, bons de commande, réception et lots, tournées, relevés des fermes, lien avec OTF, fiabilité renforcée, reprise des données | **Socleo peut s'arrêter** ; l'économie d'abonnements arrive ici | T2 à T5, T7 |
+| 3. La vente dans OTF | commandes, répartition complète, bons de commande (**dans la partie OTF, D-077**), réception et lots, tournées, relevés des fermes, lien avec OTF, fiabilité renforcée, reprise des données | **Socleo peut s'arrêter** ; l'économie d'abonnements arrive ici | T2 à T5, T7 |
 | 4. Ensuite | ambitions par étapes, pilotage par un assistant IA, partage avec d'autres groupements | le « bijou » | T6, T8 |
 
 L'étape 3 est grosse. Elle devra être découpée à son tour, quand OTF aura répondu par écrit et que l'expert-comptable aura tranché Q-009 et Q-010. Si la planification de la prochaine campagne se saisit bientôt, l'étape 2 peut passer avant la brique 3 (Q-056).

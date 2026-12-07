@@ -454,3 +454,14 @@ Constat de François (7/12/2026) : Zandoly a un secours (formulaire d'offres sur
 - Plus tard : écran « commandes de secours » dans le module, hébergé ailleurs que l'outil de vente, à décider après les retours sur la maquette.
 Raison : continuité de la vente (E7.5 ne couvrait que la semaine de saisie).
 Tranché par : Claude, option recommandée (7/12/2026), en réponse à la question de François sur le secours de la vente ; modifiable par François.
+
+## D-077 — La répartition ne sera jamais dans Le Cageot : côté outil de vente, puis OTF (7/12/2026)
+Précise D-033 et D-035. François, 7/12/2026 : « quand ce sera OTF, ce sera pareil, la répartition se fera dans la partie du code d'OTF, puisque ça implique de la facturation après ».
+- **Répartition des commandes entre les fermes (F09)** : jamais dans Le Cageot. Aujourd'hui dans Socleo (D-035) ; demain dans la partie d'OTF (voie 3, D-032), parce qu'elle mène à la facturation. Le calcul de la répartition, y compris une proposition au prorata, est du même côté.
+- **Ce qui la suit pour la même raison** : les commandes des clients (F07) et leur récurrence (F08), qui nourrissent la répartition, et les bons de commande aux fermes et messages d'aléa (F10), qui en découlent, sont aussi côté outil de vente.
+- **Les fiches F07 à F10 restent au cahier des charges** comme exigences de l'association pour la partie OTF (dont la répartition équitable et transparente, AMB-02), à discuter avec OTF.
+- **Ce que Le Cageot fournit** : par son API en lecture, les offres, la planification par lots et le stock, que la répartition côté OTF devra lire. En retour, les attributions et les sorties de stock validées devront revenir au Cageot (écriture par son API, mêmes contrôles que les écrans), à définir avec OTF (F21 § 4.3).
+- Cadre commun § 4.4, README des fiches, première version (§ 7 et § 9), F21 et ROADMAP § 3.12 (T2) mis en accord.
+- La maquette cliquable n'est pas modifiée ici : François choisira quand la corriger (revue de la maquette, proposition n° 1).
+Raison : la répartition mène à la facturation, qui est dans l'outil de vente.
+Tranché par : François (7/12/2026).
