@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 07/12/2026 (nuit) : François a répondu à la revue critique de la maquette ; quinze exigences de plus (E-32 à E-46, D-078), dont la date d'offre = jour où la ferme livre la plateforme, un texte plus grand sur téléphone, la ferme qui garde la main sur son offre jusqu'à l'heure limite, la commande de stock au prorata modifiable. La maquette v21 (écrans « Commandes » et « Répartition » retirés, relevé recalé ou en perte, liens d'offre corrigés) est en ligne. Restent ouverts : l'ordre réel offres, mercuriale, commandes (l'employé de la coordination tranchera, sans relance) et les bons de commande qui restent dans Socleo (à confirmer par François).
 - 07/12/2026 (nuit) : la répartition des commandes entre les fermes ne sera jamais dans Le Cageot : Socleo aujourd'hui, la partie d'OTF demain, parce qu'elle mène à la facturation (D-077). Les commandes des clients et les bons de commande suivent. Le Cageot fournira à OTF, en lecture, les offres, la planification par lots et le stock (point à traiter avec le développeur d'OTF). La maquette n'est pas encore corrigée (choix de François en attente).
 - 07/12/2026 (nuit) : la vente n'avait aucun secours si Socleo (puis OTF) tombe ; exigence ajoutée (D-076, E7.11) : photo du soir hors de l'outil, formulaire de commande de secours pour les clients, bons de livraison de secours, facturation différée. À construire (hors code du module, sur tableur comme le formulaire d'offres de secours).
 - 07/12/2026 (nuit) : plan de reprise des données de Zandoly mis à jour avec la copie complète de la base (D-075) : aucun secret ni adresse électronique lu dans la copie (liste fermée des tables et colonnes) ; la répétition générale partira de la copie, remontée dans une base jetable sans accès depuis Internet ; même format d'entrée que l'extraction ; ventes reprises en totaux (quantité et montant) ; prix gardés comme repère pour le groupe prix ; paramétrage de Zandoly relu une fois (huitième cas à trancher) ; dernière copie complète à demander à l'éditeur à la fin de l'abonnement.
@@ -61,6 +62,7 @@
 - Interlocuteur chez OTF pour l'API : identifié, c'est le développeur d'OTF (désigné par sa fonction, D-025).
 
 ## Actions en attente de François
+- Confirmer que les bons de commande des fermes restent dans Socleo en première version (E-46, tranché par la recommandation de la revue de la maquette).
 - Secours de la vente (D-076) : demander au support de Socleo l'accès à son API (gratuit) pour la photo du soir ; la clé est saisie par vous ou la personne habilitée, jamais par Claude. Ensuite seulement, construire le formulaire de commande de secours.
 - Créer le compte Claude de Romain (François ou l'association), puis y charger le kit (docs/kit-romain/README.md, version complète dans l'espace privé du projet) et envoyer à Romain le message type.
 - Recueillir les retours de Romain et des adhérents sur la maquette (lien déjà envoyé), puis les transmettre avec les siens : ils débloquent les lots 5 à 13 du code.
@@ -74,6 +76,7 @@
 - Première version (D-033) : Q-057 (pilote ou démarrage de toutes les fermes à la fois) reste ouverte, à poser au bureau avant la mise en service.
 
 ## Journal
+- 07/12/2026 : D-078 (exigences E-32 à E-46, réponses de François à la revue de la maquette) ; exigences-maquette.md, F12-R08, Q-037, README des fiches, ROADMAP 9.4.
 - 07/12/2026 : D-077 (la répartition, les commandes des clients et les bons de commande sont côté outil de vente, jamais dans Le Cageot) ; F07 à F10, F21, cadre commun § 4.4 et AMB-02, README des fiches, première version, ROADMAP (T2).
 - 07/12/2026 : D-076 (secours de la vente) ; E7.5, E7.11 et § 1.4 du cahier des charges.
 - 07/12/2026 : D-075, plan de reprise de Zandoly mis à jour avec la copie complète de la base ; F23 § 3 et § 9, premier-chantier-lots.md, modele-des-donnees.md et grille-seance-essais.md corrigés.

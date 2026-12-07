@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-07 (exigences de la maquette, série 3)
+- docs/DECISIONS.md : D-078. docs/cahier-des-charges/exigences-maquette.md : série 3 (E-32 à E-46) et écarts principaux. F12-stock-collectif.md (F12-R08), questions-ouvertes.md (Q-037), README.md. docs/ROADMAP.md (9.4). docs/ETAT_DU_PROJET.md : où on en est, action de François, journal.
+
 ## 2026-12-07 (répartition côté outil de vente)
 - docs/DECISIONS.md : D-077. docs/cahier-des-charges/ : F07, F08, F09, F10 (périmètre), F21 § 4.3 (deux échanges ajoutés), 00-cadre-commun.md § 4.4 et AMB-02, README.md, premiere-version.md § 7 et § 9. docs/ROADMAP.md § 3.12 (T2). docs/cooperation-otf/README.md § 8 (question 19). docs/ETAT_DU_PROJET.md.
 
