@@ -425,3 +425,12 @@ Tranché par : François (7/12/2026).
 Précise E-04 (D-036) : les prix sont fixés par le groupe prix, mais **Romain a une délégation dans certaines limites**. Ces limites se règlent entre Romain et le bureau ; elles ne sont pas une question du cahier des charges. La veille des prix (étape 7, volet A) devient un **protocole de relevés** de prix de différentes sources, qui donne à Romain un récapitulatif avec les prix et des suggestions, selon les règles de l'association. Elle est à définir avec Romain, qui la construira sans doute lui-même avec son assistant (son compte Claude). Le logiciel n'est pas concerné pour l'instant.
 Raison : correction de François du 7/12/2026 sur la règle « prix fixé par le groupe prix ».
 Tranché par : François (7/12/2026).
+
+## D-074 — Deux clés physiques ; copie au bâtiment sur le serveur de stockage existant ; un seul disque hors ligne (7/12/2026)
+Précise E1.2, E6.3 et E6.6 du cahier des charges et l'achat des clés prévu par D-068.
+- **Clés physiques** : deux en tout au départ, une pour l'administration technique et une pour un membre du bureau (au lieu de deux par personne). Le code à 6 chiffres reste accepté pour qui n'a pas de clé, et une clé perdue se retire depuis l'autre compte (D-068) : personne n'est enfermé dehors.
+- **Copie au bâtiment** (E1.2) : sur le serveur de stockage en réseau (NAS) que l'association possède déjà au bâtiment ; aucun disque à acheter pour cette copie. Son modèle reste à vérifier : il doit encore recevoir les correctifs de sécurité et ne pas être joignable depuis Internet.
+- **Copie hors ligne** (E6.6) : un seul disque, gardé débranché chez un membre du bureau, apporté au bâtiment une fois par mois le temps de la copie, puis remporté. Seul moment faible : le jour de la copie ; les copies chez l'hébergeur et chez le second fournisseur restent alors hors d'atteinte. Risque jugé acceptable.
+- Effet sur le budget (estimations) : achats ponctuels d'environ 240 € (deux clés, 139 € TTC ; un disque, environ 100 €) au lieu d'environ 860 € ; cybersécurité la première année d'environ 600 à 850 €, puis 350 à 600 € par an (assurance).
+Raison : économie de moyens ; l'association possède déjà le serveur de stockage.
+Tranché par : François (7/12/2026).
