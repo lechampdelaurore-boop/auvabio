@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07 (clés et sauvegardes)
+- docs/DECISIONS.md : D-074 (deux clés physiques, copie au bâtiment sur le serveur de stockage existant, un seul disque hors ligne).
+- docs/cahier-des-charges-module-collectif.md : E1.2, E6.3, E6.6, § 1.4 (panne du serveur de stockage), § 1.5 (coûts), § 1.7. docs/ETAT_DU_PROJET.md : où on en est, journal.
+
 ## 2026-12-07 (budget, audit, bureau, prix)
 - docs/DECISIONS.md : D-070 (pas d'audit extérieur, quatre contrôles gratuits), D-071 (écarts et casse à la charge de l'association), D-072 (questions au bureau limitées à l'argent), D-073 (délégation de Romain sur les prix, veille des prix).
 - docs/cahier-des-charges-module-collectif.md : E2.3 (8 requêtes par seconde, D-024), E6.4, E7.9, § 1.5 (hébergement 62 à 81 € HT par mois), § 1.7, § 1.8 (SecNumCloud, test d'intrusion).

@@ -33,7 +33,7 @@ Ces chiffres sont des points de départ. Plus on monte, plus c'est cher : le bur
 
 **E1. Ne jamais perdre une donnée**
 - E1.1 Sauvegarde automatique chaque nuit, avec en plus un journal continu des changements pour limiter la perte à quelques minutes.
-- E1.2 Règle « 3-2-1 » : au moins 3 copies, sur 2 types de supports différents, dont 1 hors du site principal. Concrètement : chez l'hébergeur, chez un deuxième fournisseur indépendant, et sur un disque au bâtiment de l'association.
+- E1.2 Règle « 3-2-1 » : au moins 3 copies, sur 2 types de supports différents, dont 1 hors du site principal. Concrètement : chez l'hébergeur, chez un deuxième fournisseur indépendant, et sur le serveur de stockage en réseau (NAS) que l'association possède déjà au bâtiment (D-074).
 - E1.3 Au moins une copie **non modifiable et non effaçable pendant 30 jours** (protection contre une fausse manipulation, un compte piraté ou un rançongiciel, c'est-à-dire un virus qui chiffre les fichiers pour réclamer de l'argent).
 - E1.4 Les copies sont chiffrées. Les clés de déchiffrement sont gardées à part, en double exemplaire, par l'association (voir E5).
 - E1.5 **Test de restauration chaque mois** sur un environnement de test, avec un compte rendu daté. Une sauvegarde jamais restaurée n'est pas une sauvegarde. Un exercice complet de reprise (tout reconstruire de zéro) au moins une fois par an.
@@ -74,10 +74,10 @@ Ces chiffres sont des points de départ. Plus on monte, plus c'est cher : le bur
 **E6. Mesures renforcées (ajoutées le 28/11/2026 sur demande de François)**
 - E6.1 **Deuxième serveur toujours prêt**, dans une autre ville, qui prend le relais tout seul en quelques minutes si le premier tombe. **À valider par le bureau (budget : environ deux fois l'hébergement).**
 - E6.2 **Sauvegarde toutes les heures, et si possible en continu**, au lieu d'une seule par nuit : au pire quelques minutes de saisie perdues.
-- E6.3 **Clés de sécurité physiques** (petites clés USB, environ 50 € pièce, au moins 2 par personne pour avoir une clé de rechange) pour les comptes du bureau et de l'administrateur, à la place du code sur le téléphone.
+- E6.3 **Clés de sécurité physiques** (petites clés USB, environ 70 € TTC pièce) pour les comptes du bureau et de l'administrateur, à la place du code sur le téléphone. **Deux clés en tout** au départ : une pour l'administration technique, une pour un membre du bureau ; le code reste accepté pour qui n'a pas de clé, et une clé perdue se retire depuis l'autre compte (D-068, D-074).
 - E6.4 **Contrôles de sécurité avant la mise en service, sans audit extérieur payant** (D-070, 7/12/2026) : 1) analyses automatiques à chaque modification (dépendances, code, secrets oubliés) ; 2) scan d'attaque automatique du logiciel avec un outil libre (OWASP ZAP) sur l'environnement d'essai ; 3) relecture de sécurité indépendante du code par une session de Claude qui ne l'a pas écrit, avec compte rendu daté ; 4) diagnostic MonAideCyber de l'ANSSI pour l'organisation de l'association, si elle est éligible. L'audit par un professionnel extérieur (4 000 à 6 000 € HT pour un audit ciblé, 8 000 à 12 000 € pour un audit complet, prix indicatifs relevés le 7/12/2026) est écarté pour son coût ; il pourra être repris si un assureur le demande ou si d'autres groupements en partagent le coût.
 - E6.5 **Exercice de panne deux fois par an** : on coupe le logiciel exprès et l'équipe travaille avec le plan de secours ; compte rendu daté et corrections suivies.
-- E6.6 **Copie hors ligne tournante** : un disque débranché, rangé chez un membre du bureau et échangé chaque mois ; aucun pirate ne peut l'atteindre. Deux disques en alternance.
+- E6.6 **Copie hors ligne mensuelle** : **un seul disque**, débranché, gardé chez un membre du bureau ; une fois par mois, il est apporté au bâtiment, branché sur le serveur de stockage le temps de la copie, puis remporté. Il ne reste jamais au bâtiment. Le jour de la copie, les copies chez l'hébergeur et chez le second fournisseur restent hors d'atteinte (D-074).
 - E6.7 **4G de secours au bâtiment** (environ 10 € par mois) si la ligne internet tombe, avec bascule automatique du routeur.
 
 **E7. Conduite du service : ne jamais surprendre les utilisateurs (retour d'expérience du 30/11/2026, D-034)**
@@ -102,7 +102,7 @@ Retour d'expérience anonymisé. Le lundi 30/11/2026, en pleine semaine de saisi
 | Suppression par erreur | Annulation par l'historique, suppression douce | Immédiate |
 | Rançongiciel ou compte piraté | Copie non modifiable 30 jours | Restauration puis changement de tous les accès |
 | Départ ou indisponibilité d'une personne clé | Deux membres du bureau formés | Documentation de reprise (E5.3) |
-| Perte du disque du bâtiment | Autres copies, dont le disque hors ligne | Nouveau disque, recopie |
+| Panne du serveur de stockage du bâtiment | Autres copies, dont le disque hors ligne | Réparation ou remplacement, recopie |
 | Serveur principal en panne | Serveur de bascule (E6.1, si validé) | Automatique en quelques minutes |
 | Ligne internet coupée | 4G de secours (E6.7) | Automatique |
 | Changement d'adresse ou mise en ligne qui casse une fonction en semaine de saisie | Solution de secours prête (E7.5), copie locale (E2.1), export (E7.8) | Retour en arrière immédiat (E2.5, E7.3), annonce dans l'heure (E7.6) |
@@ -113,13 +113,13 @@ Retour d'expérience anonymisé. Le lundi 30/11/2026, en pleine semaine de saisi
 Estimations de François et de Claude, **non vérifiées** :
 Socle (E1 à E5) :
 - Hébergement complet en France (service réel, environnement de test, sauvegardes chez un second fournisseur, surveillance) : environ 62 à 81 € HT par mois selon le niveau, d'après les tarifs publics relevés le 7/12/2026 ; le chiffre de 35 € HT par mois de D-047 ne couvrait que le service réel. L'ancien chiffre de 5 $ par mois est abandonné (D-047).
-- Un disque de sauvegarde au bâtiment : environ 100 € une fois (à renouveler tous les 4 à 5 ans).
+- Copie au bâtiment : sur le serveur de stockage que l'association possède déjà, sans achat (D-074).
 - Alertes SMS et sonde : souvent gratuites à ce volume, à vérifier.
 Mesures renforcées (E6) :
 - Sauvegarde horaire ou continue : quelques euros par mois de plus (stockage et fréquence), à vérifier.
-- Clés de sécurité : environ 50 € pièce ; pour 4 personnes avec une clé de rechange chacune, environ 400 €.
+- Clés de sécurité : deux en tout, environ 140 € TTC (D-074).
 - 4G de secours : environ 10 € par mois, plus un routeur d'environ 100 à 200 € (à vérifier).
-- Deux disques hors ligne en alternance : environ 100 à 200 € une fois.
+- Un disque hors ligne : environ 100 € une fois, à renouveler tous les 4 à 5 ans (D-074).
 - **À valider par le bureau** : deuxième serveur, environ le double de l'hébergement. Audit externe écarté pour son coût (D-070).
 - Exercices de panne : du temps, pas d'achat.
 
@@ -141,11 +141,11 @@ Ces coûts s'ajoutent à OTF Gestion (120 € par an HT) et aux comptes Claude d
 ### 1.7 Points ouverts pour le bureau
 1. Valider ou ajuster les objectifs chiffrés du 1.2.
 2. Désigner les deux personnes d'urgence et l'astreinte les jours de tournée.
-3. Choisir le deuxième fournisseur de sauvegarde et l'emplacement du disque du bâtiment.
+3. Choisir le deuxième fournisseur de sauvegarde (la copie au bâtiment se fait sur le serveur de stockage existant, D-074).
 4. Confirmer le budget (voir 1.5) après devis.
 5. Faire relire par une personne compétente en sécurité avant la mise en service.
 6. Décider du deuxième serveur de bascule (E6.1) : budget à valider. L'audit externe est écarté (D-070).
-7. Désigner qui garde le disque hors ligne et qui l'échange chaque mois (E6.6).
+7. Désigner qui garde le disque hors ligne et l'apporte au bâtiment chaque mois (E6.6).
 8. Valider le préavis de 7 jours, les créneaux protégés et la page d'état hébergée à part (E7.1, E7.2, E7.6) ; désigner les deux personnes d'astreinte avec un numéro joignable (E7.6).
 
 ### 1.8 Pistes pour aller plus loin (non retenues pour l'instant)
