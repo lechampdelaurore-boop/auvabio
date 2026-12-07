@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 07/12/2026 : registres remis à jour après le point complet du projet. Copie complète de la base de Zandoly reçue de l'éditeur le 6/12 et vérifiée hors dépôt : elle recoupe exactement l'extraction du 3/12 et ajoute l'historique complet des modifications, les commentaires, les prix, le paramétrage et les ventes de novembre et du début de décembre 2026 ; Zandoly ne tient aucune fiche client. Le fichier de configuration du serveur, qui contient un secret, n'a été ni lu ni copié. Zandoly est donc entièrement sauvegardé ; reste Socleo. Maquette envoyée par François à Romain et à des adhérents : retours attendus, sans relance. Point d'information envoyé par François au développeur d'OTF (aucune demande).
 - 05/12/2026 : accès du livreur extérieur : la coordination lui envoie un lien pour un jour et une tournée ; il y voit la tournée sans compte ; le lien expire seul à minuit ou se révoque (D-069). Le code s'arrête ici jusqu'aux retours de François sur la maquette (écrans offre, planification par lots, prix, rapports, étiquette).
 - 05/12/2026 : clé physique : chacun peut ajouter une clé (USB ou sans contact) dans « Mon compte » et s'en servir au second temps de la connexion ; le bureau pourra la rendre obligatoire pour le bureau et l'administration par un réglage, après avoir acheté les clés (D-068).
 - 05/12/2026 : vigilance sur les assistants : un assistant qui demande tout exporter, enchaîne les retraits, se fait souvent refuser, abuse des appels ou écrit hors des heures réglées est suspendu tout seul ; l'administration (puis le bureau) le voit dans l'écran « Alertes et assistants » et le réactive ou le révoque, ce qui ferme l'alerte (D-067).
@@ -52,18 +53,20 @@
 - Qui sont les deux membres du bureau qui ont repris les tâches ; qui valide les procédures.
 - Offres et droits d'accès de Zandoly et Socleo (export, API, import par fichier ?).
 - Liste exacte des tâches des deux anciens cadres (voir ROADMAP étape 1).
-- Interlocuteur chez OTF pour l'API.
+- Interlocuteur chez OTF pour l'API : identifié, c'est le développeur d'OTF (désigné par sa fonction, D-025).
 
 ## Actions en attente de François
 - Créer le compte Claude de Romain (François ou l'association), puis y charger le kit (docs/kit-romain/README.md, version complète dans l'espace privé du projet) et envoyer à Romain le message type.
-- Fournir l'accès aux deux logiciels pour le scan (il se connecte lui-même ; Claude ne voit aucun mot de passe).
+- Recueillir les retours de Romain et des adhérents sur la maquette (lien déjà envoyé), puis les transmettre avec les siens : ils débloquent les lots 5 à 13 du code.
+- Se connecter à Socleo pour son extraction en lecture seule (étape 10 bis ; il se connecte lui-même, Claude ne voit aucun mot de passe). Fait pour Zandoly le 3/12/2026.
+- Relever, avec un compte Socleo ayant les droits de comptabilité, les noms exacts des quelques boutons qui manquent à la procédure de facturation mensuelle des prestations.
 - Relire le détail des fonctions (docs/cahier-des-charges/) et transmettre les questions ouvertes à Romain, au bureau, à l'expert-comptable et à OTF.
 - Obtenir d'OTF une confirmation écrite (par exemple un courriel) de l'accord oral du 29/11/2026 pour l'écriture par l'API et de la limite de 8 requêtes par seconde, avec le périmètre et les quotas par jour (Q-051, D-024).
-- Copie complète de la base de Zandoly (historique complet, prix, paramétrage, étape 10 bis) : demande envoyée à l'éditeur le 4/12/2026 ; réponse attendue.
-- Plus tard (fin du lot 3) : créer soi-même l'essai gratuit de l'hébergeur et saisir les secrets, essayer le mode hors ligne sur un vrai téléphone en chambre froide, puis tout supprimer avant le 30e jour de l'essai (D-047).
+- Possible dès maintenant (lot 3 terminé) : créer soi-même l'essai gratuit de l'hébergeur et saisir les secrets, essayer le mode hors ligne sur un vrai téléphone en chambre froide, puis tout supprimer avant le 30e jour de l'essai (D-047).
 - Première version (D-033) : Q-057 (pilote ou démarrage de toutes les fermes à la fois) reste ouverte, à poser au bureau avant la mise en service.
 
 ## Journal
+- 07/12/2026 : registres remis à jour (copie complète de la base de Zandoly reçue le 6/12, ventes de novembre présentes dans Zandoly, liste des actions de François corrigée, 25 fiches et 57 questions, PR 9 fusionnée, maquette envoyée, point d'information à OTF).
 - 05/12/2026 : lot 0.5 du code (sauvegarde, restauration, export, D-053).
 - 05/12/2026 : lot 0.4 du code (API d'abord, D-052).
 - 05/12/2026 : lot 0.3b du code (écrans de connexion, D-051).

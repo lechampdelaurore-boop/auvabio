@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07 (registres remis à jour)
+- docs/ETAT_DU_PROJET.md : copie complète de la base de Zandoly reçue le 6/12 et vérifiée hors dépôt ; actions de François corrigées (copie Zandoly retirée, accès à Socleo seul restant, retours sur la maquette, boutons de la facturation, essai sur téléphone possible dès maintenant) ; interlocuteur OTF identifié ; journal.
+- docs/ROADMAP.md : étape 9 (25 fiches, 57 questions), sous-étapes 9.2 et 9.4 (maquette envoyée), étape 10 bis (Zandoly entièrement sauvegardé, Socleo à faire), § 3.5 (PR 9 fusionnée), § 3.10 (point d'information à OTF).
+
 ## 2026-12-05 (accès du livreur extérieur)
 - Décision D-069. `logiciel/migrations/0015_acces_livreur.sql` ; `src/lib/server/calendrier/livreur.ts` (création, liste, révocation, ouverture du lien) ; actions `livreurs.acces.creer`, `livreurs.acces.lister`, `livreurs.acces.revoquer` ; page publique `/livreur/<lien>` (sans compte, non indexée) ; section « Livreurs extérieurs » dans le calendrier ; table ajoutée à la sauvegarde (empreinte jamais exportée) ; tests F02-T03 et suivants ; essai de bout en bout.
 
