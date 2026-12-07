@@ -52,7 +52,7 @@ Chaque question donne la recommandation déjà écrite au cahier ; si la personn
 | Q-012 | Inventaire toujours le mardi, avec l'alternance des zones ? Convention des numéros de lot ? | oui ; le Cageot numérote lui-même (« L-26-00123 ») | lot 9 |
 | Q-013 | Comment se fait l'agréage à la réception ? | liste de contrôle par produit planifiable tirée des fiches | lots suivants |
 | Q-022 | D'où viennent les « ventes » du rapport répartition de Zandoly, et qui les met à jour ? | le Cageot les calcule seul | lot 10 |
-| nouveau | À quoi servent aujourd'hui les « commandes » de Zandoly, qui s'arrêtent au 30/10/2026 ? | reprise en totaux seulement | reprise (plan § 3, ligne 11) |
+| nouveau | À quoi servent aujourd'hui les « commandes » de Zandoly, toujours alimentées en novembre et décembre 2026 ? | reprise en totaux seulement | reprise (plan § 3, ligne 11) |
 | Q-023 | Stock de longue conservation : où est-il, qui le tient, comment est-il vendu ? | déclaré par la ferme en début de campagne | lot 3 (types de stock) |
 | Q-027 | Comment les fermes reçoivent-elles leurs bons de commande et rappels aujourd'hui ? | courriel + message court renvoyant à l'espace de la ferme | lots 5 et 8 |
 | Q-037 | Que recouvre le débouché « maraîchers » ? Une offre par débouché ou une pour tous ? | une offre par débouché | lot 5 |

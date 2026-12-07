@@ -12,7 +12,7 @@ Administration technique et coordination (font) ; bureau (valide la date de basc
 
 ## 3. Ce que l'on sait des sources
 - **Socleo** [D] : archives comptables (Comptabilité › Archives : ZIP de PDF et CSV : bons de commande, bons de livraison, factures clients et fournisseurs, commandes, commandes invalides, versements, inventaire au jour de clôture, soldes) ; l'archivage est **irréversible** et fige la période ; à exporter à part : membres, produits (tous), offres et remises, modes et lieux de livraison ; le contenu du site n'est pas extractible ; données gardées 10 ans chez Socleo ; API « Circuit ouvert » gratuite sur demande, en maintenance seulement (lecture des produits, commandes, lignes, livraisons, inventaires, clients).
-- **Zandoly** [C] : application de la famille ERPNext / Frappe ; listes exportables depuis le navigateur (la liste des produits et conditionnements a déjà été exportée, fichier privé) ; aucune API connue ; à extraire : produits, produits planifiables, familles, planifications, offres et leurs lignes, stocks longue conservation, comptes (sans les adresses dans le dépôt).
+- **Zandoly** [C] : application de la famille ERPNext / Frappe ; listes exportables depuis le navigateur (la liste des produits et conditionnements a déjà été exportée, fichier privé) ; aucune API documentée pour les abonnés, mais les données se lisent depuis le navigateur une fois connecté (méthode de l'extraction du 3/12/2026) ; à extraire : produits, produits planifiables, familles, planifications, offres et leurs lignes, stocks longue conservation, comptes (sans les adresses dans le dépôt). **Fait** : extraction du 3/12/2026 (compte de ferme, puis compte coordinateur), puis **copie complète de la base** fournie par l'éditeur, reçue et vérifiée le 6/12/2026 (D-075) ; l'usage de cette copie est décrit au § 2.1 du [plan de reprise](plan-reprise-zandoly.md).
 - Comptes utilisés lors des relevés : non administrateurs ; une extraction complète demandera sans doute un compte administrateur (décision de François).
 
 ## 4. Règles métier
@@ -51,7 +51,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F23-T04 : la liste de contrôle refuse de marquer « archivage Socleo fait » avant « dernière facture faite ».
 
 ## 9. Questions ouvertes
-Q-005 (variantes et correspondances), Q-039 (date de bascule et durée du travail en parallèle), et le compte administrateur pour l'extraction (décision de François, déjà notée en mémoire du projet).
+Q-005 (variantes et correspondances), Q-039 (date de bascule et durée du travail en parallèle). Le compte administrateur pour l'extraction de Zandoly n'est plus une question : extraction faite avec le compte coordinateur le 3/12/2026, puis copie complète de la base reçue le 6/12/2026 (D-075).
 
 ## 10. Ce qui est mieux qu'aujourd'hui
 Une sortie ordonnée et vérifiée, au lieu de la perte d'informations vécue lors de la passation.

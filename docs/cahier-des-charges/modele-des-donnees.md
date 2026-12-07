@@ -284,6 +284,6 @@ Chaque geste d'écran correspond à une action (F25-R01, F25-T01). Colonne « Ni
 | campagne de production | Campagne | |
 | planification (+ quantités par période) | Planification reprise (lecture), puis lots de planification | la nouvelle planification se fait par lots (E-09) |
 | offre (+ lignes de produit) | Offre reprise (lecture) | |
-| longue conservation (+ commandes de stock long) | Lot de type « longue conservation » + mouvements | quantité restante = niveau de départ |
-| commande | à décider (rôle des « commandes » à confirmer avec Romain) | les ventes s'y arrêtent le 30/10/2026 |
+| longue conservation (+ commandes de stock long) | Lot de type « longue conservation » + mouvements | niveau de départ = inventaire complet du jour de bascule, pas la « quantité restante » (plan de reprise, principe 4) |
+| commande | à décider (rôle des « commandes » à confirmer avec Romain) | ventes de mai 2023 à début décembre 2026 dans la copie complète de la base (D-075) ; reprises en totaux (plan de reprise, ligne 11) |
 Le détail (ordre, transformations, contrôles) est dans le [plan de reprise](plan-reprise-zandoly.md) ; les totaux de contrôle réels sont tenus hors dépôt.
