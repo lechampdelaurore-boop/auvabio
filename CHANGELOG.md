@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-07 (secours de la vente)
-- docs/DECISIONS.md : D-076. docs/cahier-des-charges-module-collectif.md : E7.5, E7.11, § 1.4. docs/ETAT_DU_PROJET.md : où on en est, action de François, journal.
+- docs/DECISIONS.md : D-076 (et sa forme : classeur Google Sheets de l'association). docs/cahier-des-charges-module-collectif.md : E7.5, E7.11 (avec la forme retenue), § 1.4. docs/ETAT_DU_PROJET.md : où on en est, action de François, journal.
 
 ## 2026-12-07 (plan de reprise de Zandoly et copie complète)
 - docs/DECISIONS.md : D-075.
