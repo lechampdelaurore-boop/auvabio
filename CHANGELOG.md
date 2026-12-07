@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-07 (secours de la vente)
+- docs/DECISIONS.md : D-076. docs/cahier-des-charges-module-collectif.md : E7.5, E7.11, § 1.4. docs/ETAT_DU_PROJET.md : où on en est, action de François, journal.
+
 ## 2026-12-07 (plan de reprise de Zandoly et copie complète)
 - docs/DECISIONS.md : D-075.
 - docs/cahier-des-charges/plan-reprise-zandoly.md : copie complète de la base reçue et vérifiée (§ 2), usage de la copie (§ 2.1), principe 7 (aucun secret ne sort de la copie), lignes 9 à 16 de la correspondance (ventes en montant, prix, historique, paramétrage), huitième cas à trancher, outil de reprise (liste fermée des colonnes), répétition générale et bascule (dernière copie).
