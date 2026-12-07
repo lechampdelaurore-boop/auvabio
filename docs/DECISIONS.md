@@ -397,3 +397,31 @@ F02-R07, F02-T03. Lancé sur l'accord de François du 5/12 (« lance les petits 
 - **Plus tard** : les gestes de chargement et de livraison (F16, F17) s'ajouteront à cette page quand leurs écrans existeront ; la liste des arrêts clients viendra avec les commandes (F07).
 Raison : choix de méthode sans enjeu métier, tranchés par l'option recommandée (instructions du projet, règle 4) ; F02-T03 essayé sur le jeu de base, plus un essai de bout en bout (lien créé, ouvert sans compte, révoqué, puis refusé).
 Tranché par : Claude, option recommandée (5/12/2026), sur l'accord de François pour les petits chantiers.
+
+## D-070 — Pas d'audit de sécurité extérieur : quatre contrôles gratuits à la place (7/12/2026)
+L'audit de sécurité par un professionnel extérieur prévu par E6.4 (avant la mise en service, puis chaque année) est **écarté pour son coût** : 4 000 à 6 000 € HT pour un audit ciblé, 8 000 à 12 000 € pour un audit complet (prix indicatifs relevés le 7/12/2026). Il est remplacé par quatre contrôles sans frais, faits avant la mise en service :
+1. analyses automatiques à chaque modification sur GitHub (dépendances, code, secrets oubliés) ;
+2. scan d'attaque automatique du logiciel avec un outil libre (OWASP ZAP), sur l'environnement d'essai ;
+3. relecture de sécurité indépendante du code par une session de Claude qui ne l'a pas écrit, avec un compte rendu daté ;
+4. diagnostic MonAideCyber de l'ANSSI pour l'organisation de l'association, si elle est éligible.
+Risque accepté, dit à François avant sa décision : sans regard extérieur humain, personne d'autre que nous ne vérifie que la connexion et les droits résistent à une attaque. L'audit pourra être repris si un assureur le demande ou si d'autres groupements en partagent le coût. Cahier des charges mis à jour : E6.4, E7.9, § 1.5, § 1.7, § 1.8.
+Raison : coût jugé trop élevé pour l'association ; point budgétaire du 7/12/2026 (document de travail hors dépôt).
+Tranché par : François (7/12/2026, « Je confirme le remplacement par ces 4 mesures »).
+
+## D-071 — Écarts d'inventaire et casse à la charge de l'association (7/12/2026)
+Réponse partielle à Q-011 : un écart d'inventaire non expliqué après la facturation, et la casse en préparation ou en livraison, sont **à la charge de l'association**. La règle du stock de courte durée (15 jours / 7 jours) reste ouverte : en attendant, rien ne l'applique (E-20).
+Raison : François répond lui-même aux questions qui ne demandent pas de décision d'argent nouvelle du bureau (D-072).
+Tranché par : François (7/12/2026).
+
+## D-072 — Questions au bureau limitées à l'argent (7/12/2026)
+Le formulaire de questions au bureau préparé le 29/11/2026 (69 questions) n'est pas envoyé : en partie dépassé par les décisions prises depuis (D-031, D-033, E-04, E-09 à E-11), et trop long (environ trois semaines pour obtenir une réponse à une question). Désormais :
+- François tranche lui-même les questions du cahier des charges qui relèvent du bureau ; à défaut, la recommandation provisoire s'applique, sous forme de réglage modifiable dans le logiciel quand c'est possible ;
+- le bureau reçoit d'abord un **point budgétaire** complet (hébergement et cybersécurité, en trois niveaux), puis, avant la mise en service, le **modèle de maintenance et d'astreinte** ;
+- les questions à Romain restent celles de son questionnaire du 30/11/2026, sans relance.
+Raison : « 58 questions pour le bureau, c'est mort, ils ne répondront jamais. »
+Tranché par : François (7/12/2026).
+
+## D-073 — Délégation de Romain sur les prix ; veille des prix confiée à l'assistant de Romain (7/12/2026)
+Précise E-04 (D-036) : les prix sont fixés par le groupe prix, mais **Romain a une délégation dans certaines limites**. Ces limites se règlent entre Romain et le bureau ; elles ne sont pas une question du cahier des charges. La veille des prix (étape 7, volet A) devient un **protocole de relevés** de prix de différentes sources, qui donne à Romain un récapitulatif avec les prix et des suggestions, selon les règles de l'association. Elle est à définir avec Romain, qui la construira sans doute lui-même avec son assistant (son compte Claude). Le logiciel n'est pas concerné pour l'instant.
+Raison : correction de François du 7/12/2026 sur la règle « prix fixé par le groupe prix ».
+Tranché par : François (7/12/2026).

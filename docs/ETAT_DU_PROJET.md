@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 07/12/2026 (soir) : point budgétaire du Cageot fait (document de travail hors dépôt) : hébergement complet en France d'environ 62 à 81 € HT par mois ; avec la maintenance et l'astreinte, environ 3 500 à 6 400 € HT par an selon le niveau. Décisions de François : pas d'audit de sécurité extérieur, quatre contrôles gratuits à la place (D-070) ; écarts d'inventaire et casse à la charge de l'association (D-071) ; formulaire du bureau abandonné, le bureau ne reçoit que les questions d'argent (D-072) ; délégation de Romain sur les prix et veille des prix confiée à son assistant (D-073).
 - 07/12/2026 : registres remis à jour après le point complet du projet. Copie complète de la base de Zandoly reçue de l'éditeur le 6/12 et vérifiée hors dépôt : elle recoupe exactement l'extraction du 3/12 et ajoute l'historique complet des modifications, les commentaires, les prix, le paramétrage et les ventes de novembre et du début de décembre 2026 ; Zandoly ne tient aucune fiche client. Le fichier de configuration du serveur, qui contient un secret, n'a été ni lu ni copié. Zandoly est donc entièrement sauvegardé ; reste Socleo. Maquette envoyée par François à Romain et à des adhérents : retours attendus, sans relance. Point d'information envoyé par François au développeur d'OTF (aucune demande).
 - 05/12/2026 : accès du livreur extérieur : la coordination lui envoie un lien pour un jour et une tournée ; il y voit la tournée sans compte ; le lien expire seul à minuit ou se révoque (D-069). Le code s'arrête ici jusqu'aux retours de François sur la maquette (écrans offre, planification par lots, prix, rapports, étiquette).
 - 05/12/2026 : clé physique : chacun peut ajouter une clé (USB ou sans contact) dans « Mon compte » et s'en servir au second temps de la connexion ; le bureau pourra la rendre obligatoire pour le bureau et l'administration par un réglage, après avoir acheté les clés (D-068).
@@ -60,12 +61,15 @@
 - Recueillir les retours de Romain et des adhérents sur la maquette (lien déjà envoyé), puis les transmettre avec les siens : ils débloquent les lots 5 à 13 du code.
 - Se connecter à Socleo pour son extraction en lecture seule (étape 10 bis ; il se connecte lui-même, Claude ne voit aucun mot de passe). Fait pour Zandoly le 3/12/2026.
 - Relever, avec un compte Socleo ayant les droits de comptabilité, les noms exacts des quelques boutons qui manquent à la procédure de facturation mensuelle des prestations.
-- Relire le détail des fonctions (docs/cahier-des-charges/) et transmettre les questions ouvertes à Romain, au bureau, à l'expert-comptable et à OTF.
+- Présenter au bureau le point budgétaire (hébergement et cybersécurité, trois niveaux ; D-072), puis, avant la mise en service, le modèle de maintenance et d'astreinte, après avoir vérifié le conflit d'intérêts et ce que le GAEC peut facturer.
+- Demander à OTF son prix pour une association (abonnement unique ou par ferme) : c'est la grande inconnue du budget.
+- Questions ouvertes : celles de Romain sont dans son questionnaire du 30/11 (réponses attendues, sans relance) ; les autres, François les tranche lui-même ou la recommandation s'applique (D-072) ; Q-010 à l'expert-comptable et Q-029, Q-051 à OTF restent à poser.
 - Obtenir d'OTF une confirmation écrite (par exemple un courriel) de l'accord oral du 29/11/2026 pour l'écriture par l'API et de la limite de 8 requêtes par seconde, avec le périmètre et les quotas par jour (Q-051, D-024).
 - Possible dès maintenant (lot 3 terminé) : créer soi-même l'essai gratuit de l'hébergeur et saisir les secrets, essayer le mode hors ligne sur un vrai téléphone en chambre froide, puis tout supprimer avant le 30e jour de l'essai (D-047).
 - Première version (D-033) : Q-057 (pilote ou démarrage de toutes les fermes à la fois) reste ouverte, à poser au bureau avant la mise en service.
 
 ## Journal
+- 07/12/2026 : point budgétaire et décisions D-070 à D-073 ; cahier des charges corrigé (E2.3 : 8 requêtes par seconde ; E6.4 et E7.9 : contrôles sans audit extérieur ; § 1.5 : coût d'hébergement ; § 1.8 : coût de la région SecNumCloud).
 - 07/12/2026 : registres remis à jour (copie complète de la base de Zandoly reçue le 6/12, ventes de novembre présentes dans Zandoly, liste des actions de François corrigée, 25 fiches et 57 questions, PR 9 fusionnée, maquette envoyée, point d'information à OTF).
 - 05/12/2026 : lot 0.5 du code (sauvegarde, restauration, export, D-053).
 - 05/12/2026 : lot 0.4 du code (API d'abord, D-052).

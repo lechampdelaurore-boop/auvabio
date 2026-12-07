@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07 (budget, audit, bureau, prix)
+- docs/DECISIONS.md : D-070 (pas d'audit extérieur, quatre contrôles gratuits), D-071 (écarts et casse à la charge de l'association), D-072 (questions au bureau limitées à l'argent), D-073 (délégation de Romain sur les prix, veille des prix).
+- docs/cahier-des-charges-module-collectif.md : E2.3 (8 requêtes par seconde, D-024), E6.4, E7.9, § 1.5 (hébergement 62 à 81 € HT par mois), § 1.7, § 1.8 (SecNumCloud, test d'intrusion).
+- docs/cahier-des-charges/questions-ouvertes.md : Q-011 (réponse partielle).
+- docs/ROADMAP.md : étape 7 et § 3.7 (D-073). docs/ETAT_DU_PROJET.md : où on en est, actions de François, journal.
+
 ## 2026-12-07 (registres remis à jour)
 - docs/ETAT_DU_PROJET.md : copie complète de la base de Zandoly reçue le 6/12 et vérifiée hors dépôt ; actions de François corrigées (copie Zandoly retirée, accès à Socleo seul restant, retours sur la maquette, boutons de la facturation, essai sur téléphone possible dès maintenant) ; interlocuteur OTF identifié ; journal.
 - docs/ROADMAP.md : étape 9 (25 fiches, 57 questions), sous-étapes 9.2 et 9.4 (maquette envoyée), étape 10 bis (Zandoly entièrement sauvegardé, Socleo à faire), § 3.5 (PR 9 fusionnée), § 3.10 (point d'information à OTF).
