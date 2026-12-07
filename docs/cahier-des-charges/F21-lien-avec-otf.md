@@ -47,6 +47,8 @@ Aucun utilisateur direct : la fonction tourne seule. Administration technique (s
 | Ventes livrées à facturer (si les commandes sont prises dans le module, F07-R02) | module → OTF | après chaque livraison | état préparé pour saisie ou import par document ; contrôle humain |
 | Prix clients (F19-R12) | module → OTF | à chaque changement de règle | fichier d'import de prix |
 | Tiers « fermes » pour la comptabilité | module → OTF | à chaque nouvelle ferme | fichier d'import de tiers |
+| Offres, planification par lots et stock, pour la répartition faite côté OTF (D-077) | module → OTF (OTF lit l'API du module) | à la demande d'OTF, au moment de répartir | sans objet : OTF lit, le module ne change rien chez OTF |
+| Attributions et sorties de stock issues de la répartition (D-077) | OTF → module | à chaque répartition validée | à définir avec OTF : écriture dans le module par son API, avec les mêmes contrôles que les écrans |
 
 ### 4.4 Fiabilité de l'échange
 | N° | Règle | Source |

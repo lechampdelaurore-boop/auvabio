@@ -46,10 +46,10 @@ Une règle [C] reste « à vérifier » si elle vient d'une vidéo ou d'un docum
 | F04 | Planification commune des cultures | Planification et rapports de Zandoly | [F04](F04-planification-commune.md) |
 | F05 | Offres hebdomadaires des fermes | Offres de Zandoly | [F05](F05-offres-des-fermes.md) |
 | F06 | Mercuriale et disponibilités publiées aux clients | Mercuriale de Zandoly + recopie dans Socleo | [F06](F06-mercuriale-et-disponibilites.md) |
-| F07 | Commandes des clients | Commandes de Socleo (en partie dans OTF demain) | [F07](F07-commandes-clients.md) |
-| F08 | Commandes récurrentes et duplication | Duplication de Socleo | [F08](F08-commandes-recurrentes.md) |
-| F09 | Répartition des commandes entre les fermes | répartitions du matin et du soir (Socleo + Zandoly + brouillon) | [F09](F09-repartition-entre-fermes.md) |
-| F10 | Bons de commande aux fermes et messages aux clients | envoi des bons de commande et courriels d'aléa de Socleo | [F10](F10-bons-de-commande-et-messages.md) |
+| F07 | Commandes des clients (côté outil de vente, D-077) | Commandes de Socleo (en partie dans OTF demain) | [F07](F07-commandes-clients.md) |
+| F08 | Commandes récurrentes et duplication (côté outil de vente, D-077) | Duplication de Socleo | [F08](F08-commandes-recurrentes.md) |
+| F09 | Répartition des commandes entre les fermes (côté outil de vente, jamais dans Le Cageot, D-077) | répartitions du matin et du soir (Socleo + Zandoly + brouillon) | [F09](F09-repartition-entre-fermes.md) |
+| F10 | Bons de commande aux fermes et messages aux clients (côté outil de vente, D-077) | envoi des bons de commande et courriels d'aléa de Socleo | [F10](F10-bons-de-commande-et-messages.md) |
 | F11 | Réception à la plateforme et agréage | cahier des entrées, entrée en stock de Socleo, appels et photos | [F11](F11-reception-et-agreage.md) |
 | F12 | Stock collectif (zones, lots, DLC, transit, longue conservation) | Stock de Socleo + stocks longue conservation de Zandoly | [F12](F12-stock-collectif.md) |
 | F13 | Inventaire et écarts | inventaire hebdomadaire (cahier + Socleo) | [F13](F13-inventaire.md) |

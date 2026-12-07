@@ -2,6 +2,8 @@
 
 Statut : **brouillon à valider**. C'est la fonction centrale du module. Marques de source : [README](README.md) § 1.2. Procédures actuelles : docs/procedures/repartition-du-matin.md et repartition-du-soir.md (reconstituées d'après une vidéo, à vérifier).
 
+> **Périmètre (D-077, 7/12/2026) : la répartition ne sera jamais dans Le Cageot.** Aujourd'hui elle se fait dans Socleo (D-035) ; demain elle se fera dans la partie d'OTF, parce qu'elle mène à la facturation. Cette fiche reste au cahier des charges comme **exigences de l'association pour la partie OTF** (règles écrites et équitables, AMB-02), à discuter avec OTF (docs/cooperation-otf/). Le Cageot fournit à la répartition, par son API en lecture, les offres, la planification par lots et le stock (F21 § 4.3).
+
 ## 1. Objectif
 Pour chaque ligne de commande, décider **qui la sert** : un lot du stock, une ferme en livraison pour le jour même (transit), ou une ferme en livraison directe ; le faire selon des règles écrites et justes entre les fermes ; repérer tôt les manques et prévenir les clients ; préparer les bons de commande des fermes (F10).
 

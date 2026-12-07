@@ -2,6 +2,8 @@
 
 Statut : **brouillon à valider**. Marques de source : [README](README.md) § 1.2.
 
+> **Périmètre (D-077, 7/12/2026)** : suit les commandes des clients (F07), donc côté outil de vente (Socleo aujourd'hui, OTF demain), pas dans Le Cageot.
+
 ## 1. Objectif
 Éviter de ressaisir les commandes qui reviennent (restauration collective, magasins réguliers) : commande type par client, duplication d'une commande sur une ou plusieurs dates, et découpage d'une ligne quand c'est nécessaire.
 
