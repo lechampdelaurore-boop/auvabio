@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-07 (E-46 confirmé)
+- docs/DECISIONS.md (D-078), docs/cahier-des-charges/exigences-maquette.md (E-46 et écarts principaux), docs/ETAT_DU_PROJET.md : bons de commande des fermes côté outil de vente, confirmé par François ; action retirée.
+
 ## 2026-12-07 (exigences de la maquette, série 3)
 - docs/DECISIONS.md : D-078. docs/cahier-des-charges/exigences-maquette.md : série 3 (E-32 à E-46) et écarts principaux. F12-stock-collectif.md (F12-R08), questions-ouvertes.md (Q-037), README.md. docs/ROADMAP.md (9.4). docs/ETAT_DU_PROJET.md : où on en est, action de François, journal.
 

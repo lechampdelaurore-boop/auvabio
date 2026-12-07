@@ -9,7 +9,7 @@ Statut : **exigences données par François en essayant la maquette du nouveau Z
 - **Règle des 15 jours / 7 jours (E-20)** : rien ne l'applique ni ne l'affiche tant que François ne l'a pas confirmée (Q-011 reste ouverte ; F12-R06, F12-T03).
 - **Offre pour toute livraison ouverte (E-21, E-22)** : la ferme choisit n'importe quelle date, puis le débouché ; un rappel du calendrier (heure limite, bon de commande, livraison) s'affiche. Précise F05 et F06 ; le calendrier devient un réglage de la coordination (à confirmer).
 - **Bâtiment hors ligne (E-30)** : toute la partie bâtiment fonctionne sans réseau (chambres froides) ; ce qui est saisi part tout seul au retour du réseau. Exigence technique forte, à traiter dès le lot du stock. Précise F11-R13, F12 et le cadre commun (exigences techniques).
-- **Répartition et commandes (E-32, D-077)** : jamais dans Le Cageot ; la maquette ne montre plus ces écrans (v21). Les bons de commande des fermes restent dans Socleo (E-46, à confirmer par François).
+- **Répartition et commandes (E-32, D-077)** : jamais dans Le Cageot ; la maquette ne montre plus ces écrans (v21). Les bons de commande des fermes restent côté outil de vente, Socleo aujourd'hui, OTF demain (E-46, confirmé par François).
 - **Date d'une offre (E-38)** : c'est toujours le jour où la ferme livre la plateforme, comme dans les outils actuels. Précise E-22.
 - **Texte sur téléphone (E-36)** : 15 points pour le texte courant, 13 pour les précisions, dans l'espace ferme et au bâtiment. Modifie E-01 pour le téléphone seulement.
 - **Prix affiché (E-35, E-37)** : le libellé complet « Prix de vente client HT, commission incluse » une fois par écran ; le total de l'offre en euros dit que la commission est dedans. Nuance E-04.
@@ -78,7 +78,7 @@ Les numéros de propositions et de questions renvoient à la revue critique de l
 | E-43 | Commande de stock aux fermes : une **proposition au prorata, modifiable à la main** par la coordination avant l'envoi (accord). | F12-R08 | à faire (version suivante) |
 | E-44 | La coordination peut valider une offre avant l'heure limite, mais **la ferme garde la main jusqu'à l'heure limite** ; si elle modifie, l'offre repasse « à valider » (accord). | F05-R03 | à faire (version suivante ; touche le parcours « Changer ma disponibilité ») |
 | E-45 | En réunion plénière, **seule la coordination** supprime ou modifie un lot de planification, avec une confirmation, « Annuler » pendant 10 minutes et une trace (accord). | F04 ; E-13 ; P05 | à faire (version suivante) |
-| E-46 | Les bons de commande des fermes restent dans Socleo, comme aujourd'hui ; une phrase le dit dans « Mes commandes ». **Tranché par Claude** (recommandation de la question 4 de la revue), **à confirmer par François**. | F10 ; D-077 | fait (v21) |
+| E-46 | Les bons de commande des fermes restent côté outil de vente : dans Socleo, comme aujourd'hui, puis dans OTF ; une phrase le dit dans « Mes commandes ». Recommandation de la question 4 de la revue, **confirmée par François** (7/12/2026 : « les bons de commande seront côté OTF, Socleo »). | F10 ; D-077 | fait (v21) |
 
 Restes de la v21 qui supposent encore que Le Cageot connaît les commandes des clients, à revoir avec la réponse attendue pour E-39 : colonne « Commandé » de la mercuriale ; « déjà commandé » et compensation dans le changement de disponibilité ; vue « Planifié, offert, vendu » ; lignes « Vendu à… » dans l'histoire d'un lot ; onglet « Prévisions » du stock.
 
