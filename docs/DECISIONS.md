@@ -450,6 +450,7 @@ Constat de François (7/12/2026) : Zandoly a un secours (formulaire d'offres sur
 - Nouvelle exigence E7.11 du cahier des charges : photo du soir hors de l'outil de vente (catalogue et prix, clients, commandes à venir, en lecture seule) ; formulaire de commande de secours pour les clients, prêt d'avance et fermé hors incident ; feuille de commandes pour la coordination ; bons de livraison de secours ; facturation différée avec une seule saisie au retour ; essai deux fois par an.
 - Ce qui presse (commandes, préparation, livraison) passe en secours ; la facturation attend.
 - Les données de la photo du soir sont des données réelles : espace privé seulement, jamais au dépôt. La clé de l'API de l'outil de vente est saisie par la personne habilitée ; Claude ne la voit pas.
+- Forme : classeur Google Sheets avec page de formulaire (Apps Script), dans un compte Google de l'association, un lien personnel par client ; détail dans E7.11.
 - Plus tard : écran « commandes de secours » dans le module, hébergé ailleurs que l'outil de vente, à décider après les retours sur la maquette.
 Raison : continuité de la vente (E7.5 ne couvrait que la semaine de saisie).
 Tranché par : Claude, option recommandée (7/12/2026), en réponse à la question de François sur le secours de la vente ; modifiable par François.

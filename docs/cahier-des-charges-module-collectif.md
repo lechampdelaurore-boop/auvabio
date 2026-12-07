@@ -99,6 +99,7 @@ Retour d'expérience anonymisé. Le lundi 30/11/2026, en pleine semaine de saisi
   4. **Bons de livraison de secours** remplis tout seuls depuis ces commandes, à imprimer pour la tournée ; le plan papier (E2.2) sert au chargement.
   5. **Facturation différée** : au retour de l'outil, les commandes de secours sont saisies **une seule fois** (contrôle des doublons, l'import de Socleo crée les commandes deux fois si on importe deux fois le même fichier), puis facturées normalement.
   6. Écrit, affiché, essayé deux fois par an (E6.5), utilisable en moins d'une heure par une personne non spécialiste (E7.5).
+  **Forme retenue** (7/12/2026) : un classeur Google Sheets avec une page de formulaire (Apps Script), comme le formulaire d'offres de secours, créé dans un **compte Google de l'association** (pas un compte personnel, E5.1). Onglets : Catalogue (photo du soir, mise à jour seule chaque soir par l'API de l'outil de vente, en lecture seule), Clients (un lien personnel par client, pour que personne ne commande au nom d'un autre), Commandes (avec une case « relu »), Bons de livraison (prêts à imprimer). La page de commande est fermée hors incident. Il restera utile comme secours du secours quand le module aura son propre écran, puisqu'il est chez un autre fournisseur.
   Plus tard, le module pourra porter lui-même un écran « commandes de secours », hébergé ailleurs que l'outil de vente (lot de code à décider après les retours sur la maquette).
 
 ### 1.4 Scénarios de panne à prévoir (tableau de réflexion)
