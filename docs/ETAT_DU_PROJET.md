@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 08/12/2026 : serveur de stockage du bâtiment vérifié d'après la photo de son étiquette (D-079) : il reçoit encore les mises à jour du fabricant et reste la copie au bâtiment, sans achat ; conditions de sécurité ajoutées à E1.2 ; à budgéter plus tard : ses disques s'ils s'usent et son remplacement vers 2029-2030.
 - 07/12/2026 (nuit) : François a répondu à la revue critique de la maquette ; quinze exigences de plus (E-32 à E-46, D-078), dont la date d'offre = jour où la ferme livre la plateforme, un texte plus grand sur téléphone, la ferme qui garde la main sur son offre jusqu'à l'heure limite, la commande de stock au prorata modifiable. La maquette v21 (écrans « Commandes » et « Répartition » retirés, relevé recalé ou en perte, liens d'offre corrigés) est en ligne. Les bons de commande des fermes restent côté outil de vente, Socleo puis OTF (E-46, confirmé par François). Reste ouvert : l’ordre réel offres, mercuriale, commandes (l’employé de la coordination tranchera, sans relance).
 - 07/12/2026 (nuit) : la répartition des commandes entre les fermes ne sera jamais dans Le Cageot : Socleo aujourd'hui, la partie d'OTF demain, parce qu'elle mène à la facturation (D-077). Les commandes des clients et les bons de commande suivent. Le Cageot fournira à OTF, en lecture, les offres, la planification par lots et le stock (point à traiter avec le développeur d'OTF). La maquette n'est pas encore corrigée (choix de François en attente).
 - 07/12/2026 (nuit) : la vente n'avait aucun secours si Socleo (puis OTF) tombe ; exigence ajoutée (D-076, E7.11) : photo du soir hors de l'outil, formulaire de commande de secours pour les clients, bons de livraison de secours, facturation différée. À construire (hors code du module, sur tableur comme le formulaire d'offres de secours).
@@ -75,6 +76,7 @@
 - Première version (D-033) : Q-057 (pilote ou démarrage de toutes les fermes à la fois) reste ouverte, à poser au bureau avant la mise en service.
 
 ## Journal
+- 08/12/2026 : D-079 (serveur de stockage du bâtiment) ; E1.2, § 1.4 et § 1.5 du cahier des charges.
 - 07/12/2026 : E-46 confirmé par François (bons de commande côté outil de vente) ; D-078, exigences-maquette.md, ETAT.
 - 07/12/2026 : D-078 (exigences E-32 à E-46, réponses de François à la revue de la maquette) ; exigences-maquette.md, F12-R08, Q-037, README des fiches, ROADMAP 9.4.
 - 07/12/2026 : D-077 (la répartition, les commandes des clients et les bons de commande sont côté outil de vente, jamais dans Le Cageot) ; F07 à F10, F21, cadre commun § 4.4 et AMB-02, README des fiches, première version, ROADMAP (T2).

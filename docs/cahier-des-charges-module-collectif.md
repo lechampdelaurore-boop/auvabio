@@ -33,7 +33,7 @@ Ces chiffres sont des points de départ. Plus on monte, plus c'est cher : le bur
 
 **E1. Ne jamais perdre une donnée**
 - E1.1 Sauvegarde automatique chaque nuit, avec en plus un journal continu des changements pour limiter la perte à quelques minutes.
-- E1.2 Règle « 3-2-1 » : au moins 3 copies, sur 2 types de supports différents, dont 1 hors du site principal. Concrètement : chez l'hébergeur, chez un deuxième fournisseur indépendant, et sur le serveur de stockage en réseau (NAS) que l'association possède déjà au bâtiment (D-074).
+- E1.2 Règle « 3-2-1 » : au moins 3 copies, sur 2 types de supports différents, dont 1 hors du site principal. Concrètement : chez l'hébergeur, chez un deuxième fournisseur indépendant, et sur le serveur de stockage en réseau (NAS) que l'association possède déjà au bâtiment (D-074). Modèle relevé le 8/12/2026 (noté hors dépôt) : il reçoit encore les mises à jour complètes du fabricant en 2026 ; fin probable de ces mises à jour vers 2028-2030, puis correctifs de sécurité seuls pendant quelques années, à surveiller (D-079). Conditions : jamais joignable depuis Internet, mises à jour de sécurité automatiques, double authentification pour l'administration, compte « admin » d'origine désactivé, instantanés non modifiables si le modèle le permet, état des disques contrôlé chaque mois.
 - E1.3 Au moins une copie **non modifiable et non effaçable pendant 30 jours** (protection contre une fausse manipulation, un compte piraté ou un rançongiciel, c'est-à-dire un virus qui chiffre les fichiers pour réclamer de l'argent).
 - E1.4 Les copies sont chiffrées. Les clés de déchiffrement sont gardées à part, en double exemplaire, par l'association (voir E5).
 - E1.5 **Test de restauration chaque mois** sur un environnement de test, avec un compte rendu daté. Une sauvegarde jamais restaurée n'est pas une sauvegarde. Un exercice complet de reprise (tout reconstruire de zéro) au moins une fois par an.
@@ -113,6 +113,7 @@ Retour d'expérience anonymisé. Le lundi 30/11/2026, en pleine semaine de saisi
 | Rançongiciel ou compte piraté | Copie non modifiable 30 jours | Restauration puis changement de tous les accès |
 | Départ ou indisponibilité d'une personne clé | Deux membres du bureau formés | Documentation de reprise (E5.3) |
 | Panne du serveur de stockage du bâtiment | Autres copies, dont le disque hors ligne | Réparation ou remplacement, recopie |
+| Fin des correctifs de sécurité du serveur de stockage | Contrôle une fois par an de son état chez le fabricant (D-079) | Remplacement budgété avant la fin des correctifs |
 | Serveur principal en panne | Serveur de bascule (E6.1, si validé) | Automatique en quelques minutes |
 | Ligne internet coupée | 4G de secours (E6.7) | Automatique |
 | Changement d'adresse ou mise en ligne qui casse une fonction en semaine de saisie | Solution de secours prête (E7.5), copie locale (E2.1), export (E7.8) | Retour en arrière immédiat (E2.5, E7.3), annonce dans l'heure (E7.6) |
@@ -123,7 +124,7 @@ Retour d'expérience anonymisé. Le lundi 30/11/2026, en pleine semaine de saisi
 Estimations de François et de Claude, **non vérifiées** :
 Socle (E1 à E5) :
 - Hébergement complet en France (service réel, environnement de test, sauvegardes chez un second fournisseur, surveillance) : environ 62 à 81 € HT par mois selon le niveau, d'après les tarifs publics relevés le 7/12/2026 ; le chiffre de 35 € HT par mois de D-047 ne couvrait que le service réel. L'ancien chiffre de 5 $ par mois est abandonné (D-047).
-- Copie au bâtiment : sur le serveur de stockage que l'association possède déjà, sans achat (D-074).
+- Copie au bâtiment : sur le serveur de stockage que l'association possède déjà, sans achat (D-074). À prévoir plus tard (D-079) : changer ses deux disques s'ils montrent des signes d'usure (environ 200 à 300 € TTC les deux, ordre de grandeur) et remplacer l'appareil quand le fabricant arrêtera les correctifs de sécurité, probablement vers 2029-2030 (environ 400 € TTC sans disques au prix public relevé le 8/12/2026).
 - Alertes SMS et sonde : souvent gratuites à ce volume, à vérifier.
 Mesures renforcées (E6) :
 - Sauvegarde horaire ou continue : quelques euros par mois de plus (stockage et fréquence), à vérifier.

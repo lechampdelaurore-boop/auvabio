@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-08 (serveur de stockage du bâtiment)
+- docs/DECISIONS.md : D-079. docs/cahier-des-charges-module-collectif.md : E1.2 (conditions), § 1.4 (fin des correctifs), § 1.5 (disques et remplacement). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-07 (E-46 confirmé)
 - docs/DECISIONS.md (D-078), docs/cahier-des-charges/exigences-maquette.md (E-46 et écarts principaux), docs/ETAT_DU_PROJET.md : bons de commande des fermes côté outil de vente, confirmé par François ; action retirée.
 
