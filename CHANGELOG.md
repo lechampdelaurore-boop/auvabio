@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-09 (dépôt-vente au code)
-- logiciel/ : migrations/0016_depot_vente.sql, base/schema.ts (TYPES_STOCK), api/actions/stock.ts, routes/stock/+page.svelte, stock/stock.base.test.ts. docs/DECISIONS.md : D-083. docs/cahier-des-charges/modele-des-donnees.md. docs/ETAT_DU_PROJET.md.
+- logiciel/ : migrations/0016_depot_vente.sql, base/schema.ts (TYPES_STOCK), api/actions/stock.ts, routes/stock/+page.svelte, stock/stock.base.test.ts, bac-a-sable/jeu-de-base.ts et base/essais/fabrique.ts (dates de début des rôles des essais, qui faisaient échouer six fichiers d'essais à partir du 8/12). docs/DECISIONS.md : D-083. docs/cahier-des-charges/questions-ouvertes.md (Q-038 : matériel, précision de François). docs/cahier-des-charges/modele-des-donnees.md. docs/ETAT_DU_PROJET.md.
 
 ## 2026-12-09 (aide aux entrées en stock, Q-037)
 - docs/DECISIONS.md : D-082. docs/cahier-des-charges/F12-stock-collectif.md (F12-R19 à R23, écran 8, F12-T10 à T12), premier-chantier-lots.md (lot 10 bis), questions-ouvertes.md (Q-037, Q-058), plan-reprise-zandoly.md (cas à trancher). docs/ROADMAP.md. docs/ETAT_DU_PROJET.md.

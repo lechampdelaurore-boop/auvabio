@@ -72,7 +72,7 @@
 - Recueillir les retours de Romain et des adhérents sur la maquette (lien déjà envoyé), puis les transmettre avec les siens : ils débloquent les lots 5 à 13 du code.
 - Se connecter à Socleo pour son extraction en lecture seule (étape 10 bis ; il se connecte lui-même, Claude ne voit aucun mot de passe). Fait pour Zandoly le 3/12/2026.
 - Relever, avec un compte Socleo ayant les droits de comptabilité, les noms exacts des quelques boutons qui manquent à la procédure de facturation mensuelle des prestations.
-- Présenter au bureau le point budgétaire (hébergement et cybersécurité, trois niveaux ; D-072), puis, avant la mise en service, le modèle de maintenance et d'astreinte, après avoir vérifié le conflit d'intérêts et ce que le GAEC peut facturer.
+- Présenter au bureau le point budgétaire (hébergement et cybersécurité, trois niveaux ; D-072), puis, avant la mise en service, le modèle de maintenance et d'astreinte, après avoir vérifié le conflit d'intérêts et ce que le GAEC peut facturer. Matériel (Q-038, François le 9/12/2026) : les téléphones existent sans doute déjà ; une tablette au bâtiment seulement si un vrai besoin se confirme.
 - Demander à OTF son prix pour une association (abonnement unique ou par ferme) : c'est la grande inconnue du budget.
 - Questions ouvertes : Romain a répondu le 8/12 (D-080) ; règle des 15 jours tranchée le 9/12 (D-081) ; les autres, François les tranche lui-même ou la recommandation s'applique (D-072) ; Q-010 à l'expert-comptable et Q-029, Q-051 à OTF restent à poser.
 - Obtenir d'OTF une confirmation écrite (par exemple un courriel) de l'accord oral du 29/11/2026 pour l'écriture par l'API et de la limite de 8 requêtes par seconde, avec le périmètre et les quotas par jour (Q-051, D-024).
