@@ -29,7 +29,7 @@ Fermes (saisissent) ; coordination et production (valident, corrigent, relancent
 | F05-R08 | Une offre peut viser **plusieurs débouchés** avec la même quantité partagée ? Ou une quantité par débouché ? (Zandoly : une offre par débouché) | [C] ; Q-037 |
 | F05-R09 | La ferme ne peut offrir que des produits actifs et permis pour le débouché | [S] |
 | F05-R10 | Une ferme suspendue ou indisponible pour la date ne peut pas offrir | F01-R08, F03-R07 |
-| F05-R11 | Commentaire libre de la ferme (« livraison à 15 h », « calibre petit cette semaine »), visible par la coordination en tête de la consultation | [C] commentaire affiché dans Zandoly |
+| F05-R11 | **Mot pour la coordination** : commentaire libre et facultatif de la ferme (« livraison vers 15 h », « calibre petit cette semaine », « pensez à ma commande de stock »), saisi dans un champ **toujours ouvert**, sous la liste des produits de l'offre, jamais replié (un champ replié est oublié : retour d'un producteur, T-01). La coordination le voit en tête de la consultation de l'offre (« Offres reçues ») et, quand il y en a un, dans « ma journée » (VITE-M1), avec le nom court de la ferme. Il évite un SMS ou un appel | [C] commentaire affiché dans Zandoly ; T-01, D-084 |
 | F05-R12 | **Reste** d'une ligne = quantité offerte − quantité attribuée (F09), mis à jour en direct | [D] quantité restante de Socleo ; [S] |
 | F05-R13 | Une offre en transit (produit livré pour une date mais pas vendu) peut basculer en **stock** si l'association le décide : la ferme est prévenue et une entrée en stock est créée (F12) | [C] procédure Répartition du soir, étape 3 |
 | F05-R14 | Relance automatique des fermes sans offre (F03-R10) ; liste « fermes sans offre » pour la coordination | [C] tâche probable ; [S] |
@@ -49,8 +49,8 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 
 ## 6. Écrans
 1. **Mes offres** (ferme) : par date de vente à venir, état et heure limite ; bouton « Préparer mon offre ».
-2. **Saisie d'offre** : liste des produits que la ferme offre d'habitude, déjà affichée ; une case quantité et (si R05) une case prix par ligne ; ajout d'un produit par recherche ; bouton « Envoyer » ; total en colis et en kg.
-3. **Offres reçues** (coordination) : par date et débouché, une ligne par ferme : état, nombre de lignes, alertes (quantités inhabituelles, prix hors fourchette) ; validation en un clic ou ligne par ligne ; liste des fermes sans offre.
+2. **Saisie d'offre** : liste des produits que la ferme offre d'habitude, déjà affichée ; une case quantité et (si R05) une case prix par ligne ; ajout d'un produit par recherche ; sous la liste, le champ « Un mot pour la coordination », toujours ouvert (F05-R11) ; bouton « Envoyer » ; total en colis et en kg.
+3. **Offres reçues** (coordination) : par date et débouché, une ligne par ferme : état, nombre de lignes, alertes (quantités inhabituelles, prix hors fourchette), mot de la ferme (F05-R11) ; les mots du jour sont aussi repris dans « ma journée » ; validation en un clic ou ligne par ligne ; liste des fermes sans offre.
 5. **Changer ma disponibilité** (ferme, téléphone) : la ligne, la nouvelle quantité, le motif, l'impact sur ses propres chiffres, « Envoyer en contrôle » ; **Changements à contrôler** (coordination) : impact complet (commandes prises, manque, fermes qui peuvent compenser, clients touchés), « Valider », « Refuser avec un motif », puis la nouvelle répartition et les messages proposés, à confirmer.
 4. **Consultation par produit** : pour une date, par produit planifiable, qui offre quoi, à quel prix, et le reste.
 
@@ -73,6 +73,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F05-T09 : la coordination valide : en moins d'une minute, le site marchand ne permet plus de commander plus que le nouveau disponible de P ; l'offre de A passe à 5, la ferme B (reste de 4 colis) est proposée pour compenser 3 colis ; après confirmation, les bons de commande de A et B passent à une nouvelle version ; aucun message n'est parti vers un client avant confirmation.
 - F05-T10 : la ferme A demande 14 colis au lieu de 10 : après validation, le reste et le disponible de la mercuriale augmentent de 4.
 - F05-T11 : la coordination refuse une requête avec le motif « commandes déjà préparées » : rien ne change, la ferme A voit le refus et son motif.
+- F05-T12 : la ferme A écrit « livraison vers 15 h » dans son offre : le champ est visible sans aucun clic ; la coordination voit ce mot dans « Offres reçues » et dans « ma journée » ; l'offre de la ferme B, sans mot, n'ajoute rien à « ma journée » (T-01).
 
 ## 9. Questions ouvertes
 Q-003 (validation), Q-004 (règle de prix), Q-021 (disponibilités dans Socleo), Q-037 (débouchés multiples), Q-027 (relances), Q-050 (changement de disponibilité en cours de vente).

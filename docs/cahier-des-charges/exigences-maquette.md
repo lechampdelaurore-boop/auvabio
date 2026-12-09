@@ -1,4 +1,4 @@
-# Exigences de François issues de l'essai de la maquette (4, 5 et 7/12/2026)
+# Exigences de François issues de l'essai de la maquette (4, 5 et 7/12/2026) et retours des testeurs (9/12/2026)
 
 Statut : **exigences données par François en essayant la maquette du nouveau Zandoly** ; à intégrer aux fiches concernées au fil des lots de code. Aucune donnée réelle. Le journal d'origine est tenu hors dépôt (la maquette aussi) ; ce fichier en est la trace au dépôt. Les écarts avec les fiches F01 à F25 sont signalés ci-dessous : **en cas de contradiction, ces exigences l'emportent**, jusqu'à mise à jour des fiches.
 
@@ -14,7 +14,8 @@ Statut : **exigences données par François en essayant la maquette du nouveau Z
 - **Texte sur téléphone (E-36)** : 15 points pour le texte courant, 13 pour les précisions, dans l'espace ferme et au bâtiment. Modifie E-01 pour le téléphone seulement.
 - **Prix affiché (E-35, E-37)** : le libellé complet « Prix de vente client HT, commission incluse » une fois par écran ; le total de l'offre en euros dit que la commission est dedans. Nuance E-04.
 - **Validation d'une offre (E-44)** : la coordination peut valider avant l'heure limite, mais la ferme garde la main jusqu'à l'heure limite ; une modification remet l'offre « à valider ». Conforme à F05-R03.
-- **Commandes de stock (E-18, E-19)** : bloc distinct dans « Mes commandes » de la ferme, avec réponse « Je livrerai » ou « Je ne peux pas » et rappel des horaires (14 h à 17 h, lundi ou jeudi, plateforme principale, à confirmer ; seule source : le pense-bête V3).
+- **Commandes de stock (E-18, E-19, T-02)** : bloc distinct dans « Mes commandes » de la ferme, avec réponse « Je livrerai », « Je livrerai une partie » (baisse seulement, motif obligatoire, avant l'heure limite, D-084) ou « Je ne peux pas », et rappel des horaires (14 h à 17 h, lundi ou jeudi, plateforme principale, à confirmer ; seule source : le pense-bête V3).
+- **Mot de la ferme (T-01)** : le champ « Un mot pour la coordination » de l'offre est toujours ouvert ; le mot remonte dans « ma journée » de la coordination (F05-R11, D-084).
 
 ## Série 1 (close le 4/12, 23 h)
 
@@ -87,3 +88,12 @@ La v21 a été essayée en simulation (téléphone et ordinateur), pas sur un vr
 Questions encore ouvertes dans la maquette (non tranchées) : parts autres que lot entier ou demi-lot côté ferme ; lots par débouché ou communs ; planifier en colis, en kg ou les deux ; un prix par débouché ou un seul ; qui saisit les prix.
 
 Le « changement de disponibilité » vient de D-022 (29/11).
+
+## Retours des testeurs (9/12/2026)
+
+Retours de personnes qui ont essayé la maquette, transmis par François. Aucun nom au dépôt : le journal d'origine, tenu hors dépôt, numérote les retours T-01, T-02… La v23 de la maquette, publiée le 9/12/2026, applique ce qui est marqué « fait ». Décision : D-084.
+
+| N° | Retour (reformulé) | Ce qui existait | Ce qui est retenu (accord de François, 9/12/2026) | Fiches touchées | État dans la maquette |
+|---|---|---|---|---|---|
+| T-01 | Un producteur veut pouvoir laisser un **commentaire en saisissant ses disponibilités**, par exemple pour rappeler à la coordination une commande de stock, sans envoyer de SMS. | Le mot existait (F05-R11) mais, dans la maquette, le champ était **replié** : d'où, sans doute, l'oubli. | Champ « Un mot pour la coordination » **toujours ouvert**, sous la liste des produits ; le mot est visible dans « Offres reçues » et repris dans « ma journée » de la coordination quand il y en a un. | F05-R11, F05-T12 ; VITE-M1 | fait (v23) |
+| T-02 | Le même producteur veut pouvoir **réduire les quantités d'une commande de stock** sans tout refuser, ce qui éviterait des appels, tout en craignant d'« ouvrir la boîte de Pandore ». | La ferme répondait seulement « Je livrerai » ou « Je ne peux pas » (motif) ; F12-R08 ne prévoyait pas de réponse partielle. | Réponse « **Je livrerai une partie** », encadrée : baisse seulement (jamais de hausse, ni d'autre produit, ni d'autre date), ligne par ligne, motif obligatoire, jusqu'à l'**heure limite de réponse** affichée sur la commande ; après, téléphone comme aujourd'hui. La coordination est **prévenue tout de suite, sans rien à accepter** (choix de François), et reporte le manque sur une autre ferme depuis l'aide aux entrées en stock. L'heure limite reste à fixer avec l'employé de la coordination (Q-059). | F12-R08, F12-R24, F12-R25, F12-T13 à T15 ; E-18, E-43 ; Q-059 | fait (v23) ; heure limite de la maquette inventée |

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-09 (retours d'un producteur sur la maquette)
+- docs/DECISIONS.md : D-084. docs/cahier-des-charges/ : exigences-maquette.md (retours des testeurs T-01 et T-02, écarts principaux), F05-offres-des-fermes.md (F05-R11, écrans 2 et 3, F05-T12), F12-stock-collectif.md (F12-R08, F12-R24, F12-R25, écrans 4 et 6, F12-T13 à T15, Q-059), questions-ouvertes.md (Q-059), modele-des-donnees.md (offre, commande de stock), premier-chantier-lots.md (lot 8), README.md. docs/ROADMAP.md (9, 9.2, 9.4). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-09 (fiches visuelles)
 - docs/fiches/ : README.md, fiche.css, inventaire-du-stock (HTML et PDF), logiciel-ne-repond-plus (HTML et PDF). docs/ROADMAP.md (étape 6). docs/ETAT_DU_PROJET.md.
 

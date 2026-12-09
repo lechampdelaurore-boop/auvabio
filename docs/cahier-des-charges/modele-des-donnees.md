@@ -262,14 +262,14 @@ Chaque geste d'écran correspond à une action (F25-R01, F25-T01). Colonne « Ni
 ## 8. Objets esquissés pour les lots 5 à 13 (à figer après les retours)
 | Objet | Champs pressentis | Question qui peut le changer |
 |---|---|---|
-| Offre, ligne d'offre | ferme, date de vente, débouché, état (brouillon, envoyée, validée, close) ; produit, quantité en colis | retours des producteurs (E-21, E-22) |
+| Offre, ligne d'offre | ferme, date de vente, débouché, état (brouillon, envoyée, validée, close), mot pour la coordination (facultatif, F05-R11) ; produit, quantité en colis | retours des producteurs (E-21, E-22) |
 | Campagne | année, du, au, état | — |
 | Lot de planification | campagne, produit planifiable, débouché (ou commun), quantité par mois, période, unité | lots par débouché ou communs ; colis ou kg |
 | Part de lot | lot de planification, ferme, fraction (¼, ½, ¾, 1 ou autre), état ; la planification de la ferme **se déduit** des parts (E-10 : aucune double saisie) | parts autres que lot entier ou demi-lot |
 | Aléa de planification | requête de type « aléa » : mois, pourcentage, motif (mauvaises conditions climatiques, maladie ou ravageur, erreur humaine, autre), commentaire (E-15, E-16) | — |
 | Prix | produit, débouché (vide = tous), prix client HT commission incluse (centimes), valable du, saisi par (E-04) | un prix par débouché ; qui saisit |
 | Mercuriale | date de vente, débouché, version, publiée le, lignes | retours |
-| Commande de stock | ferme, produit, quantité, date et créneau de livraison (réglage), état (envoyée, « je livrerai », « je ne peux pas » avec motif, livrée) (E-18, E-19) | horaires |
+| Commande de stock | ferme, produit, quantité, date et créneau de livraison (réglage), heure limite de réponse (réglage), état (envoyée, « je livrerai », « je livrerai une partie », « je ne peux pas » avec motif, livrée) ; pour une réponse partielle : quantité promise par ligne (jamais au-dessus de la quantité demandée), motif, mot, quand et par qui (E-18, E-19, F12-R24, D-084) | horaires ; heure limite (Q-059) |
 | Inventaire | zones, état, lignes en requête (F13-R17) | procédure avec Romain |
 | Planification et offres reprises | copie lisible des planifications, offres et ventes de Zandoly, sans recalcul | plan de reprise (F23) |
 
