@@ -8,6 +8,7 @@
 		courte_duree: 'courte durée',
 		longue_conservation: 'longue conservation',
 		achat_revente: 'achat-revente',
+		depot_vente: 'dépôt-vente',
 		transit: 'transit'
 	};
 	const MOUVEMENTS: Record<string, string> = {

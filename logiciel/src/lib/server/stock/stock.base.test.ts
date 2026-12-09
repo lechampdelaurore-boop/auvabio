@@ -414,4 +414,32 @@ describe.skipIf(sansBase)('stock par lot (lot 3.1)', () => {
 		).rejects.toThrow();
 		await expect(sql`delete from mouvement_stock where lot_id = ${lots.L1.id}`).rejects.toThrow();
 	});
+
+	it('D-080 (Q-036) : un lot de produits transformés entre en dépôt-vente', async () => {
+		const cree = await ok<{ id: string; type_stock: string }>(
+			claire,
+			'stock.lots.creer',
+			{
+				produit_id: ids.P3,
+				ferme_id: ids.Combe,
+				quantite: 2,
+				type_stock: 'depot_vente',
+				prend_effet_le: heure(6, 9)
+			},
+			heure(6, 9)
+		);
+		expect(cree.type_stock).toBe('depot_vente');
+		const liste = await ok<{ id: string; type_stock: string }[]>(claire, 'stock.lots.lister', {});
+		expect(liste.find((l) => l.id === cree.id)?.type_stock).toBe('depot_vente');
+		expect(
+			(
+				await agir(claire, 'stock.lots.creer', {
+					produit_id: ids.P3,
+					ferme_id: ids.Combe,
+					quantite: 1,
+					type_stock: 'consigne'
+				})
+			).statut
+		).toBe(400);
+	});
 });

@@ -508,3 +508,8 @@ Feu vert de François (9/12/2026) à deux suites des réponses de l'employé de 
 Raison : l'employé de la coordination passe 3 à 6 heures par semaine sur la répartition et cherche ces informations par téléphone ; les données de Zandoly répondent à Q-037 sans le solliciter.
 Tranché par : François (9/12/2026, feu vert) ; contenu des règles proposé par Claude, option recommandée, modifiable.
 
+## D-083 — Type de stock « dépôt-vente » au code (9/12/2026)
+Suite de D-080 (Q-036), sur feu vert de François (9/12/2026). Lot 3.1 complété : un lot peut être de type **dépôt-vente** (produits transformés de fermes adhérentes, vendus pour leur compte), en plus de courte durée, longue conservation, achat-revente et transit. Migration `0016_depot_vente.sql` (contrainte de la table des lots remplacée, sans toucher aux lots existants) ; liste de l'API, libellé de l'écran « Stock », test de base (création, liste, valeur inconnue refusée).
+Pas encore fait : aucune règle propre au dépôt-vente (valorisation, relevé à la ferme) ; elles viendront avec F20 et Q-009. La règle des 15 jours (D-081) n'est pas encore codée.
+Tranché par : François (feu vert) ; mise en œuvre par Claude.
+

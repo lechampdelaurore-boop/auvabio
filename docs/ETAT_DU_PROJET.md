@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 09/12/2026 (soir) : type de stock « dépôt-vente » ajouté au code (D-083, migration 0016). Note des demandes côté vente envoyée par François au développeur d'OTF ; réponse attendue.
 - 09/12/2026 (soir) : aide à la décision des entrées en stock ajoutée au cahier des charges (F12-R19 à R23, lot 10 bis, Q-058, D-082) ; Q-037 vérifiée dans la copie de Zandoly : une offre par débouché (D-082). Note des demandes côté vente rédigée pour le développeur d'OTF (hors dépôt, à envoyer par François).
 - 09/12/2026 (soir) : règle des 15 jours / 7 jours tranchée par François (D-081) : Le Cageot la propose à chaque sortie hors commande d'un lot de courte durée, la coordination confirme ; E-20 levée en partie ; Q-011 réglée. Code à faire plus tard (lot 3). Kit de l'assistant mis à jour.
 - 09/12/2026 : l'employé de la coordination a rendu son questionnaire le 8/12 (8 parties, 14 « ne sait pas ») ; réponses reportées dans questions-ouvertes.md (35 questions, D-080), sans nom ni montant (copie privée hors dépôt). Faits corrigés : facturation des clients par quinzaine (le 15 et le 31), inventaire le mardi et/ou le vendredi, fermeture des commandes par tournée, rôle des comptes techniques de Socleo, produits transformés en dépôt-vente (type de stock à ajouter au code plus tard). Kit de l'assistant de Romain mis à jour. Reste à François : la règle des 15 jours (Q-011, E-20), que l'employé applique à la main.
@@ -72,7 +73,6 @@
 - Se connecter à Socleo pour son extraction en lecture seule (étape 10 bis ; il se connecte lui-même, Claude ne voit aucun mot de passe). Fait pour Zandoly le 3/12/2026.
 - Relever, avec un compte Socleo ayant les droits de comptabilité, les noms exacts des quelques boutons qui manquent à la procédure de facturation mensuelle des prestations.
 - Présenter au bureau le point budgétaire (hébergement et cybersécurité, trois niveaux ; D-072), puis, avant la mise en service, le modèle de maintenance et d'astreinte, après avoir vérifié le conflit d'intérêts et ce que le GAEC peut facturer.
-- Envoyer au développeur d'OTF la note des cinq demandes côté vente de l'employé de la coordination (rédigée le 9/12/2026, hors dépôt).
 - Demander à OTF son prix pour une association (abonnement unique ou par ferme) : c'est la grande inconnue du budget.
 - Questions ouvertes : Romain a répondu le 8/12 (D-080) ; règle des 15 jours tranchée le 9/12 (D-081) ; les autres, François les tranche lui-même ou la recommandation s'applique (D-072) ; Q-010 à l'expert-comptable et Q-029, Q-051 à OTF restent à poser.
 - Obtenir d'OTF une confirmation écrite (par exemple un courriel) de l'accord oral du 29/11/2026 pour l'écriture par l'API et de la limite de 8 requêtes par seconde, avec le périmètre et les quotas par jour (Q-051, D-024).
@@ -80,6 +80,7 @@
 - Première version (D-033) : Q-057 (pilote ou démarrage de toutes les fermes à la fois) reste ouverte, à poser au bureau avant la mise en service.
 
 ## Journal
+- 09/12/2026 : D-083 (type de stock « dépôt-vente » au code) ; modèle des données ; note côté vente envoyée par François au développeur d'OTF.
 - 09/12/2026 : D-082 (aide aux entrées en stock, Q-037) ; F12, premier-chantier-lots, questions-ouvertes (Q-037, Q-058), plan-reprise-zandoly, ROADMAP 9 et 9.2.
 - 09/12/2026 : D-081 (règle des 15 jours, proposée puis confirmée) ; E-20, F12-R06, F12-T03, F14-R03, Q-011, modèle des données, premier-chantier-lots, kit (instructions).
 - 09/12/2026 : D-080 (réponses de l'employé de la coordination au questionnaire) ; questions-ouvertes.md, F03-R05, F12-R02, F20, cadre commun § 3, modèle des données, procédure d'inventaire, kit (2-socleo, 3-procedures), ROADMAP 9.2.
