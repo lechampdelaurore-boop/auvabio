@@ -491,3 +491,13 @@ L'employé de la coordination a rempli le 8/12/2026 les 8 parties de son questio
 Raison : les réponses de la personne qui fait le travail font foi sur la pratique actuelle ; les règles futures restent à François (D-072).
 Tranché par : Claude (report des réponses et correction des faits, sans enjeu métier : instructions du projet, règle 4), 9/12/2026.
 
+## D-081 — Règle des 15 jours / 7 jours : appliquée par Le Cageot, proposée puis confirmée (9/12/2026)
+Lève en partie E-20 et répond à Q-011 pour sa part restante (D-071 réglait déjà la casse et les écarts d'inventaire). L'employé de la coordination applique aujourd'hui cette règle à la main dans Socleo (commentaire « - ou + 15 jours », prix changé) et demande qu'elle se fasse toute seule (D-080).
+- **Règle** (pense-bête des fermes) : un produit de **courte durée** abîmé ou sorti en perte **avant 15 jours** depuis son entrée est à la charge de la ferme, qui a **7 jours** pour le récupérer ; **à partir de 15 jours**, il est à la charge de l'association.
+- **Dans Le Cageot** : à chaque sortie hors commande d'un lot de courte durée (perte, déclassement, non-conformité), le logiciel **propose** qui porte le coût d'après l'âge du lot ; une personne de la coordination **confirme** d'un geste ou change, avec un motif ; tout est tracé. Rien n'est appliqué sans cette confirmation. La ferme voit la sortie et, le cas échéant, le délai de 7 jours pour récupérer.
+- **Hors du Cageot** : le paiement ou non de la ferme se fait dans l'outil de vente (Socleo, puis OTF, D-077) ; en attendant un lien, la coordination y change le prix à la main, comme aujourd'hui.
+- **Choix sans enjeu métier pris par recommandation** : l'âge se compte en jours depuis la date d'entrée du lot ; le jour 15 est à la charge de l'association. Modifiable par François.
+- **Code** : à ajouter au lot 3 (stock) dans une PR à part, plus tard ; la maquette n'est pas modifiée.
+Raison : la règle est écrite dans le pense-bête des fermes et appliquée chaque semaine ; la proposition évite l'oubli et la confirmation laisse la décision à une personne.
+Tranché par : François (9/12/2026, option recommandée « oui, proposée puis confirmée »).
+

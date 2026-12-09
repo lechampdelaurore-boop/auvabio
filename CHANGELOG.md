@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-09 (règle des 15 jours)
+- docs/DECISIONS.md : D-081. docs/cahier-des-charges/ : exigences-maquette.md (E-20), F12-stock-collectif.md (F12-R06, F12-T03), F14-non-conformites-et-pertes.md (F14-R03), questions-ouvertes.md (Q-011), modele-des-donnees.md, premier-chantier-lots.md. docs/kit-romain/instructions.md. docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-09 (réponses de l'employé de la coordination)
 - docs/DECISIONS.md : D-080. docs/cahier-des-charges/questions-ouvertes.md : réponses du 8/12/2026 à 35 questions (et cellule en trop de Q-037 retirée). F03-R05 (fermeture des commandes), F12-R02 (dépôt-vente), F20 (facturation par quinzaine), 00-cadre-commun.md § 3, modele-des-donnees.md (type de stock). docs/procedures/inventaire-hebdomadaire-du-stock.md (jour). docs/kit-romain/2-socleo.md et 3-procedures.md. docs/ROADMAP.md (9.2). docs/ETAT_DU_PROJET.md.
 
