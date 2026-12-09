@@ -43,7 +43,14 @@ async function invitationDuSysteme(
 		});
 		await tx
 			.insert(attributionRole)
-			.values({ utilisateurId: cree.id, role: personne.role, fermeId: personne.fermeId ?? null });
+			// Le rôle commence le jour du chargement (et non le jour réel) : sinon un jeu chargé à une date passée
+			// donne des personnes sans droit (essais datés, ex. lundi 7/12).
+			.values({
+				utilisateurId: cree.id,
+				role: personne.role,
+				fermeId: personne.fermeId ?? null,
+				du: dateDeParis(instant)
+			});
 		const jeton = nouveauJeton();
 		await tx.insert(invitation).values({
 			empreinte: empreinteJeton(jeton),

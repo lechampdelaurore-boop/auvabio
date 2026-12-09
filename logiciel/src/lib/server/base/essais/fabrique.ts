@@ -55,6 +55,9 @@ async function activer(db: Base, jeton: string, adresse: string, id: string, ins
  * Adam (administration) et Béatrice (bureau), écrits directement en base : la base de test partagée
  * a déjà des comptes, donc le vrai premier compte (creerPremierCompte) s'essaie sur une base jetable.
  */
+/** Début des rôles de la direction fictive, antérieur à tout instant d'essai. */
+const DEPUIS_TOUJOURS = '2020-01-01';
+
 export async function direction(db: Base, instant = new Date()) {
 	const creer = async (nom: string, roles: ('administration' | 'bureau')[]) => {
 		const secret = nouveauSecret();
@@ -70,8 +73,11 @@ export async function direction(db: Base, instant = new Date()) {
 				secondFacteurDernierPas: pasDeTemps(instant) - 2
 			})
 			.returning({ id: utilisateur.id });
+		// Rôles tenus depuis longtemps : valables quel que soit l'instant choisi par l'essai (ex. lundi 7/12).
 		for (const role of roles)
-			await db.insert(attributionRole).values({ utilisateurId: cree.id, role });
+			await db
+				.insert(attributionRole)
+				.values({ utilisateurId: cree.id, role, du: DEPUIS_TOUJOURS });
 		const id = cree.id;
 		return {
 			id,

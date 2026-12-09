@@ -374,6 +374,8 @@ export const TYPES_STOCK = [
 	'courte_duree',
 	'longue_conservation',
 	'achat_revente',
+	// Produits transformés de fermes adhérentes, vendus pour leur compte (D-080, migrations/0016).
+	'depot_vente',
 	'transit'
 ] as const;
 export const ORIGINES_LOT = [

@@ -131,7 +131,8 @@ export const stockLotsCreer = definirAction({
 		type_stock: {
 			type: 'liste',
 			valeurs: TYPES_STOCK,
-			description: 'Courte durée (par défaut), longue conservation, achat-revente ou transit'
+			description:
+				'Courte durée (par défaut), longue conservation, achat-revente, dépôt-vente (produits transformés de fermes adhérentes) ou transit'
 		},
 		origine: {
 			type: 'liste',
