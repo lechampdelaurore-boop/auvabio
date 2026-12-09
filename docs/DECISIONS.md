@@ -501,3 +501,10 @@ Lève en partie E-20 et répond à Q-011 pour sa part restante (D-071 réglait d
 Raison : la règle est écrite dans le pense-bête des fermes et appliquée chaque semaine ; la proposition évite l'oubli et la confirmation laisse la décision à une personne.
 Tranché par : François (9/12/2026, option recommandée « oui, proposée puis confirmée »).
 
+## D-082 — Aide à la décision des entrées en stock ; une offre par débouché (9/12/2026)
+Feu vert de François (9/12/2026) à deux suites des réponses de l'employé de la coordination (D-080).
+- **Aide à la décision des entrées en stock** (F12-R19 à R23, écran 8, F12-T10 à T12) : un seul écran rassemble, par produit planifiable et par semaine, les ventes (avec leur date de mise à jour), les offres, la planification de chaque ferme, le stock, le risque de rupture et la quantité minimum de livraison de chaque ferme ; il signale les fermes planifiées sans offre et les propositions sous le minimum ; il propose, la coordination décide, puis la commande de stock (F12-R08, E-43) reste à valider. Les ventes sont lues dans l'outil de vente ou importées. La répartition des commandes des clients reste côté outil de vente (D-077). Placé au lot 10 bis, après les lots 5, 6 et 8. Nouvelle question Q-058 (forme des quantités minimum).
+- **Q-037 (seconde moitié)** : vérifié dans la copie de la base de Zandoly : chaque offre porte un seul débouché et les fermes font **une offre par débouché** ; la recommandation est confirmée. Le débouché des lignes d'offre ne suit pas toujours celui de l'offre : à la reprise, l'en-tête fait foi (plan de reprise, cas à trancher). Chiffres détaillés hors dépôt.
+Raison : l'employé de la coordination passe 3 à 6 heures par semaine sur la répartition et cherche ces informations par téléphone ; les données de Zandoly répondent à Q-037 sans le solliciter.
+Tranché par : François (9/12/2026, feu vert) ; contenu des règles proposé par Claude, option recommandée, modifiable.
+
