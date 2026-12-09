@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 09/12/2026 (soir) : premiers retours d'un producteur sur la maquette reportés au cahier des charges (D-084) : le mot de la ferme dans son offre est toujours visible et remonte dans « ma journée » de la coordination (F05-R11) ; la ferme peut répondre « Je livrerai une partie » à une commande de stock, à la baisse seulement, avec un motif, avant une heure limite, et la coordination est prévenue sans rien à accepter (F12-R24, F12-R25). L'heure limite reste à fixer avec l'employé de la coordination (Q-059).
 - 09/12/2026 (soir) : type de stock « dépôt-vente » ajouté au code (D-083, migration 0016). Note des demandes côté vente envoyée par François au développeur d'OTF ; réponse attendue.
 - 09/12/2026 (soir) : aide à la décision des entrées en stock ajoutée au cahier des charges (F12-R19 à R23, lot 10 bis, Q-058, D-082) ; Q-037 vérifiée dans la copie de Zandoly : une offre par débouché (D-082). Note des demandes côté vente rédigée pour le développeur d'OTF (hors dépôt, à envoyer par François).
 - 09/12/2026 (soir) : règle des 15 jours / 7 jours tranchée par François (D-081) : Le Cageot la propose à chaque sortie hors commande d'un lot de courte durée, la coordination confirme ; E-20 levée en partie ; Q-011 réglée. Code à faire plus tard (lot 3). Kit de l'assistant mis à jour.
@@ -78,8 +79,10 @@
 - Obtenir d'OTF une confirmation écrite (par exemple un courriel) de l'accord oral du 29/11/2026 pour l'écriture par l'API et de la limite de 8 requêtes par seconde, avec le périmètre et les quotas par jour (Q-051, D-024).
 - Possible dès maintenant (lot 3 terminé) : créer soi-même l'essai gratuit de l'hébergeur et saisir les secrets, essayer le mode hors ligne sur un vrai téléphone en chambre froide, puis tout supprimer avant le 30e jour de l'essai (D-047).
 - Première version (D-033) : Q-057 (pilote ou démarrage de toutes les fermes à la fois) reste ouverte, à poser au bureau avant la mise en service.
+- Q-059 : demander à l'employé de la coordination, en séance d'essai ou de vive voix (pas de relance écrite), jusqu'à quelle heure une ferme peut répondre à une commande de stock, et si la liste des motifs d'une baisse convient.
 
 ## Journal
+- 09/12/2026 : D-084 (retours d'un producteur : mot de la ferme, réponse partielle à une commande de stock) ; exigences-maquette.md (T-01, T-02), F05-R11, F12-R24, F12-R25, questions-ouvertes (Q-059), modèle des données, premier-chantier-lots (lot 8), README des fiches, ROADMAP 9, 9.2 et 9.4.
 - 09/12/2026 : D-083 (type de stock « dépôt-vente » au code) ; modèle des données ; note côté vente envoyée par François au développeur d'OTF.
 - 09/12/2026 : D-082 (aide aux entrées en stock, Q-037) ; F12, premier-chantier-lots, questions-ouvertes (Q-037, Q-058), plan-reprise-zandoly, ROADMAP 9 et 9.2.
 - 09/12/2026 : D-081 (règle des 15 jours, proposée puis confirmée) ; E-20, F12-R06, F12-T03, F14-R03, Q-011, modèle des données, premier-chantier-lots, kit (instructions).

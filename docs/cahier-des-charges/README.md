@@ -72,7 +72,7 @@ Fonctions écartées ou reportées : voir le cadre commun, § 4.3.
 
 **Premier chantier de code, découpage en lots** (5/12/2026, D-042) : [premier-chantier-lots.md](premier-chantier-lots.md). **Modèle des données** de ce chantier, avec le catalogue des actions de l'API (5/12/2026, D-043) : [modele-des-donnees.md](modele-des-donnees.md). **Plan de reprise des données de Zandoly** (5/12/2026, D-044) : [plan-reprise-zandoly.md](plan-reprise-zandoly.md). **Scénarios de test en données fictives** (5/12/2026, D-045) : [scenarios/](scenarios/README.md). **Grille de séance pour les essais de la maquette** (5/12/2026, D-046) : [grille-seance-essais.md](grille-seance-essais.md).
 
-**Exigences issues de la maquette** (4, 5 et 7/12/2026, E-01 à E-46, D-036, D-041, D-078) : [exigences-maquette.md](exigences-maquette.md). Elles l'emportent sur les fiches en cas de contradiction.
+**Exigences issues de la maquette** (4, 5 et 7/12/2026, E-01 à E-46, D-036, D-041, D-078 ; retours des testeurs T-01 et T-02 du 9/12/2026, D-084) : [exigences-maquette.md](exigences-maquette.md). Elles l'emportent sur les fiches en cas de contradiction.
 
 ## 3. Ce qui reste à faire pour que le cahier soit complet
 Voir la ROADMAP, étape 9 et ses sous-étapes 9.1 à 9.9. En bref : faire répondre les questions (9.2), écrire les scénarios de test fictifs complets, dont le jeu de test de performance de cinq campagnes (9.3), faire les maquettes cliquables (9.4), figer le modèle des données (9.5), trancher la voie technique après les réponses d'OTF (9.7), puis relire et figer la version 1 (9.9).

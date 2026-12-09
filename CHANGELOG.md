@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-09 (retours d'un producteur sur la maquette)
+- docs/DECISIONS.md : D-084. docs/cahier-des-charges/ : exigences-maquette.md (retours des testeurs T-01 et T-02, écarts principaux), F05-offres-des-fermes.md (F05-R11, écrans 2 et 3, F05-T12), F12-stock-collectif.md (F12-R08, F12-R24, F12-R25, écrans 4 et 6, F12-T13 à T15, Q-059), questions-ouvertes.md (Q-059), modele-des-donnees.md (offre, commande de stock), premier-chantier-lots.md (lot 8), README.md. docs/ROADMAP.md (9, 9.2, 9.4). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-09 (dépôt-vente au code)
 - logiciel/ : migrations/0016_depot_vente.sql, base/schema.ts (TYPES_STOCK), api/actions/stock.ts, routes/stock/+page.svelte, stock/stock.base.test.ts, bac-a-sable/jeu-de-base.ts et base/essais/fabrique.ts (dates de début des rôles des essais, qui faisaient échouer six fichiers d'essais à partir du 8/12). docs/DECISIONS.md : D-083. docs/cahier-des-charges/questions-ouvertes.md (Q-038 : matériel, précision de François). docs/cahier-des-charges/modele-des-donnees.md. docs/ETAT_DU_PROJET.md.
 
