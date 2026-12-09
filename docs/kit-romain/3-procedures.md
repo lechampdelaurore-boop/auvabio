@@ -1,6 +1,6 @@
 # 3. Procédures (versions courtes)
 
-Version du 5/12/2026. Versions courtes des procédures de docs/procedures/ ; en cas de doute, la version complète fait foi.
+Version du 5/12/2026, mise à jour le 9/12/2026 (réponses de Romain au questionnaire). Versions courtes des procédures de docs/procedures/ ; en cas de doute, la version complète fait foi.
 
 **Aucune de ces procédures n'est validée.** Elles ont été reconstituées d'après les vidéos des anciens cadres (septembre et octobre 2026 ; pour la mercuriale, les seules images d'une vidéo sans son) et, pour la facturation, d'après une démonstration de l'éditeur de Socleo sur un site de démonstration (2025), puis recoupées avec la documentation de Socleo et de Zandoly. Aucune n'a encore été faite en entier sur nos vrais outils. Noms de boutons et étapes : **à vérifier** à l'écran. Les règles de répartition sont la pratique des anciens cadres, pas des règles validées par le bureau.
 
@@ -48,7 +48,7 @@ Avant 17 h le site de commande est ouvert : ne rien répartir. Durée : environ 
 11. Dernier contrôle : remettre les clients écartés dans la vue et vérifier que tout est au **point vert** (penser aux salades).
 12. Livraison du lendemain : nombre de clients et poids total. Repères des anciens cadres : jusqu'à 12 clients, un chauffeur ; camion d'environ 900 kg ; au-delà de 2 tonnes, plusieurs chargements. Prévenir le chauffeur dès 16 h si la tournée est trop lourde. Qui décide d'une aide : non établi.
 
-## D. Inventaire hebdomadaire du stock (le mardi, après le retour de tournée)
+## D. Inventaire hebdomadaire du stock (le mardi et/ou le vendredi, après le retour de tournée)
 Règle : **ne pas facturer avant l'inventaire** (une commande facturée verrouille ses lots).
 1. Contrôler les entrées en stock depuis le dernier inventaire avec le cahier des entrées ; corriger dans Socleo ce qui n'a pas été livré comme prévu.
 2. Passer le cahier d'inventaire ligne par ligne (ferme, produit, lot, caisses) contre Socleo › État de stock. Attention : affichage en unités ou en colis.

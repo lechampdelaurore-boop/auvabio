@@ -9,7 +9,7 @@ Faire correspondre le stock tenu dans Socleo (numéros de lots compris) avec le 
 ## Qui la fait, quand
 - Comptage physique : le préparateur de commandes, qui note les quantités et les lots dans un cahier.
 - Saisie et rapprochement dans Socleo : la personne chargée du stock. Validation : à confirmer.
-- Quand : le mardi, après le retour de la tournée du préparateur (entre 10 h et 13 h 30 selon le jour). En saison, pour gagner du temps : la chambre froide une semaine sur deux, en alternance avec la chambre chaude et l'entrepôt ; inventaire complet exceptionnel s'il n'y en a pas eu depuis trois semaines.
+- Quand : le mardi et/ou le vendredi (réponse de l'employé de la coordination du 8/12/2026), après le retour de la tournée du préparateur (entre 10 h et 13 h 30 selon le jour). En saison, d'après les vidéos, pour gagner du temps : la chambre froide une semaine sur deux, en alternance avec la chambre chaude et l'entrepôt (non confirmé le 8/12/2026) ; inventaire complet exceptionnel s'il n'y en a pas eu depuis trois semaines.
 - Durée : de un quart d'heure (inventaire régulier) à plusieurs heures (inventaire complet).
 
 ## Règle importante

@@ -13,7 +13,7 @@ Coordination ou personne chargée de la facturation (prépare) ; bureau (valide)
 - Facture fournisseur : « en propre » (facture avec commission) ou « pour le compte des producteurs » (justificatif avec prestation à 20 %) ; ce second mode ne se choisit qu'au départ et est incompatible avec Chorus Pro et les exports comptables [D].
 - Pratique reconstituée : mode « achat-revente » au même prix qu'à la vente, puis facture de **prestation** à 20 % de TVA à chaque ferme, déduite de ce qui lui est dû ; versements saisis à la main ferme par ferme ; fichier de virement SEPA ; en fin de mois, après les ventes et l'inventaire ; environ une heure, plus vingt minutes de versements [C] vidéo de démonstration (septembre 2025, site de démonstration, à valider).
 - Adhésion d'une ferme : facture d'adhésion, puis versement « autre mode » déduit du virement à la ferme [D].
-- Facturation des clients vers le 15 du mois, jamais avant l'inventaire [C] procédure d'inventaire ; Q-031.
+- Facturation des clients deux fois par mois, le 15 et le 31 (par quinzaine) : réponse de l'employé de la coordination du 8/12/2026, Q-031 ; « jamais avant l'inventaire » [C] procédure d'inventaire, à confirmer avec ce rythme. Relance des impayés : 15 jours après l'échéance, à la facturation de la quinzaine suivante (Q-032).
 - OTF : factures depuis les ventes livrées, facturation d'un mois entier, avoirs par vente négative, acomptes, relances, paiement en ligne, facturation électronique par la plateforme agréée, comptabilité ; pas de facture fournisseur pour le compte de fermes, pas de virements aux fournisseurs [D].
 
 ## 4. Règles métier
@@ -23,7 +23,7 @@ Coordination ou personne chargée de la facturation (prépare) ; bureau (valide)
 | F20-R01 | Les factures des clients sont faites **dans OTF** (structure de l'association), à partir des quantités **livrées** (F17-R10) | fiche principale § 2 ; [S] ; Q-029 |
 | F20-R02 | Avant de facturer une période : livraisons de la période toutes terminées, inventaire validé (F13-R13), non-conformités de la période décidées ; le module affiche un **feu vert** de facturation par période | [C] « ne pas facturer avant l'inventaire » ; [S] |
 | F20-R03 | Le module transmet à OTF les ventes livrées (écriture autorisée) ou prépare un état contrôlable pour la saisie ou l'import dans OTF ; il ne crée jamais deux fois la même vente (clé unique par commande et livraison) | E2.3 ; [S] |
-| F20-R04 | Rythme : mensuel vers le 15 pour le mois précédent, ou par livraison pour certains clients ; à confirmer | Q-031 |
+| F20-R04 | Rythme : par quinzaine (le 15 et le 31), comme aujourd'hui, ou par livraison pour certains clients ; paiement des fermes : à confirmer | Q-031 (réponse du 8/12/2026) |
 | F20-R05 | Avoirs (réclamations, F14) préparés par le module, faits dans OTF | [S] |
 | F20-R06 | Consignes non rendues facturées selon F18-R06 | [S] |
 

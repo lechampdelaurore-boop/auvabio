@@ -22,7 +22,7 @@ Coordination (tient le stock, commande le réapprovisionnement, contrôle les re
 | N° | Règle | Source |
 |---|---|---|
 | F12-R01 | Le stock se tient **par lot** pour tous les produits stockés (un produit sans lot n'existe pas dans le module) ; le lot porte la ferme d'origine | [C] « produit sans numéro de lot » à activer à la main ; [S] |
-| F12-R02 | Types de stock : **courte durée** (dépôt de la ferme, règle des 15 jours), **achat-revente** (l'association a acheté), **transit** (arrive et repart le même jour), **longue conservation** (palox ou entrepôt, éventuellement chez une ferme) | [C] ; [D] ; Q-023, Q-036 |
+| F12-R02 | Types de stock : **courte durée** (dépôt de la ferme, règle des 15 jours), **achat-revente** (l'association a acheté), **dépôt-vente** (produits transformés de fermes adhérentes, vendus pour leur compte : Q-036, D-080), **transit** (arrive et repart le même jour), **longue conservation** (palox ou entrepôt, éventuellement chez une ferme) | [C] ; [D] ; Q-023, Q-036 |
 | F12-R03 | Tout changement passe par un **mouvement** daté et motivé : entrée (réception), sortie (attribution, F09), transfert de zone, retour à la ferme, perte (F14), correction d'inventaire (F13) ; le niveau est toujours la somme des mouvements | [D] ; [S] |
 | F12-R04 | **Aucune disparition automatique** : un produit à stock nul reste dans la liste (filtre « masquer les vides ») | [C] piège de Socleo |
 | F12-R05 | **DLC/DDM** : alerte à J−3 (réglable par produit) ; un lot à DLC dépassée est bloqué à la vente, ne peut sortir qu'en perte ou retour ; DDM dépassée : vendable avec alerte | [D] ; [S] pour J−3 |
