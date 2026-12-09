@@ -10,6 +10,7 @@ import { enregistrerTypeRequete, type LigneATraiter } from '../requetes/types';
 import { lireCible } from './cibles';
 import { rattacherPhotos } from './photos';
 import { creerLot, enregistrerMouvement, niveauDuLot } from './stock';
+import { CHARGES } from '../../metier/regle-15-jours';
 
 export const RELEVE_STOCK = 'releve_stock';
 async function lotParNumero(ex: Executant, numero: string) {
@@ -25,12 +26,19 @@ async function verifierFerme(ex: Executant, fermeId: string) {
 		throw new RegleNonRespectee(`la ${f.nom} est sortie : aucun lot ne peut entrer`);
 }
 
-/** Lit le complément d'une ligne : ferme choisie, écart en perte et son motif. */
+/**
+ * Lit le complément d'une ligne : ferme choisie, écart en perte et son motif ; pour une perte d'un lot de
+ * courte durée, qui la porte (règle des 15 jours, D-081) et, si la proposition est changée, pourquoi.
+ */
 function lireComplement(c: Record<string, unknown> | null) {
+	const texte = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : null);
 	return {
 		fermeId: typeof c?.ferme_id === 'string' ? c.ferme_id : null,
 		enPerte: c?.en_perte === true,
-		motif: typeof c?.motif === 'string' && c.motif.trim() ? c.motif.trim() : null
+		motif: texte(c?.motif),
+		charge: CHARGES.find((x) => x === c?.charge) ?? null,
+		chargeInconnue: c?.charge !== undefined && !CHARGES.some((x) => x === c.charge),
+		motifCharge: texte(c?.motif_charge)
 	};
 }
 
@@ -108,7 +116,15 @@ enregistrerTypeRequete({
 				motif: complement.enPerte
 					? (complement.motif ?? 'perte constatée au relevé')
 					: (complement.motif ?? 'recalage par relevé'),
-				ligneRequeteId: ligne.id
+				ligneRequeteId: ligne.id,
+				...(complement.enPerte && complement.charge
+					? {
+							charge: {
+								retenue: complement.charge,
+								motif: complement.motifCharge ?? undefined
+							}
+						}
+					: {})
 			},
 			// Daté de la saisie, déjà vérifiée à son arrivée (jamais dans le futur).
 			saisieLe
@@ -164,12 +180,16 @@ enregistrerTypeRequete({
 		const c = lireCible(ligne.cible);
 		const lu = lireComplement(complement);
 		const inconnues = Object.keys(complement).filter(
-			(k) => !['ferme_id', 'en_perte', 'motif'].includes(k)
+			(k) => !['ferme_id', 'en_perte', 'motif', 'charge', 'motif_charge'].includes(k)
 		);
 		if (inconnues.length)
 			throw new RegleNonRespectee(`précision inconnue : ${inconnues.join(', ')}`);
 		if (lu.motif && lu.motif.length > 500)
 			throw new RegleNonRespectee('motif trop long (500 caractères)');
+		if (lu.chargeInconnue)
+			throw new RegleNonRespectee('« charge » vaut « ferme » ou « association »');
+		if (lu.motifCharge && lu.motifCharge.length > 500)
+			throw new RegleNonRespectee('motif du changement trop long (500 caractères)');
 		if (c.genre === 'nouveau') {
 			if (lu.enPerte) throw new RegleNonRespectee('un lot non prévu ne se valide pas en perte');
 			if (lu.fermeId) await verifierFerme(ex, lu.fermeId);
@@ -179,7 +199,10 @@ enregistrerTypeRequete({
 		return {
 			...(lu.fermeId ? { ferme_id: lu.fermeId } : {}),
 			...(lu.enPerte ? { en_perte: true } : {}),
-			...(lu.motif ? { motif: lu.motif } : {})
+			...(lu.motif ? { motif: lu.motif } : {}),
+			// Qui porte la perte n'a de sens que pour une perte : sans elle, la précision est oubliée.
+			...(lu.enPerte && lu.charge ? { charge: lu.charge } : {}),
+			...(lu.enPerte && lu.motifCharge ? { motif_charge: lu.motifCharge } : {})
 		};
 	}
 });

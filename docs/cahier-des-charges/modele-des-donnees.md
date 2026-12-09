@@ -169,7 +169,7 @@ Pour chaque type de requête : rôles qui saisissent, rôle qui contrôle, suppl
 | numéro | texte | **unique**, court et lisible (par exemple « L-26-00123 ») ; c'est le code-barres de l'étiquette (E-23) |
 | produit | lien | obligatoire |
 | ferme | lien | obligatoire, sauf lot non prévu encore « à identifier » (il n'entre au stock qu'une fois la ferme choisie, E-25) |
-| type de stock | liste : courte durée, longue conservation, achat-revente, dépôt-vente (D-080 ; au code depuis D-083, migration 0016) | F12-R02 ; règle des 15 jours / 7 jours proposée puis confirmée (D-081, à ajouter au code) |
+| type de stock | liste : courte durée, longue conservation, achat-revente, dépôt-vente (D-080 ; au code depuis D-083, migration 0016) | F12-R02 ; règle des 15 jours / 7 jours proposée puis confirmée (D-081 ; au code depuis D-085, migration 0017) |
 | entré le | date | |
 | DLC ou DDM | date | facultative |
 | zone | lien | |
@@ -192,6 +192,9 @@ Un mouvement ne se modifie jamais : une erreur se corrige par un mouvement inver
 
 ### Photo
 fichier (image compressée sur le téléphone, 300 Ko au plus), prise le, auteur, **lot** (obligatoire une fois la requête validée) et ligne de requête d'origine (E-27). Rangée dans la base au départ (une pièce de moins, DURE-01).
+
+### Charge d'une perte (règle des 15 jours, D-081, D-085)
+Une par perte d'un lot de courte durée, écrite avec le mouvement, jamais modifiée : mouvement, lot, ferme, entré le, sorti le, âge en jours, **proposée** (ferme ou association, d'après l'âge : moins de 15 jours = ferme), **retenue** (confirmée ou changée par la coordination), motif du changement (obligatoire si retenue ≠ proposée), récupérable jusqu'au (sorti le + 7, seulement si la ferme porte la perte), confirmée par. La ferme voit la charge retenue et le délai, pas le motif ni la personne.
 
 ### Justificatif de perte (E-28)
 lot, ferme, texte pré-rempli (lot, produit, attendu, compté, perte en colis et en kg, constat, photos), état (brouillon, relu, envoyé), relu par, envoyé par, envoyé le. **L'envoi est une action de niveau 4** : rien ne part sans validation humaine dans l'écran.

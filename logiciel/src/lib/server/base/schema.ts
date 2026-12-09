@@ -488,6 +488,37 @@ export const justificatifPerte = pgTable('justificatif_perte', {
 	version: integer('version').notNull().default(1)
 });
 
+// Règle des 15 jours / 7 jours (migrations/0017_regle_15_jours.sql, D-081) : qui porte une perte d'un lot
+// de courte durée, proposé par Le Cageot puis confirmé ou changé par la coordination.
+
+export const CHARGES_PERTE = ['ferme', 'association'] as const;
+
+export const chargePerte = pgTable('charge_perte', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	mouvementId: uuid('mouvement_id')
+		.notNull()
+		.unique()
+		.references(() => mouvementStock.id),
+	lotId: uuid('lot_id')
+		.notNull()
+		.references(() => lot.id),
+	fermeId: uuid('ferme_id')
+		.notNull()
+		.references(() => ferme.id),
+	entreLe: date('entre_le', { mode: 'string' }).notNull(),
+	sortieLe: date('sortie_le', { mode: 'string' }).notNull(),
+	ageJours: integer('age_jours').notNull(),
+	proposee: text('proposee', { enum: CHARGES_PERTE }).notNull(),
+	retenue: text('retenue', { enum: CHARGES_PERTE }).notNull(),
+	motifChangement: text('motif_changement'),
+	recuperableJusquAu: date('recuperable_jusqu_au', { mode: 'string' }),
+	confirmeeParType: text('confirmee_par_type', {
+		enum: ['utilisateur', 'acces', 'systeme']
+	}).notNull(),
+	confirmeePar: uuid('confirmee_par'),
+	creeLe: instant('cree_le').notNull().defaultNow()
+});
+
 // Lot 4 : calendrier des ventes en réglages (migrations/0011_calendrier.sql).
 
 export const tourneeType = pgTable('tournee_type', {

@@ -1,6 +1,7 @@
 // Actions du circuit des requêtes (lot 2, modèle des données § 7 ; D-059).
 // Saisir et envoyer : niveau 2 (préparer) ; valider ou renvoyer : niveau 3 (valider) ; jamais par l'auteur.
 import { RegleNonRespectee } from '../../base/objets';
+import { CHARGES_PERTE } from '../../base/schema';
 import {
 	aControler,
 	annuler,
@@ -301,7 +302,7 @@ export const requetesAControler = definirAction({
 export const requetesCompleterLigne = definirAction({
 	nom: 'requetes.completer_ligne',
 	description:
-		'Précise une ligne en attente sans toucher à ce qui a été saisi : pour un relevé de stock, la ferme d’un lot non prévu (« ferme_id ») ou « en_perte »: true pour enregistrer l’écart en perte, avec un « motif ». Réservé à qui contrôle, jamais à l’auteur.',
+		'Précise une ligne en attente sans toucher à ce qui a été saisi : pour un relevé de stock, la ferme d’un lot non prévu (« ferme_id ») ou « en_perte »: true pour enregistrer l’écart en perte, avec un « motif ». Pour une perte d’un lot de courte durée, « charge » dit qui la porte (règle des 15 jours, voir « stock.pertes.proposer_charge ») ; si ce n’est pas la proposition du Cageot, « motif_charge » dit pourquoi. Réservé à qui contrôle, jamais à l’auteur.',
 	niveau: 3,
 	ecriture: true,
 	roles: TOUS_LES_ROLES,
@@ -309,7 +310,17 @@ export const requetesCompleterLigne = definirAction({
 		ligne_id: { type: 'uuid', obligatoire: true, description: 'Ligne' },
 		ferme_id: { type: 'uuid', description: 'Ferme du lot non prévu' },
 		en_perte: { type: 'booleen', description: 'Vrai : l’écart sera enregistré en perte' },
-		motif: { type: 'texte', longueurMax: 500, description: 'Motif (perte, recalage)' }
+		motif: { type: 'texte', longueurMax: 500, description: 'Motif (perte, recalage)' },
+		charge: {
+			type: 'liste',
+			valeurs: CHARGES_PERTE,
+			description: 'Perte d’un lot de courte durée : la ferme ou l’association (règle des 15 jours)'
+		},
+		motif_charge: {
+			type: 'texte',
+			longueurMax: 500,
+			description: 'Pourquoi la proposition du Cageot est changée'
+		}
 	},
 	exemple: { ligne_id: UUID_EXEMPLE, ferme_id: UUID_EXEMPLE },
 	executer: async ({ ex, contexte, appelant, instant }, p) =>
@@ -322,7 +333,9 @@ export const requetesCompleterLigne = definirAction({
 				{
 					...(p.ferme_id ? { ferme_id: p.ferme_id } : {}),
 					...(p.en_perte === undefined ? {} : { en_perte: p.en_perte }),
-					...(p.motif === undefined ? {} : { motif: p.motif })
+					...(p.motif === undefined ? {} : { motif: p.motif }),
+					...(p.charge === undefined ? {} : { charge: p.charge }),
+					...(p.motif_charge === undefined ? {} : { motif_charge: p.motif_charge })
 				},
 				instant
 			)

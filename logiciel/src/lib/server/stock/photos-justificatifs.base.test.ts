@@ -251,7 +251,7 @@ describe.skipIf(sansBase)('photos du relevé et justificatif de perte (lot 3.2b)
 		await ok(
 			claire,
 			'requetes.completer_ligne',
-			{ ligne_id: ligne.id, en_perte: true, motif: 'feuilles pourries' },
+			{ ligne_id: ligne.id, en_perte: true, motif: 'feuilles pourries', charge: 'ferme' },
 			le(9, 8)
 		);
 		const r = await ok<Requete>(claire, 'requetes.lire', { id: mercredi.id }, le(9, 8));
@@ -282,7 +282,8 @@ describe.skipIf(sansBase)('photos du relevé et justificatif de perte (lot 3.2b)
 				'Attendu : 4 colis ; compté : 2 colis.',
 				'Perte : 2 colis, soit 9,6 kg.',
 				'Constat : feuilles pourries (relevé du 09/12/2026 à 07:30).',
-				'Photo jointe : 1.'
+				'Photo jointe : 1.',
+				'Lot entré le 06/12/2026, 3 jours avant la perte (moins de 15 jours) : à la charge de la ferme : colis non payés ; la ferme peut les récupérer jusqu’au 16/12/2026.'
 			].join('\n')
 		);
 		const encore = await agir(

@@ -7,6 +7,7 @@ import { appelantDeLaSession } from '#lib/server/web/appelant.js';
 import { champ } from '#lib/server/web/formulaires.js';
 import { messageDeRefus } from '#lib/server/web/referentiels.js';
 import { TOUS_LES_ROLES } from '#lib/server/api/action.js';
+import type { PropositionVue } from '#lib/metier/regle-15-jours.js';
 import type { Actions, PageServerLoad } from './$types';
 
 export interface LigneVue {
@@ -68,11 +69,26 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 			if (p.ligne_requete_id) (photos[p.ligne_requete_id] ??= []).push(p.id);
 		}
 	}
+	// Règle des 15 jours (D-081) : pour chaque écart négatif d'un lot existant, ce que Le Cageot propose si
+	// l'écart est validé en perte, à la date de la saisie.
+	const propositions: Record<string, PropositionVue> = {};
+	for (const q of aControler.filter((x) => x.type === 'releve_stock')) {
+		for (const l of q.lignes) {
+			if (l.etat !== 'en_attente' || l.cible.startsWith('nouveau:') || !((l.ecart ?? 0) < 0)) {
+				continue;
+			}
+			const r = await executerAction(db, appelant, 'stock.pertes.proposer_charge', {
+				parametres: { lot: l.cible, le: q.saisie_le }
+			});
+			if (r.statut === 200) propositions[l.id] = r.corps.resultat as PropositionVue;
+		}
+	}
 	return {
 		aControler,
 		miennes,
 		fermes,
 		photos,
+		propositions,
 		cle: randomUUID(),
 		fait: url.searchParams.get('fait')
 	};
@@ -131,7 +147,10 @@ export const actions: Actions = {
 			parametres: {
 				ligne_id: champ(d, 'ligne_id'),
 				en_perte: true,
-				motif: champ(d, 'motif').trim() || undefined
+				motif: champ(d, 'motif').trim() || undefined,
+				// Qui porte la perte (règle des 15 jours, D-081), confirmé ou changé avec son motif.
+				charge: champ(d, 'charge') || undefined,
+				motif_charge: champ(d, 'motif_charge').trim() || undefined
 			},
 			cleDemande: `${cle}-p`
 		});

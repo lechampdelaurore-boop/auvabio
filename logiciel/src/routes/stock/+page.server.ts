@@ -9,6 +9,7 @@ import { appelantDeLaSession } from '#lib/server/web/appelant.js';
 import { champ } from '#lib/server/web/formulaires.js';
 import { messageDeRefus } from '#lib/server/web/referentiels.js';
 import { finDuJourAParis } from '#lib/server/web/dates.js';
+import type { PropositionVue } from '#lib/metier/regle-15-jours.js';
 import type { Actions, PageServerLoad } from './$types';
 
 export interface LotVue {
@@ -43,6 +44,17 @@ export interface TraceVue {
 		quantite: number;
 		prend_effet_le: string;
 		motif: string | null;
+	}[];
+	/** Qui porte chaque perte (règle des 15 jours, D-081). */
+	charges: {
+		id: string;
+		mouvement_id: string;
+		age_jours: number;
+		proposee: string;
+		retenue: string;
+		motif_changement: string | null;
+		texte: string;
+		outil_de_vente: string;
 	}[];
 }
 type Choix = { id: string; nom: string };
@@ -79,11 +91,14 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 			? lire<JustificatifVue[]>('stock.justificatifs.lister', { etat: 'envoye' })
 			: Promise.resolve(null)
 	]);
-	// La coordination voit ceux du lot recherché.
-	const duLot =
+	// La coordination voit ceux du lot recherché, et ce que Le Cageot proposerait pour une perte aujourd'hui.
+	const [duLot, proposition] =
 		coordination && trace
-			? await lire<JustificatifVue[]>('stock.justificatifs.lister', { lot_id: trace.lot.id })
-			: null;
+			? await Promise.all([
+					lire<JustificatifVue[]>('stock.justificatifs.lister', { lot_id: trace.lot.id }),
+					lire<PropositionVue>('stock.pertes.proposer_charge', { lot: trace.lot.id })
+				])
+			: [null, null];
 	return {
 		lots: lots ?? [],
 		jour,
@@ -93,6 +108,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 		coordination,
 		zones: zones ?? [],
 		justificatifs: duLot ?? justificatifs ?? [],
+		proposition,
 		produits: (produits ?? []).map((p) => ({ id: p.id, nom: p.libelle })),
 		fermes: (fermes ?? [])
 			.filter((f) => f.etat !== 'sortie')
@@ -142,6 +158,16 @@ export const actions: Actions = {
 			type: champ(d, 'type'),
 			quantite: Number(champ(d, 'quantite')),
 			motif: facultatif(champ(d, 'motif'))
+		})),
+	// Perte, déclassement ou non-conformité depuis la fiche du lot, avec la règle des 15 jours (D-081).
+	perte: ({ locals, request }) =>
+		agir(locals, request, 'stock.mouvements.enregistrer', (d) => ({
+			lot_id: champ(d, 'lot_id'),
+			type: 'perte',
+			quantite: Number(champ(d, 'quantite')),
+			motif: facultatif(champ(d, 'motif')),
+			charge: facultatif(champ(d, 'charge')),
+			motif_charge: facultatif(champ(d, 'motif_charge'))
 		})),
 	preparerJustificatif: ({ locals, request }) =>
 		agir(locals, request, 'stock.justificatifs.preparer', (d) => ({

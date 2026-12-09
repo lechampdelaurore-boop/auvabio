@@ -391,7 +391,7 @@ describe.skipIf(sansBase)('relevé de stock en requête (lot 3.2)', () => {
 		await ok(
 			claire,
 			'requetes.completer_ligne',
-			{ ligne_id: ligne.id, en_perte: true, motif: 'feuilles pourries' },
+			{ ligne_id: ligne.id, en_perte: true, motif: 'feuilles pourries', charge: 'ferme' },
 			le(9, 8)
 		);
 		const r = await ok<Requete>(claire, 'requetes.lire', { id: mercredi.id }, le(9, 8));

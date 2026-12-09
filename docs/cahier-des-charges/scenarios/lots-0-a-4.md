@@ -63,7 +63,7 @@ Point de départ : stock du [jeu de base](README.md#15-stock-de-départ-lundi-71
 | S3-11 | Claire relit le justificatif ; l'assistant A (niveau 3) tente de l'envoyer | rien ne part tant que Claire n'a pas appuyé sur « Envoyer » dans l'écran ; l'assistant : refus | F25-R13, F25-R27 (niveau 4) |
 | S3-12 | Recherche « L-26-00008 » | réception « trouvé au relevé », requête, auteur, contrôleuse, photo, mouvements | F12-T07, F12-R16 |
 | S3-13 | Claire transfère L-26-00004 de la chambre chaude à l'entrepôt | mouvement de transfert ; niveau inchangé (40) ; zone mise à jour | F12-R03 |
-| S3-14 | Le 17/12, L-26-00001 a 16 jours | aucune alerte « 15 jours », aucune mention « à la charge de l'association » | E-20 |
+| S3-14 | Le 17/12, L-26-00001 a 16 jours | aucune alerte « 15 jours » dans la liste ; une perte ce jour-là ferait proposer « à la charge de l'association », à confirmer (D-081, D-085) | E-20 |
 | S3-15 | Un deuxième téléphone relève aussi L-26-00002 hors ligne avant l'envoi du premier | les deux relevés arrivent ; un avertissement « deux relevés du même lot » s'affiche à Claire, qui choisit | E-30 |
 | S3-16 | Le téléphone reste 24 h sans réseau avec une requête en attente | alerte sur le téléphone et chez la coordination ; la requête est toujours là | E-30 |
 | S3-17 | Coupure simulée de 2 h pendant 20 saisies | les 20 saisies arrivent une seule fois chacune ; aucune perte | fiche principale § 1 (essais) |
