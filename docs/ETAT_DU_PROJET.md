@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 09/12/2026 (nuit) : deux premières fiches visuelles à afficher dans docs/fiches/ (étape 6) : « Inventaire du stock » (tirée de la procédure, donc encore à vérifier) et « Le logiciel ne répond plus » (E4.4, numéro d'astreinte à écrire à la main). Une page A4, HTML et PDF, aucune donnée réelle. Restent à faire : les autres tâches (répartition du matin et du soir, mercuriale, facturation) si François les veut en fiche.
 - 09/12/2026 (soir) : type de stock « dépôt-vente » ajouté au code (D-083, migration 0016). Note des demandes côté vente envoyée par François au développeur d'OTF ; réponse attendue.
 - 09/12/2026 (soir) : aide à la décision des entrées en stock ajoutée au cahier des charges (F12-R19 à R23, lot 10 bis, Q-058, D-082) ; Q-037 vérifiée dans la copie de Zandoly : une offre par débouché (D-082). Note des demandes côté vente rédigée pour le développeur d'OTF (hors dépôt, à envoyer par François).
 - 09/12/2026 (soir) : règle des 15 jours / 7 jours tranchée par François (D-081) : Le Cageot la propose à chaque sortie hors commande d'un lot de courte durée, la coordination confirme ; E-20 levée en partie ; Q-011 réglée. Code à faire plus tard (lot 3). Kit de l'assistant mis à jour.

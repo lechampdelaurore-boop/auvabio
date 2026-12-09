@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-09 (fiches visuelles)
+- docs/fiches/ : README.md, fiche.css, inventaire-du-stock (HTML et PDF), logiciel-ne-repond-plus (HTML et PDF). docs/ROADMAP.md (étape 6). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-09 (dépôt-vente au code)
 - logiciel/ : migrations/0016_depot_vente.sql, base/schema.ts (TYPES_STOCK), api/actions/stock.ts, routes/stock/+page.svelte, stock/stock.base.test.ts, bac-a-sable/jeu-de-base.ts et base/essais/fabrique.ts (dates de début des rôles des essais, qui faisaient échouer six fichiers d'essais à partir du 8/12). docs/DECISIONS.md : D-083. docs/cahier-des-charges/questions-ouvertes.md (Q-038 : matériel, précision de François). docs/cahier-des-charges/modele-des-donnees.md. docs/ETAT_DU_PROJET.md.
 
