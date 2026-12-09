@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 09/12/2026 (nuit) : règle des 15 jours / 7 jours au code (D-085, migration 0017) : à chaque perte d'un lot de courte durée, Le Cageot propose qui la porte d'après l'âge du lot (moins de 15 jours : la ferme, colis non payés, 7 jours pour les récupérer ; 15 jours ou plus : l'association) ; la coordination confirme ou change avec un motif, sinon rien n'est enregistré ; la ferme voit la charge et son délai ; le report dans l'outil de vente reste à la main. Pas encore : alertes J+12 et J+15.
 - 09/12/2026 (nuit) : premiers retours d'un producteur sur la maquette reportés au cahier des charges (D-084) : le mot de la ferme dans son offre est toujours visible et remonte dans « ma journée » de la coordination (F05-R11) ; la ferme peut répondre « Je livrerai une partie » à une commande de stock, à la baisse seulement, avec un motif, avant une heure limite, et la coordination est prévenue sans rien à accepter (F12-R24, F12-R25). L'heure limite reste à fixer avec l'employé de la coordination (Q-059).
 - 09/12/2026 (nuit) : deux premières fiches visuelles à afficher dans docs/fiches/ (étape 6) : « Inventaire du stock » (tirée de la procédure, donc encore à vérifier) et « Le logiciel ne répond plus » (E4.4, numéro d'astreinte à écrire à la main). Une page A4, HTML et PDF, aucune donnée réelle. Restent à faire : les autres tâches (répartition du matin et du soir, mercuriale, facturation) si François les veut en fiche.
 - 09/12/2026 (soir) : type de stock « dépôt-vente » ajouté au code (D-083, migration 0016). Note des demandes côté vente envoyée par François au développeur d'OTF ; réponse attendue.
@@ -83,6 +84,7 @@
 - Q-059 : demander à l'employé de la coordination, en séance d'essai ou de vive voix (pas de relance écrite), jusqu'à quelle heure une ferme peut répondre à une commande de stock, et si la liste des motifs d'une baisse convient.
 
 ## Journal
+- 09/12/2026 : D-085 (règle des 15 jours au code, migration 0017) ; modèle des données, scénario S3-14, ROADMAP 11.
 - 09/12/2026 : D-084 (retours d'un producteur : mot de la ferme, réponse partielle à une commande de stock) ; exigences-maquette.md (T-01, T-02), F05-R11, F12-R24, F12-R25, questions-ouvertes (Q-059), modèle des données, premier-chantier-lots (lot 8), README des fiches, ROADMAP 9, 9.2 et 9.4.
 - 09/12/2026 : D-083 (type de stock « dépôt-vente » au code) ; modèle des données ; note côté vente envoyée par François au développeur d'OTF.
 - 09/12/2026 : D-082 (aide aux entrées en stock, Q-037) ; F12, premier-chantier-lots, questions-ouvertes (Q-037, Q-058), plan-reprise-zandoly, ROADMAP 9 et 9.2.

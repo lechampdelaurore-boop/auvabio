@@ -6,6 +6,7 @@ import { auteurEnColonnes, type ContexteEcriture } from '../base/contexte';
 import { lireHistorique, tracer } from '../base/historique';
 import { auteurId, ConflitDeVersion, Introuvable, RegleNonRespectee } from '../base/objets';
 import {
+	chargePerte,
 	compteurLot,
 	conditionnement,
 	ferme,
@@ -18,7 +19,15 @@ import {
 	type TYPES_MOUVEMENT,
 	type TYPES_STOCK
 } from '../base/schema';
-import { dateDeParis, fermesVisibles, type Droits } from '../comptes/droits';
+import { aLeRole, dateDeParis, fermesVisibles, type Droits } from '../comptes/droits';
+import {
+	delaiDeRecuperation as delai,
+	proposerCharge,
+	regleApplicable,
+	texteDeLaCharge,
+	texteOutilDeVente,
+	type Charge
+} from '../../metier/regle-15-jours';
 
 export type TypeMouvement = (typeof TYPES_MOUVEMENT)[number];
 export type Lot = typeof lot.$inferSelect;
@@ -54,7 +63,24 @@ export async function niveauDuLot(ex: Executant, lotId: string, a: Date) {
 	return (await niveaux(ex, [lotId], a)).get(lotId) ?? 0;
 }
 
-/** Un mouvement de plus, tracé. Refusé s'il rendrait le niveau négatif à sa date ou après. */
+const jourLisible = (jour: string) =>
+	new Date(`${jour}T12:00:00Z`).toLocaleDateString('fr-FR', { timeZone: 'UTC' });
+
+/** Ce que Le Cageot propose pour une perte du lot à cette date (D-081), ou rien si la règle ne s'applique pas. */
+function propositionPour(l: Lot, prendEffetLe: Date) {
+	if (!regleApplicable(l.typeStock)) return null;
+	const sortieLe = dateDeParis(prendEffetLe);
+	if (sortieLe < l.entreLe) {
+		throw new RegleNonRespectee(`le lot ${l.numero} n’était pas encore entré à cette date`);
+	}
+	return { sortieLe, ...proposerCharge(l.entreLe, sortieLe) };
+}
+
+/**
+ * Un mouvement de plus, tracé. Refusé s'il rendrait le niveau négatif à sa date ou après.
+ * Une perte d'un lot de courte durée exige la confirmation de qui la porte (règle des 15 jours, D-081) :
+ * « charge.retenue » confirme la proposition du Cageot, ou la change avec un motif.
+ */
 export async function enregistrerMouvement(
 	ex: Executant,
 	contexte: ContexteEcriture,
@@ -67,6 +93,7 @@ export async function enregistrerMouvement(
 		motif?: string;
 		ligneRequeteId?: string;
 		zoneArriveeId?: string;
+		charge?: { retenue?: Charge; motif?: string };
 	},
 	instant = new Date()
 ) {
@@ -75,6 +102,27 @@ export async function enregistrerMouvement(
 		if (!l) throw new Introuvable('lot');
 		if (demande.prendEffetLe.getTime() > instant.getTime() + 5 * 60_000) {
 			throw new RegleNonRespectee('un mouvement ne peut pas prendre effet dans le futur');
+		}
+		const proposition = demande.type === 'perte' ? propositionPour(l, demande.prendEffetLe) : null;
+		if (!proposition && demande.charge?.retenue) {
+			throw new RegleNonRespectee(
+				'la règle des 15 jours ne vaut que pour une perte d’un lot de courte durée'
+			);
+		}
+		const retenue = demande.charge?.retenue;
+		const motifCharge = demande.charge?.motif?.trim() || null;
+		if (proposition && !retenue) {
+			throw new RegleNonRespectee(
+				`règle des 15 jours : le lot ${l.numero} est entré le ${jourLisible(l.entreLe)}, il a ${proposition.ageJours} jour${proposition.ageJours > 1 ? 's' : ''} ; Le Cageot propose : ${texteDeLaCharge(proposition.proposee, proposition.recuperableJusquAu)}. Confirmez qui porte la perte, ou changez avec un motif`
+			);
+		}
+		if (proposition && retenue !== proposition.proposee && !motifCharge) {
+			throw new RegleNonRespectee(
+				'vous changez la proposition de la règle des 15 jours : donnez le motif du changement'
+			);
+		}
+		if (motifCharge && motifCharge.length > 500) {
+			throw new RegleNonRespectee('motif du changement trop long (500 caractères)');
 		}
 		if (demande.quantite < 0) {
 			// Le niveau ne descend jamais sous zéro : ni à la date du mouvement, ni à aucun moment ensuite.
@@ -133,7 +181,41 @@ export async function enregistrerMouvement(
 					: {})
 			}
 		});
-		return m;
+		if (!proposition || !retenue) return { ...m, charge: null };
+		const change = retenue !== proposition.proposee;
+		const [c] = await tx
+			.insert(chargePerte)
+			.values({
+				mouvementId: m.id,
+				lotId: l.id,
+				fermeId: l.fermeId,
+				entreLe: l.entreLe,
+				sortieLe: proposition.sortieLe,
+				ageJours: proposition.ageJours,
+				proposee: proposition.proposee,
+				retenue,
+				motifChangement: change ? motifCharge : null,
+				recuperableJusquAu: delai(retenue, proposition.sortieLe),
+				confirmeeParType: contexte.auteur.type,
+				confirmeePar: auteurId(contexte)
+			})
+			.returning();
+		await tracer(tx, contexte, {
+			objetType: 'lot',
+			objetId: l.id,
+			action: 'validation',
+			apres: {
+				regle_15_jours: {
+					mouvement_id: m.id,
+					age_jours: c.ageJours,
+					proposee: c.proposee,
+					retenue: c.retenue,
+					...(change ? { motif_changement: c.motifChangement } : {}),
+					recuperable_jusqu_au: c.recuperableJusquAu
+				}
+			}
+		});
+		return { ...m, charge: c };
 	});
 }
 
@@ -345,5 +427,68 @@ export async function tracerLot(ex: Executant, droits: Droits, numeroOuId: strin
 		.from(mouvementStock)
 		.where(eq(mouvementStock.lotId, l.id))
 		.orderBy(asc(mouvementStock.prendEffetLe), asc(mouvementStock.numero));
-	return { lot: l, mouvements, historique: await lireHistorique(ex, 'lot', l.id) };
+	return {
+		lot: l,
+		mouvements,
+		charges: await chargesDuLot(ex, droits, l.id),
+		historique: await lireHistorique(ex, 'lot', l.id)
+	};
+}
+
+/**
+ * Qui porte chaque perte du lot (D-081). La ferme voit la charge retenue et son délai pour récupérer ;
+ * le motif d'un changement et la personne qui a confirmé restent à la coordination, au bureau et à l'administration.
+ */
+export async function chargesDuLot(ex: Executant, droits: Droits, lotId: string) {
+	const lignes = await ex
+		.select()
+		.from(chargePerte)
+		.where(eq(chargePerte.lotId, lotId))
+		.orderBy(asc(chargePerte.sortieLe), asc(chargePerte.creeLe));
+	const commun = aLeRole(droits, 'coordination', 'bureau', 'administration');
+	return lignes.map((c) => ({
+		...c,
+		...(commun ? {} : { motifChangement: null, confirmeeParType: null, confirmeePar: null }),
+		texte: texteDeLaCharge(c.retenue, c.recuperableJusquAu),
+		outilDeVente: texteOutilDeVente(c.retenue)
+	}));
+}
+
+/** Ce que Le Cageot proposerait pour une perte du lot à l'instant voulu (D-081), sans rien écrire. */
+export async function proposerChargeDuLot(
+	ex: Executant,
+	droits: Droits,
+	numeroOuId: string,
+	le: Date
+) {
+	const { lot: l } = await tracerLot(ex, droits, numeroOuId, le);
+	const base = {
+		lot_id: l.id,
+		numero: l.numero,
+		type_stock: l.typeStock,
+		entre_le: l.entreLe,
+		sortie_le: dateDeParis(le)
+	};
+	if (!regleApplicable(l.typeStock)) {
+		return {
+			...base,
+			applicable: false as const,
+			texte:
+				l.typeStock === 'depot_vente'
+					? 'dépôt-vente : la règle des 15 jours ne s’applique pas ; règles propres au dépôt-vente à définir (Q-009)'
+					: l.typeStock === 'achat_revente'
+						? 'achat-revente : le lot appartient déjà à l’association ; la règle des 15 jours ne s’applique pas'
+						: 'la règle des 15 jours ne vaut que pour les lots de courte durée'
+		};
+	}
+	const p = proposerCharge(l.entreLe, base.sortie_le);
+	return {
+		...base,
+		applicable: true as const,
+		age_jours: p.ageJours,
+		proposee: p.proposee,
+		recuperable_jusqu_au: p.recuperableJusquAu,
+		texte: texteDeLaCharge(p.proposee, p.recuperableJusquAu),
+		outil_de_vente: texteOutilDeVente(p.proposee)
+	};
 }

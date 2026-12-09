@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import RegleQuinzeJours from '#lib/composants/RegleQuinzeJours.svelte';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -122,6 +123,12 @@
 											aria-label={`Motif de la perte, ligne ${l.numero}`}
 											placeholder="Motif de la perte"
 										/>
+										{#if data.propositions[l.id]}
+											<RegleQuinzeJours
+												proposition={data.propositions[l.id]}
+												suffixe={`ligne ${l.numero}`}
+											/>
+										{/if}
 										<button type="submit" class="secondaire petit">Valider en perte</button>
 									</form>
 								{/if}

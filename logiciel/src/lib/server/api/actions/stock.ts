@@ -2,12 +2,19 @@
 // Écriture directe : la coordination seule, au niveau 3 (valider). Le bâtiment passe par une requête (lot 3.2).
 import { RegleNonRespectee } from '../../base/objets';
 import { lireRequete } from '../../requetes/requetes';
-import { ETATS_JUSTIFICATIF, ORIGINES_LOT, TYPES_PHOTO, TYPES_STOCK } from '../../base/schema';
+import {
+	CHARGES_PERTE,
+	ETATS_JUSTIFICATIF,
+	ORIGINES_LOT,
+	TYPES_PHOTO,
+	TYPES_STOCK
+} from '../../base/schema';
 import {
 	creerLot,
 	enregistrerMouvement,
 	listerLots,
 	niveauParProduit,
+	proposerChargeDuLot,
 	tracerLot,
 	transferer
 } from '../../stock/stock';
@@ -88,7 +95,7 @@ export const stockNiveaux = definirAction({
 export const stockLotsTracer = definirAction({
 	nom: 'stock.lots.tracer',
 	description:
-		'Retrouve un lot par son numéro (« L-26-00001 ») ou son identifiant : sa ferme, son produit, son entrée, tous ses mouvements avec leur auteur et leur motif, et son historique.',
+		'Retrouve un lot par son numéro (« L-26-00001 ») ou son identifiant : sa ferme, son produit, son entrée, tous ses mouvements avec leur auteur et leur motif, qui porte chacune de ses pertes (règle des 15 jours) et son historique.',
 	niveau: 1,
 	ecriture: false,
 	roles: TOUS_LES_ROLES,
@@ -106,6 +113,7 @@ export const stockLotsTracer = definirAction({
 		return {
 			lot: versApi(t.lot),
 			mouvements: t.mouvements.map(versApi),
+			charges: t.charges.map(versApi),
 			photos: (await listerPhotos(ex, { lotId: t.lot.id })).map(versApi),
 			historique: t.historique.map(versApi)
 		};
@@ -177,7 +185,7 @@ const MOUVEMENTS_DIRECTS = ['sortie', 'perte', 'retour_ferme', 'correction'] as 
 export const stockMouvementsEnregistrer = definirAction({
 	nom: 'stock.mouvements.enregistrer',
 	description:
-		'Enregistre une sortie, une perte, un retour à la ferme ou une correction sur un lot. Rien ne s’efface : une erreur se corrige par une correction en sens inverse. Le niveau du lot ne peut jamais devenir négatif, ni à la date du mouvement ni après.',
+		'Enregistre une sortie, une perte, un retour à la ferme ou une correction sur un lot. Rien ne s’efface : une erreur se corrige par une correction en sens inverse. Le niveau du lot ne peut jamais devenir négatif, ni à la date du mouvement ni après. Une perte (y compris déclassement ou non-conformité) d’un lot de courte durée suit la règle des 15 jours : lisez la proposition avec « stock.pertes.proposer_charge », puis donnez « charge » pour la confirmer, ou l’autre valeur avec « motif_charge » pour la changer.',
 	niveau: 3,
 	ecriture: true,
 	roles: ['coordination'],
@@ -201,6 +209,17 @@ export const stockMouvementsEnregistrer = definirAction({
 			longueurMax: 500,
 			description: 'Motif (obligatoire pour une perte ou une correction)'
 		},
+		charge: {
+			type: 'liste',
+			valeurs: CHARGES_PERTE,
+			description:
+				'Perte d’un lot de courte durée : qui la porte (obligatoire). Moins de 15 jours depuis l’entrée : la ferme, colis non payés, 7 jours pour les récupérer ; 15 jours ou plus : l’association, colis payés'
+		},
+		motif_charge: {
+			type: 'texte',
+			longueurMax: 500,
+			description: 'Obligatoire si « charge » n’est pas la proposition du Cageot : pourquoi'
+		},
 		prend_effet_le: prendEffetLe
 	},
 	exemple: { lot_id: UUID_EXEMPLE, type: 'sortie', quantite: 4, motif: 'expédition' },
@@ -212,22 +231,48 @@ export const stockMouvementsEnregistrer = definirAction({
 		if ((p.type === 'perte' || p.type === 'correction') && !p.motif?.trim()) {
 			throw new RegleNonRespectee('un motif est obligatoire pour une perte ou une correction');
 		}
-		return versApi(
-			await enregistrerMouvement(
-				ex,
-				contexte,
-				{
-					lotId: p.lot_id,
-					type: p.type,
-					quantite: p.type === 'correction' ? p.quantite : -p.quantite,
-					poidsGrammes: p.poids_grammes,
-					prendEffetLe: p.prend_effet_le ?? instant,
-					motif: p.motif
-				},
-				instant
-			)
+		const m = await enregistrerMouvement(
+			ex,
+			contexte,
+			{
+				lotId: p.lot_id,
+				type: p.type,
+				quantite: p.type === 'correction' ? p.quantite : -p.quantite,
+				poidsGrammes: p.poids_grammes,
+				prendEffetLe: p.prend_effet_le ?? instant,
+				motif: p.motif,
+				...(p.charge || p.motif_charge
+					? { charge: { retenue: p.charge, motif: p.motif_charge } }
+					: {})
+			},
+			instant
 		);
+		return { ...versApi(m), charge: m.charge ? versApi(m.charge) : null };
 	}
+});
+
+export const stockPertesProposerCharge = definirAction({
+	nom: 'stock.pertes.proposer_charge',
+	description:
+		'Règle des 15 jours (pense-bête des fermes) : ce que Le Cageot propose pour une perte, un déclassement ou une non-conformité d’un lot à l’instant voulu, sans rien écrire. Lot de courte durée de moins de 15 jours depuis son entrée : à la charge de la ferme, colis non payés, 7 jours pour les récupérer ; 15 jours ou plus : à la charge de l’association, colis payés. Les autres types de stock ne suivent pas la règle.',
+	niveau: 1,
+	ecriture: false,
+	roles: TOUS_LES_ROLES,
+	parametres: {
+		lot: {
+			type: 'texte',
+			obligatoire: true,
+			longueurMax: 60,
+			description: 'Numéro ou identifiant du lot'
+		},
+		le: {
+			type: 'instant',
+			description: 'Moment de la perte (par défaut : maintenant)'
+		}
+	},
+	exemple: { lot: 'L-26-00001' },
+	executer: async ({ ex, appelant, instant }, p) =>
+		proposerChargeDuLot(ex, appelant.droits, p.lot, p.le ?? instant)
 });
 
 export const stockTransferer = definirAction({

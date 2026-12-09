@@ -371,14 +371,17 @@ async function essayerReferentiels(page: Page, idAdam: string) {
 	await expect(trace).toContainText(`Lot ${numero}`);
 	await expect(trace).toContainText('sortie (-4), « expédition »');
 
-	// Perte, puis justificatif pour la ferme : brouillon, relu, envoyé (E-28).
-	const ligneLot = page.getByRole('row', { name: /Carotte, colis 10 kg/ });
-	await ligneLot.getByLabel(`Mouvement du lot ${numero}`).selectOption('perte');
-	await ligneLot.getByLabel(`Colis du lot ${numero}`).fill('1');
-	await ligneLot.getByLabel(`Motif du lot ${numero}`).fill('colis écrasé');
-	await ligneLot.getByRole('button', { name: 'Enregistrer' }).click();
+	// Perte depuis la fiche du lot, avec la règle des 15 jours (D-081) : lot entré aujourd'hui, Le Cageot propose
+	// la ferme ; la coordination confirme. Puis justificatif pour la ferme : brouillon, relu, envoyé (E-28).
+	const fichePerte = page.getByRole('form', { name: 'Perte du lot' });
+	await expect(fichePerte).toContainText('Le Cageot propose : à la charge de la ferme');
+	await expect(fichePerte.getByLabel(`Confirmer la proposition, lot ${numero}`)).toBeChecked();
+	await fichePerte.getByLabel('Colis').fill('1');
+	await fichePerte.getByLabel('Motif', { exact: true }).fill('colis écrasé');
+	await fichePerte.getByRole('button', { name: 'Enregistrer la perte' }).click();
 	await expect(page.getByRole('status')).toContainText('Enregistré');
-	await page.goto(`/stock?lot=${numero}`);
+	await expect(trace).toContainText('lot de 0 jour : à la charge de la ferme : colis non payés');
+	await expect(trace).toContainText('À reporter dans l’outil de vente : prix à 0 €');
 	await page.getByRole('button', { name: 'Justificatif pour la ferme' }).click();
 	const texte = page.getByLabel('Texte du justificatif');
 	await expect(texte).toHaveValue(/Perte : 1 colis, soit 10 kg\./);

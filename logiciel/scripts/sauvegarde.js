@@ -29,6 +29,7 @@ export const TABLES = [
 	'mouvement_stock',
 	'photo',
 	'justificatif_perte',
+	'charge_perte',
 	'tournee_type',
 	'tournee_regle',
 	'tournee_regle_debouche',

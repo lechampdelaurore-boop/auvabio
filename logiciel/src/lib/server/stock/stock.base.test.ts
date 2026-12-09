@@ -306,7 +306,8 @@ describe.skipIf(sansBase)('stock par lot (lot 3.1)', () => {
 			lot_id: lots.L3.id,
 			type: 'perte',
 			quantite: 2,
-			motif: 'feuilles abîmées'
+			motif: 'feuilles abîmées',
+			charge: 'ferme'
 		});
 		await ok(claire, 'stock.mouvements.enregistrer', {
 			lot_id: lots.L3.id,

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import RegleQuinzeJours from '#lib/composants/RegleQuinzeJours.svelte';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -94,6 +95,17 @@
 						{heure(m.prend_effet_le)} : {MOUVEMENTS[m.type]}{m.quantite !== 0
 							? ` (${m.quantite > 0 ? '+' : ''}${m.quantite})`
 							: ''}{m.motif ? `, « ${m.motif} »` : ''}
+						{#each data.trace.charges.filter((c) => c.mouvement_id === m.id) as c (c.id)}
+							<span class="charge">
+								· lot de {c.age_jours} jour{c.age_jours > 1 ? 's' : ''} : {c.texte}{c.retenue !==
+								c.proposee
+									? ` (proposition changée${c.motif_changement ? ` : « ${c.motif_changement} »` : ''})`
+									: ''}
+								{#if data.coordination}
+									<br /><small>À reporter dans l’outil de vente : {c.outil_de_vente}.</small>
+								{/if}
+							</span>
+						{/each}
 						{#if data.coordination && m.type === 'perte' && !data.justificatifs.some((j) => j.mouvement_id === m.id)}
 							<form method="POST" action="?/preparerJustificatif" class="en-ligne">
 								<input type="hidden" name="mouvement_id" value={m.id} />
@@ -106,6 +118,32 @@
 				{/each}
 			</ul>
 			{#if data.coordination}
+				<form method="POST" action="?/perte" class="perte" aria-label="Perte du lot">
+					<h3>Perte, déclassement ou non-conformité</h3>
+					<input type="hidden" name="lot_id" value={data.trace.lot.id} />
+					<input type="hidden" name="lot" value={data.recherche} />
+					<input type="hidden" name="cle" value={`${data.cle}-perte-${data.trace.lot.id}`} />
+					<label>
+						Colis
+						<input name="quantite" type="number" min="1" step="1" required class="court" />
+					</label>
+					<label>
+						Motif
+						<input
+							name="motif"
+							required
+							maxlength="500"
+							placeholder="Abîmé, déclassé, non conforme…"
+						/>
+					</label>
+					{#if data.proposition}
+						<RegleQuinzeJours
+							proposition={data.proposition}
+							suffixe={`lot ${data.trace.lot.numero}`}
+						/>
+					{/if}
+					<button type="submit" class="petit">Enregistrer la perte</button>
+				</form>
 				{#each data.justificatifs as j (j.id)}
 					<form method="POST" class="justificatif" aria-label="Justificatif de perte">
 						<h3>Justificatif de perte · {ETATS_JUSTIFICATIF[j.etat]}</h3>
@@ -182,7 +220,6 @@
 							<input type="hidden" name="cle" value={`${data.cle}-m-${l.id}`} />
 							<select name="type" aria-label={`Mouvement du lot ${l.numero}`}>
 								<option value="sortie">Sortie</option>
-								<option value="perte">Perte</option>
 								<option value="retour_ferme">Retour à la ferme</option>
 								<option value="correction">Correction (±)</option>
 							</select>
@@ -322,6 +359,18 @@
 	}
 	.vide {
 		color: #777;
+	}
+	.charge {
+		display: block;
+		margin-left: 1rem;
+	}
+	.perte {
+		border-top: 1px solid #e5e5e5;
+		margin-top: 0.6rem;
+		padding-top: 0.4rem;
+	}
+	.perte label {
+		margin-right: 0.6rem;
 	}
 	.gestes form {
 		display: flex;

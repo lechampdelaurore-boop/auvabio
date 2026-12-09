@@ -12,6 +12,7 @@ import {
 	RegleNonRespectee
 } from '../base/objets';
 import {
+	chargePerte,
 	ferme,
 	justificatifPerte,
 	ligneRequete,
@@ -22,6 +23,7 @@ import {
 	ETATS_JUSTIFICATIF
 } from '../base/schema';
 import { aLeRole, fermesVisibles, type Droits } from '../comptes/droits';
+import { SEUIL_JOURS, texteDeLaCharge } from '../../metier/regle-15-jours';
 
 const kilos = (grammes: number) =>
 	`${(grammes / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 3 })} kg`;
@@ -33,6 +35,9 @@ const moment = (instant: Date) =>
 	})
 		.format(instant)
 		.replace(' ', ' à ');
+
+const jourLisible = (jour: string) =>
+	new Date(`${jour}T12:00:00Z`).toLocaleDateString('fr-FR', { timeZone: 'UTC' });
 
 /** Texte pré-rempli, à relire : lot, produit, attendu, compté, perte en colis et en kilos, constat, photos. */
 async function texteDuJustificatif(ex: Executant, mouvementId: string) {
@@ -47,13 +52,15 @@ async function texteDuJustificatif(ex: Executant, mouvementId: string) {
 			poidsColis: produit.poidsColisGrammes,
 			theorique: ligneRequete.theorique,
 			compte: ligneRequete.quantite,
-			nonTrouve: ligneRequete.nonTrouve
+			nonTrouve: ligneRequete.nonTrouve,
+			charge: chargePerte
 		})
 		.from(mouvementStock)
 		.innerJoin(lot, eq(lot.id, mouvementStock.lotId))
 		.innerJoin(ferme, eq(ferme.id, lot.fermeId))
 		.innerJoin(produit, eq(produit.id, lot.produitId))
 		.leftJoin(ligneRequete, eq(ligneRequete.id, mouvementStock.ligneRequeteId))
+		.leftJoin(chargePerte, eq(chargePerte.mouvementId, mouvementStock.id))
 		.where(eq(mouvementStock.id, mouvementId));
 	if (!m) throw new Introuvable('mouvement');
 	if (m.mouvement.type !== 'perte') {
@@ -93,7 +100,17 @@ async function texteDuJustificatif(ex: Executant, mouvementId: string) {
 		`Constat : ${m.mouvement.motif ?? 'non précisé'} (${m.mouvement.ligneRequeteId ? 'relevé' : 'constat'} du ${moment(m.mouvement.prendEffetLe)}).`,
 		photos > 0
 			? `Photo${photos > 1 ? 's' : ''} jointe${photos > 1 ? 's' : ''} : ${photos}.`
-			: 'Aucune photo.'
+			: 'Aucune photo.',
+		// Règle des 15 jours (D-081) : la charge confirmée par la coordination, pas seulement la proposition.
+		...(m.charge
+			? [
+					`Lot entré le ${jourLisible(m.charge.entreLe)}, ${m.charge.ageJours} jour${m.charge.ageJours > 1 ? 's' : ''} avant la perte (${
+						m.charge.ageJours >= SEUIL_JOURS
+							? `${SEUIL_JOURS} jours ou plus`
+							: `moins de ${SEUIL_JOURS} jours`
+					}) : ${texteDeLaCharge(m.charge.retenue, m.charge.recuperableJusquAu)}.`
+				]
+			: [])
 	];
 	return { texte: lignes.join('\n'), lotId: m.lotId, fermeId: m.fermeId };
 }

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-09 (règle des 15 jours au code)
+- logiciel/ : migrations/0017_regle_15_jours.sql (table charge_perte), src/lib/metier/regle-15-jours.ts (et son test), base/schema.ts, stock/stock.ts, stock/releve.ts, stock/justificatifs.ts, api/actions/stock.ts (stock.pertes.proposer_charge ; « charge » et « motif_charge » sur stock.mouvements.enregistrer), api/actions/requetes.ts, composants/RegleQuinzeJours.svelte, routes/stock et routes/requetes, scripts/sauvegarde.js, stock/regle-15-jours.base.test.ts, tests de stock, relevé et justificatifs, essais/connexion.spec.ts. docs/DECISIONS.md : D-085. docs/cahier-des-charges/modele-des-donnees.md, scenarios/lots-0-a-4.md (S3-14). docs/ROADMAP.md (11). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-09 (retours d'un producteur sur la maquette)
 - docs/DECISIONS.md : D-084. docs/cahier-des-charges/ : exigences-maquette.md (retours des testeurs T-01 et T-02, écarts principaux), F05-offres-des-fermes.md (F05-R11, écrans 2 et 3, F05-T12), F12-stock-collectif.md (F12-R08, F12-R24, F12-R25, écrans 4 et 6, F12-T13 à T15, Q-059), questions-ouvertes.md (Q-059), modele-des-donnees.md (offre, commande de stock), premier-chantier-lots.md (lot 8), README.md. docs/ROADMAP.md (9, 9.2, 9.4). docs/ETAT_DU_PROJET.md.
 
