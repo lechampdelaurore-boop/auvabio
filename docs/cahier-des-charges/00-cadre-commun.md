@@ -47,8 +47,8 @@ Trois tournées. Les jours sont ceux du côté des fermes (saisie des disponibil
 | À partir de 17 h | répartition du soir, bons de commande aux fermes, messages d'aléa, organisation de la livraison du lendemain | F09, F10, F15 |
 | Vendredi vers 11 h | pré-répartition de la livraison du lundi | F09 |
 | Lundi et jeudi matin (en période de stock) | commandes de stock aux fermes | F12 |
-| Mardi, après le retour de tournée | inventaire (chambre froide une semaine sur deux, en alternance avec la chambre chaude et l'entrepôt) | F13 |
-| Vers le 15 du mois | facturation des clients (jamais avant l'inventaire) | F20 |
+| Mardi et/ou vendredi (Q-012, 8/12/2026) | inventaire (alternance chambre froide, puis chambre chaude et entrepôt : non confirmée) | F13 |
+| Le 15 et le 31 (Q-031, 8/12/2026) | facturation des clients, par quinzaine (jamais avant l'inventaire, à confirmer) | F20 |
 | Fin de mois | prestations aux fermes, relevés, paiements | F20 |
 
 ### 3.3 Stock de courte durée [C] (pense-bête), à reconfirmer : Q-011

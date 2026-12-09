@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 09/12/2026 : l'employé de la coordination a rendu son questionnaire le 8/12 (8 parties, 14 « ne sait pas ») ; réponses reportées dans questions-ouvertes.md (35 questions, D-080), sans nom ni montant (copie privée hors dépôt). Faits corrigés : facturation des clients par quinzaine (le 15 et le 31), inventaire le mardi et/ou le vendredi, fermeture des commandes par tournée, rôle des comptes techniques de Socleo, produits transformés en dépôt-vente (type de stock à ajouter au code plus tard). Kit de l'assistant de Romain mis à jour. Reste à François : la règle des 15 jours (Q-011, E-20), que l'employé applique à la main.
 - 08/12/2026 : serveur de stockage du bâtiment vérifié d'après la photo de son étiquette (D-079) : il reçoit encore les mises à jour du fabricant et reste la copie au bâtiment, sans achat ; conditions de sécurité ajoutées à E1.2 ; à budgéter plus tard : ses disques s'ils s'usent et son remplacement vers 2029-2030.
 - 07/12/2026 (nuit) : François a répondu à la revue critique de la maquette ; quinze exigences de plus (E-32 à E-46, D-078), dont la date d'offre = jour où la ferme livre la plateforme, un texte plus grand sur téléphone, la ferme qui garde la main sur son offre jusqu'à l'heure limite, la commande de stock au prorata modifiable. La maquette v21 (écrans « Commandes » et « Répartition » retirés, relevé recalé ou en perte, liens d'offre corrigés) est en ligne. Les bons de commande des fermes restent côté outil de vente, Socleo puis OTF (E-46, confirmé par François). Reste ouvert : l’ordre réel offres, mercuriale, commandes (l’employé de la coordination tranchera, sans relance).
 - 07/12/2026 (nuit) : la répartition des commandes entre les fermes ne sera jamais dans Le Cageot : Socleo aujourd'hui, la partie d'OTF demain, parce qu'elle mène à la facturation (D-077). Les commandes des clients et les bons de commande suivent. Le Cageot fournira à OTF, en lecture, les offres, la planification par lots et le stock (point à traiter avec le développeur d'OTF). La maquette n'est pas encore corrigée (choix de François en attente).
@@ -70,12 +71,13 @@
 - Relever, avec un compte Socleo ayant les droits de comptabilité, les noms exacts des quelques boutons qui manquent à la procédure de facturation mensuelle des prestations.
 - Présenter au bureau le point budgétaire (hébergement et cybersécurité, trois niveaux ; D-072), puis, avant la mise en service, le modèle de maintenance et d'astreinte, après avoir vérifié le conflit d'intérêts et ce que le GAEC peut facturer.
 - Demander à OTF son prix pour une association (abonnement unique ou par ferme) : c'est la grande inconnue du budget.
-- Questions ouvertes : celles de Romain sont dans son questionnaire du 30/11 (réponses attendues, sans relance) ; les autres, François les tranche lui-même ou la recommandation s'applique (D-072) ; Q-010 à l'expert-comptable et Q-029, Q-051 à OTF restent à poser.
+- Questions ouvertes : Romain a répondu le 8/12 (D-080) ; reste à trancher la règle des 15 jours (Q-011, question posée le 9/12) ; les autres, François les tranche lui-même ou la recommandation s'applique (D-072) ; Q-010 à l'expert-comptable et Q-029, Q-051 à OTF restent à poser.
 - Obtenir d'OTF une confirmation écrite (par exemple un courriel) de l'accord oral du 29/11/2026 pour l'écriture par l'API et de la limite de 8 requêtes par seconde, avec le périmètre et les quotas par jour (Q-051, D-024).
 - Possible dès maintenant (lot 3 terminé) : créer soi-même l'essai gratuit de l'hébergeur et saisir les secrets, essayer le mode hors ligne sur un vrai téléphone en chambre froide, puis tout supprimer avant le 30e jour de l'essai (D-047).
 - Première version (D-033) : Q-057 (pilote ou démarrage de toutes les fermes à la fois) reste ouverte, à poser au bureau avant la mise en service.
 
 ## Journal
+- 09/12/2026 : D-080 (réponses de l'employé de la coordination au questionnaire) ; questions-ouvertes.md, F03-R05, F12-R02, F20, cadre commun § 3, modèle des données, procédure d'inventaire, kit (2-socleo, 3-procedures), ROADMAP 9.2.
 - 08/12/2026 : D-079 (serveur de stockage du bâtiment) ; E1.2, § 1.4 et § 1.5 du cahier des charges.
 - 07/12/2026 : E-46 confirmé par François (bons de commande côté outil de vente) ; D-078, exigences-maquette.md, ETAT.
 - 07/12/2026 : D-078 (exigences E-32 à E-46, réponses de François à la revue de la maquette) ; exigences-maquette.md, F12-R08, Q-037, README des fiches, ROADMAP 9.4.

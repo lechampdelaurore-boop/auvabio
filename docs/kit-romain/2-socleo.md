@@ -1,12 +1,12 @@
 # 2. Socleo : aide-mémoire
 
-Version du 5/12/2026, tirée de la carte docs/outils/socleo.md (relevé du 14/11/2026 avec un compte de coordination en consultation seule), de l'aide en ligne et des manuels de Socleo lus en entier, et d'une ouverture du 2/12/2026 avec un compte à droits limités. Les modules Comptabilité, Paramétrage, Site et Livraisons n'apparaissaient pas dans les menus consultés : ce qui les concerne vient de la documentation [doc]. L'adresse du site est dans `0-reperes-auvabio`.
+Version du 5/12/2026, mise à jour le 9/12/2026 (réponses de Romain au questionnaire), tirée de la carte docs/outils/socleo.md (relevé du 14/11/2026 avec un compte de coordination en consultation seule), de l'aide en ligne et des manuels de Socleo lus en entier, et d'une ouverture du 2/12/2026 avec un compte à droits limités. Les modules Comptabilité, Paramétrage, Site et Livraisons n'apparaissaient pas dans les menus consultés : ce qui les concerne vient de la documentation [doc]. L'adresse du site est dans `0-reperes-auvabio`.
 
 ## Vocabulaire
 - Les fermes sont des **fournisseurs** (ou producteurs). Les membres de l'équipe sont des **coordinateurs**.
 - **BL** bon de livraison ; **BCF** bon de commande fournisseur (envoyé à la ferme) ; **DLC / DDM** dates limites.
 - **Circuit d'une ligne** : livraison directe (ferme → client), **transit** (par le bâtiment, sans stock), réception en stock, **expédition de stock** (sortie de stock).
-- Comptes techniques vus : « Auvabio - Compte régulation », « z#stock », « z#sortie stocks ». Leur rôle exact chez nous : [à vérifier].
+- Comptes techniques : « Auvabio - Compte régulation » sert à **toutes les sorties autres que les commandes** (manques, colis non conformes, déclassements : commentaire « - ou + 15 jours » et prix changé à la main) ; « z#stock » sert aux **entrées en stock** ; « z#sortie stocks » n'est pas utilisé (Romain, 8/12/2026).
 - Pastilles : verte = disponible ou bon ; orange = en attente ou sensible ; rouge = indisponible (le sens varie selon l'écran).
 
 ## Menu [vu]
@@ -49,4 +49,4 @@ Options dangereuses : « Supprimer définitivement les produits absents du fichi
 Produits GH, GB, PH, PB : des quantités **négatives** au retour des caisses sont normales, ne pas les « corriger ». [vu]
 
 ## Ce qu'on ne sait pas encore
-Les droits exacts du compte de Romain ; le rôle du compte de régulation et des comptes « z# » ; les noms exacts de plusieurs boutons de facturation ; si le service « disponibilités par fournisseur » est activé chez nous ; le sens exact du « point vert » du contrôle du soir.
+Les droits exacts du compte de Romain ; les noms exacts de plusieurs boutons de facturation ; si le service « disponibilités par fournisseur » est activé chez nous ; le sens exact du « point vert » du contrôle du soir.

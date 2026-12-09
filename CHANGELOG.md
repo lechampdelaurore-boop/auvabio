@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-09 (réponses de l'employé de la coordination)
+- docs/DECISIONS.md : D-080. docs/cahier-des-charges/questions-ouvertes.md : réponses du 8/12/2026 à 35 questions (et cellule en trop de Q-037 retirée). F03-R05 (fermeture des commandes), F12-R02 (dépôt-vente), F20 (facturation par quinzaine), 00-cadre-commun.md § 3, modele-des-donnees.md (type de stock). docs/procedures/inventaire-hebdomadaire-du-stock.md (jour). docs/kit-romain/2-socleo.md et 3-procedures.md. docs/ROADMAP.md (9.2). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-08 (serveur de stockage du bâtiment)
 - docs/DECISIONS.md : D-079. docs/cahier-des-charges-module-collectif.md : E1.2 (conditions), § 1.4 (fin des correctifs), § 1.5 (disques et remplacement). docs/ETAT_DU_PROJET.md.
 
