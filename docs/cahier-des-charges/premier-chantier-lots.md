@@ -45,4 +45,4 @@ Taille estimée : **12 à 14 PR** (lot 0 : 5, lot 1 : 3, lot 2 : 1, lot 3 : 3, l
 Les « commandes » de Zandoly (D-033) ne sont pas découpées : elles continuent après le 30/10/2026 (la copie complète de la base du 5/12/2026 en contient jusqu'à début décembre, D-075) et leur rôle actuel est à confirmer avec Romain avant tout code.
 
 ## 4. Ce qui n'est pas dans ce chantier
-Lien avec Socleo (D-033 : recopie manuelle, tableau prêt à saisir) ; lien avec OTF (D-032, D-033 : attend l'accord écrit d'OTF) ; règle des 15 jours / 7 jours (E-20, Q-011) ; répartition des commandes entre les fermes (reste dans Socleo, D-035).
+Lien avec Socleo (D-033 : recopie manuelle, tableau prêt à saisir) ; lien avec OTF (D-032, D-033 : attend l'accord écrit d'OTF) ; règle des 15 jours / 7 jours (E-20, Q-011 ; tranchée le 9/12/2026 par D-081, à ajouter au lot 3 plus tard) ; répartition des commandes entre les fermes (reste dans Socleo, D-035).

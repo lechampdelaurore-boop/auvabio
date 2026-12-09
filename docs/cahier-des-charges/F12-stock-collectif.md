@@ -26,7 +26,7 @@ Coordination (tient le stock, commande le réapprovisionnement, contrôle les re
 | F12-R03 | Tout changement passe par un **mouvement** daté et motivé : entrée (réception), sortie (attribution, F09), transfert de zone, retour à la ferme, perte (F14), correction d'inventaire (F13) ; le niveau est toujours la somme des mouvements | [D] ; [S] |
 | F12-R04 | **Aucune disparition automatique** : un produit à stock nul reste dans la liste (filtre « masquer les vides ») | [C] piège de Socleo |
 | F12-R05 | **DLC/DDM** : alerte à J−3 (réglable par produit) ; un lot à DLC dépassée est bloqué à la vente, ne peut sortir qu'en perte ou retour ; DDM dépassée : vendable avec alerte | [D] ; [S] pour J−3 |
-| F12-R06 | **Courte durée** : chaque lot affiche son âge ; à **J+15**, le lot passe à la charge de l'association (si la règle est confirmée) ; avant J+15, un lot abîmé est à la charge de la ferme, qui a **7 jours** pour le récupérer ; alerte à J+12 et à la mise en « abîmé » | [C] pense-bête ; Q-011 |
+| F12-R06 | **Courte durée** : chaque lot affiche son âge ; à **J+15**, le lot passe à la charge de l'association ; avant J+15, un lot abîmé est à la charge de la ferme, qui a **7 jours** pour le récupérer ; alerte à J+12 et à la mise en « abîmé ». À chaque sortie hors commande d'un lot de courte durée, le logiciel **propose** qui porte le coût d'après l'âge du lot, et la coordination **confirme** ou change, avec un motif (D-081) | [C] pense-bête ; Q-011 ; D-081 |
 | F12-R07 | **Seuil d'alerte** et **stock de sécurité** par produit ; **risque de rupture** à la date de vente suivante = stock + entrées prévues − sorties prévues − commandes moyennes | [D] ; [S] |
 | F12-R08 | **Commande de stock** aux fermes : proposition automatique (produits sous le seuil, en période de stock), le lundi et le jeudi matin ; la coordination valide ; partage entre fermes : proposition au prorata, que la coordination modifie à la main avant l'envoi (E-43 ; ce partage reste dans Le Cageot, contrairement à la répartition des commandes clients, D-077) | [C] ; [S] |
 | F12-R09 | **Transit** : une attribution en transit diminue l'entrée prévue du même lot (F09-R05) ; le reste entre en stock ; une ferme qui propose en transit ce qu'elle n'a pas vendu peut voir le reste pris en stock, avec son accord | [C] |
@@ -63,7 +63,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 ## 8. Critères de recette (données fictives)
 - F12-T01 : lot L1 de P, 10 colis, entré le 1er ; 4 colis attribués : niveau 6 ; l'historique montre l'entrée et la sortie.
 - F12-T02 : lot L2 à DLC J+2 : alerte « DLC proche » ; à J+1 de la DLC : bloqué à la vente.
-- F12-T03 : lot de courte durée entré il y a 12 jours : alerte ; à 15 jours, l'écran indique « à la charge de l'association » (si Q-011 le confirme).
+- F12-T03 : lot de courte durée entré il y a 12 jours : alerte ; à 15 jours, l'écran indique « à la charge de l'association » (D-081). Une sortie en perte d'un lot de 10 jours propose « à la charge de la ferme » ; la coordination confirme d'un geste ; la ferme voit la sortie et le délai de 7 jours pour récupérer.
 - F12-T04 : produit Q à stock nul depuis un mois : toujours présent dans la liste (filtre « vides »).
 - F12-T05 : seuil de P à 5 colis, niveau 4 le lundi matin : P figure dans la proposition de commande de stock.
 - F12-T06 : niveau du jour demandé à la date du jour : affiché.

@@ -169,7 +169,7 @@ Pour chaque type de requête : rôles qui saisissent, rôle qui contrôle, suppl
 | numéro | texte | **unique**, court et lisible (par exemple « L-26-00123 ») ; c'est le code-barres de l'étiquette (E-23) |
 | produit | lien | obligatoire |
 | ferme | lien | obligatoire, sauf lot non prévu encore « à identifier » (il n'entre au stock qu'une fois la ferme choisie, E-25) |
-| type de stock | liste : courte durée, longue conservation, achat-revente, dépôt-vente (D-080, à ajouter au code) | F12-R02 ; aucune règle des 15 jours / 7 jours (E-20) |
+| type de stock | liste : courte durée, longue conservation, achat-revente, dépôt-vente (D-080, à ajouter au code) | F12-R02 ; règle des 15 jours / 7 jours proposée puis confirmée (D-081, à ajouter au code) |
 | entré le | date | |
 | DLC ou DDM | date | facultative |
 | zone | lien | |
