@@ -58,6 +58,7 @@ Les clients ne sont pas dans Zandoly (la copie le confirme : aucune fiche client
 | Produits actifs rattachés à aucun produit planifiable | coordination | à rattacher ou à laisser hors planification |
 | Fournisseurs qui ne sont pas des fermes (groupe, comptes « autres ») | coordination | ferme, compte technique ou rien |
 | Offres sans débouché | coordination | débouché « magasin » proposé par défaut, à confirmer |
+| Lignes d'offre dont le débouché diffère de celui de l'offre (environ 1 ligne sur 6, constaté le 9/12/2026) | réglé (D-082) | le débouché de l'**en-tête** de l'offre fait foi ; celui de la ligne vient de la fiche produit |
 | Sens des suffixes des produits (RHD, TRANSFO, HL, PALOX, EAN, « Conversion ») | Romain (Q-005, F01-R04) | décide des débouchés réservés |
 | Nom court de chaque ferme | coordination, avec chaque ferme | obligatoire (E-29) |
 | Rôle actuel des « commandes » de Zandoly | Romain | décide si une partie est reprise ligne à ligne |

@@ -39,6 +39,11 @@ Coordination (tient le stock, commande le réapprovisionnement, contrôle les re
 | F12-R16 | **Traçabilité complète** (ambition prioritaire AMB-10), de la ferme au client, lot par lot : depuis un lot, on retrouve la ferme, la réception, l'agréage, les mouvements et les clients livrés (quantités, dates, tournées) ; depuis un client ou une livraison, les lots reçus. Réponse **en moins d'une minute**, par recherche sur le lot, le produit, la ferme, le client ou la période | D-018 ; [S] |
 | F12-R17 | **Rappel de produit et contrôle bio** : à partir d'un lot, ou d'une ferme et d'une période, le module bloque les lots encore en stock, liste les clients livrés et **prépare** les messages de rappel, envoyés seulement après confirmation humaine (F10) ; il produit un dossier exportable pour un contrôle (lots, réceptions, agréages, ventes) | D-018 ; [S] ; Q-044 |
 | F12-R18 | **Saisie de stock en requête** : le **chauffeur-livreur** (ou une autre personne autorisée, F02-R13) renseigne sur son téléphone les niveaux de stock (par zone, par lot), au lieu du papier ressaisi ensuite, et **envoie sa saisie en contrôle** ; le stock officiel ne change qu'après validation par la coordination (cadre commun § 12, CTRL-01 à CTRL-12) | [C] François (29/11/2026) ; D-020 ; Q-048 |
+| F12-R19 | **Aide à la décision des entrées en stock** (demande de l'employé de la coordination, 8/12/2026, D-082) : un seul écran, par produit planifiable et par semaine, rassemble ce qu'il faut aujourd'hui chercher dans quatre endroits ou par téléphone : les **ventes** de la semaine et des semaines précédentes, les **offres** en cours (qui propose quoi, combien, pour quelle date), la **planification** de chaque ferme, le **stock** et le risque de rupture (F12-R07), et la **quantité minimum** de chaque ferme (F12-R20) | [C] employé de la coordination (questionnaire du 8/12/2026) ; [S] |
+| F12-R20 | **Quantité minimum de livraison** par ferme (et par produit si besoin), réglée par la coordination : une ferme éloignée de la plateforme ne se déplace pas pour un petit volume. La proposition ne descend jamais sous ce minimum sans le signaler | [C] employé de la coordination ; Q-058 |
+| F12-R21 | **Écart entre planification et disponible réel** : pour chaque ferme, planifié, offert et entré, côte à côte ; signalement des fermes planifiées qui n'ont fait aucune offre (par exemple celles qui ne travaillent qu'en stock). La ferme met à jour sa disponibilité réelle par son offre (F05, E-44) ou par une demande de changement (cadre commun § 12) ; l'écran le montre tout de suite | [C] employé de la coordination ; E-44 |
+| F12-R22 | L'écran **propose, il ne décide pas** : la coordination choisit les quantités à faire entrer, puis les envoie d'un geste dans la commande de stock (F12-R08, E-43), qui reste à valider avant tout envoi. La répartition des commandes des clients n'est pas concernée : elle reste côté outil de vente (D-077) | D-077 ; E-43 |
+| F12-R23 | **Ventes** : lues en lecture seule dans l'outil de vente (Socleo aujourd'hui, OTF demain, F21) ; tant qu'aucun lien n'existe, import d'un export de ventes ou saisie des totaux par semaine. L'écran affiche toujours **la date de mise à jour des ventes**, parce qu'aujourd'hui leur import en retard fausse le taux de répartition (Q-022) | [C] Q-022 ; F21 |
 
 ## 5. Données
 *Lot*, *Mouvement de stock*, zones ; lit *Réception*, *Attribution*, *Inventaire*, *Non-conformité*.
@@ -53,6 +58,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 5. **Longue conservation** : par ferme et par produit, quantité initiale, restant, lieu.
 6. Côté ferme : « Mes lots en stock » avec âge et alertes.
 7. **Relever le stock** (téléphone du chauffeur-livreur, écran très simple, CTRL-13) : par zone puis lot, lecture du code-barres, nombre de colis, photo, « Envoyer en contrôle » ; **À contrôler** (coordination) : saisie, stock théorique et écart ligne par ligne, « Valider tout ce qui est sans écart », « Renvoyer avec un commentaire ».
+8. **Aide aux entrées en stock** (coordination, ordinateur) : par semaine, une ligne par produit planifiable : ventes (avec leur date de mise à jour), offres, planification, stock, risque de rupture ; en dépliant, une ligne par ferme : planifié, offert, entré, minimum, écart ; bouton « Préparer la commande de stock » (F12-R19 à R23).
 
 ## 7. Cas d'erreur et garde-fous
 - Sortie supérieure au lot : refusée.
@@ -70,9 +76,12 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F12-T07 : le lot fictif L1 de la ferme A a été livré à 3 clients : la recherche « L1 » montre la réception, l'agréage et les 3 livraisons en moins d'une minute.
 - F12-T08 : rappel lancé sur L1 : le reste du lot est bloqué, les 3 clients sont listés, les messages sont préparés et rien ne part sans confirmation.
 - F12-T09 : voir CTRL-T01 à CTRL-T07 (cadre commun § 12.3) : saisie envoyée en contrôle, stock officiel inchangé jusqu'à la validation.
+- F12-T10 : semaine fictive : ventes de carotte 120 colis, offres de A 60 et B 40, planification de C 50 sans offre, stock 10 : l'écran montre les quatre sources sur une ligne, signale C « planifiée sans offre » et la date de mise à jour des ventes.
+- F12-T11 : ferme D au minimum de 20 colis : une proposition de 12 colis pour D est signalée « sous le minimum » ; la coordination peut la garder avec un motif ou la retirer.
+- F12-T12 : « Préparer la commande de stock » remplit la proposition de F12-R08 ; rien ne part sans validation.
 
 ## 9. Questions ouvertes
-Q-008 (comptes techniques), Q-009 (achat-revente ou dépôt), Q-011 (règle des 15 jours), Q-023 (longue conservation), Q-044 (rappel de produit, contrôle bio), Q-035 (plateforme secondaire), Q-036 (produits transformés), Q-048 (requêtes de saisie à contrôler).
+Q-008 (comptes techniques), Q-009 (achat-revente ou dépôt), Q-011 (règle des 15 jours), Q-023 (longue conservation), Q-044 (rappel de produit, contrôle bio), Q-035 (plateforme secondaire), Q-036 (produits transformés), Q-048 (requêtes de saisie à contrôler), Q-058 (quantités minimum par ferme).
 
 ## 10. Ce qui est mieux qu'aujourd'hui
 Un seul écran de stock au lieu de deux pages et d'un outil à part pour la longue conservation ; plus de suppression automatique ; âge des lots et règle des 15 jours suivis tout seuls ; propositions de commande de stock.

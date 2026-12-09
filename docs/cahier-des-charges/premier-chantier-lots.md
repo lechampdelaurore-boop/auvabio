@@ -38,6 +38,7 @@ Taille estimée : **12 à 14 PR** (lot 0 : 5, lot 1 : 3, lot 2 : 1, lot 3 : 3, l
 | 8. Commandes de stock | bloc distinct dans « Mes commandes » de la ferme, réponse « Je livrerai » ou « Je ne peux pas », rappel des horaires en réglage (E-18, E-19) | horaires à confirmer ; peut suivre le lot 3 |
 | 9. Inventaire | inventaire par zone, comptage par code-barres, envoi en contrôle (F13, selon besoin, D-033) | procédure d'inventaire vérifiée avec Romain |
 | 10. Rapports | rapports de planification et de répartition, exports | savoir lesquels servent et d'où viennent les ventes du rapport de répartition (Q-022) |
+| 10 bis. Aide aux entrées en stock | écran qui rassemble ventes, offres, planification, stock et minimum par ferme, puis prépare la commande de stock (F12-R19 à R23, D-082) | après les lots 5 (offres), 6 (planification) et 8 (commandes de stock) ; ventes lues dans l'outil de vente ou importées ; Q-058 |
 | 11. Étiquette de lot | étiquette à code-barres imprimée par la coordination (E-23) | format et imprimante |
 | 12. Connecteur pour assistant IA | connecteur en lecture seule (F25-R07, R08, R26) | après les lots 0 à 4 ; aucun blocage métier |
 | 13. Reprise et mise en service | reprise des données de Zandoly (F23, [plan de reprise](plan-reprise-zandoly.md)), travail en parallèle, arrêt de Zandoly | copie complète de la base reçue le 6/12/2026 et vérifiée (D-075) ; Q-057 (pilote), accord du bureau |
