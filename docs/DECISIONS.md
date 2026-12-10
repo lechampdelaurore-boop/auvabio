@@ -606,3 +606,11 @@ Complète D-091. François (10/12/2026) :
 - **À confirmer** avec le chauffeur-livreur et l'employé de la coordination (François : « il est possible que je me trompe ») : Q-061, Q-063.
 Raison : un même mot pour deux choses, dans la liste de préparation et dans la jauge, conduirait à des erreurs de préparation.
 Tranché par : François (10/12/2026), sous réserve de confirmation ; affichage des deux sens par Claude, modifiable.
+
+## D-093 — Les factures mensuelles des fermes seront faites par OTF ; on se passe de Socleo au plus vite (10/12/2026)
+Complète D-091 et D-092. François (10/12/2026), à confirmer avec le développeur d'OTF :
+- **Factures** : c'est OTF qui fera les factures des fermes (facture des apports et facture de la commission). Le Cageot nourrit le stock commun du site marchand géré par OTF ; tous les produits de tous les producteurs seront dans OTF, ainsi que les bons de livraison et la facturation, qu'OTF fait déjà. Il manque seulement une **option dans OTF pour faire toutes les factures du mois d'un coup** (F20-R19). Le Cageot n'y prend qu'une petite part, à préciser avec le développeur d'OTF. Lot 15 recentré en conséquence. Q-064 répondue sur ce point.
+- **Socleo** : on s'en passe le plus vite possible, parce que c'est l'outil qui coûte le plus cher ; aucun temps passé à s'y relier (raison de D-092 : pas d'API de Socleo).
+- D-076 (secours de la vente, qui prévoit l'API de Socleo) n'est pas modifiée ici ; question posée à François.
+Raison : OTF a déjà toutes les informations pour faire les factures ; les refaire ailleurs doublerait la numérotation et la facture électronique.
+Tranché par : François (10/12/2026), sous réserve de l'accord du développeur d'OTF.

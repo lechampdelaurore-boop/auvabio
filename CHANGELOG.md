@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 (factures des fermes faites par OTF)
+- docs/DECISIONS.md : D-093. docs/cahier-des-charges/ : F20-facturation-et-paiement-des-fermes.md (F20-R19), premier-chantier-lots.md (lot 15), questions-ouvertes.md (Q-064), fonctions-cote-otf.md (§ 1). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-10 (lien par API, sens du mot transit)
 - docs/DECISIONS.md : D-092. docs/cahier-des-charges/ : F16-preparation-et-chargement.md (F16-R14), F15-tournees-et-collecte.md (F15-R21), questions-ouvertes.md (Q-061, Q-062, Q-063, Q-065), fonctions-cote-otf.md (§ 1, § 4, § 5), premier-chantier-lots.md (lot 14). docs/ROADMAP.md (11). docs/ETAT_DU_PROJET.md.
 
