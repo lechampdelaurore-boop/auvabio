@@ -5,7 +5,9 @@ Statut : **liste de travail, à préciser avec François** (D-088). Dictée par 
 ## 1. Pourquoi cette liste
 François voit ces fonctions **côté Ouvre ta ferme (OTF)**, c'est-à-dire avec la vente. C'est la suite logique de D-077 : la répartition, les commandes, les bons de commande et la facturation restent dans l'outil de vente (Socleo aujourd'hui, OTF demain). Or OTF ne fait aujourd'hui ni tournées, ni préparation de commandes, ni factures des fermes pour le compte de l'association (docs/outils/otf-vente.md ; F21 § 3). Ce sont donc des fonctions **à ajouter**.
 
-**Où elles vivront exactement reste à préciser** (Q-062) : dans OTF lui-même (développées par OTF, ou avec son développeur), ou dans Le Cageot en lisant les commandes d'OTF. Le cahier des charges les décrit dans les fiches F15, F16 et F20 pour que le besoin soit écrit une seule fois, quel que soit l'endroit choisi.
+**Où elles vivront** (Q-062, réponse de François du 10/12/2026, D-091) : **d'abord dans Le Cageot**, codées comme un outil à part, en attendant de décider ce que l'on fait du code d'OTF ; ensuite, soit intégrées au code d'OTF (voie 3, D-032), soit gardées dans Le Cageot et reliées à OTF par son API. Pour que ce déplacement reste possible, elles sont codées comme un ensemble séparé, qui ne parle au reste du Cageot et à l'outil de vente que par des actions de l'API (F25-R01, F21 § 2.4). Le cahier des charges les décrit dans les fiches F15, F16 et F20 pour que le besoin soit écrit une seule fois, quel que soit l'endroit.
+
+**Ce dont elles ont besoin et que Le Cageot n'a pas encore** : les commandes des clients et leur répartition entre les fermes, qui restent dans l'outil de vente (Socleo aujourd'hui, OTF demain, D-077). Le Cageot doit donc les **lire** (Q-065) ; il ne les recrée ni ne les modifie jamais. Et pour la facturation : les factures légales restent émises par l'outil de vente tant que rien d'autre n'est décidé (D-077, F20-R10) ; Le Cageot les prépare (Q-064).
 
 ## 2. La liste, remise au propre
 
@@ -27,11 +29,11 @@ François voit ces fonctions **côté Ouvre ta ferme (OTF)**, c'est-à-dire avec
 
 ## 4. Points à voir ensemble (séance de travail avec François)
 Ces points ne bloquent rien aujourd'hui. Ils sont repris dans la liste des questions (Q-062 à Q-064).
-1. **Où vivent ces fonctions** : dans OTF, ou dans Le Cageot qui lit OTF ? Qui les développe ? Que demander au développeur d'OTF, et quand ? (Q-062)
+1. **Où vivent ces fonctions** : d'abord dans Le Cageot (D-091) ; reste à décider plus tard l'intégration au code d'OTF ou le lien par API, et quand en parler au développeur d'OTF (Q-062). D'où Le Cageot lira les commandes : Q-065.
 2. **Préparation** : qui prépare, à combien en même temps sur une même tournée, à quel moment ; le tri le plus utilisé ; faut-il pouvoir envoyer un manque urgent tout de suite, sans attendre la fin ; ce que la coordination fait de chaque anomalie (nouvelle attribution, message au client, avoir, perte) ; le sens exact de « transit » dans la liste de préparation (colis d'une autre tournée qui passent par la plateforme, ou livraison du jour d'une ferme qui ne passe pas par le stock, ou les deux). (Q-063)
 3. **Facturation** : ce que contient exactement la « facture des apports » ; « commission » ou « prestation » (la procédure actuelle parle d'une prestation à 20 % de TVA, déjà validée par l'expert-comptable, D-031) ; qui contrôle et qui appuie sur le bouton ; ce qui se passe pour une ferme qui conteste. (Q-064)
 
 ## 5. Ce qui n'est pas fait
-- Pas de code, ni dans Le Cageot ni ailleurs.
+- Pas encore de code : ces fonctions entrent au découpage du premier chantier comme lots 14 et 15 (premier-chantier-lots.md), codés un à la fois, après la réponse à Q-065.
 - Pas de demande au développeur d'OTF : François veut d'abord en parler.
 - Les règles ajoutées aux fiches F15, F16 et F20 sont des propositions de rédaction ([S] quand elles vont au-delà des mots de François), modifiables.
