@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 10/12/2026 (nuit) : sur la tournée du livreur, bouton de navigation vers chaque client, et position géoréférencée du client corrigeable par un lien Google Maps ou un partage de position (D-100) ; vente à la sauvette avec produit et producteur choisis librement (D-099).
 - 10/12/2026 (nuit) : écran du livreur simplifié (D-099) : moins de gestes, gros boutons, réserve par produit et par catégorie (manquant, détérioré, DLC ou DDM, agréage, étiquetage, autre) avec un seul commentaire ; vente à la sauvette des colis en trop, centralisée à la coordination ; code couleur des types de caisses.
 - 10/12/2026 (nuit) : réserves à la livraison et caisses consignées précisées par François (D-098) : écran de tournée du livreur, sur téléphone seulement, avec une réserve ou un refus par ligne, toutes les réserves centralisées sur un seul écran de la coordination ; caisses déposées pré-remplies par type d'après le bon de livraison, caisses reprises saisies à chaque livraison, stock de caisses par client ; nombre de colis par type sur le bon de livraison et la facture (demande à OTF, L-11).
 - 10/12/2026 (nuit) : après l'essai de la maquette de préparation par François (D-097) : pas d'écran de contrôle par client dans Le Cageot, le nombre de colis prévu par client figure sur le bon de livraison d'OTF ; S (stock) et T (transit) distingués par un code couleur, rond plein ou cerclé ; synthèse transporteur imprimable sans la jauge, qui reste interne.
