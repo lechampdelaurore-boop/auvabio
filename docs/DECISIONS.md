@@ -566,3 +566,14 @@ François (10/12/2026, dicté « en vrac », note pour plus tard) : liste de fon
 - **Rien n'est lancé** : ni code, ni demande au développeur d'OTF, sur demande de François.
 Raison : la préparation et la facturation des fermes sont les tâches les plus longues de la coordination après la répartition ; écrire le besoin une fois, quel que soit l'outil qui le portera, évite de le perdre.
 Tranché par : François (besoin, 10/12/2026 ; « remets ça au propre et inscris ça dans les registres ») ; rédaction et détail par Claude (option recommandée), modifiables.
+
+## D-089 — Jauge des camions : équivalences entre caisses et plusieurs camions (10/12/2026)
+Réponse partielle de François à Q-060 (10/12/2026), estimée rapidement, à affiner avec l'employé de la coordination et le chauffeur-livreur.
+- **Équivalences** : 3 GB = 2 GH ; 2 PH = 1 GH ; 3 PB = 2 PH. Soit, en équivalent GH : GB = 2/3, PH = 1/2, PB = 1/3. Ce sont les valeurs de départ des réglages (F01-R18, F15-R15), modifiables.
+- **Calcul exact** : les équivalences se saisissent comme on les dit (« 3 GB = 2 GH ») et se calculent en fractions, sans arrondi ; l'arrondi ne se fait qu'à l'affichage (F15-T14). Choix sans enjeu métier pris par recommandation (règle 4), modifiable.
+- **Plusieurs camions** : il y a au moins deux camions, de volumes différents ; chacun a sa fiche et ses capacités (F15-R17, F15-T15).
+- **Réserve par camion** : le propriétaire d'un camion peut garder une part du volume et du poids pour son propre chargement, livré par la même occasion ; la fiche du véhicule porte cette réserve et la jauge se compare à la capacité disponible (capacité moins réserve), réserve affichée à part (F15-R17, F15-T16).
+- **Capacités réelles** (volume en GH, charge utile) : notées hors dépôt (espace privé du projet, note du 10/12/2026), jamais au dépôt public ; elles remplacent le repère ancien de la vidéo. Elles se saisiront dans les réglages.
+- Recettes F15-T06, T07 et T11 recalculées ; F15-T14 à T16 ajoutées ; avec les équivalences de départ ; capacités des recettes toujours fictives.
+Raison : donner à la jauge des valeurs de départ vraies au lieu de coefficients vides.
+Tranché par : François (équivalences et deux camions, 10/12/2026) ; calcul exact par Claude (option recommandée), modifiable.
