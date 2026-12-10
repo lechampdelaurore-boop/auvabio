@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 (bon de préparation)
+- docs/DECISIONS.md : D-095. docs/cahier-des-charges/ : F16-preparation-et-chargement.md (§ 3, F16-R13, F16-T07), questions-ouvertes.md (Q-063). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-10 (mentions obligatoires de la synthèse transporteur)
 - docs/DECISIONS.md : D-094. docs/cahier-des-charges/F15-tournees-et-collecte.md (F15-R23, F15-T14). docs/ETAT_DU_PROJET.md.
 
