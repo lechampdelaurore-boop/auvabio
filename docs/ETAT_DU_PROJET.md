@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 10/12/2026 (nuit) : la coordination peut à tout moment créer une tournée, ajouter, déplacer ou retirer un client et changer l'ordre des clients, sur la tournée type comme sur la tournée du jour, même après le départ (D-101, F15-R24).
 - 10/12/2026 (nuit) : sur la tournée du livreur, bouton de navigation vers chaque client, et position géoréférencée du client corrigeable par un lien Google Maps ou un partage de position (D-100) ; vente à la sauvette avec produit et producteur choisis librement (D-099).
 - 10/12/2026 (nuit) : écran du livreur simplifié (D-099) : moins de gestes, gros boutons, réserve par produit et par catégorie (manquant, détérioré, DLC ou DDM, agréage, étiquetage, autre) avec un seul commentaire ; vente à la sauvette des colis en trop, centralisée à la coordination ; code couleur des types de caisses.
 - 10/12/2026 (nuit) : réserves à la livraison et caisses consignées précisées par François (D-098) : écran de tournée du livreur, sur téléphone seulement, avec une réserve ou un refus par ligne, toutes les réserves centralisées sur un seul écran de la coordination ; caisses déposées pré-remplies par type d'après le bon de livraison, caisses reprises saisies à chaque livraison, stock de caisses par client ; nombre de colis par type sur le bon de livraison et la facture (demande à OTF, L-11).

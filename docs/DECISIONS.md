@@ -681,3 +681,11 @@ François (10/12/2026) : sur la tournée du livreur, un petit **bouton de naviga
 - Choix sans enjeu métier par recommandation (règle 4), modifiables : on garde le point GPS plutôt que le seul lien (il marche aussi avec une autre application de navigation) ; correction aussi possible avec la position actuelle du téléphone ; correction d'un livreur envoyée en contrôle à la coordination, qui peut aussi saisir la position directement.
 Raison : ne plus perdre de temps à chercher un client dont l'adresse trompe le GPS.
 Tranché par : François (10/12/2026) ; détails par Claude, modifiables.
+
+## D-101 — La coordination modifie les tournées à tout moment (10/12/2026)
+François (10/12/2026) : la coordination peut, **à tout moment**, ajouter, modifier ou retirer des clients des tournées, **créer une nouvelle tournée** et **changer l'ordre des clients** dans une tournée.
+- Déjà écrit : tournée type et tournée du jour (F15-R01, F15-R02), ordre changeable « à tout moment » (F15-R07), clients « à placer » (F15-R03). Ajouté : F15-R24 (création de tournée, ajout, déplacement, retrait de client, sur la tournée type ou la tournée du jour), F15-T20.
+- Changé : F15-R07 réservait au seul chauffeur le changement d'ordre après le départ ; la coordination le peut aussi désormais, le chauffeur étant prévenu sur son téléphone.
+- Choix sans enjeu métier par recommandation (règle 4), modifiables : un changement sur la tournée type vaut pour les jours suivants, sur la tournée du jour pour ce jour seulement ; tournée ponctuelle possible pour un seul jour ; tout changement tracé.
+Raison : les tournées bougent souvent ; la coordination doit pouvoir les ajuster sans passer par un réglage figé.
+Tranché par : François (10/12/2026) ; détails par Claude, modifiables.
