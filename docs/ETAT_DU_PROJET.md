@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 10/12/2026 (soir) : la réserve d'un camion varie selon la saison et au cas par cas, et les piles de caisses vides transportées se règlent chaque jour (D-090).
 - 10/12/2026 (soir) : premiers repères de la jauge des camions donnés par François (D-089) : 3 GB = 2 GH, 2 PH = 1 GH, 3 PB = 2 PH ; au moins deux camions de volumes différents, avec une réserve possible pour le chargement propre du propriétaire, capacités notées hors dépôt ; estimations à affiner avec l'employé de la coordination et le chauffeur-livreur.
 - 10/12/2026 (nuit) : liste de fonctions à ajouter « côté OTF » dictée par François, remise au propre et inscrite au cahier des charges (D-088, docs/cahier-des-charges/fonctions-cote-otf.md) : fiches de tournée en numérique et sur papier ; préparation des commandes à cocher sur téléphone ou papier, triée par produit, client ou fournisseur, avec la provenance (stock ou apport du jour) et le transit, et les anomalies (manque, refus à l'agréage) envoyées en une fois à la coordination ; facturation mensuelle des fermes en un clic (facture des apports et facture de la commission). Où elles vivront (OTF ou Le Cageot) reste à voir avec François (Q-062 à Q-064). Rien n'est lancé.
 - 10/12/2026 (soir) : la jauge des camions compte aussi le transit entre tournées (colis récupérés pendant la tournée d'un secteur et déposés à la plateforme principale pour une autre tournée), repris tout seul des commandes, et les chargements en plus ajoutés à la main (palettes, retours, matériel) (D-087, F15-R21, F15-R22, Q-061).
@@ -89,6 +90,7 @@
 - Q-059 : demander à l'employé de la coordination, en séance d'essai ou de vive voix (pas de relance écrite), jusqu'à quelle heure une ferme peut répondre à une commande de stock, et si la liste des motifs d'une baisse convient.
 
 ## Journal
+- 10/12/2026 : D-090 (réserve qui varie, caisses vides) ; F15 (§ 3, R17, R22, T17, T18), F01-R18, modèle des données § 8, questions-ouvertes (Q-060).
 - 10/12/2026 : D-089 (équivalences entre caisses, plusieurs camions) ; F15 (§ 3, R15, R17, T06, T07, T11, T14 à T16), F01-R18, cadre commun § 4, modèle des données § 8, questions-ouvertes (Q-060).
 - 10/12/2026 : D-087 (transit et chargements en plus dans la jauge) ; F15 (§ 3, R04, R21, R22, écrans 1 et 2, T12, T13), cadre commun § 4, modèle des données § 8, questions-ouvertes (Q-061), ROADMAP 9 et 9.2.
 - 10/12/2026 : D-086 (jauge de remplissage des camions) ; F15-R04, F15-R14 à R20, F15-T06 à T11, F01-R18, F16-R11, F16-T06, F22-R08, cadre commun § 4, modèle des données § 8, questions-ouvertes (Q-060), ROADMAP 9 et 9.2.

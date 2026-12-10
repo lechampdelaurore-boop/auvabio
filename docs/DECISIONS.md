@@ -577,3 +577,12 @@ Réponse partielle de François à Q-060 (10/12/2026), estimée rapidement, à a
 - Recettes F15-T06, T07 et T11 recalculées ; F15-T14 à T16 ajoutées ; avec les équivalences de départ ; capacités des recettes toujours fictives.
 Raison : donner à la jauge des valeurs de départ vraies au lieu de coefficients vides.
 Tranché par : François (équivalences et deux camions, 10/12/2026) ; calcul exact par Claude (option recommandée), modifiable.
+
+## D-090 — Jauge des camions : réserve qui varie et piles de caisses vides (10/12/2026)
+Complète D-089. François (10/12/2026) : la part qu'il garde dans son camion pour son propre chargement est plus faible en hiver et plus forte en été ; le camion de l'association transporte aussi régulièrement des choses qui ne sont pas des commandes, surtout des piles de caisses vides (surplus ramenés de l'Allier, caisses descendues quand il en manque) ; il faut pouvoir moduler ces deux parts.
+- **Réserve qui varie** (F15-R17, F15-T17) : une valeur par défaut, des valeurs par période datée (par exemple hiver et été, dates réglables) et un changement au cas par cas sur la tournée du jour, tracé. Elle vaut pour tout camion, celui de l'association compris.
+- **Piles de caisses vides** (F15-R22, F15-T18) : chargement en plus compté par type de caisse et par nombre ; un chargement récurrent inscrit sur la tournée type est proposé chaque jour et sa quantité se change chaque jour.
+- **Place d'une caisse vide** (F01-R18) : réglage par type de caisse, par défaut la même qu'une caisse pleine, à mesurer (Q-060).
+- **Choix sans enjeu métier pris par recommandation** (règle 4), modifiables par François : saisons sous forme de périodes datées plutôt que de mois fixes ; caisse vide comptée comme une pleine tant qu'elle n'est pas mesurée (prudence).
+Raison : sans ces deux réglages, la jauge annoncerait de la place qui n'existe pas.
+Tranché par : François (besoin, 10/12/2026) ; détail par Claude (option recommandée), modifiable.

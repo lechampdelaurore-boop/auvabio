@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 (réserve qui varie et caisses vides dans la jauge)
+- docs/DECISIONS.md : D-090. docs/cahier-des-charges/ : F15-tournees-et-collecte.md (§ 3, F15-R17, F15-R22, F15-T17, F15-T18), F01-referentiels.md (F01-R18), modele-des-donnees.md (§ 8), questions-ouvertes.md (Q-060). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-10 (repères de la jauge des camions)
 - docs/DECISIONS.md : D-089. docs/cahier-des-charges/ : F15-tournees-et-collecte.md (§ 3, F15-R15, F15-R17, F15-T06, T07, T11, T14 à T16), F01-referentiels.md (F01-R18), 00-cadre-commun.md (Véhicule), modele-des-donnees.md (§ 8), questions-ouvertes.md (Q-060). docs/ETAT_DU_PROJET.md.
 
