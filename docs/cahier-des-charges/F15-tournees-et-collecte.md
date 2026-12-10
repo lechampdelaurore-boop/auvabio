@@ -28,7 +28,7 @@ Coordination (construit, valide) ; chauffeur-livreur (lit et suit sa tournée su
 | F15-R07 | L'ordre des arrêts se change **à tout moment**, même après enregistrement (glisser-déposer), jusqu'au départ ; après le départ, seul le chauffeur peut le changer, et c'est tracé | [D] défaut (ordre figé) ; [S] |
 | F15-R08 | Proposition d'ordre optimisé (distance) en option ; jamais imposée | [D] optimisation de Socleo ; [S] |
 | F15-R09 | **Collecte** : un arrêt peut être un point de rendez-vous ou une ferme, avec la liste des bons de commande à collecter ; le chauffeur réceptionne (F11-R14) | [C] pense-bête ; Q-016 |
-| F15-R10 | Documents : feuille de route (ordre, adresses, créneaux, consignes, colis, caisses à reprendre) et bons de livraison dans l'ordre ; dans le plan papier (E2.2) | [D] synthèse transporteur ; fiche principale E2.2 ; Q-033 |
+| F15-R10 | Documents : **fiche de tournée** ou feuille de route, **en numérique** (sur le téléphone du chauffeur, F17) **et sur papier**, avec la liste des clients **dans l'ordre de livraison** (ordre, adresses, créneaux, consignes, colis, caisses à reprendre) et bons de livraison dans l'ordre ; dans le plan papier (E2.2) | [D] synthèse transporteur ; fiche principale E2.2 ; Q-033 ; François (10/12/2026), D-088 |
 | F15-R11 | Export de l'itinéraire (format GPX ou lien de carte) | [D] |
 | F15-R12 | Un livreur extérieur reçoit l'accès à **sa** tournée du jour seulement (F02-R07) | [S] |
 | F15-R13 | Coût de la tournée (kilomètres, heures) noté à la fin pour le tableau de bord (F22) | [S] |
@@ -76,7 +76,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F15-T13 (chargement en plus) : la coordination ajoute « palettes vides » à la tournée T-Nord, 4 équivalents GH et 40 kg, chargées au départ et déposées à l'arrêt 2 : la jauge augmente d'autant jusqu'à l'arrêt 2 ; l'ajout est tracé à son nom.
 
 ## 9. Questions ouvertes
-Q-015 (organisation des tournées, véhicules), Q-016 (collecte), Q-028 (qui décide de l'aide), Q-033 (documents), Q-060 (capacités des véhicules et coefficients des caisses pour la jauge), Q-061 (transit et autres chargements).
+Q-015 (organisation des tournées, véhicules), Q-016 (collecte), Q-028 (qui décide de l'aide), Q-033 (documents), Q-060 (capacités des véhicules et coefficients des caisses pour la jauge), Q-061 (transit et autres chargements), Q-062 (où vivent les fonctions de logistique : OTF ou Le Cageot, liste [fonctions-cote-otf.md](fonctions-cote-otf.md)).
 
 ## 10. Ce qui est mieux qu'aujourd'hui
 Plus aucun client exclu en silence ; jauge de remplissage automatique, en caisses et en kilos, réglable par véhicule, qui compte aussi le transit et ce qu'on emporte en plus ; ordre modifiable sans tout refaire ; collecte et livraison dans la même tournée.

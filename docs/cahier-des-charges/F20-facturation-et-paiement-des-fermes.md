@@ -38,6 +38,8 @@ Coordination ou personne chargée de la facturation (prépare) ; bureau (valide)
 | F20-R12 | **Paiement** : fichier de virement SEPA (format bancaire standard) préparé par le module ; il est **déposé à la banque par un humain** ; le module n'a jamais accès à la banque ; la ferme est marquée « payée » quand le virement est confirmé (par le rapprochement d'OTF ou à la main) | [C] fichier SEPA ; [S] ; règle 5 du projet |
 | F20-R13 | Le paiement d'une période est **bloqué** tant que la facturation des clients de la période n'est pas faite (sauf décision du bureau) | [S] |
 | F20-R14 | Une ferme dont le relevé est négatif (retenues supérieures aux ventes) reçoit une facture de l'association, ou le solde est reporté, selon la règle du bureau | [S] ; Q-009 |
+| F20-R19 | **Facturation mensuelle des fermes en un clic** : une fois par mois, pour **toutes les fermes ensemble**, sont préparées la **facture des apports** (ce que la ferme a fourni sur le mois) et la **facture de la commission** (ou prestation, D-031) de chaque ferme ; une seule liste de contrôle (une ligne par ferme : apports, commission, net à verser) ; puis un seul geste, « Émettre les factures du mois », après validation par une personne habilitée. La commission est déduite toute seule de ce qui est dû à la ferme : plus de versements saisis ferme par ferme (procédure actuelle, étape 5). Le fichier de virement suit (F20-R12) | François (10/12/2026) ; D-088 ; Q-064 |
+| F20-R20 | Garde-fous de F20-R19 : le feu vert de la période est exigé (F20-R02) ; une ferme peut être **retirée de la série** (contestation, F20-R11) sans bloquer les autres ; une ferme déjà facturée pour le mois ne l'est pas une seconde fois (correction par avoir, F20-R17) ; les deux factures d'une ferme sont liées l'une à l'autre et au relevé (F20-R07) | [S] ; D-088 |
 | F20-R15 | Coordonnées bancaires des fermes : chiffrées, visibles en clair par personne, modifiables seulement avec double validation (bureau) pour éviter la fraude au changement de RIB | [S] ; E3 |
 
 ### 4.3 Comptabilité
@@ -55,6 +57,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 ## 6. Écrans
 1. **Feu vert de facturation** : par période, la liste des conditions (livraisons, inventaire, non-conformités) et leur état.
 2. **Relevés des fermes** : par période, une ligne par ferme : ventes, retenues, net ; aperçu du relevé ; « Envoyer les relevés ».
+2 bis. **Factures du mois des fermes** : une ligne par ferme (apports, commission, net), cases pour retirer une ferme de la série, aperçu de chaque facture, bouton « Émettre les factures du mois » (F20-R19).
 3. **Paiements** : sélection des relevés validés, génération du fichier de virement, suivi « payé ».
 4. Côté ferme : « Mes relevés » avec le détail ligne par ligne, bouton « Signaler une erreur ».
 
@@ -70,9 +73,11 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F20-T03 : un relevé déjà payé n'apparaît plus dans la sélection d'un nouveau fichier de virement.
 - F20-T04 : la ferme A signale une erreur : le relevé passe « en contestation », il sort du prochain fichier de virement.
 - F20-T05 : une vente livrée envoyée deux fois à OTF ne crée qu'une seule vente.
+- F20-T06 (montants inventés) : trois fermes fictives A, B, C ont eu des apports en mars ; « Émettre les factures du mois » produit, en un geste, 3 factures d'apports et 3 factures de commission, numérotées sans trou, et la commission de chacune est déduite de son net à verser.
+- F20-T07 : la ferme B conteste son relevé ; elle est retirée de la série ; A et C sont facturées ; un second clic pour mars ne refacture ni A ni C.
 
 ## 9. Questions ouvertes
-Q-009 (mode de facturation, prestation ou commission), Q-010 (facture électronique, TVA, archivage), Q-030 (statut et TVA de l'association), Q-026 (adhésion), Q-029 (OTF), Q-031 (rythme de facturation et de paiement), Q-032 (relances et impayés).
+Q-009 (mode de facturation, prestation ou commission), Q-010 (facture électronique, TVA, archivage), Q-030 (statut et TVA de l'association), Q-026 (adhésion), Q-029 (OTF), Q-031 (rythme de facturation et de paiement), Q-032 (relances et impayés), Q-062 (où vit la facturation en un clic : OTF ou Le Cageot), Q-064 (facture des apports et facture de la commission). Liste du 10/12/2026 : [fonctions-cote-otf.md](fonctions-cote-otf.md).
 
 ## 10. Ce qui est mieux qu'aujourd'hui
-Les relevés des fermes sont calculés tout seuls, ligne par ligne ; plus de versements saisis un par un ; la facturation est protégée par un feu vert ; le paiement reste dans les mains d'un humain.
+Les relevés des fermes sont calculés tout seuls, ligne par ligne ; plus de versements saisis un par un ; toutes les factures du mois des fermes émises en un geste après contrôle ; la facturation est protégée par un feu vert ; le paiement reste dans les mains d'un humain.
