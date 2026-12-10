@@ -12,6 +12,7 @@ Coordination (construit, valide) ; chauffeur-livreur (lit et suit sa tournée su
 - Socleo : une vingtaine de plans de tournée par secteur et par jour (Allier nord, sud, est ; Haute-Loire ; Puy-de-Dôme ; clients de la plateforme, avec une catégorie « non livré ») ; états nouvelle, en cours, en pause, terminée [C] carte Socleo.
 - Plans fixes depuis la vue client d'une date (« Écran dédié », module à la demande) : clients inclus à gauche, exclus (« non livrés ») à droite ; glisser-déposer ; carte à vol d'oiseau ; export GPX ; optimisation par un partenaire ; une tournée sauvegardée ne se réordonne plus (supprimer et refaire) ; un client « non livré » est **exclu sans avertissement visible** ; éditions : synthèse transporteur, bons de livraison dans l'ordre [D].
 - Le soir : nombre de commandes et poids ; repères : jusqu'à 12 clients, un seul chauffeur ; camion d'environ 900 kg ; au-delà de 2 tonnes, plusieurs chargements ; message au chauffeur dès 16 h si la tournée est trop grande ou éparpillée ; décision d'aide extérieure (prestataire ou heures supplémentaires) mal attribuée [C] vidéo (Répartition du soir, étape 16).
+- 10/12/2026 (François) : il faut, pour chaque livraison, une **jauge de remplissage du camion** réglable, en volume compté en caisses (équivalent caisse « grande haute », GH, la caisse de la norme d'agréage) et en poids ; les capacités des véhicules ne sont pas connues à ce jour, François posera la question (Q-060) [C]. Un seul véhicule aujourd'hui, charge inconnue de l'employé de la coordination (Q-015, 8/12/2026) [C].
 - Collecte : le livreur de l'Allier retrouve des fermes à un point de rendez-vous (10 h-13 h) ; des fermes livrent à une plateforme secondaire dans l'Allier avant 8 h [C] pense-bête.
 
 ## 4. Règles métier
@@ -20,7 +21,7 @@ Coordination (construit, valide) ; chauffeur-livreur (lit et suit sa tournée su
 | F15-R01 | Une **tournée type** : nom, jours, véhicule habituel, liste ordonnée d'arrêts habituels (clients et points de collecte), horaires de départ et de retour | [C] plans de Socleo ; [S] |
 | F15-R02 | La **tournée du jour** est créée automatiquement à partir de la tournée type et des commandes de la date ; un client ajouté hors tournée type est placé à la position la plus logique et signalé | [S] |
 | F15-R03 | Un client avec commande mais **sans tournée** apparaît dans une liste « à placer » ; la tournée ne peut pas être validée tant que la liste n'est pas vide (ou chaque client marqué « retrait à la plateforme », « transporteur », « reporté » avec motif) | [D] défaut des « non livrés » ; [S] |
-| F15-R04 | **Contrôles de charge** : poids total et nombre de colis par tournée comparés à la capacité du véhicule ; nombre de clients comparé au repère d'un seul chauffeur ; alerte en orange à 90 %, en rouge au-delà | [C] repères 12 clients, 900 kg, 2 tonnes (règle maison) ; [S] pour les seuils |
+| F15-R04 | **Contrôles de charge** : la **jauge de remplissage** (F15-R14 à F15-R20) compare le volume (en équivalent caisse GH) et le poids de la tournée à la capacité du véhicule ; le nombre de clients est comparé au repère d'un seul chauffeur ; alerte en orange à partir de 90 %, en rouge au-delà de 100 % (seuils réglables) | [C] repères 12 clients, 900 kg, 2 tonnes (règle maison, à confirmer, Q-060) ; D-086 ; [S] pour les seuils |
 | F15-R05 | Alerte **à 16 h** la veille si une tournée dépasse les repères : message préparé pour le chauffeur et pour la personne qui décide de l'aide extérieure | [C] ; Q-028 |
 | F15-R06 | Créneaux de livraison de chaque client (fiche client) ; un arrêt hors créneau est signalé | [D] créneaux de Socleo ; [S] |
 | F15-R07 | L'ordre des arrêts se change **à tout moment**, même après enregistrement (glisser-déposer), jusqu'au départ ; après le départ, seul le chauffeur peut le changer, et c'est tracé | [D] défaut (ordre figé) ; [S] |
@@ -30,21 +31,30 @@ Coordination (construit, valide) ; chauffeur-livreur (lit et suit sa tournée su
 | F15-R11 | Export de l'itinéraire (format GPX ou lien de carte) | [D] |
 | F15-R12 | Un livreur extérieur reçoit l'accès à **sa** tournée du jour seulement (F02-R07) | [S] |
 | F15-R13 | Coût de la tournée (kilomètres, heures) noté à la fin pour le tableau de bord (F22) | [S] |
+| F15-R14 | **Jauge de remplissage** de chaque tournée du jour, donc de chaque livraison : deux mesures montrées ensemble, le **volume**, compté en **équivalent caisse GH** (grande haute), et le **poids**, en kg ; chacune en nombre et en pourcentage de la capacité du véhicule. La plus chargée des deux donne la couleur de la tournée (vert, orange, rouge) | François (10/12/2026) ; D-086 |
+| F15-R15 | **Volume en équivalent GH** : chaque colis compte pour le **coefficient** du type de caisse de son produit (F01-R18) : une GH compte 1 ; une GB, une PH ou une PB compte pour sa part d'une GH (coefficients réglables, mesurés, Q-060). Un produit **sans caisse** (sac, filet, carton, palox) compte pour l'**encombrement** inscrit sur sa fiche, en équivalent GH. Rien n'est deviné : un produit dont l'encombrement est inconnu (« caisse à préciser », encombrement vide) rend la jauge « **incomplète** », avec le nombre de colis non comptés et la liste des produits en cause | François (10/12/2026) ; D-086 ; E-06 |
+| F15-R16 | **Poids** : poids des colis (poids par colis du produit, F01-R05) **plus le poids des caisses vides** (poids à vide de chaque type de caisse, F01-R18). Un produit sans poids par colis connu rend la jauge « incomplète », comme en F15-R15 | D-086 ; [S] |
+| F15-R17 | **Tout est réglable** (DURE-05) : chaque **véhicule** a sa fiche (nom, capacité en équivalent GH, charge utile en kg, actif) ; la tournée type porte un véhicule habituel (F15-R01) et la tournée du jour peut en prendre un autre (remplaçant, prestataire) ; seuils orange et rouge réglables (au départ : 90 % et 100 %) ; coefficients et poids à vide des caisses réglables. Réglages faits par la coordination et tracés ; une capacité ou un coefficient changé vaut à partir de sa date, sans réécrire les jauges des tournées passées | François (« jauge paramétrable ») ; D-086 |
+| F15-R18 | **Capacités pas encore connues** : tant qu'un véhicule n'a pas de capacité saisie, la jauge montre les totaux (équivalent GH, kg) sans pourcentage ni couleur. Les vraies capacités se saisissent dans les réglages, hors dépôt (Q-060) | François (10/12/2026 : repères pas encore connus) ; D-086 |
+| F15-R19 | **Charge la plus haute pendant la tournée** : s'il y a des collectes (F15-R09) ou des caisses vides reprises (F18), le camion se vide et se remplit en route ; la jauge prend la charge la plus haute le long du trajet (au départ : tout ce qui est à livrer ; chaque livraison retire, chaque collecte ou reprise ajoute) et dit à quel arrêt elle est atteinte | [S] ; D-086 |
+| F15-R20 | **Jauge recalculée à chaque changement** : commande ajoutée ou modifiée (lue dans l'outil de vente, D-077), client déplacé d'une tournée à l'autre, véhicule changé, collecte ajoutée. Elle est visible dès l'arrivée des commandes, sert à l'alerte de 16 h (F15-R05) et se compare au chargement réel (F16-R11). La jauge au départ est gardée pour le tableau de bord (F22-R08), pour affiner les capacités avec l'expérience | D-086 ; [S] |
 
 ## 5. Données
-*Tournée type*, *Tournée du jour*, *Arrêt de tournée* ; lit *Commande*, *Client*, *Bon de commande ferme*.
+*Tournée type*, *Tournée du jour*, *Arrêt de tournée*, *Véhicule* ; lit *Commande*, *Client*, *Bon de commande ferme*, *Produit* (type de caisse, encombrement, poids par colis) et *Emballage* (coefficient en équivalent GH, poids à vide) pour la jauge.
 
 API : toutes les actions de cette fiche existent aussi dans l'API et dans le connecteur pour assistant IA, chacune avec son niveau d'autorisation ([F25](F25-api-et-assistant-ia.md), D-017).
 
 ## 6. Écrans
-1. **Tournées du jour** : une carte par tournée : nombre de clients, poids, colis, jauge de charge, alertes ; liste « à placer ».
+1. **Tournées du jour** : une carte par tournée : nombre de clients, colis, **jauge de remplissage à deux barres** (volume en équivalent GH, poids en kg) en vert, orange ou rouge, mention « incomplète » s'il manque une donnée, alertes ; liste « à placer ».
 2. **Détail d'une tournée** : liste ordonnée (glisser-déposer), carte, créneaux ; bouton « Valider la tournée ».
 3. **Tournées types** : paramètres.
 4. Côté chauffeur : feuille de route (voir F17).
+5. **Véhicules et jauge** (réglages) : véhicules et leurs capacités, seuils orange et rouge, coefficients et poids à vide des caisses.
 
 ## 7. Cas d'erreur et garde-fous
 - Client avec commande absent de toute tournée : validation bloquée tant qu'il n'est pas placé ou motivé.
 - Dépassement de capacité : alerte, pas de blocage (le bureau peut décider de partir en deux fois).
+- Donnée manquante pour la jauge (coefficient, encombrement, poids par colis, capacité) : jamais devinée ; la jauge le dit et donne la liste de ce qui manque.
 - Suppression d'une tournée qui a des arrêts : impossible ; on la vide d'abord.
 
 ## 8. Critères de recette (données fictives)
@@ -53,9 +63,15 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F15-T03 : poids total 950 kg pour une capacité de 900 kg : alerte rouge ; à 16 h la veille, message préparé.
 - F15-T04 : après enregistrement, la coordination change l'ordre de deux arrêts : accepté sans supprimer la tournée.
 - F15-T05 : un point de rendez-vous de collecte avec deux bons de commande de fermes apparaît dans la feuille de route.
+- F15-T06 (valeurs fictives) : véhicule V1 de 60 équivalents GH et 900 kg ; coefficients GH 1 et GB 0,5 ; caisses vides de 2 kg (GH) et 1 kg (GB) ; tournée de 30 colis en GH et 40 en GB pesant 700 kg : la jauge affiche 50 équivalents GH (83 %) et 800 kg (89 %), en vert.
+- F15-T07 : on ajoute à la tournée de F15-T06 4 colis de 10 kg en GH : 54 équivalents GH (90 %) et 848 kg (94 %) : la tournée passe à l'orange.
+- F15-T08 : la tournée contient 3 colis d'un produit « caisse à préciser » : la jauge affiche « incomplète : 3 colis non comptés » et le nom du produit ; elle ne devine rien.
+- F15-T09 : véhicule sans capacité saisie : la jauge affiche les totaux en équivalent GH et en kg, sans pourcentage ni couleur.
+- F15-T10 : tournée avec collecte : 40 équivalents GH au départ, 10 livrés au premier arrêt, 25 collectés au deuxième : la jauge retient 55 équivalents GH, atteints au deuxième arrêt.
+- F15-T11 : le coefficient de la GB passe de 0,5 à 0,6 le 10 du mois : les jauges des tournées parties avant ne changent pas.
 
 ## 9. Questions ouvertes
-Q-015 (organisation des tournées, véhicules), Q-016 (collecte), Q-028 (qui décide de l'aide), Q-033 (documents).
+Q-015 (organisation des tournées, véhicules), Q-016 (collecte), Q-028 (qui décide de l'aide), Q-033 (documents), Q-060 (capacités des véhicules et coefficients des caisses pour la jauge).
 
 ## 10. Ce qui est mieux qu'aujourd'hui
-Plus aucun client exclu en silence ; contrôle de charge automatique ; ordre modifiable sans tout refaire ; collecte et livraison dans la même tournée.
+Plus aucun client exclu en silence ; jauge de remplissage automatique, en caisses et en kilos, réglable par véhicule ; ordre modifiable sans tout refaire ; collecte et livraison dans la même tournée.

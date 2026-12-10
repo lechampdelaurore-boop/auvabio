@@ -26,6 +26,7 @@ Préparation et livraison (prépare et charge, sur téléphone ou tablette) ; co
 | F16-R09 | Le préparateur confirme le lot pris en **lisant son code-barres** avec l'appareil photo ; un mauvais lot est signalé tout de suite (VITE-M8) | D-016 |
 | F16-R08 | Le bon de préparation fait partie du **plan papier** quotidien (E2.2) | fiche principale |
 | F16-R10 | **Étiquettes et documents en un geste** (ambition AMB-15), imprimés depuis le téléphone ou la tablette sur l'imprimante du bâtiment : étiquettes de colis (client, tournée, ordre, lot, mention et logo bio selon les règles d'étiquetage, Q-046), étiquettes de lot (F11-R06), bons de préparation, feuilles de route, bons de livraison (F17) | D-019 ; Q-033, Q-038, Q-046 |
+| F16-R11 | **Jauge au chargement** : l'écran « Charger » montre la jauge de remplissage de la tournée (F15-R14) ; à la fin, le préparateur dit d'un geste comment est le camion (place libre, presque plein, plein, trop plein) ; l'écart avec la jauge est gardé pour affiner les capacités et les coefficients des caisses (F22-R08) | D-086 ; [S] |
 
 ## 5. Données
 Lit : *Attribution*, *Lot*, *Tournée du jour*. Crée : *Mouvement de stock* (sortie confirmée), *Non-conformité*, *Mouvement d'emballage* (chargé).
@@ -35,7 +36,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 ## 6. Écrans (téléphone ou tablette, aussi ordinateur)
 1. **À préparer** : tournées du jour, avancement en pourcentage.
 2. **Préparer une tournée** : liste par zone, case par ligne, bouton « manque », « autre lot ».
-3. **Charger** : par client dans l'ordre inverse de livraison ; colis et caisses ; bouton « Tout est chargé ».
+3. **Charger** : par client dans l'ordre inverse de livraison ; colis et caisses ; jauge de remplissage ; bouton « Tout est chargé », puis « Comment est le camion ? ».
 
 ## 7. Cas d'erreur et garde-fous
 - Lot pris différent du lot prévu : correction automatique des attributions, écart visible.
@@ -48,9 +49,10 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F16-T03 : un colis est abîmé : « manque » crée une non-conformité et une alerte à la coordination.
 - F16-T04 : on ferme l'application au milieu du chargement : à la réouverture, le pointage est intact.
 - F16-T05 : depuis un téléphone, « Imprimer les étiquettes de la tournée T1 » sort une étiquette par colis avec le client, l'ordre de chargement et le lot, en un geste.
+- F16-T06 : à la fin du chargement d'une tournée fictive dont la jauge annonce 85 %, le préparateur répond « plein » : l'écart est gardé et apparaît au tableau de bord des tournées.
 
 ## 9. Questions ouvertes
-Q-017 (Chargement et Livraisons utilisés aujourd'hui ?), Q-033 (documents), Q-038 (appareils), Q-046 (mentions et logo bio).
+Q-017 (Chargement et Livraisons utilisés aujourd'hui ?), Q-033 (documents), Q-038 (appareils), Q-046 (mentions et logo bio), Q-060 (jauge).
 
 ## 10. Ce qui est mieux qu'aujourd'hui
 Le préparateur sait quel lot prendre ; les inversions de lots sont corrigées sur le moment, pas découvertes à l'inventaire ; le chargement est pointé et rien ne se perd.
