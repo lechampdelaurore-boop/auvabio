@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 (navigation vers le client, position géoréférencée)
+- docs/DECISIONS.md : D-100. docs/cahier-des-charges/F17-livraison.md (F17-R18, F17-T10). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-10 (écran du livreur simplifié, vente à la sauvette)
 - docs/DECISIONS.md : D-099. docs/cahier-des-charges/ : F17-livraison.md (F17-R14 réécrite, F17-R16, F17-R17 et sa précision sur le choix libre du produit et du producteur, F17-T08, F17-T09), F18-caisses-consignees.md (F18-R10, F18-R13), fonctions-cote-otf.md (L-12, L-13). docs/ETAT_DU_PROJET.md.
 

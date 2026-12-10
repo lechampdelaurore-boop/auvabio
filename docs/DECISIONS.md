@@ -675,3 +675,9 @@ François (10/12/2026), après avoir comparé l'écran actuel « Suivi des livra
 - Recettes F17-T08, F17-T09.
 Raison : un livreur au volant d'une tournée doit noter vite, sans erreur de ligne, et rien de ce qui se passe chez le client ne doit se perdre.
 Tranché par : François (10/12/2026) ; détails par Claude, modifiables.
+
+## D-100 — Navigation vers le client et position géoréférencée (10/12/2026)
+François (10/12/2026) : sur la tournée du livreur, un petit **bouton de navigation** en face de chaque client, qui ouvre Google Maps avec l'**itinéraire** vers le magasin ; et la possibilité de **corriger la position** du client en donnant un **lien Google Maps** ou un **partage de position**, parce que certaines adresses sont trompeuses ; mieux vaut une position géoréférencée. Faisable : une adresse d'itinéraire Google Maps standard (destination en coordonnées) ouvre l'application sur le téléphone ; les coordonnées se lisent dans un lien Google Maps, et un lien court se déplie côté serveur (F17-R18, F17-T10).
+- Choix sans enjeu métier par recommandation (règle 4), modifiables : on garde le point GPS plutôt que le seul lien (il marche aussi avec une autre application de navigation) ; correction aussi possible avec la position actuelle du téléphone ; correction d'un livreur envoyée en contrôle à la coordination, qui peut aussi saisir la position directement.
+Raison : ne plus perdre de temps à chercher un client dont l'adresse trompe le GPS.
+Tranché par : François (10/12/2026) ; détails par Claude, modifiables.
