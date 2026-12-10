@@ -25,6 +25,9 @@ Préparation et livraison (compte) ; coordination (suit, relance) ; fermes et cl
 | F18-R07 | Inventaire des caisses à la plateforme avec l'inventaire du stock (F13) ; écart tracé | [D] inventaire mensuel de Socleo ; [S] |
 | F18-R08 | Le client et la ferme voient leur solde dans leur espace ou sur le justificatif de livraison | [S] |
 | F18-R09 | **Relance automatique des retours** (ambition AMB-14) : au-delà du seuil (F18-R05), un rappel des caisses à rendre est préparé pour le client ou la ferme, et la reprise est ajoutée à la feuille de route du prochain passage (F15-R10, plan papier) ; le rappel part seul ou après relecture selon la règle du bureau (Q-043) | D-019 ; Q-014, Q-043 |
+| F18-R10 | **Caisses à chaque livraison, sur l'écran du livreur** (F17-R14) : pour chaque client, les **emballages déposés par type** (caisses GH, GB, PH, PB, **palox producteur**, **palox de l'association**, comme dans l'écran actuel) sont **déjà remplis** d'après le bon de livraison (exemple : au client Gamma, 3 GH, 2 PB et 10 PH), moins les colis refusés, et se corrigent d'un geste ; le livreur saisit à chaque livraison les **caisses reprises par type** ; l'écran montre le stock de caisses du client avant et après. La validation de la livraison enregistre les mouvements (F18-R02). Un colis sans caisse (sac, filet) ne compte pas | François (10/12/2026) ; D-098 ; F18-R04 |
+| F18-R11 | **Stock de caisses par client**, par type, suivi pour vérifier que les clients rendent bien les caisses (F18-R05, F18-R09) ; visible de la coordination sur une seule liste | François (10/12/2026) ; D-098 |
+| F18-R12 | **Nombre de colis par type de caisse sur le bon de livraison et la facture** : ce sont des colis **consignés** ; le bon de livraison et la facture, faits par l'outil de vente, portent pour chaque client le nombre de colis et leur type (GH, GB, PH, PB). Demande au développeur d'OTF (fonctions-cote-otf.md L-11) | François (10/12/2026) ; D-098 ; Q-014 |
 
 ## 5. Données
 *Emballage*, *Mouvement d'emballage* ; lit *Arrêt de tournée*, *Réception*, *Client*, *Ferme*.
@@ -34,7 +37,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 ## 6. Écrans
 1. **Caisses** : soldes par client, par ferme, à la plateforme ; filtres par type ; alertes.
 2. **Fiche d'un client ou d'une ferme** : historique des mouvements.
-3. Saisie intégrée aux écrans de réception (F11), de chargement (F16) et de livraison (F17).
+3. Saisie intégrée aux écrans de réception (F11), de chargement (F16) et de livraison (F17) : à chaque livraison, caisses déposées déjà remplies et caisses reprises par type (F18-R10).
 
 ## 7. Cas d'erreur et garde-fous
 - Reprise de plus de caisses qu'il n'y en a chez le client : confirmation (possible si caisses d'un autre fournisseur).
@@ -46,6 +49,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F18-T03 : le calcul des caisses d'une livraison lancé deux fois ne double pas les caisses.
 - F18-T04 : client C au-dessus du seuil : alerte à la coordination.
 - F18-T05 : le client C garde 12 caisses depuis trois livraisons : rappel préparé, reprise de 12 caisses inscrite sur la feuille de route de sa prochaine tournée.
+- F18-T06 : le bon de livraison du client C porte 3 colis en GH, 2 en PB et 10 en PH ; le client refuse 1 colis en PH : l'écran du livreur propose 3 GH, 2 PB et 9 PH déposées ; le livreur saisit 4 GH reprises ; à la validation, le stock de caisses de C passe en GH de 6 à 5, en PB de +2, en PH de +9.
 
 ## 9. Questions ouvertes
 Q-014 (types, valeurs, facturation), Q-043 (messages automatiques).
