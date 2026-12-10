@@ -651,3 +651,15 @@ François (10/12/2026), en essayant la maquette cliquable de la préparation et 
 - La jauge doit permettre d'**ajouter, modifier ou retirer** à la main ce qui voyage en plus des commandes (stock à déplacer, piles de caisses vides, matériel) : déjà prévu par F15-R22 ; la maquette le montre désormais.
 Raison : garder Le Cageot simple là où l'outil de vente fait déjà le travail, et rendre le papier lisible d'un coup d'œil.
 Tranché par : François (10/12/2026) ; détails par Claude, modifiables.
+
+## D-098 — Réserves à la livraison et caisses consignées sur l'écran du livreur (10/12/2026)
+François (10/12/2026) :
+- Sur sa tournée, le livreur a la liste des clients **dans l'ordre** ; pour chaque client, il peut **noter une réserve** à la livraison, par exemple une caisse de carottes que le client juge non conforme à l'agréage et refuse, ce qui est son droit. Cela envoie une **requête** à la coordination, et **toutes les réserves de toutes les livraisons** sont centralisées **au même endroit** pour être traitées efficacement (F17-R14, F17-R15).
+- Les colis sont **consignés** : le **bon de livraison et la facture** comptent le **nombre de colis et leur type** (F18-R12, demande à OTF L-11). On gère un **stock de caisses par client** pour suivre qu'ils les rendent (F18-R11).
+- Sur l'écran du livreur, les **caisses déposées** sont **pré-remplies** d'après le bon de livraison (exemple : au client Gamma, 3 GH, 2 PB, 10 PH) ; à chaque livraison, le livreur renseigne le **nombre de caisses reprises par type** (F18-R10).
+- L'écran de tournée du livreur sert **exclusivement sur téléphone** : pas de version pour ordinateur. Captures de l'écran actuel « Suivi des livraisons » montrées le même jour (hors dépôt) : il est donc utilisé (Q-017) ; Le Cageot en reprend les volets (emballages avec palox producteur et palox de l'association, réserves, réceptionnaire, bon de livraison joint, signature, non livré, itinéraire), F17 § 3, F17-R14.
+- Choix sans enjeu métier par recommandation (règle 4), modifiables : réserve sur la ligne du produit ; deux cas, « refusé » (le colis repart) ou « réserve » (il reste chez le client) ; liste de motifs ; un colis refusé retire sa caisse des caisses déposées ; la réserve part à la validation de la livraison ; seuil d'alerte du stock de caisses fictif dans la maquette (à régler, F18-R05).
+- Déjà prévu et confirmé : réserves et refus à chaque arrêt (F17-R01, F17-R03, F17-R13), compte des caisses par client et calcul unique par livraison (F18-R02 à R05). Restent ouverts : valeur de la consigne, facturation des caisses non rendues (Q-014).
+- Recettes F17-T07, F18-T06 ; fonctions-cote-otf.md L-11, L-12.
+Raison : traiter vite toutes les réserves au même endroit, et savoir à tout moment combien de caisses chaque client doit rendre.
+Tranché par : François (10/12/2026) ; détails par Claude, modifiables.

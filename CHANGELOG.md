@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 (réserves à la livraison, caisses consignées)
+- docs/DECISIONS.md : D-098. docs/cahier-des-charges/ : F17-livraison.md (F17-R14, F17-R15, F17-T07), F18-caisses-consignees.md (F18-R10 à R12, § 6, F18-T06), fonctions-cote-otf.md (L-11, L-12), questions-ouvertes.md (Q-017). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-10 (préparation et synthèse transporteur après l'essai de la maquette)
 - docs/DECISIONS.md : D-097 (et renvoi dans D-096). docs/cahier-des-charges/ : F16-preparation-et-chargement.md (F16-R14, F16-R18, écran 2 ter retiré, F16-T12), F15-tournees-et-collecte.md (F15-R23, F15-T19), fonctions-cote-otf.md (L-9). docs/ETAT_DU_PROJET.md.
 
