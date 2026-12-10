@@ -18,7 +18,7 @@ Préparation et livraison (prépare et charge, sur téléphone ou tablette) ; co
 |---|---|---|
 | F16-R01 | **Bon de préparation** par tournée, trié par zone puis par emplacement (chambre froide, chambre chaude, entrepôt), avec pour chaque ligne : produit, lot à prendre, colis, client, ordre de chargement (inverse de l'ordre de livraison) | [C] ; [S] |
 | F16-R02 | Le lot à prendre est celui de l'attribution (F09-R04) ; si le préparateur prend un autre lot, il le dit (scan ou choix) et les attributions sont corrigées tout de suite | [C] lots inversés ; [S] |
-| F16-R03 | **Manque à la préparation** (colis abîmé ; signalement en requête si c'est un livreur qui le fait, F14-R11 ; introuvable) : bouton « manque », qui crée une non-conformité (F14) et prévient la coordination pour une nouvelle attribution ou un message au client | [C] ; [S] |
+| F16-R03 | **Manque à la préparation** (colis abîmé ; signalement en requête si c'est un livreur qui le fait, F14-R11 ; introuvable) : noté sur la ligne par le menu de F16-R15 ; il part à la coordination avec les autres anomalies de la préparation (F16-R16), qui décide d'une nouvelle attribution ou d'un message au client (côté outil de vente, D-077) et, s'il y a lieu, d'une non-conformité (F14) | [C] ; [S] ; D-088 |
 | F16-R04 | Les marchandises de transit (arrivées le jour même) sont préparées par **palette de la ferme**, sans entrer en stock | [C] « confondre sur la palette ce qui est vendu et ce qui part en stock » ; [S] |
 | F16-R05 | **Chargement** : pointage par client du nombre de colis et des caisses consignées chargées ; la tournée ne part en « en cours » que lorsque tout est pointé ou que l'écart est motivé | [D] Chargement de Socleo ; [S] |
 | F16-R06 | Les écrans fonctionnent hors ligne, ne perdent rien si on quitte l'écran, et marchent aussi sur ordinateur | [D] défauts de Socleo ; E2.1 |
@@ -27,6 +27,11 @@ Préparation et livraison (prépare et charge, sur téléphone ou tablette) ; co
 | F16-R08 | Le bon de préparation fait partie du **plan papier** quotidien (E2.2) | fiche principale |
 | F16-R10 | **Étiquettes et documents en un geste** (ambition AMB-15), imprimés depuis le téléphone ou la tablette sur l'imprimante du bâtiment : étiquettes de colis (client, tournée, ordre, lot, mention et logo bio selon les règles d'étiquetage, Q-046), étiquettes de lot (F11-R06), bons de préparation, feuilles de route, bons de livraison (F17) | D-019 ; Q-033, Q-038, Q-046 |
 | F16-R11 | **Jauge au chargement** : l'écran « Charger » montre la jauge de remplissage de la tournée (F15-R14) ; à la fin, le préparateur dit d'un geste comment est le camion (place libre, presque plein, plein, trop plein) ; l'écart avec la jauge est gardé pour affiner les capacités et les coefficients des caisses (F22-R08) | D-086 ; [S] |
+| F16-R12 | **Liste de préparation à cocher**, sur téléphone ou imprimée : chaque ligne (produit, quantité, client, lot ou provenance) se **coche** quand elle est prête ; l'avancement de la tournée se voit en direct ; la liste imprimée a les mêmes lignes, avec une case à cocher et la place d'écrire une anomalie, pour être ressaisie après coup si le téléphone n'a pas servi (« saisie différée ») | François (10/12/2026) ; D-088 ; E2.2 |
+| F16-R13 | **Trois tris de la même liste** : par **produit** (prendre tout un produit d'un coup), par **client** (monter la commande d'un client), par **fournisseur**, c'est-à-dire par ferme d'origine (vider la palette d'une ferme). Changer de tri ne change rien d'autre : les coches et les anomalies suivent la ligne. Le dernier tri choisi est gardé pour la personne | François (10/12/2026) ; D-088 ; [S] pour le tri gardé |
+| F16-R14 | **Provenance de chaque ligne** toujours visible, et filtre : **stock** (lot et zone à prendre, F16-R01, F16-R02) ou **apport du jour** (livraison de la ferme le jour même, préparée sur sa palette sans entrer en stock, F16-R04, F09-R05). Les colis en **transit** qu'une tournée porte pour une autre (F15-R21) sont montrés à part, pour ne pas les préparer avec la tournée ni les oublier | François (10/12/2026) ; D-088 ; Q-063 (sens exact de « transit » ici) |
+| F16-R15 | **Menu sur chaque ligne** pour noter une anomalie sur le moment : « Manquant » (quantité manquante), « Refusé à l'agréage » (colis ou caisse retirés, motif, photo possible, F11, F14-R11), « Quantité modifiée » (quantité réellement préparée), « Autre lot » (F16-R02), commentaire libre. La ligne porte alors une marque d'anomalie ; un colis refusé à l'agréage est mis à part et bloqué à titre provisoire (F14-R12) | François (10/12/2026, exemple d'une caisse de pommes de terre non conforme retirée) ; D-088 |
+| F16-R16 | **Envoi groupé des anomalies** : à « Préparation terminée », toutes les anomalies de la tournée partent **ensemble**, en une seule requête à la coordination (cadre commun § 12) ; la coordination les voit d'un coup, les **valide** ligne par ligne (ou renvoie avec un commentaire) et les prend en compte : nouvelle attribution ou message au client (côté outil de vente, D-077), non-conformité et suites (F14-R13, F14-R14), mouvement de stock. Personne ne valide sa propre saisie (CTRL-06). Un manque urgent peut être envoyé tout de suite, sans attendre la fin (bouton « Envoyer maintenant ») | François (10/12/2026) ; D-088 ; [S] pour l'envoi immédiat, Q-063 |
 
 ## 5. Données
 Lit : *Attribution*, *Lot*, *Tournée du jour*. Crée : *Mouvement de stock* (sortie confirmée), *Non-conformité*, *Mouvement d'emballage* (chargé).
@@ -35,7 +40,8 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 
 ## 6. Écrans (téléphone ou tablette, aussi ordinateur)
 1. **À préparer** : tournées du jour, avancement en pourcentage.
-2. **Préparer une tournée** : liste par zone, case par ligne, bouton « manque », « autre lot ».
+2. **Préparer une tournée** : liste à cocher, triée par zone, par produit, par client ou par fournisseur ; provenance de chaque ligne (stock ou apport du jour) et transit à part ; menu sur chaque ligne (manquant, refusé à l'agréage, quantité modifiée, autre lot, commentaire) ; bouton « Préparation terminée », qui envoie les anomalies en une fois ; version imprimable.
+2 bis. **Anomalies de préparation** (coordination) : une requête par préparation terminée, toutes ses anomalies sur une liste, validation ligne par ligne.
 3. **Charger** : par client dans l'ordre inverse de livraison ; colis et caisses ; jauge de remplissage ; bouton « Tout est chargé », puis « Comment est le camion ? ».
 
 ## 7. Cas d'erreur et garde-fous
@@ -49,10 +55,14 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F16-T03 : un colis est abîmé : « manque » crée une non-conformité et une alerte à la coordination.
 - F16-T04 : on ferme l'application au milieu du chargement : à la réouverture, le pointage est intact.
 - F16-T05 : depuis un téléphone, « Imprimer les étiquettes de la tournée T1 » sort une étiquette par colis avec le client, l'ordre de chargement et le lot, en un geste.
+- F16-T07 : liste de la tournée T1 (3 clients, 12 lignes) : triée par produit, puis par client, puis par fournisseur, elle garde les mêmes 12 lignes et les 5 coches déjà faites.
+- F16-T08 : la ligne « produit P, client B » vient de l'apport du jour de la ferme A et la ligne « produit Q, client C » du lot L3 en zone froide : chacune affiche sa provenance ; le filtre « apports du jour » ne montre que la première.
+- F16-T09 : le préparateur note un manque de 2 colis sur une ligne et un refus à l'agréage d'une caisse sur une autre, puis appuie sur « Préparation terminée » : la coordination reçoit **une** requête avec les **deux** anomalies ; la caisse refusée est bloquée à la vente en attendant.
+- F16-T10 : la coordination valide le manque et renvoie le refus avec un commentaire : le manque est pris en compte, le refus revient au préparateur ; le préparateur ne peut pas valider lui-même ses anomalies.
 - F16-T06 : à la fin du chargement d'une tournée fictive dont la jauge annonce 85 %, le préparateur répond « plein » : l'écart est gardé et apparaît au tableau de bord des tournées.
 
 ## 9. Questions ouvertes
-Q-017 (Chargement et Livraisons utilisés aujourd'hui ?), Q-033 (documents), Q-038 (appareils), Q-046 (mentions et logo bio), Q-060 (jauge).
+Q-017 (Chargement et Livraisons utilisés aujourd'hui ?), Q-033 (documents), Q-038 (appareils), Q-046 (mentions et logo bio), Q-060 (jauge), Q-062 (où vivent ces fonctions : OTF ou Le Cageot), Q-063 (préparation à cocher et anomalies). Liste du 10/12/2026 : [fonctions-cote-otf.md](fonctions-cote-otf.md).
 
 ## 10. Ce qui est mieux qu'aujourd'hui
-Le préparateur sait quel lot prendre ; les inversions de lots sont corrigées sur le moment, pas découvertes à l'inventaire ; le chargement est pointé et rien ne se perd.
+Le préparateur sait quel lot prendre ; les inversions de lots sont corrigées sur le moment, pas découvertes à l'inventaire ; le chargement est pointé et rien ne se perd ; chaque ligne se coche, se trie comme on travaille et dit d'où vient la marchandise ; les anomalies sont notées sur le moment et arrivent à la coordination en un seul envoi.

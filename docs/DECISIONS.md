@@ -555,3 +555,14 @@ Complète D-086. François (10/12/2026) : en plus des commandes de la tournée, 
 - **Code** : comme D-086, avec les tournées, plus tard.
 Raison : une tournée qui ramène du transit peut être pleine alors que ses seules commandes ne le montrent pas.
 Tranché par : François (besoin, 10/12/2026) ; détail par Claude (option recommandée), modifiable.
+
+## D-088 — Fonctions à ajouter côté OTF : logistique, préparation des commandes, facturation des fermes en un clic (10/12/2026)
+François (10/12/2026, dicté « en vrac », note pour plus tard) : liste de fonctions qu'il voit **côté Ouvre ta ferme**, à préciser ensemble avant toute suite. Remise au propre dans docs/cahier-des-charges/fonctions-cote-otf.md (L-1 à L-8).
+- **Logistique** : fiches de tournée en numérique et sur papier, clients dans l'ordre de livraison (F15-R10 précisée) ; jauge des camions avec transit (déjà là : D-086, D-087).
+- **Préparation des commandes** (F16-R12 à R16, F16-R03 mise en accord, F16-T07 à T10) : liste à cocher sur téléphone ou imprimée ; tri par produit, par client ou par fournisseur ; provenance de chaque ligne (stock ou apport du jour) et transit montré à part ; menu sur chaque ligne (manquant, refusé à l'agréage, quantité modifiée, autre lot, commentaire) ; à la fin, **envoi groupé** des anomalies en une seule requête à la coordination, qui les valide ligne par ligne (cadre commun § 12).
+- **Facturation mensuelle des fermes en un clic** (F20-R19, F20-R20, F20-T06, F20-T07) : pour toutes les fermes ensemble, la facture des apports et la facture de la commission, contrôlées sur une seule liste puis émises d'un seul geste ; la commission est déduite toute seule (plus de versements saisis un par un).
+- **Où elles vivront** (OTF ou Le Cageot lisant OTF) et **qui les développe** : non tranché, Q-062. Points de détail : Q-063 (préparation), Q-064 (facturation : contenu de la facture des apports, commission ou prestation, D-031).
+- **Choix sans enjeu métier pris par recommandation** (règle 4), modifiables par François : anomalies envoyées en une fois à la fin, avec un envoi immédiat possible pour un manque urgent ; le tri choisi est gardé pour la personne ; une ferme qui conteste sort de la série de factures sans bloquer les autres.
+- **Rien n'est lancé** : ni code, ni demande au développeur d'OTF, sur demande de François.
+Raison : la préparation et la facturation des fermes sont les tâches les plus longues de la coordination après la répartition ; écrire le besoin une fois, quel que soit l'outil qui le portera, évite de le perdre.
+Tranché par : François (besoin, 10/12/2026 ; « remets ça au propre et inscris ça dans les registres ») ; rédaction et détail par Claude (option recommandée), modifiables.
