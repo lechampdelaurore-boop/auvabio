@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 (la coordination modifie les tournées à tout moment)
+- docs/DECISIONS.md : D-101. docs/cahier-des-charges/F15-tournees-et-collecte.md (F15-R07, F15-R24, § 6, F15-T20). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-10 (navigation vers le client, position géoréférencée)
 - docs/DECISIONS.md : D-100. docs/cahier-des-charges/F17-livraison.md (F17-R18, F17-T10). docs/ETAT_DU_PROJET.md.
 
