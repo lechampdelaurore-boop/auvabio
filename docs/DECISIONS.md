@@ -596,3 +596,13 @@ Répond en partie à Q-062 (D-088). François (10/12/2026) : ces fonctions peuve
 - **Plus tard** : intégration au code d'OTF (voie 3, D-032) ou lien par API, à décider avec François puis avec le développeur d'OTF (Q-062 reste ouverte pour ce choix).
 Raison : avancer sans attendre la décision sur le code d'OTF, sans rien construire qu'il faudrait jeter ensuite.
 Tranché par : François (10/12/2026) ; mise en œuvre (ensemble séparé, lecture seule des commandes, émission des factures dans l'outil de vente) par Claude, modifiable.
+
+## D-092 — Lien Le Cageot – OTF d'abord par l'API d'OTF, sans API de Socleo ; les deux sens du mot « transit » (10/12/2026)
+Complète D-091. François (10/12/2026) :
+- **Lien avec OTF** : on commence par l'API d'OTF ; on prévoit que ce soit éventuellement intégré plus tard au code d'OTF (voie 3, D-032). Q-062 répondue sur ce point. Le code reste donc rangé en ensembles séparés qui ne passent que par des actions de l'API (D-091).
+- **Commandes lues par l'API d'OTF, pas de Socleo** (Q-065) : François ne veut **pas** prévoir d'API de Socleo pour l'instant. Les lots 14 et 15 lisent donc les commandes et la répartition par l'API d'OTF, en lecture seule (F21). Conséquence : ils peuvent être codés et essayés en données fictives, mais ne serviront pour de vrai que lorsque la vente sera passée dans OTF ; d'ici là, la préparation et la facturation restent dans Socleo. La recommandation de Q-065 (API de Socleo) est écartée. D-076 (secours de la vente) n'est pas modifiée ici.
+- **« Transit », premier sens** : ce que les fermes livrent pour la livraison du lendemain, par opposition au **stock**, commandé à l'avance et gardé parfois plusieurs semaines (F16-R14, F09-R05).
+- **« Transit », second sens**, toujours accompagné d'un sens de circulation : « transit 03 vers 63 », commandes de fermes de l'Allier pour la vente dans le Puy-de-Dôme ; et l'inverse, « transit 63 vers 03 » (F15-R21, F16-R14). Les écrans diront toujours lequel des deux sens est en jeu.
+- **À confirmer** avec le chauffeur-livreur et l'employé de la coordination (François : « il est possible que je me trompe ») : Q-061, Q-063.
+Raison : un même mot pour deux choses, dans la liste de préparation et dans la jauge, conduirait à des erreurs de préparation.
+Tranché par : François (10/12/2026), sous réserve de confirmation ; affichage des deux sens par Claude, modifiable.
