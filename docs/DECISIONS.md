@@ -663,3 +663,14 @@ François (10/12/2026) :
 - Recettes F17-T07, F18-T06 ; fonctions-cote-otf.md L-11, L-12.
 Raison : traiter vite toutes les réserves au même endroit, et savoir à tout moment combien de caisses chaque client doit rendre.
 Tranché par : François (10/12/2026) ; détails par Claude, modifiables.
+
+## D-099 — Écran du livreur simplifié, réserves par catégorie, vente à la sauvette (10/12/2026)
+François (10/12/2026), après avoir comparé l'écran actuel « Suivi des livraisons » et la maquette :
+- L'écran actuel est « très mal foutu » : **beaucoup trop de clics** et des **boutons trop petits**, surtout les plus et moins des caisses. Bien : informations client, produits et consignes fermés au départ, emballages ouvert. F17-R14 réécrite (moins de gestes, gros boutons).
+- **Réserves** : le motif est toujours « produit non conforme », donc pas de champ motif ; on garde le choix du produit ; catégories : produit manquant, produit détérioré, défaut de DLC ou DDM, défaut d'agréage, défaut d'étiquetage (« ça fait déjà limite trop »), et au besoin « autre » précisé dans le commentaire ; **une seule case de commentaire**, sans titre ni message (F17-R16). Dicté « DDM low » : compris comme DDM (date de durabilité minimale), modifiable.
+- **Vente à la sauvette** : les produits en trop sont proposés aux clients pendant la tournée plutôt que gaspillés ; l'option est dans l'écran du livreur, et l'information est centralisée proprement à la coordination (F17-R17, L-13).
+- **Types de caisses** différenciés par un code couleur, comme le stock et le transit (F18-R13).
+- Choix sans enjeu métier par recommandation (règle 4), modifiables : boutons plus et moins d'au moins 56 pixels ; réceptionnaire en un geste ; vente notée parmi les colis en trop chargés, sans prix saisi (tarif habituel du client) ; grandes caisses en une couleur, petites en une autre, hautes pleines, basses cerclées, palox en gris ; à l'écran, les volets se rouvrent comme on les a laissés.
+- Recettes F17-T08, F17-T09.
+Raison : un livreur au volant d'une tournée doit noter vite, sans erreur de ligne, et rien de ce qui se passe chez le client ne doit se perdre.
+Tranché par : François (10/12/2026) ; détails par Claude, modifiables.
