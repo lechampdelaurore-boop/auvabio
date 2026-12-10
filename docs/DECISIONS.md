@@ -626,6 +626,19 @@ Tranché par : François (10/12/2026) ; signalement d'une mention manquante par 
 François (10/12/2026), d'après le bon de préparation de Socleo (F16 § 3) : la quantité s'affiche en colis (le plus courant) ou en unités ; la liste s'organise par livraison, par client, par fournisseur ou par produit ; le chauffeur-livreur travaille par produit, qui lui fait faire moins de manipulations.
 - F16-R13 passe de trois à **quatre tris** (ajout « par livraison ») et prend l'affichage en colis ou en unités ; F16-T07 mise en accord.
 - **Choix sans enjeu métier par recommandation** (règle 4), modifiable : tri par produit au départ, puis chacun garde son dernier tri.
-- Restent à comprendre avec l'employé de la coordination et le chauffeur-livreur : la marque d'une lettre et le code court de chaque ligne du bon de préparation (Q-063).
+- Restent à comprendre avec l'employé de la coordination et le chauffeur-livreur : la marque d'une lettre et le code court de chaque ligne du bon de préparation (Q-063). Complété par D-096 : la marque « O » signale une ligne qui sort du stock.
 Raison : reprendre ce qui marche déjà dans le bon de préparation, en y ajoutant les coches et les anomalies.
 Tranché par : François (10/12/2026) ; tri de départ par Claude, modifiable.
+
+## D-096 — Préparation : commencer par le stock, coches qui restent visibles, contrôle par client (10/12/2026)
+François (10/12/2026) :
+- Dans le bon de préparation de Socleo, la marque « O » d'une ligne veut dire qu'elle **sort du stock** ; sans marque, c'est la livraison de la ferme pour la livraison du lendemain (« transit », D-092). Le Cageot l'écrit en clair sur chaque ligne (F16-R14). Reste à comprendre le code court des lignes du stock (lot ou emplacement, Q-063).
+- Le chauffeur-livreur commence souvent par le stock, avant l'arrivée des fermes, puis répartit sur les piles des clients ; il coche sur papier au fur et à mesure.
+- **Papier et téléphone** : la version papier reste très importante (redondance, sécurité) ; la version téléphone s'en rapproche, au moins au début : une ligne cochée **reste dans la liste**, marquée comme faite (F16-R12).
+- **Filtres** : stock seulement, certains clients, certaines fermes ; avec les tris par produit, client ou fournisseur (F16-R17, F16-R13).
+- **Contrôle par client** : à la fin, on compte les colis de chaque palette et on compare au bon de livraison ; il faut donc le **nombre de colis prévu par client** sur le bon de livraison (demande à OTF, L-9) et à l'écran de contrôle du Cageot (F16-R18) ; un écart devient une anomalie.
+- **Lisibilité** (F16-R19) : sur Socleo « on ne voit rien », tout est écrit petit de la même façon ; le Cageot hiérarchise (regroupement en gros et surligné, comme le surligneur du chauffeur-livreur sur le nom des produits), marque nettement chaque changement de client ou de ferme, et montre toujours où on en est ; sur papier aussi.
+- Choix sans enjeu métier par recommandation (règle 4), modifiables : filtre « transit seulement » en plus ; papier imprimé avec le tri et le filtre choisis ; nombre compté saisi ou confirmé d'un geste.
+- Recettes F16-T11, F16-T12 ; fonctions-cote-otf.md L-9, L-10.
+Raison : coller à la façon de travailler du chauffeur-livreur et éviter de recompter les colis ligne par ligne.
+Tranché par : François (10/12/2026) ; détail par Claude, modifiable.

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 (préparation : stock d'abord, coches, contrôle par client)
+- docs/DECISIONS.md : D-096 (et renvoi dans D-095). docs/cahier-des-charges/ : F16-preparation-et-chargement.md (§ 3, F16-R12, F16-R17, F16-R18, F16-R19, écran 2 ter, § 6, F16-T11, F16-T12), fonctions-cote-otf.md (L-9, L-10), questions-ouvertes.md (Q-063). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-10 (bon de préparation)
 - docs/DECISIONS.md : D-095. docs/cahier-des-charges/ : F16-preparation-et-chargement.md (§ 3, F16-R13, F16-T07), questions-ouvertes.md (Q-063). docs/ETAT_DU_PROJET.md.
 
