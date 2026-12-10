@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 10/12/2026 (nuit) : lien entre Le Cageot et OTF d'abord par l'API d'OTF, une intégration au code d'OTF restant possible plus tard ; les commandes des lots 14 et 15 seront lues par l'API d'OTF, pas d'API de Socleo pour l'instant (ces fonctions serviront donc une fois la vente passée dans OTF) ; les deux sens du mot « transit » notés (livraison des fermes pour le lendemain, opposée au stock ; « transit 03 vers 63 » et l'inverse), à confirmer avec le chauffeur-livreur et l'employé de la coordination (D-092).
 - 10/12/2026 (nuit) : les fonctions de logistique, de préparation et de facturation des fermes (D-088) se coderont d'abord dans Le Cageot, comme un ensemble séparé qui pourra rejoindre OTF plus tard (code d'OTF ou API) (D-091) ; lots 14 et 15 ajoutés au premier chantier. Le Cageot lira les commandes et la répartition dans l'outil de vente sans les modifier : d'où les lire reste à choisir (Q-065). Pas encore de code.
 - 10/12/2026 (soir) : la réserve d'un camion varie selon la saison et au cas par cas, et les piles de caisses vides transportées se règlent chaque jour (D-090).
 - 10/12/2026 (soir) : premiers repères de la jauge des camions donnés par François (D-089) : 3 GB = 2 GH, 2 PH = 1 GH, 3 PB = 2 PH ; au moins deux camions de volumes différents, avec une réserve possible pour le chargement propre du propriétaire, capacités notées hors dépôt ; estimations à affiner avec l'employé de la coordination et le chauffeur-livreur.

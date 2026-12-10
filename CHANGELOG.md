@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 (lien par API, sens du mot transit)
+- docs/DECISIONS.md : D-092. docs/cahier-des-charges/ : F16-preparation-et-chargement.md (F16-R14), F15-tournees-et-collecte.md (F15-R21), questions-ouvertes.md (Q-061, Q-062, Q-063, Q-065), fonctions-cote-otf.md (§ 1, § 4, § 5), premier-chantier-lots.md (lot 14). docs/ROADMAP.md (11). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-10 (fonctions côté OTF codées d'abord dans Le Cageot)
 - docs/DECISIONS.md : D-091. docs/cahier-des-charges/ : fonctions-cote-otf.md (§ 1, § 4, § 5), questions-ouvertes.md (Q-062 répondue en partie, Q-065), premier-chantier-lots.md (lots 14 et 15, § 4). docs/ROADMAP.md (9, 9.2, 11). docs/ETAT_DU_PROJET.md.
 
