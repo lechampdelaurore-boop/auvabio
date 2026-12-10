@@ -12,6 +12,13 @@ Chauffeur-livreur ou livreur extérieur (sur téléphone) ; coordination (suit e
 - Socleo, écran « Livraisons » mobile : date + tournée, Démarrer, pour chaque client : adresse, observations, produits (nombre de colis), consignes déposées et récupérées, emballages, réserves, réceptionnaire, joindre le bon de livraison, **signature électronique** ; justificatif envoyé au client ; la livraison validée met « Livré » sur la commande ; **données perdues si on quitte l'écran ou met la tournée en pause** ; vide sur ordinateur [D] [C].
 - Est-ce utilisé chez nous ? Inconnu [C] ; Q-017.
 - Bons de livraison papier dans l'ordre de tournée [D].
+- 10/12/2026, capture d'un bon de livraison client de Socleo montrée par François (gardée hors dépôt, elle contient des données réelles) [C] :
+  - **Réglages de l'édition** : type (« Bon de livraison client »), titre, note, tarification (valorisé ou non), « Ordonner et filtrer avec la tournée », options : fusionner les bons de livraison, un bon par bon de commande client, afficher le conditionnement, afficher l'origine, masquer les références, réduire le nombre de pages, numéros de page ; boutons Télécharger, Imprimer, Extraire.
+  - **En-tête** : l'association, le client, la date, le numéro du bon ; cases « Nombre de colis » et « Visa » à remplir à la livraison.
+  - **Observations du client** : texte libre souvent long, qui sert de consigne au chauffeur (tournées concernées, jours, accès au lieu, livraison sur palette et échange de palettes). Ces consignes peuvent contenir un code d'accès : jamais au dépôt, et dans Le Cageot visibles seulement par la coordination et le chauffeur du jour.
+  - **Une ligne par produit et par ferme** : référence, désignation et origine, mention bio, **producteur**, prix HT à l'unité ou au kilo, quantité (colis, puis poids ou volume), montant, TVA, **conditionnement en nombre et type de caisses** (par exemple « 12 caisse bois »), observation (date de durabilité, numéro de lot).
+  - **Pied** : sous-total du nombre de colis par type de caisse livrés, total en colis et en kg, total HT, TVA, TTC.
+  - Ce que cela apprend : le bon de livraison porte déjà le nombre de colis et le type de caisse de chaque ligne, ce qu'il faut à la jauge des camions (F15-R15) ; le bon de livraison et sa valorisation restent faits par l'outil de vente (OTF demain, D-093), la fiche de tournée et la liste de préparation (F15-R10, F16-R12) les lisent.
 
 ## 4. Règles métier
 | N° | Règle | Source |

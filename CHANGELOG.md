@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 (bon de livraison de Socleo)
+- docs/cahier-des-charges/F17-livraison.md (§ 3 : structure d'un bon de livraison client de Socleo, sans donnée réelle).
+
 ## 2026-12-10 (factures pour le compte des fermes : point pour le développeur d'OTF)
 - docs/cahier-des-charges/ : questions-ouvertes.md (Q-064), fonctions-cote-otf.md (§ 1).
 
