@@ -621,3 +621,11 @@ François (10/12/2026), à propos de la synthèse transporteur de Socleo (F15 §
 - Les observations contiennent des coordonnées et parfois des codes d'accès : visibles seulement par la coordination et le chauffeur du jour (F15 § 3), jamais au dépôt.
 Raison : document de transport exigé par la loi ; le chauffeur doit pouvoir livrer sans appeler la coordination.
 Tranché par : François (10/12/2026) ; signalement d'une mention manquante par Claude (option recommandée), modifiable.
+
+## D-095 — Liste de préparation : quatre tris, colis ou unités (10/12/2026)
+François (10/12/2026), d'après le bon de préparation de Socleo (F16 § 3) : la quantité s'affiche en colis (le plus courant) ou en unités ; la liste s'organise par livraison, par client, par fournisseur ou par produit ; le chauffeur-livreur travaille par produit, qui lui fait faire moins de manipulations.
+- F16-R13 passe de trois à **quatre tris** (ajout « par livraison ») et prend l'affichage en colis ou en unités ; F16-T07 mise en accord.
+- **Choix sans enjeu métier par recommandation** (règle 4), modifiable : tri par produit au départ, puis chacun garde son dernier tri.
+- Restent à comprendre avec l'employé de la coordination et le chauffeur-livreur : la marque d'une lettre et le code court de chaque ligne du bon de préparation (Q-063).
+Raison : reprendre ce qui marche déjà dans le bon de préparation, en y ajoutant les coches et les anomalies.
+Tranché par : François (10/12/2026) ; tri de départ par Claude, modifiable.
