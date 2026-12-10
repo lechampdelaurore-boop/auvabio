@@ -671,6 +671,7 @@ François (10/12/2026), après avoir comparé l'écran actuel « Suivi des livra
 - **Vente à la sauvette** : les produits en trop sont proposés aux clients pendant la tournée plutôt que gaspillés ; l'option est dans l'écran du livreur, et l'information est centralisée proprement à la coordination (F17-R17, L-13).
 - **Types de caisses** différenciés par un code couleur, comme le stock et le transit (F18-R13).
 - Choix sans enjeu métier par recommandation (règle 4), modifiables : boutons plus et moins d'au moins 56 pixels ; réceptionnaire en un geste ; vente notée parmi les colis en trop chargés, sans prix saisi (tarif habituel du client) ; grandes caisses en une couleur, petites en une autre, hautes pleines, basses cerclées, palox en gris ; à l'écran, les volets se rouvrent comme on les a laissés.
+- Précisions du même soir : chaque nombre de caisses se tape aussi directement au clavier en touchant le chiffre (F18-R10) ; palox du producteur et palox de l'association bien différenciés (F18-R13).
 - Recettes F17-T08, F17-T09.
 Raison : un livreur au volant d'une tournée doit noter vite, sans erreur de ligne, et rien de ce qui se passe chez le client ne doit se perdre.
 Tranché par : François (10/12/2026) ; détails par Claude, modifiables.
