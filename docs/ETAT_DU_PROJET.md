@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 10/12/2026 (nuit) : préparation des commandes précisée par François (D-096) : papier toujours possible ; sur téléphone, une ligne cochée reste visible ; filtres « stock seulement », par client, par ferme ; contrôle par client à la fin avec le nombre de colis prévu, aussi à demander sur le bon de livraison d'OTF ; mise en page hiérarchisée et lisible d'un coup d'œil (produits surlignés, changements de client ou de ferme bien marqués, avancement visible).
 - 10/12/2026 (nuit) : bon de préparation de Socleo décrit sans donnée réelle (F16 § 3) ; la liste de préparation du Cageot se trie par produit, client, livraison ou fournisseur, en colis ou en unités, tri par produit au départ (D-095).
 - 10/12/2026 (nuit) : structure d'un bon de livraison et de la synthèse transporteur de Socleo notée sans donnée réelle (F17 § 3, F15 § 3) ; la synthèse transporteur du Cageot porte toujours le nom du client, l'adresse, le nombre de colis et le poids (obligations légales), plus le téléphone et les observations de livraison (D-094).
 - 10/12/2026 (nuit) : les factures mensuelles des fermes (apports et commission) seront faites par OTF, avec une option à y ajouter pour toutes les faire d'un coup ; Le Cageot nourrit le stock commun du site marchand géré par OTF ; on se passe de Socleo au plus vite, sans y passer de temps (D-093 ; l'option à ajouter dans OTF est à voir avec son développeur).
