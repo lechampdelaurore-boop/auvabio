@@ -545,3 +545,13 @@ Demande de François (10/12/2026) : pour chaque livraison, une jauge de rempliss
 - **Code** : pas maintenant. Les tournées restent dans Socleo pendant le premier chantier (D-033) ; la jauge sera codée avec les tournées (F15). Les champs de l'emballage (déjà codé au lot 1.2) s'y ajouteront à ce moment-là.
 Raison : savoir la veille si une tournée tient dans le camion, en caisses comme en kilos, au lieu de le découvrir au chargement.
 Tranché par : François (besoin et unités, 10/12/2026) ; détail par Claude (option recommandée), modifiable.
+
+## D-087 — La jauge des camions compte aussi le transit et les chargements en plus (10/12/2026)
+Complète D-086. François (10/12/2026) : en plus des commandes de la tournée, il y a souvent des choses à transporter, surtout le transit : des fermes d'un secteur ont vendu à des clients d'une autre tournée ; leurs colis sont récupérés pendant la tournée de leur secteur et déposés à la plateforme principale (exemple donné : la tournée de l'Allier, le jeudi, porte en plus le transit vers le Puy-de-Dôme).
+- **F15-R21, transit entre tournées** : compté dans la jauge de la tournée qui le porte, de l'arrêt de chargement à l'arrêt de dépose, montré à part (« dont transit ») ; repris tout seul des commandes et bons de commande lus dans l'outil de vente (D-077) ; compté ensuite dans la tournée des clients à partir de son départ. Le mot « transit » désigne ici le transport, pas le circuit de F09-R05.
+- **F15-R22, chargement en plus** : ajouté à la main sur la tournée du jour (transit pas encore connu, retours aux fermes, palettes ou caisses vides, matériel), avec quantité, poids, arrêts de chargement et de dépose ; tracé ; s'il revient chaque semaine, inscrit sur la tournée type et proposé chaque jour, à confirmer.
+- Recettes F15-T12 et F15-T13 (valeurs fictives) ; écrans 1 et 2 de F15 ; cadre commun § 4 ; modèle des données § 8 ; question Q-061.
+- **Choix sans enjeu métier pris par recommandation** (règle 4), modifiables par François : transit déduit des commandes plutôt que ressaisi ; chargement en plus récurrent rattaché à la tournée type et confirmé chaque jour.
+- **Code** : comme D-086, avec les tournées, plus tard.
+Raison : une tournée qui ramène du transit peut être pleine alors que ses seules commandes ne le montrent pas.
+Tranché par : François (besoin, 10/12/2026) ; détail par Claude (option recommandée), modifiable.
