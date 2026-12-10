@@ -23,7 +23,7 @@ Bureau (tout, en lecture) ; production (planification, fermes) ; coordination (o
 | F22-R05 | Écarts à la règle de répartition | bureau | liste mensuelle des écarts (F09-R15) avec motif et auteur | [S] |
 | F22-R06 | Pertes et non-conformités | bureau, production | par ferme, produit, cause, coût et qui le porte | [S] ; F14 |
 | F22-R07 | Stock | coordination, bureau, comptabilité | niveau et valeur par zone et par type, âge des lots, lots proches de la DLC, courte durée de plus de 12 jours, écarts d'inventaire | [D] ; F12, F13 |
-| F22-R08 | Tournées | coordination, bureau | par tournée : clients, poids, kilomètres, heures, coût estimé, dépassements de capacité | [S] ; F15 |
+| F22-R08 | Tournées | coordination, bureau | par tournée : clients, poids, kilomètres, heures, coût estimé, dépassements de capacité ; **remplissage au départ** (volume en équivalent GH et poids, en % de la capacité) et écart avec l'état du camion constaté au chargement (F16-R11), pour affiner les capacités | [S] ; F15 ; D-086 |
 | F22-R09 | Caisses | coordination | soldes par client et par ferme, caisses perdues | [S] ; F18 |
 | F22-R10 | Régularité des fermes | production | offres envoyées à l'heure, bons de commande lus, écarts de réception | [S] |
 | F22-R11 | Relevés et paiements | bureau, comptabilité | montants dus, payés, contestés, par période | F20 |

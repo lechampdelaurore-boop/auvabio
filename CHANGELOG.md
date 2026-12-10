@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 (jauge de remplissage des camions)
+- docs/DECISIONS.md : D-086. docs/cahier-des-charges/ : F15-tournees-et-collecte.md (F15-R04, F15-R14 à R20, écrans 1 et 5, garde-fous, F15-T06 à T11, Q-060), F01-referentiels.md (F01-R18, écran 4), F16-preparation-et-chargement.md (F16-R11, écran 3, F16-T06), F22-tableaux-de-bord.md (F22-R08), 00-cadre-commun.md (Véhicule, Tournée du jour, Emballage), modele-des-donnees.md (§ 8), questions-ouvertes.md (Q-060). docs/ROADMAP.md (9, 9.2). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-09 (règle des 15 jours au code)
 - logiciel/ : migrations/0017_regle_15_jours.sql (table charge_perte), src/lib/metier/regle-15-jours.ts (et son test), base/schema.ts, stock/stock.ts, stock/releve.ts, stock/justificatifs.ts, api/actions/stock.ts (stock.pertes.proposer_charge ; « charge » et « motif_charge » sur stock.mouvements.enregistrer), api/actions/requetes.ts, composants/RegleQuinzeJours.svelte, routes/stock et routes/requetes, scripts/sauvegarde.js, stock/regle-15-jours.base.test.ts, tests de stock, relevé et justificatifs, essais/connexion.spec.ts. docs/DECISIONS.md : D-085. docs/cahier-des-charges/modele-des-donnees.md, scenarios/lots-0-a-4.md (S3-14). docs/ROADMAP.md (11). docs/ETAT_DU_PROJET.md.
 

@@ -274,6 +274,8 @@ Chaque geste d'écran correspond à une action (F25-R01, F25-T01). Colonne « Ni
 | Mercuriale | date de vente, débouché, version, publiée le, lignes | retours |
 | Commande de stock | ferme, produit, quantité, date et créneau de livraison (réglage), heure limite de réponse (réglage), état (envoyée, « je livrerai », « je livrerai une partie », « je ne peux pas » avec motif, livrée) ; pour une réponse partielle : quantité promise par ligne (jamais au-dessus de la quantité demandée), motif, mot, quand et par qui (E-18, E-19, F12-R24, D-084) | horaires ; heure limite (Q-059) |
 | Inventaire | zones, état, lignes en requête (F13-R17) | procédure avec Romain |
+| Véhicule (jauge des camions, D-086) | nom, capacité en équivalent GH (décimal, peut rester vide), charge utile (kg, peut rester vide), actif, valable du (une capacité changée ne réécrit pas les jauges passées) | capacités réelles (Q-060) |
+| Compléments pour la jauge | sur *Emballage* (déjà codé au lot 1.2) : coefficient en équivalent GH (décimal, GH = 1) et poids à vide (grammes), vides au départ ; sur *Produit* : encombrement en équivalent GH, pour un produit sans caisse ; sur la tournée du jour : jauge au départ gardée (volume, poids, pourcentages, « incomplète ») et état constaté au chargement (F16-R11) | coefficients et poids mesurés (Q-060) |
 | Planification et offres reprises | copie lisible des planifications, offres et ventes de Zandoly, sans recalcul | plan de reprise (F23) |
 
 ## 9. Correspondance avec Zandoly (structure seulement)
