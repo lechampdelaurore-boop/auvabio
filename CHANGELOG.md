@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 (mentions obligatoires de la synthèse transporteur)
+- docs/DECISIONS.md : D-094. docs/cahier-des-charges/F15-tournees-et-collecte.md (F15-R23, F15-T14). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-10 (synthèse transporteur et liste des tournées de Socleo)
 - docs/cahier-des-charges/F15-tournees-et-collecte.md (§ 3, sans donnée réelle).
 

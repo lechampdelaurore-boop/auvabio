@@ -614,3 +614,10 @@ Complète D-091 et D-092. François (10/12/2026) :
 - D-076 (secours de la vente, qui prévoit l'API de Socleo) n'est pas modifiée ici ; question posée à François.
 Raison : OTF tient déjà les obligations légales de la facturation et a toutes les informations pour faire les factures.
 Tranché par : François (10/12/2026) ; l'option à ajouter dans OTF reste à voir avec son développeur.
+
+## D-094 — Mentions obligatoires de la synthèse transporteur (10/12/2026)
+François (10/12/2026), à propos de la synthèse transporteur de Socleo (F15 § 3) : il est très important qu'elle garde toutes ses informations, parce que ce sont des obligations légales, notamment le **poids**, le **nombre de colis**, l'**adresse** et le **nom du client** ; il est bon aussi d'y avoir les observations, avec le **téléphone** et la façon de livrer.
+- F15-R23 et F15-T14 : ces quatre mentions sont toujours présentes, sur l'écran et sur papier, et ne se retirent par aucun réglage ; téléphone et observations s'y ajoutent ; une mention manquante est signalée avant l'impression.
+- Les observations contiennent des coordonnées et parfois des codes d'accès : visibles seulement par la coordination et le chauffeur du jour (F15 § 3), jamais au dépôt.
+Raison : document de transport exigé par la loi ; le chauffeur doit pouvoir livrer sans appeler la coordination.
+Tranché par : François (10/12/2026) ; signalement d'une mention manquante par Claude (option recommandée), modifiable.
