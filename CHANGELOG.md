@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 (fonctions côté OTF codées d'abord dans Le Cageot)
+- docs/DECISIONS.md : D-091. docs/cahier-des-charges/ : fonctions-cote-otf.md (§ 1, § 4, § 5), questions-ouvertes.md (Q-062 répondue en partie, Q-065), premier-chantier-lots.md (lots 14 et 15, § 4). docs/ROADMAP.md (9, 9.2, 11). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-10 (réserve qui varie et caisses vides dans la jauge)
 - docs/DECISIONS.md : D-090. docs/cahier-des-charges/ : F15-tournees-et-collecte.md (§ 3, F15-R17, F15-R22, F15-T17, F15-T18), F01-referentiels.md (F01-R18), modele-des-donnees.md (§ 8), questions-ouvertes.md (Q-060). docs/ETAT_DU_PROJET.md.
 

@@ -586,3 +586,13 @@ Complète D-089. François (10/12/2026) : la part qu'il garde dans son camion po
 - **Choix sans enjeu métier pris par recommandation** (règle 4), modifiables par François : saisons sous forme de périodes datées plutôt que de mois fixes ; caisse vide comptée comme une pleine tant qu'elle n'est pas mesurée (prudence).
 Raison : sans ces deux réglages, la jauge annoncerait de la place qui n'existe pas.
 Tranché par : François (besoin, 10/12/2026) ; détail par Claude (option recommandée), modifiable.
+
+## D-091 — Les fonctions de logistique, de préparation et de facturation se codent d'abord dans Le Cageot (10/12/2026)
+Répond en partie à Q-062 (D-088). François (10/12/2026) : ces fonctions peuvent être codées dans Le Cageot pour l'instant, en attendant de décider ce que l'on fait du code d'OTF (le modifier, ou faire Le Cageot autour avec des API) ; d'abord comme un outil à part, ensuite intégrées au code d'OTF ou reliées par une API.
+- **Où** : dans `logiciel/`, comme un ensemble séparé, qui ne parle au reste du Cageot et à l'outil de vente que par des actions de l'API (F25-R01, F21 § 2.4), pour pouvoir le déplacer plus tard sans le réécrire.
+- **Ce qui ne change pas** : la répartition, les commandes et les bons de commande restent dans l'outil de vente (D-077) ; Le Cageot les **lit** seulement, sans jamais les recréer ni les modifier. Source à choisir : Q-065.
+- **Facturation** : Le Cageot calcule et prépare les factures du mois des fermes ; les factures légales restent émises par l'outil de vente tant que rien d'autre n'est décidé (numérotation, facture électronique, F20-R10) ; émettre depuis Le Cageot demanderait l'avis de l'expert-comptable (Q-064).
+- **Découpage** : lots 14 (logistique et préparation) et 15 (facturation des fermes) ajoutés au premier chantier (premier-chantier-lots.md), un à la fois, après la réponse à Q-065. Pas de code dans cette PR.
+- **Plus tard** : intégration au code d'OTF (voie 3, D-032) ou lien par API, à décider avec François puis avec le développeur d'OTF (Q-062 reste ouverte pour ce choix).
+Raison : avancer sans attendre la décision sur le code d'OTF, sans rien construire qu'il faudrait jeter ensuite.
+Tranché par : François (10/12/2026) ; mise en œuvre (ensemble séparé, lecture seule des commandes, émission des factures dans l'outil de vente) par Claude, modifiable.
