@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 (factures pour le compte des fermes : point pour le développeur d'OTF)
+- docs/cahier-des-charges/ : questions-ouvertes.md (Q-064), fonctions-cote-otf.md (§ 1).
+
 ## 2026-12-10 (factures des fermes faites par OTF)
 - docs/DECISIONS.md : D-093. docs/cahier-des-charges/ : F20-facturation-et-paiement-des-fermes.md (F20-R19), premier-chantier-lots.md (lot 15), questions-ouvertes.md (Q-064), fonctions-cote-otf.md (§ 1). docs/ETAT_DU_PROJET.md.
 
