@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 (repères de la jauge des camions)
+- docs/DECISIONS.md : D-089. docs/cahier-des-charges/ : F15-tournees-et-collecte.md (§ 3, F15-R15, F15-R17, F15-T06, T07, T11, T14 à T16), F01-referentiels.md (F01-R18), 00-cadre-commun.md (Véhicule), modele-des-donnees.md (§ 8), questions-ouvertes.md (Q-060). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-10 (fonctions à ajouter côté OTF)
 - docs/cahier-des-charges/fonctions-cote-otf.md (nouveau). docs/DECISIONS.md : D-088. docs/cahier-des-charges/ : F16-preparation-et-chargement.md (F16-R03, F16-R12 à R16, écrans 2 et 2 bis, F16-T07 à T10, questions), F20-facturation-et-paiement-des-fermes.md (F20-R19, F20-R20, écran 2 bis, F20-T06, F20-T07, questions), F15-tournees-et-collecte.md (F15-R10, questions), questions-ouvertes.md (Q-062 à Q-064), README.md. docs/ROADMAP.md (9, 9.2). docs/ETAT_DU_PROJET.md.
 
