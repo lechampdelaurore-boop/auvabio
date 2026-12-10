@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 (transit dans la jauge des camions)
+- docs/DECISIONS.md : D-087. docs/cahier-des-charges/ : F15-tournees-et-collecte.md (§ 3, F15-R04, F15-R21, F15-R22, écrans 1 et 2, F15-T12, F15-T13, Q-061), 00-cadre-commun.md (Tournée du jour), modele-des-donnees.md (§ 8), questions-ouvertes.md (Q-061). docs/ROADMAP.md (9, 9.2). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-10 (jauge de remplissage des camions)
 - docs/DECISIONS.md : D-086. docs/cahier-des-charges/ : F15-tournees-et-collecte.md (F15-R04, F15-R14 à R20, écrans 1 et 5, garde-fous, F15-T06 à T11, Q-060), F01-referentiels.md (F01-R18, écran 4), F16-preparation-et-chargement.md (F16-R11, écran 3, F16-T06), F22-tableaux-de-bord.md (F22-R08), 00-cadre-commun.md (Véhicule, Tournée du jour, Emballage), modele-des-donnees.md (§ 8), questions-ouvertes.md (Q-060). docs/ROADMAP.md (9, 9.2). docs/ETAT_DU_PROJET.md.
 

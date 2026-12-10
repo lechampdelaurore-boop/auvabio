@@ -126,7 +126,7 @@ Chaque objet a un identifiant interne, une date de création, l'auteur, et un hi
 | *Non-conformité* | un problème signalé (réception, stock, livraison, réclamation client) | type, gravité, produit, lot, ferme, client, photos, décision, coût et qui le porte, état | *Réception*, *Lot*, *Livraison* |
 | *Tournée type* | un circuit habituel (par secteur et par jour) | nom, jours, véhicule, ordre habituel des arrêts, horaires | *Tournée du jour* |
 | *Véhicule* | un camion ou une camionnette, de l'association ou d'un prestataire | nom, capacité en équivalent caisse GH, charge utile en kg, actif (F15-R17, D-086) | *Tournée type*, *Tournée du jour* |
-| *Tournée du jour* | une tournée réelle à une date | date, tournée type, chauffeur, véhicule, arrêts ordonnés, poids total, volume en équivalent GH, jauge au départ (F15-R14), état (nouvelle, en cours, en pause, terminée) | *Arrêt de tournée* |
+| *Tournée du jour* | une tournée réelle à une date | date, tournée type, chauffeur, véhicule, arrêts ordonnés, poids total, volume en équivalent GH, transit et chargements en plus (F15-R21, F15-R22), jauge au départ (F15-R14), état (nouvelle, en cours, en pause, terminée) | *Arrêt de tournée* |
 | *Arrêt de tournée* | un client à livrer ou un point de collecte | client ou point, ordre, créneau, colis, caisses prévues, état, signature, réserves | *Tournée du jour*, *Livraison* |
 | *Emballage* | type de caisse consignée ou réemployable | nom, contenance, valeur de consigne, coefficient en équivalent GH, poids à vide (F01-R18) | *Mouvement d'emballage* |
 | *Mouvement d'emballage* | caisses déposées, reprises, prêtées à une ferme, rendues | emballage, client ou ferme, quantité (+ ou −), date, origine (livraison, réception, inventaire) | *Emballage* |
