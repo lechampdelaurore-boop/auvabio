@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 (écran du livreur simplifié, vente à la sauvette)
+- docs/DECISIONS.md : D-099. docs/cahier-des-charges/ : F17-livraison.md (F17-R14 réécrite, F17-R16, F17-R17, F17-T08, F17-T09), F18-caisses-consignees.md (F18-R13), fonctions-cote-otf.md (L-12, L-13). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-10 (réserves à la livraison, caisses consignées)
 - docs/DECISIONS.md : D-098. docs/cahier-des-charges/ : F17-livraison.md (F17-R14, F17-R15, F17-T07), F18-caisses-consignees.md (F18-R10 à R12, § 6, F18-T06), fonctions-cote-otf.md (L-11, L-12), questions-ouvertes.md (Q-017). docs/ETAT_DU_PROJET.md.
 
