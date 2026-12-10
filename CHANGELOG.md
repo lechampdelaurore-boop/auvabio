@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 (préparation et synthèse transporteur après l'essai de la maquette)
+- docs/DECISIONS.md : D-097 (et renvoi dans D-096). docs/cahier-des-charges/ : F16-preparation-et-chargement.md (F16-R14, F16-R18, écran 2 ter retiré, F16-T12), F15-tournees-et-collecte.md (F15-R23, F15-T19), fonctions-cote-otf.md (L-9). docs/ETAT_DU_PROJET.md.
+
 ## 2026-12-10 (piles des clients par ordre alphabétique)
 - docs/cahier-des-charges/F16-preparation-et-chargement.md (§ 3, F16-R13).
 
