@@ -636,9 +636,18 @@ François (10/12/2026) :
 - Le chauffeur-livreur commence souvent par le stock, avant l'arrivée des fermes, puis répartit sur les piles des clients ; il coche sur papier au fur et à mesure.
 - **Papier et téléphone** : la version papier reste très importante (redondance, sécurité) ; la version téléphone s'en rapproche, au moins au début : une ligne cochée **reste dans la liste**, marquée comme faite (F16-R12).
 - **Filtres** : stock seulement, certains clients, certaines fermes ; avec les tris par produit, client ou fournisseur (F16-R17, F16-R13).
-- **Contrôle par client** : à la fin, on compte les colis de chaque palette et on compare au bon de livraison ; il faut donc le **nombre de colis prévu par client** sur le bon de livraison (demande à OTF, L-9) et à l'écran de contrôle du Cageot (F16-R18) ; un écart devient une anomalie.
+- **Contrôle par client** : à la fin, on compte les colis de chaque palette et on compare au bon de livraison ; il faut donc le **nombre de colis prévu par client** sur le bon de livraison (demande à OTF, L-9) ; un écart devient une anomalie. L'écran de contrôle par client prévu ici dans Le Cageot est **retiré** par D-097.
 - **Lisibilité** (F16-R19) : sur Socleo « on ne voit rien », tout est écrit petit de la même façon ; le Cageot hiérarchise (regroupement en gros et surligné, comme le surligneur du chauffeur-livreur sur le nom des produits), marque nettement chaque changement de client ou de ferme, et montre toujours où on en est ; sur papier aussi.
 - Choix sans enjeu métier par recommandation (règle 4), modifiables : filtre « transit seulement » en plus ; papier imprimé avec le tri et le filtre choisis ; nombre compté saisi ou confirmé d'un geste.
 - Recettes F16-T11, F16-T12 ; fonctions-cote-otf.md L-9, L-10.
 Raison : coller à la façon de travailler du chauffeur-livreur et éviter de recompter les colis ligne par ligne.
 Tranché par : François (10/12/2026) ; détail par Claude, modifiable.
+
+## D-097 — Préparation et synthèse transporteur après l'essai de la maquette (10/12/2026)
+François (10/12/2026), en essayant la maquette cliquable de la préparation et de la tournée :
+- **Pas d'écran de contrôle par client** dans Le Cageot : « pas vraiment utile ». Il suffit que le **bon de livraison d'OTF** affiche le nombre de colis théorique de chaque client (L-9). F16-R18 et F16-T12 sont réécrites, l'écran « 2 ter » est retiré ; la fin de la préparation envoie directement les anomalies à la coordination. Remplace la partie « écran de contrôle » de D-096.
+- **S et T mieux distingués** sur le bon papier : un code couleur, S dans un rond d'une couleur, T dans un rond d'une autre couleur (F16-R14). Choix par recommandation (règle 4), modifiable : rond plein pour S, rond cerclé pour T, pour les distinguer aussi en noir et blanc ; même code à l'écran.
+- **Synthèse transporteur imprimable, sans la jauge** : la jauge est une information interne et n'a pas sa place sur le document imprimé (F15-R23, F15-T19). Choix par recommandation, modifiable : total des colis et du poids de la tournée en bas de la synthèse imprimée.
+- La jauge doit permettre d'**ajouter, modifier ou retirer** à la main ce qui voyage en plus des commandes (stock à déplacer, piles de caisses vides, matériel) : déjà prévu par F15-R22 ; la maquette le montre désormais.
+Raison : garder Le Cageot simple là où l'outil de vente fait déjà le travail, et rendre le papier lisible d'un coup d'œil.
+Tranché par : François (10/12/2026) ; détails par Claude, modifiables.
