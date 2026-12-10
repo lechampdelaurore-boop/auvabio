@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 (synthèse transporteur et liste des tournées de Socleo)
+- docs/cahier-des-charges/F15-tournees-et-collecte.md (§ 3, sans donnée réelle).
+
 ## 2026-12-10 (bon de livraison de Socleo)
 - docs/cahier-des-charges/F17-livraison.md (§ 3 : structure d'un bon de livraison client de Socleo, sans donnée réelle).
 
