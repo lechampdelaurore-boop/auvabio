@@ -679,7 +679,9 @@ export const alerte = pgTable('alerte', {
 	fermeeLe: instant('fermee_le'),
 	fermeePar: uuid('fermee_par').references(() => utilisateur.id),
 	motif: text('motif'),
-	version: integer('version').notNull().default(1)
+	version: integer('version').notNull().default(1),
+	/** Ferme concernée, quand l'alerte est destinée aux fermes : elle seule la voit (D-108). */
+	fermeId: uuid('ferme_id').references(() => ferme.id)
 });
 
 /** Clé physique d'une personne, second facteur WebAuthn (F02-R04 ; D-068) : seule la clé publique est gardée. */

@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
+	ageDuLot,
 	joursEcoules,
 	proposerCharge,
 	regleApplicable,
+	seuilAtteint,
+	texteAlerteAge,
 	texteDeLaCharge,
 	texteOutilDeVente
 } from './regle-15-jours';
@@ -59,5 +62,35 @@ describe('règle des 15 jours (D-081)', () => {
 		);
 		expect(texteOutilDeVente('ferme')).toContain('prix à 0 €');
 		expect(texteOutilDeVente('association')).toContain('+ 15 jours');
+	});
+});
+
+describe('âge des lots et alertes J+12, J+15 (D-108)', () => {
+	it('l’âge ne se compte que pour la courte durée', () => {
+		expect(ageDuLot('courte_duree', '2026-12-01', '2026-12-13')).toBe(12);
+		expect(ageDuLot('longue_conservation', '2026-12-01', '2026-12-13')).toBeNull();
+	});
+	it('seuils : rien avant J+12, J+12 de 12 à 14 jours, J+15 dès 15 jours', () => {
+		expect(seuilAtteint(null)).toBeNull();
+		expect(seuilAtteint(11)).toBeNull();
+		expect(seuilAtteint(12)).toBe('j12');
+		expect(seuilAtteint(14)).toBe('j12');
+		expect(seuilAtteint(15)).toBe('j15');
+		expect(seuilAtteint(40)).toBe('j15');
+	});
+	it('le message dit le jour du passage à l’association', () => {
+		const lot = {
+			numero: 'L-26-00001',
+			produit: 'Carotte',
+			ferme: 'Ferme fictive',
+			entreLe: '2026-12-01',
+			ageJours: 12,
+			colis: 4
+		};
+		expect(texteAlerteAge('j12', lot)).toContain('Le 16/12/2026');
+		expect(texteAlerteAge('j12', lot)).toContain('12 jours en stock');
+		expect(texteAlerteAge('j15', { ...lot, ageJours: 15 })).toContain(
+			'à la charge de l’association'
+		);
 	});
 });

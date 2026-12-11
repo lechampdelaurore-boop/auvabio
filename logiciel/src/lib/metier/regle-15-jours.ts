@@ -69,3 +69,39 @@ export const texteOutilDeVente = (charge: Charge) =>
 	charge === 'ferme'
 		? 'prix à 0 €, commentaire « − 15 jours »'
 		: 'prix normal, commentaire « + 15 jours »';
+
+// Âge des lots et alertes J+12, J+15 (F12-R06, F24 ; D-085, D-108).
+
+/** Jour où l'alerte d'avance se déclenche : trois jours avant le passage à la charge de l'association. */
+export const SEUIL_ALERTE_JOURS = 12;
+export const SEUILS_AGE = ['j12', 'j15'] as const;
+export type SeuilAge = (typeof SEUILS_AGE)[number];
+
+/** Âge d'un lot au jour donné, seulement pour un lot de courte durée (sinon null : la règle ne s'applique pas). */
+export const ageDuLot = (typeStock: string, entreLe: string, jour: string) =>
+	regleApplicable(typeStock) ? Math.max(0, joursEcoules(entreLe, jour)) : null;
+
+/** Le plus haut seuil atteint par un lot de courte durée, ou null avant J+12. */
+export function seuilAtteint(ageJours: number | null): SeuilAge | null {
+	if (ageJours === null) return null;
+	if (ageJours >= SEUIL_JOURS) return 'j15';
+	return ageJours >= SEUIL_ALERTE_JOURS ? 'j12' : null;
+}
+
+/** Message de l'alerte, le même pour la coordination et pour la ferme (aucun motif interne). */
+export function texteAlerteAge(
+	seuil: SeuilAge,
+	lot: {
+		numero: string;
+		produit: string;
+		ferme: string;
+		entreLe: string;
+		ageJours: number;
+		colis: number;
+	}
+) {
+	const debut = `Lot ${lot.numero} (${lot.produit}, ${lot.ferme}), entré le ${jourLisible(lot.entreLe)}, encore ${lot.colis} colis`;
+	return seuil === 'j12'
+		? `${debut} : ${lot.ageJours} jours en stock. Le ${jourLisible(ajouterJours(lot.entreLe, SEUIL_JOURS))}, il passe à la charge de l’association (règle des 15 jours).`
+		: `${debut} : ${lot.ageJours} jours en stock. Une perte serait désormais à la charge de l’association (règle des 15 jours).`;
+}

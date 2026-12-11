@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11 (complément du lot 3 : alertes J+12 et J+15)
+- logiciel/ : migration 0023 (ferme concernée d'une alerte destinée aux fermes, une seule alerte d'âge par lot, seuil et destinataire) ; src/lib/metier/regle-15-jours.ts (âge d'un lot, seuil atteint, message) ; src/lib/server/stock/age-des-lots.ts (création et fermeture des alertes, au plus une fois par heure depuis src/hooks.server.ts) ; src/lib/server/comptes/alertes.ts (une alerte destinée aux fermes n'est vue que par la ferme concernée) ; liste du stock : âge et seuil de chaque lot de courte durée, colonne « Âge » de l'écran « Stock » ; essais (regle-15-jours.spec.ts, age-des-lots.base.test.ts).
+- docs/ : D-108 ; D-085 (précision) ; ETAT_DU_PROJET.md, ROADMAP.md.
+
 ## 2026-12-11 (lot 14.6 du code : livraison, caisses par client, fin de tournée)
 - logiciel/ : src/lib/logistique/livraison.ts (caisses déposées pré-remplies, contrôle des réserves, compte de caisses sous zéro, fin de tournée) ; src/lib/server/logistique/livraison.ts (livraison d'un arrêt, réserves, vente à la sauvette, mouvements de caisses comptés une fois, photos du dépôt et des réserves, requêtes « reserve_livraison », « vente_sauvette », « ecart_caisses », rouvrir, fin de tournée) ; 10 actions « logistique.livraisons… », « logistique.caisses_clients.lister », « logistique.tournees.finir » ; migration 0022 ; sauvegarde des nouvelles tables ; tests (S14-34 à S14-40). docs/DECISIONS.md (précision de D-107). docs/cahier-des-charges/modele-des-donnees.md (§ 10.8). docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (étape 11).
 

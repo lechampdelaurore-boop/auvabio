@@ -23,6 +23,9 @@ export interface LotVue {
 	zone_id: string | null;
 	zone: string | null;
 	niveau: number;
+	/** Âge en jours d'un lot de courte durée (règle des 15 jours), null pour les autres (D-108). */
+	age_jours: number | null;
+	seuil_age: 'j12' | 'j15' | null;
 	version: number;
 }
 export interface JustificatifVue {
