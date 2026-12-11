@@ -1,6 +1,6 @@
 # Modèle des données du premier chantier (sous-étape 9.5)
 
-Statut : **version 1, figée pour les lots 0 à 4** du premier chantier (D-033, découpage : [premier-chantier-lots.md](premier-chantier-lots.md)) ; rédigée le 5/12/2026 en Opus 5.5 · Élevé ; décision D-043. Les objets des lots 5 à 13 sont **esquissés** (§ 8) et seront figés après les retours sur la maquette. Ce modèle précise le cadre commun § 5 ; en cas d'écart, il l'emporte pour le premier chantier. Aucune donnée réelle : les exemples sont fictifs.
+Statut : **version 1, figée pour les lots 0 à 4** du premier chantier, complétée le 11/12/2026 pour le lot 14 (§ 10, D-106) (D-033, découpage : [premier-chantier-lots.md](premier-chantier-lots.md)) ; rédigée le 5/12/2026 en Opus 5.5 · Élevé ; décision D-043. Les objets des lots 5 à 13 sont **esquissés** (§ 8) et seront figés après les retours sur la maquette. Ce modèle précise le cadre commun § 5 ; en cas d'écart, il l'emporte pour le premier chantier. Aucune donnée réelle : les exemples sont fictifs.
 
 Sources : cadre commun (§ 5 objets, § 12 requêtes), F01, F02, F03, F12, F24, F25, exigences de la maquette (E-01 à E-31), D-035, et la **structure** (noms des tables et des champs, sans les valeurs) de l'extraction de Zandoly du 3/12/2026 (voir § 9).
 
@@ -263,6 +263,7 @@ Chaque geste d'écran correspond à une action (F25-R01, F25-T01). Colonne « Ni
 | idees.signaler | boîte à idées (F24-R09) | tous | 2 |
 
 ## 8. Objets esquissés pour les lots 5 à 13 (à figer après les retours)
+Les lignes « Véhicule », « Compléments pour la jauge » et « Chargement en plus » sont **figées au § 10** (lot 14, D-106), qui l'emporte.
 | Objet | Champs pressentis | Question qui peut le changer |
 |---|---|---|
 | Offre, ligne d'offre | ferme, date de vente, débouché, état (brouillon, envoyée, validée, close), mot pour la coordination (facultatif, F05-R11) ; produit, quantité en colis | retours des producteurs (E-21, E-22) |
@@ -293,3 +294,123 @@ Chaque geste d'écran correspond à une action (F25-R01, F25-T01). Colonne « Ni
 | longue conservation (+ commandes de stock long) | Lot de type « longue conservation » + mouvements | niveau de départ = inventaire complet du jour de bascule, pas la « quantité restante » (plan de reprise, principe 4) |
 | commande | à décider (rôle des « commandes » à confirmer avec Romain) | ventes de mai 2023 à début décembre 2026 dans la copie complète de la base (D-075) ; reprises en totaux (plan de reprise, ligne 11) |
 Le détail (ordre, transformations, contrôles) est dans le [plan de reprise](plan-reprise-zandoly.md) ; les totaux de contrôle réels sont tenus hors dépôt.
+
+## 10. Lot 14 : logistique et préparation (ensemble séparé, D-091, D-106)
+Statut : **version 1, figée pour le lot 14** (11/12/2026, Opus 5.5 · Élevé, D-106). Elle remplace, pour ce lot, les lignes « Véhicule », « Compléments pour la jauge » et « Chargement en plus » du § 8. Exemples et chiffres : [scénarios du lot 14](scenarios/lot-14.md), entièrement fictifs.
+
+### 10.1 Règles propres au lot 14
+| N° | Règle | Source |
+|---|---|---|
+| LOG-01 | **Ensemble séparé** : ses tables vivent dans un schéma à part de la base (« logistique ») ; **aucune clé étrangère** vers les autres tables du Cageot ; un produit, une ferme, un client ou une personne y est désigné par sa **référence** (identifiant), lue par une action de l'API (§ 7, § 10.8). Le code est rangé dans un dossier à part, avec un cœur de calcul sans base de données ni écran. Ainsi l'ensemble peut rejoindre OTF plus tard sans être réécrit | D-091, D-092 |
+| LOG-02 | Il **utilise le socle** comme tous les lots : comptes et droits, historique non effaçable (M-04), clé unique par demande (M-10), mode simulation, circuit des requêtes (§ 4) ; les anomalies de préparation, les réserves, les ventes à la sauvette et les écarts de fin de tournée passent par ce circuit | D-059, CTRL-06 |
+| LOG-03 | Les **commandes**, les **clients** et la **répartition** sont **lus** dans l'outil de vente, jamais créés ni modifiés (lecture seule, D-077, F21) ; une lecture donne une **copie de lecture** datée, remplacée à la lecture suivante, jamais renvoyée à l'outil de vente | D-077, D-092 |
+| LOG-04 | **Volumes en fractions exactes** d'équivalent caisse GH (numérateur et dénominateur entiers) : 9 PB + 2 PH + 3 GB = 6 GH tout juste, sans erreur d'arrondi ; affichage arrondi au dixième seulement à l'écran ; poids en grammes entiers (M-05) | F15-T14 |
+| LOG-05 | **Rien n'est deviné** (F15-R15, F15-R16, F15-R18) : une donnée inconnue (coefficient, poids à vide, encombrement, poids par colis, capacité) rend la jauge « incomplète » et la liste de ce qui manque est donnée | D-086 |
+| LOG-06 | **Réglages datés** : une capacité, une réserve, un coefficient ou un poids à vide changé vaut **à partir de sa date** ; la jauge d'une tournée se calcule avec les réglages **du jour de la tournée**, et la jauge au départ est gardée telle quelle | F15-R17, F15-T11 |
+| LOG-07 | **Données personnelles des clients** (nom, adresse, téléphone, observations, position) : seulement dans la base, visibles de la coordination et du chauffeur du jour ; jamais dans le dépôt, les journaux techniques ni les messages d'erreur (M-11) | F15 § 3, F17 § 3 |
+
+### 10.2 Véhicules et jauge (lot 14.2)
+**Véhicule** : nom (unique), actif, version.
+
+**Capacité de véhicule** (une ligne par changement, jamais modifiée) : véhicule, valable du, capacité en équivalent GH (fraction, **peut rester vide**), charge utile en grammes (peut rester vide), réserve par défaut en équivalent GH et en grammes (0 par défaut). Capacité disponible = capacité − réserve (F15-R17). Capacité vide = jauge sans pourcentage ni couleur (F15-R18).
+
+**Réserve par période** (revient chaque année) : véhicule, du (jour et mois), au (jour et mois, peut passer le 31 décembre), réserve en équivalent GH et en grammes, valable du. Sur une date, la période qui la contient l'emporte sur la réserve par défaut ; la réserve du jour d'une tournée (§ 10.4) l'emporte sur les deux (F15-T17).
+
+**Caisse pour la jauge** (une ligne par changement, par **code** d'emballage : GH, GB, PH, PB…) : valable du, coefficient en équivalent GH (fraction ; GH = 1 ; départ GB = 2/3, PH = 1/2, PB = 1/3, D-089), poids à vide en grammes (vide = inconnu), place d'une caisse vide en équivalent GH (vide = celle d'une caisse pleine). Rangé dans l'ensemble séparé, et non sur la fiche *Emballage* comme l'esquissait le § 8, pour que l'ensemble se déplace seul (LOG-01).
+
+**Encombrement d'un produit sans caisse** (une ligne par changement) : référence du produit, valable du, encombrement en équivalent GH (fraction).
+
+**Seuils de couleur** : réglage du socle « logistique.jauge.seuils » (orange 90 %, rouge 100 % au départ, F15-R04), daté comme tout réglage.
+
+**Ce que la jauge rend** (calcul, rien d'enregistré sauf au départ) : volume et poids **au plus haut** le long du trajet, l'arrêt où ce plus haut est atteint, la part « dont transit », la capacité disponible, la réserve à part, les pourcentages, la couleur (la plus chargée des deux mesures), « incomplète » avec le nombre de colis non comptés et la liste des causes. Le trajet part de la plateforme (tout ce qui est à livrer est chargé), chaque livraison retire, chaque collecte, reprise de caisses ou chargement en plus ajoute, jusqu'au retour (F15-R19).
+
+### 10.3 Commandes lues dans l'outil de vente (lot 14.3)
+**Source de commandes** (la « prise » de D-105) : une interface unique, avec deux réalisations : la **source fictive** (données inventées, pour le développement et les essais) et, plus tard, la **source OTF** (API d'OTF en lecture, après l'accès à l'API, F21) ; seul l'adaptateur changera avec les réponses du développeur d'OTF (questions L14-01 à L14-17, D-105). Même forme de réponse pour les deux : **lecture groupée par date de livraison** (toutes les lignes d'un jour, pas un appel par vente, question L14-16), par pages de 500 éléments au plus, reprise par « identifiant supérieur à » (F21).
+
+**Client lu** : référence dans l'outil de vente, nom, adresse de livraison, téléphone, observations de livraison, lu le ; copie de lecture pour les tournées du jour (téléphone du livreur hors ligne), remplacée à chaque lecture. **Complément de client** tenu par Le Cageot (D-105) : seulement ce qui manque dans l'outil de vente, et toujours la **position** (latitude, longitude, F17-R18). Une donnée absente est « à préciser », jamais inventée. Données personnelles : LOG-07.
+
+**Commande lue** : source, référence dans l'outil de vente, jour de livraison, référence du client, état (active, annulée), lue le, empreinte du contenu (pour voir qu'elle a changé). **Ligne lue** (format neutre de D-105) : commande, référence de la ligne, référence du produit **dans l'outil de vente** (rapprochée du produit du Cageot par sa référence OTF, F01-R06), libellé, référence de la **ferme** qui sert la ligne, colis (entier), unités (entier, facultatif), **provenance** : **stock**, **apport du jour** (le « transit » au premier sens, D-092) ou **à préciser** (D-105) ; d'où l'outil de vente tire la provenance reste à voir avec le développeur d'OTF (question L14-03).
+
+**Lecture** (journal) : commencée le, finie le, source, jour lu, appels faits, éléments lus, dernier identifiant lu, résultat (complète, arrêtée par le quota, erreur).
+
+**Compteur d'appels à l'outil de vente** (F21-R05, F21-R06, règle 5 du projet) : un seul compteur pour toute l'association, toutes fonctions confondues ; jamais plus de **8 appels par seconde** ni **30 par minute** ; **budget du jour** de 100 appels (offre Gestion), partagé en parts (60 % commandes, 20 % clients et produits, 20 % de réserve, réglables) ; arrêt à **90 %** du budget avec une alerte ; limites et parts sont des réglages ; les appels du jour sont comptés dans la base (un redémarrage ne remet pas le compteur à zéro). Un appel refusé par le compteur **attend** (seconde, minute) ou **s'arrête** (budget du jour), jamais ne passe.
+
+### 10.4 Tournées (lot 14.4)
+**Tournée type de livraison** (F15-R01) : nom (unique), jours de livraison (lundi à samedi, un ou plusieurs), véhicule habituel, **zone** (code court, par exemple un numéro de département, sert au sens du transit : « transit 03 vers 63 »), actif, version. À ne pas confondre avec la tournée type du **calendrier** (lot 4), qui règle les dates de vente : plusieurs tournées de livraison servent une même date de vente.
+
+**Arrêt type** : tournée type, rang, nature : **client** (référence du client) ou **collecte** (libellé du point, références des fermes qui y remettent leurs colis, F15-R09). Un client inscrit dans deux tournées types du même jour est signalé (F15-R26).
+
+**Chargement en plus** (F15-R22) : tournée du jour, ou tournée type s'il revient chaque semaine (alors proposé chaque jour, quantité changeable chaque jour) ; libellé, caisses par code (ex. 20 GH vides) ou volume en équivalent GH, poids en grammes, arrêt de chargement (départ ou rang), arrêt de dépose (rang ou retour), confirmé (pour un récurrent), saisi par.
+
+**Tournée du jour** : jour, tournée type (vide = tournée **ponctuelle**, F15-R24), nom, véhicule (celui de la tournée type, changeable pour le jour), **réserve du jour** (facultative, avec son motif, tracée, F15-T17), état : **à valider**, **validée**, **partie**, **terminée** ; « à valider de nouveau » quand un changement suit une validation (F15-R25) ; **jauge au départ** gardée (document, F15-R20, F22-R08). Créée à partir de la tournée type et des commandes lues (F15-R02).
+
+**Arrêt du jour** : tournée du jour, rang, nature (client ou collecte), référence, **hors tournée type** (signalé, F15-T01), état : à livrer, **livré**, non livré (motif). Un arrêt **livré** ne se retire plus, ne se déplace plus et ne change plus de rang (F15-R26).
+
+**Client à placer** : se **calcule** (un client qui a une commande active du jour et n'a ni arrêt ni sortie). **Sortie** d'un client : jour, client, nature (transporteur, report), motif (obligatoire pour un report) ; se défait (« remettre à placer », F15-R25).
+
+**Validation des tournées du jour** : jour, validée le, validée par ; impossible tant que la liste « à placer » n'est pas vide ; un changement ultérieur la remet « à valider de nouveau ».
+
+Chaque changement (création, ajout, déplacement, retrait, ordre, véhicule, réserve) est tracé dans l'historique (M-04) avec son auteur, coordination ou livreur (F15-R26).
+
+### 10.5 Liste de préparation (lot 14.5)
+La **liste** se calcule à partir des lignes lues et des tournées du jour : une ligne par (tournée du jour, ligne lue), avec le produit, le client, la ferme, la provenance (S rond plein, T rond cerclé, D-097 ; « à préciser » signalée), les colis, les unités, le type de caisse, la zone et, plus tard, le lot à prendre (F09-R04). Les **tris** (produit, client par ordre alphabétique, livraison, fournisseur), l'**unité** (colis ou unités) et les **filtres** (stock seulement, transit seulement, clients, fermes) ne changent que la présentation (F16-R13, F16-R17 ; filtres « stock seulement » et « apports du jour seulement ») ; le dernier tri de chaque personne est gardé par l'écran (plus tard).
+
+**Préparation** (une par tournée du jour) : état (**en cours**, **terminée**, figée ; **rouverte**), terminée le, par, rouverte le, par ; dernier envoi (pour qu'un nouvel envoi ne porte que ce qui a changé, F16-R20).
+
+**État d'une ligne de préparation** (seulement ce qui a été touché) : préparation, référence de la ligne lue, cochée (par, le), anomalies.
+
+**Anomalie de préparation** : ligne, nature (**manquant**, **refusé à l'agréage**, **quantité modifiée**, **autre lot**, **autre**), colis (au moins 1, au plus ce qui reste sur la ligne, F16-R21), commentaire, photo (refus à l'agréage), lot (autre lot), envoyée dans la requête n°, état (à envoyer, envoyée, validée, renvoyée).
+
+**Transit entre départements** (F16-R22) : une ligne lue dont la ferme remet ses colis à un point de collecte d'une tournée d'une **autre zone** que celle de la tournée du client ; elle va dans un **bloc à part**, hors de l'avancement, avec le sens (« transit 03 vers 63 »). Règle de rapprochement à confirmer avec le chauffeur-livreur (Q-061, Q-063).
+
+**Bon papier** (calcul) : mêmes lignes, blocs par groupe avec total (lignes, colis), « LISTE PARTIELLE » avec le filtre et « n lignes sur N » quand un filtre est appliqué (F16-R23).
+
+### 10.6 Livraison, caisses, fin de tournée (lot 14.6)
+**Livraison d'un arrêt** : arrêt du jour, état (livré, non livré), réceptionnaire (texte) ou **client absent** (photo du dépôt obligatoire, F17-R19), signature (fichier, facultative), motif du non livré, validée le, par, voie (téléphone, saisie différée F17-R09).
+
+**Caisses d'une livraison** : par code (GH, GB, PH, PB, palox producteur, palox de l'association) : **déposées** (pré-remplies d'après les lignes lues, moins les colis refusés ou manquants, F18-R10), **reprises** (saisies) ; enregistrées en **mouvements de caisses** (client, code, quantité signée, livraison) à la validation, une seule fois (F18-R04, F18-T03). Le **stock de caisses d'un client** est la somme de ses mouvements ; un stock qui deviendrait négatif **avertit sans bloquer** et l'écart est signalé (F18-R14).
+
+**Réserve à la livraison** (F17-R16) : livraison, ligne lue, catégorie (manquant, détérioré, défaut de DLC ou DDM, défaut d'agréage, défaut d'étiquetage, autre), colis (au plus ce que la ligne compte, réserves déjà notées déduites), repris ou laissé (sans objet pour un manquant), commentaire (obligatoire pour « autre »), photo. Part en **requête** à la coordination à la validation de la livraison (F17-R15).
+
+**Vente à la sauvette** (F17-R17, F17-R21) : livraison, référence du produit, référence de la ferme, colis, commentaire, caisse (code, ou « sans caisse ») ; part en requête ; la coordination l'ajoute à la commande dans l'outil de vente (à la main tant que l'écriture n'est pas permise).
+
+**Fin de tournée** (F17-R08) : tournée du jour, compteur au départ (repris du dernier retour du véhicule), compteur au retour (obligatoire, pas inférieur au départ), kilomètres, heure de retour, caisses vides ramenées par code (pré-remplies d'après les reprises), écart par code ; un écart part en requête. Rouvrir une livraison rouvre la fin de tournée.
+
+### 10.7 Requêtes du lot 14 (circuit du § 4)
+| Type | Une ligne | Validation |
+|---|---|---|
+| anomalie_preparation | une anomalie (cible : la ligne de préparation) ; toutes les anomalies d'une préparation partent **ensemble** à « Préparation terminée », ou une seule avec « Envoyer maintenant » (F16-R16) | la coordination valide ou renvoie avec un commentaire ; une anomalie validée corrige la fiche du livreur, la synthèse transporteur et la jauge (« modifié à la préparation », F16-R21) |
+| reserve_livraison | une réserve (cible : la ligne lue) | validée : suites F14 (plus tard) ; renvoyée : revient au livreur avec le commentaire (F17-R20) |
+| vente_sauvette | une vente (cible : la livraison) | validée : à ajouter à la commande dans l'outil de vente |
+| ecart_caisses | un écart de caisses par code (fin de tournée, stock négatif) | validée : pris en compte, sans autre effet |
+Personne ne valide sa propre saisie (CTRL-06).
+
+### 10.8 Catalogue des actions du lot 14
+Toutes commencent par « logistique. ». Lectures : niveau 1 ; préparation et saisie : niveau 2 ; réglages, validation des tournées : niveau 3. Toute écriture accepte la simulation et la clé de demande (M-10). Les rôles : coordination pour les réglages et les tournées ; bâtiment (chauffeur-livreur) pour la préparation, la livraison et la fin de tournée, et pour changer l'ordre des arrêts qui restent sur sa tournée (F15-R07) ; bureau en lecture.
+
+| Action | Effet | Lot |
+|---|---|---|
+| logistique.vehicules.lister / creer / modifier | fiches des véhicules | 14.2 |
+| logistique.vehicules.capacite.fixer | nouvelle capacité datée (et réserve par défaut) | 14.2 |
+| logistique.vehicules.reserve_periode.fixer | réserve par période, datée | 14.2 |
+| logistique.caisses.lister / fixer | coefficient, poids à vide, place vide d'un code, datés | 14.2 |
+| logistique.encombrements.lister / fixer | encombrement d'un produit sans caisse, daté | 14.2 |
+| logistique.jauge.calculer | jauge d'un chargement donné (sans rien enregistrer) : pour essayer les réglages | 14.2 |
+| logistique.commandes.lire_source | lit les commandes d'un jour dans la source, sous le compteur d'appels | 14.3 |
+| logistique.commandes.lister | copie de lecture d'un jour | 14.3 |
+| logistique.appels.etat | compteur d'appels du jour, parts, limites | 14.3 |
+| logistique.tournees_types.lister / creer / modifier / arrets.ecrire | tournées types de livraison, arrêts | 14.4 |
+| logistique.tournees.preparer_jour | crée ou complète les tournées du jour à partir des tournées types et des commandes lues | 14.4 |
+| logistique.tournees.lister / lire | tournées du jour, avec jauge, « à placer », alertes | 14.4 |
+| logistique.tournees.creer_ponctuelle / ajouter_arret / deplacer_arret / retirer_arret / ordonner / changer_vehicule / changer_reserve | changements à tout moment (F15-R24) | 14.4 |
+| logistique.tournees.sortir_client / remettre_a_placer / valider | « à placer » et validation (F15-R25) | 14.4 |
+| logistique.chargements.ajouter / changer / retirer | chargements en plus | 14.4 |
+| logistique.tournees.synthese | synthèse transporteur (mentions obligatoires, sans jauge ni chargement en plus, F15-R23) | 14.4 |
+| logistique.preparation.lire | liste triée, filtrée, avancement, bloc transit | 14.5 |
+| logistique.preparation.cocher / decocher / noter_anomalie / retirer_anomalie | coches et anomalies | 14.5 |
+| logistique.preparation.terminer / envoyer_maintenant / rouvrir | fin de préparation, envoi groupé en requête | 14.5 |
+| logistique.preparation.bon_papier | bon papier en blocs, mention « LISTE PARTIELLE » | 14.5 |
+| logistique.livraisons.lire / valider / non_livre / rouvrir | livraison d'un arrêt, caisses, réserves | 14.6 |
+| logistique.livraisons.vendre | vente à la sauvette | 14.6 |
+| logistique.caisses_clients.lister | stock de caisses par client | 14.6 |
+| logistique.tournees.finir | fin de tournée | 14.6 |

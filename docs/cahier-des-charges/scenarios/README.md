@@ -6,6 +6,7 @@ Statut : **rédigé le 5/12/2026** (Opus 5.5 · Élevé), décision D-045. Ces s
 |---|---|---|
 | ce fichier, § 1 | jeu de données de base (bac à sable, F25-R22) | tous |
 | [lots-0-a-4.md](lots-0-a-4.md) | scénarios détaillés des lots faisables avant les retours sur la maquette | 0 à 4 |
+| [lot-14.md](lot-14.md) | véhicules et jauge, lecture des commandes, tournées, préparation, livraison et caisses (D-106) | 14 |
 | [semaine-type.md](semaine-type.md) | une semaine entière, de l'offre au relevé de stock, résultats attendus | 3 à 8 (parties marquées « après les retours ») |
 | ce fichier, § 2 et § 3 | jeu de performance de cinq campagnes ; fichiers fictifs pour la reprise | performance (§ 9 du cadre commun), lot 13 |
 
