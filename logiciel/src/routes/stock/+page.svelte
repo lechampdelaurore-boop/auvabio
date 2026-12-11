@@ -196,7 +196,8 @@
 	<thead>
 		<tr>
 			<th scope="col">Lot</th><th scope="col">Produit</th><th scope="col">Ferme</th>
-			<th scope="col">Type</th><th scope="col">Entré le</th><th scope="col">DLC</th>
+			<th scope="col">Type</th><th scope="col">Entré le</th><th scope="col">Âge</th>
+			<th scope="col">DLC</th>
 			<th scope="col">Zone</th><th scope="col">Colis</th>
 			{#if data.coordination}<th scope="col"><span class="invisible">Gestes</span></th>{/if}
 		</tr>
@@ -211,7 +212,14 @@
 					</form>
 				</td>
 				<td>{l.produit}</td><td>{l.ferme}</td><td>{TYPES[l.type_stock]}</td>
-				<td>{jour(l.entre_le)}</td><td>{jour(l.limite_le)}</td><td>{l.zone ?? '—'}</td>
+				<td>{jour(l.entre_le)}</td>
+				<td class="nombre">
+					{#if l.age_jours === null}—{:else}{l.age_jours} j{#if l.seuil_age && l.niveau > 0}
+							<span class={`age ${l.seuil_age}`}>
+								{l.seuil_age === 'j15' ? 'J+15' : 'J+12'}
+							</span>{/if}{/if}
+				</td>
+				<td>{jour(l.limite_le)}</td><td>{l.zone ?? '—'}</td>
 				<td class="nombre">{l.niveau}</td>
 				{#if data.coordination}
 					<td class="gestes">
@@ -249,7 +257,7 @@
 				{/if}
 			</tr>
 		{:else}
-			<tr><td colspan="9">Aucun lot.</td></tr>
+			<tr><td colspan="10">Aucun lot.</td></tr>
 		{/each}
 	</tbody>
 </table>
@@ -359,6 +367,23 @@
 	}
 	.vide {
 		color: #777;
+	}
+	/* Règle des 15 jours : J+12 en avance, J+15 passé à la charge de l'association (D-108). */
+	.age {
+		display: inline-block;
+		margin-left: 0.3rem;
+		padding: 0 0.3rem;
+		border-radius: 0.2rem;
+		font-size: 0.85rem;
+		font-weight: 600;
+	}
+	.age.j12 {
+		background: #fff3cd;
+		color: #664d03;
+	}
+	.age.j15 {
+		background: #f8d7da;
+		color: #58151c;
 	}
 	.charge {
 		display: block;

@@ -21,9 +21,11 @@ import {
 } from '../base/schema';
 import { aLeRole, dateDeParis, fermesVisibles, type Droits } from '../comptes/droits';
 import {
+	ageDuLot,
 	delaiDeRecuperation as delai,
 	proposerCharge,
 	regleApplicable,
+	seuilAtteint,
 	texteDeLaCharge,
 	texteOutilDeVente,
 	type Charge
@@ -384,8 +386,13 @@ export async function listerLots(
 		lignes.map((l) => l.id),
 		a
 	);
+	// Âge en jours des lots de courte durée (règle des 15 jours, F12-R06 ; D-108), null pour les autres.
+	const jour = dateDeParis(a);
 	return lignes
-		.map((l) => ({ ...l, niveau: parLot.get(l.id) ?? 0 }))
+		.map((l) => {
+			const ageJours = ageDuLot(l.typeStock, l.entreLe, jour);
+			return { ...l, niveau: parLot.get(l.id) ?? 0, ageJours, seuilAge: seuilAtteint(ageJours) };
+		})
 		.filter((l) => !filtre.masquerVides || l.niveau !== 0);
 }
 

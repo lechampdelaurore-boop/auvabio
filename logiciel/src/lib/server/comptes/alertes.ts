@@ -23,7 +23,10 @@ async function delaiRemontee(ex: Executant, instant: Date) {
 
 /** Une personne voit une alerte si elle en a le rôle destinataire, ou le rôle suppléant une fois remontée. */
 function visible(a: Alerte, droits: Droits, limite: Date) {
-	if (droits.roles.includes(a.destinataire)) return true;
+	if (a.destinataire === 'ferme' && droits.roles.includes('ferme')) {
+		// Une alerte destinée aux fermes ne se montre qu'à la ferme qu'elle concerne (D-108).
+		if (a.fermeId && droits.fermes.includes(a.fermeId)) return true;
+	} else if (droits.roles.includes(a.destinataire)) return true;
 	if (!a.suppleant || !droits.roles.includes(a.suppleant)) return false;
 	return a.etat !== 'ouverte' || a.creeeLe <= limite;
 }
