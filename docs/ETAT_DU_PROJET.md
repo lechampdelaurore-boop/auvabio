@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 11/12/2026 : maquette « préparation et tournée » auditée en profondeur à la demande de François (8 points bloquants, 25 importants, 22 de confort), puis corrigée en deux versions publiées le même jour (D-102) : fin de préparation confirmée et liste figée, anomalies à quantité contrôlée, transit entre départements à cocher, bon papier paginé qui dit « liste partielle », garde-fous de l'écran du livreur (photo du dépôt obligatoire si le client est absent), validation des tournées, client déjà livré verrouillé (F15-R25, F15-R26, F16-R20 à R23, F17-R19 à R21, F18-R14). Restent à montrer : la fin de tournée et l'écran « Charger » ; non vérifié sur un vrai téléphone.
 - 10/12/2026 (nuit) : la coordination peut à tout moment créer une tournée, ajouter, déplacer ou retirer un client et changer l'ordre des clients, sur la tournée type comme sur la tournée du jour, même après le départ (D-101, F15-R24).
 - 10/12/2026 (nuit) : sur la tournée du livreur, bouton de navigation vers chaque client, et position géoréférencée du client corrigeable par un lien Google Maps ou un partage de position (D-100) ; vente à la sauvette avec produit et producteur choisis librement (D-099).
 - 10/12/2026 (nuit) : écran du livreur simplifié (D-099) : moins de gestes, gros boutons, réserve par produit et par catégorie (manquant, détérioré, DLC ou DDM, agréage, étiquetage, autre) avec un seul commentaire ; vente à la sauvette des colis en trop, centralisée à la coordination ; code couleur des types de caisses.
@@ -88,6 +89,7 @@
 ## Actions en attente de François
 - Secours de la vente (D-076) : demander au support de Socleo l'accès à son API (gratuit) pour la photo du soir ; la clé est saisie par vous ou la personne habilitée, jamais par Claude. Ensuite seulement, construire le formulaire de commande de secours.
 - Créer le compte Claude de Romain (François ou l'association), puis y charger le kit (docs/kit-romain/README.md, version complète dans l'espace privé du projet) et envoyer à Romain le message type.
+- Essayer dix minutes la maquette « préparation et tournée » (version 13) sur son téléphone, avant de la montrer au chauffeur-livreur : quatre points ne se jugent qu'en main (appui après un nombre tapé au clavier, taille des boutons, clavier, lisibilité au soleil) ; dire s'il faut y ajouter la fin de tournée (F17-R08).
 - Recueillir les retours de Romain et des adhérents sur la maquette (lien déjà envoyé), puis les transmettre avec les siens : ils débloquent les lots 5 à 13 du code.
 - Se connecter à Socleo pour son extraction en lecture seule (étape 10 bis ; il se connecte lui-même, Claude ne voit aucun mot de passe). Fait pour Zandoly le 3/12/2026.
 - Relever, avec un compte Socleo ayant les droits de comptabilité, les noms exacts des quelques boutons qui manquent à la procédure de facturation mensuelle des prestations.

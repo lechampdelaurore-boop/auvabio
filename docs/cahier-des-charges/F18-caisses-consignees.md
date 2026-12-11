@@ -29,6 +29,7 @@ Préparation et livraison (compte) ; coordination (suit, relance) ; fermes et cl
 | F18-R11 | **Stock de caisses par client**, par type, suivi pour vérifier que les clients rendent bien les caisses (F18-R05, F18-R09) ; visible de la coordination sur une seule liste | François (10/12/2026) ; D-098 |
 | F18-R12 | **Nombre de colis par type de caisse sur le bon de livraison et la facture** : ce sont des colis **consignés** ; le bon de livraison et la facture, faits par l'outil de vente, portent pour chaque client le nombre de colis et leur type (GH, GB, PH, PB). Demande au développeur d'OTF (fonctions-cote-otf.md L-11) | François (10/12/2026) ; D-098 ; Q-014 |
 | F18-R13 | **Code couleur des types de caisses**, pour ne pas se tromper de ligne d'un coup d'œil, sur l'écran du livreur et partout où les types se suivent : une **couleur** pour les **grandes** (GH, GB), une autre pour les **petites** (PH, PB), forme **pleine** pour les **hautes**, **cerclée** pour les **basses** (lisible aussi en noir et blanc) ; les deux palox bien distincts l'un de l'autre (palox du producteur et palox de l'association : couleur et forme différentes) ; couleurs différentes de celles du stock et du transit (F16-R14) | François (10/12/2026) ; D-099 |
+| F18-R14 | **Stock de caisses négatif : avertir, laisser faire** : si les caisses reprises chez un client dépassent ce que son compte indique, l'écran du livreur le dit et demande une confirmation, **sans bloquer** : le compte peut être faux, le livreur voit les vraies caisses. L'écart est signalé à la coordination | audit de la maquette (11/12/2026) ; D-102 |
 
 ## 5. Données
 *Emballage*, *Mouvement d'emballage* ; lit *Arrêt de tournée*, *Réception*, *Client*, *Ferme*.
@@ -51,6 +52,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F18-T04 : client C au-dessus du seuil : alerte à la coordination.
 - F18-T05 : le client C garde 12 caisses depuis trois livraisons : rappel préparé, reprise de 12 caisses inscrite sur la feuille de route de sa prochaine tournée.
 - F18-T06 : le bon de livraison du client C porte 3 colis en GH, 2 en PB et 10 en PH ; le client refuse 1 colis en PH : l'écran du livreur propose 3 GH, 2 PB et 9 PH déposées ; le livreur saisit 4 GH reprises ; à la validation, le stock de caisses de C passe en GH de 6 à 5, en PB de +2, en PH de +9.
+- F18-T07 : le compte du client C indique 3 caisses PH ; le livreur en reprend 5 : l'écran annonce que le compte passerait à −2 et demande de confirmer ; après confirmation, la livraison se valide et la coordination voit l'écart.
 
 ## 9. Questions ouvertes
 Q-014 (types, valeurs, facturation), Q-043 (messages automatiques).
