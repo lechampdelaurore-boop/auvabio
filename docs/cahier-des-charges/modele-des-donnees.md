@@ -399,12 +399,13 @@ Toutes commencent par « logistique. ». Lectures : niveau 1 ; préparation et s
 | logistique.commandes.lire_source | lit les commandes d'un jour dans la source, sous le compteur d'appels | 14.3 |
 | logistique.commandes.lister | copie de lecture d'un jour | 14.3 |
 | logistique.appels.etat | compteur d'appels du jour, parts, limites | 14.3 |
-| logistique.tournees_types.lister / creer / modifier / arrets.ecrire | tournées types de livraison, arrêts | 14.4 |
+| logistique.tournees_types.lister / creer / modifier / arrets.ecrire | tournées types de livraison, arrêts et chargements récurrents, clients inscrits deux fois le même jour | 14.4 |
 | logistique.tournees.preparer_jour | crée ou complète les tournées du jour à partir des tournées types et des commandes lues | 14.4 |
 | logistique.tournees.lister / lire | tournées du jour, avec jauge, « à placer », alertes | 14.4 |
 | logistique.tournees.creer_ponctuelle / ajouter_arret / deplacer_arret / retirer_arret / ordonner / changer_vehicule / changer_reserve | changements à tout moment (F15-R24) | 14.4 |
 | logistique.tournees.sortir_client / remettre_a_placer / valider | « à placer » et validation (F15-R25) | 14.4 |
-| logistique.chargements.ajouter / changer / retirer | chargements en plus | 14.4 |
+| logistique.tournees.supprimer / partir / avis.acquitter | suppression avec confirmation (F15-R26), départ avec jauge gardée (F15-R20), avis de changement lu par le livreur (D-101) | 14.4 |
+| logistique.chargements.fixer / retirer | chargements en plus (ajout ou changement, confirmation d'un récurrent) | 14.4 |
 | logistique.tournees.synthese | synthèse transporteur (mentions obligatoires, sans jauge ni chargement en plus, F15-R23) | 14.4 |
 | logistique.preparation.lire | liste triée, filtrée, avancement, bloc transit | 14.5 |
 | logistique.preparation.cocher / decocher / noter_anomalie / retirer_anomalie | coches et anomalies | 14.5 |

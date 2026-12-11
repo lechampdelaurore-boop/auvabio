@@ -15,6 +15,7 @@ import * as socle from './actions/socle';
 import * as stock from './actions/stock';
 import * as logistiqueCommandes from '../logistique/actions/commandes';
 import * as logistiqueJauge from '../logistique/actions/jauge';
+import * as logistiqueTournees from '../logistique/actions/tournees';
 
 /** Un module d'actions peut aussi exporter des outils : seules les définitions d'action comptent. */
 const estAction = (x: unknown): x is DefinitionAction =>
@@ -35,7 +36,8 @@ export const ACTIONS: readonly DefinitionAction[] = [
 	...Object.values(cles),
 	...Object.values(livreurs),
 	...Object.values(logistiqueJauge).filter(estAction),
-	...Object.values(logistiqueCommandes).filter(estAction)
+	...Object.values(logistiqueCommandes).filter(estAction),
+	...Object.values(logistiqueTournees).filter(estAction)
 ];
 
 const parNom = new Map(ACTIONS.map((action) => [action.nom, action]));

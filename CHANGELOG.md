@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-11 (lot 14.4 du code : tournées du jour et garde-fous)
+- logiciel/ : src/lib/logistique/tournees.ts (tournées tirées des types, « à placer », garde-fous des changements, charges de la jauge avec le transit, transit entre zones, synthèse transporteur) ; src/lib/server/logistique/ (tournées types, tournées du jour, sorties, validation du jour, départ avec jauge gardée, avis au livreur ; 21 actions « logistique.tournees… », « logistique.tournees_types… », « logistique.chargements… ») ; jauge sans véhicule possible ; migration 0020 ; sauvegarde des nouvelles tables ; tests (S14-18 à S14-27). docs/DECISIONS.md (précision de D-107). docs/cahier-des-charges/modele-des-donnees.md (§ 10.4, § 10.8). docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (étape 11).
+
 ## 2026-12-11 (lot 14.3 du code : lecture des commandes, compteur d'appels)
 - logiciel/ : src/lib/logistique/ (format neutre des commandes lues, compteur d'appels, source fictive du 17/12/2026) ; src/lib/server/logistique/ (lecture sous le compteur, copie de lecture, actions « logistique.commandes.lire_source », « logistique.commandes.lister », « logistique.appels.etat ») ; migration 0019 ; sauvegarde des nouvelles tables ; tests (S14-13 à S14-17). docs/cahier-des-charges/modele-des-donnees.md (§ 10.3). docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (étape 11).
 
