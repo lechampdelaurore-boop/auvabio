@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-11 (lot 14.3 du code : lecture des commandes, compteur d'appels)
+- logiciel/ : src/lib/logistique/ (format neutre des commandes lues, compteur d'appels, source fictive du 17/12/2026) ; src/lib/server/logistique/ (lecture sous le compteur, copie de lecture, actions « logistique.commandes.lire_source », « logistique.commandes.lister », « logistique.appels.etat ») ; migration 0019 ; sauvegarde des nouvelles tables ; tests (S14-13 à S14-17). docs/cahier-des-charges/modele-des-donnees.md (§ 10.3). docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (étape 11).
+
+## 2026-12-11 (lot 14.2 du code : véhicules et jauge des camions ; registres ajoutés avec le lot 14.3)
+- logiciel/ (PR 101) : cœur de calcul src/lib/logistique/ (fractions exactes, réglages datés, jauge) ; src/lib/server/logistique/ (tables, passerelle par l'API, réglages, actions « logistique.vehicules », « logistique.caisses », « logistique.encombrements », « logistique.jauge.calculer ») ; migration 0018 ; tests (S14-01 à S14-12). Registres oubliés dans la PR 101, ajoutés ici : docs/DECISIONS.md (précision de D-107), modele-des-donnees.md (LOG-01), docs/ETAT_DU_PROJET.md, docs/ROADMAP.md.
+
 ## 2026-12-11 (lot 14.1 : modèle des données et scénarios fictifs de la logistique)
 - docs/DECISIONS.md : D-107. docs/cahier-des-charges/modele-des-donnees.md (§ 10, renvoi au § 8), scenarios/lot-14.md (nouveau), scenarios/README.md, premier-chantier-lots.md (lot 14). docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (étape 11).
 
