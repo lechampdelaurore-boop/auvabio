@@ -710,6 +710,15 @@ François (11/12/2026), à la question posée après l'audit (D-102) : ajouter �
 Raison : sans fin de tournée, le parcours du livreur n'avait pas de fin, et le coût de la tournée (F15-R13) n'était pas relevé.
 Tranché par : François (11/12/2026) ; détails par Claude, modifiables.
 
+## D-104 — Autres fiches visuelles à afficher : quatre fiches tirées des procédures (11/12/2026)
+Étape 6 de la roadmap. Quatre fiches ajoutées à docs/fiches/ : répartition du matin, répartition du soir, mercuriale, facturation de fin de mois. Choix par recommandation (règle 4), modifiables :
+- Chaque fiche reprend sa procédure sans ajouter de règle et porte « à vérifier sur le vrai outil » tant que la procédure n'a pas été essayée.
+- La facturation se fera dans OTF (D-093) mais aucun geste OTF n'est encore relevé : la fiche reprend les étapes de la procédure existante (Socleo, d'après la documentation) et le dit en bas ; elle est à refaire quand les gestes seront relevés dans OTF.
+- Aucun chiffre ni nom réels : les repères de camion et de nombre de clients de la procédure ne sont pas repris.
+- Pas d'autres fiches tant que François n'en demande pas.
+Raison : une fiche par tâche répétée, lisible d'un coup d'œil, sans inventer d'information.
+Tranché par : recommandation de Claude (documentation, hors métier, hors budget).
+
 ## D-105 — Questions au développeur d'OTF pour le lot 14, et hypothèses du code en attendant (11/12/2026)
 Étape 10. Les questions au développeur d'OTF utiles au lot 14 sont préparées dans docs/cooperation-otf/questions-lot-14.md (L14-01 à L14-17) : commandes réparties entre les fermes, provenance stock ou apport du jour, date de livraison, commandes modifiées après la fermeture, colis par ligne, coordonnées des clients, colis par type et poids sur le bon de livraison, accès de l'application, structure de test, notifications, lecture groupée et quotas. **Rien n'est envoyé** : séance de détail avec François d'abord (Q-062), puis relecture de la référence détaillée des routes de l'API ; Q-066.
 Hypothèses de travail du code du lot 14 en attendant les réponses (choix sans enjeu métier, par recommandation, règle 4), modifiables :
