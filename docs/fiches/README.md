@@ -6,6 +6,10 @@ Une page A4, gros caractères, pictogrammes, une tâche par fiche (étape 6 de l
 |---|---|---|
 | [inventaire-du-stock.html](inventaire-du-stock.html) | docs/procedures/inventaire-hebdomadaire-du-stock.md | à vérifier (la procédure n'a pas été essayée sur le vrai outil) |
 | [logiciel-ne-repond-plus.html](logiciel-ne-repond-plus.html) | cahier des charges E4.4 | à compléter : numéro d'astreinte écrit à la main avant affichage |
+| [repartition-du-matin.html](repartition-du-matin.html) | docs/procedures/repartition-du-matin.md | à vérifier (procédure non essayée sur le vrai outil) |
+| [repartition-du-soir.html](repartition-du-soir.html) | docs/procedures/repartition-du-soir.md | à vérifier (idem) |
+| [mise-a-jour-de-la-mercuriale.html](mise-a-jour-de-la-mercuriale.html) | docs/procedures/mise-a-jour-de-la-mercuriale.md | à vérifier (reconstituée d'après des images seules, recoupée avec l'aide) |
+| [facturation-mensuelle-prestations.html](facturation-mensuelle-prestations.html) | docs/procedures/facturation-mensuelle-prestations.md | à vérifier ; outil Socleo aujourd'hui, OTF demain (D-093) |
 
 Chaque fiche existe en HTML et en PDF (prêt à imprimer, une page A4). Imprimer : ouvrir la fiche dans un navigateur, Imprimer, A4, sans marges, « graphiques d'arrière-plan » activés. Aucune donnée réelle dans ces fichiers (ni nom, ni numéro) ; le numéro d'astreinte se note à la main sur l'exemplaire affiché.
 
