@@ -1,6 +1,6 @@
 # Tableau des tâches de l'association (étape 1)
 
-Statut : **pré-rempli le 11/12/2026** (Opus 5.5 · Élevé), décision D-104, d'après ce que le dépôt sait déjà. Il sert de base à l'entretien de l'étape 1 ([gabarit-entretien.md](gabarit-entretien.md)) : les deux membres du bureau qui ont reçu la passation **confirment ou corrigent** chaque ligne, sans qu'on leur redemande ce qui est déjà su, et remplissent la dernière colonne. Il deviendra ensuite le tableau relu qui termine l'étape 1 (ROADMAP § 3.1).
+Statut : **pré-rempli le 11/12/2026** (Opus 5.5 · Élevé), décision D-105, d'après ce que le dépôt sait déjà. Il sert de base à l'entretien de l'étape 1 ([gabarit-entretien.md](gabarit-entretien.md)) : les deux membres du bureau qui ont reçu la passation **confirment ou corrigent** chaque ligne, sans qu'on leur redemande ce qui est déjà su, et remplissent la dernière colonne. Il deviendra ensuite le tableau relu qui termine l'étape 1 (ROADMAP § 3.1).
 
 Règles :
 - **aucun nom de personne, de ferme ou de client, aucun chiffre réel** dans ce fichier (dépôt public) : des rôles seulement ; les deux anciens postes s'appellent **poste A** et **poste B**, leurs intitulés sont notés hors dépôt ;

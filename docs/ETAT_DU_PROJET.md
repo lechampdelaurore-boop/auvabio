@@ -1,7 +1,8 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
-- 11/12/2026 : étape 1 lancée : gabarit d'entretien pour l'inventaire des tâches des deux anciens cadres et tableau des tâches pré-rempli avec ce que le dépôt sait déjà, 34 tâches (docs/inventaire-des-taches/, D-104). L'entretien avec les deux membres du bureau qui ont reçu la passation demande des faits, pas des règles (D-072), et fait la liste des accès laissés par les anciens cadres. Reste : l'entretien, que François fixe, sans relance.
+- 11/12/2026 : étape 1 lancée : gabarit d'entretien pour l'inventaire des tâches des deux anciens cadres et tableau des tâches pré-rempli avec ce que le dépôt sait déjà, 34 tâches (docs/inventaire-des-taches/, D-105). L'entretien avec les deux membres du bureau qui ont reçu la passation demande des faits, pas des règles (D-072), et fait la liste des accès laissés par les anciens cadres. Reste : l'entretien, que François fixe, sans relance.
+- 11/12/2026 : quatre fiches visuelles de plus dans docs/fiches/ (étape 6, D-104) : répartition du matin, répartition du soir, mercuriale, facturation de fin de mois ; une page A4 chacune, HTML et PDF, aucune donnée réelle, toutes « à vérifier » (procédures non essayées sur le vrai outil). La fiche de facturation cite Socleo aujourd'hui ; ses gestes seront à refaire dans OTF (D-093).
 - 11/12/2026 : la maquette « préparation et tournée » montre la fin de tournée du livreur (version 14, D-103) : compteur au retour, heure de retour, caisses vides ramenées avec écart signalé à la coordination (F17-R08 précisée). L'écran « Charger » reste à montrer.
 - 11/12/2026 : maquette « préparation et tournée » auditée en profondeur à la demande de François (8 points bloquants, 25 importants, 22 de confort), puis corrigée en deux versions publiées le même jour (D-102) : fin de préparation confirmée et liste figée, anomalies à quantité contrôlée, transit entre départements à cocher, bon papier paginé qui dit « liste partielle », garde-fous de l'écran du livreur (photo du dépôt obligatoire si le client est absent), validation des tournées, client déjà livré verrouillé (F15-R25, F15-R26, F16-R20 à R23, F17-R19 à R21, F18-R14). Restent à montrer : la fin de tournée et l'écran « Charger » ; non vérifié sur un vrai téléphone.
 - 10/12/2026 (nuit) : la coordination peut à tout moment créer une tournée, ajouter, déplacer ou retirer un client et changer l'ordre des clients, sur la tournée type comme sur la tournée du jour, même après le départ (D-101, F15-R24).
@@ -85,7 +86,7 @@
 - Nombre d'adhérents, volumes et chiffres récents.
 - Qui sont les deux membres du bureau qui ont repris les tâches ; qui valide les procédures.
 - Offres et droits d'accès de Zandoly et Socleo (export, API, import par fichier ?).
-- Liste exacte des tâches des deux anciens cadres (voir ROADMAP étape 1) : gabarit d'entretien et tableau pré-rempli prêts le 11/12/2026 (D-104), entretien à faire.
+- Liste exacte des tâches des deux anciens cadres (voir ROADMAP étape 1) : gabarit d'entretien et tableau pré-rempli prêts le 11/12/2026 (D-105), entretien à faire.
 - Interlocuteur chez OTF pour l'API : identifié, c'est le développeur d'OTF (désigné par sa fonction, D-025).
 
 ## Actions en attente de François
@@ -106,7 +107,7 @@
 - Q-059 : demander à l'employé de la coordination, en séance d'essai ou de vive voix (pas de relance écrite), jusqu'à quelle heure une ferme peut répondre à une commande de stock, et si la liste des motifs d'une baisse convient.
 
 ## Journal
-- 11/12/2026 : D-104 (gabarit d'entretien de l'étape 1) ; docs/inventaire-des-taches/ (gabarit-entretien.md, tableau-des-taches.md), ROADMAP (étape 1, § 3.1).
+- 11/12/2026 : D-105 (gabarit d'entretien de l'étape 1) ; docs/inventaire-des-taches/ (gabarit-entretien.md, tableau-des-taches.md), ROADMAP (étape 1, § 3.1).
 - 10/12/2026 : D-090 (réserve qui varie, caisses vides) ; F15 (§ 3, R17, R22, T17, T18), F01-R18, modèle des données § 8, questions-ouvertes (Q-060).
 - 10/12/2026 : D-089 (équivalences entre caisses, plusieurs camions) ; F15 (§ 3, R15, R17, T06, T07, T11, T14 à T16), F01-R18, cadre commun § 4, modèle des données § 8, questions-ouvertes (Q-060).
 - 10/12/2026 : D-087 (transit et chargements en plus dans la jauge) ; F15 (§ 3, R04, R21, R22, écrans 1 et 2, T12, T13), cadre commun § 4, modèle des données § 8, questions-ouvertes (Q-061), ROADMAP 9 et 9.2.

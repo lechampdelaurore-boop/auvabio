@@ -710,7 +710,16 @@ François (11/12/2026), à la question posée après l'audit (D-102) : ajouter �
 Raison : sans fin de tournée, le parcours du livreur n'avait pas de fin, et le coût de la tournée (F15-R13) n'était pas relevé.
 Tranché par : François (11/12/2026) ; détails par Claude, modifiables.
 
-## D-104 — Gabarit d'entretien de l'étape 1 : des faits seulement, à partir de ce qui est déjà su (11/12/2026)
+## D-104 — Autres fiches visuelles à afficher : quatre fiches tirées des procédures (11/12/2026)
+Étape 6 de la roadmap. Quatre fiches ajoutées à docs/fiches/ : répartition du matin, répartition du soir, mercuriale, facturation de fin de mois. Choix par recommandation (règle 4), modifiables :
+- Chaque fiche reprend sa procédure sans ajouter de règle et porte « à vérifier sur le vrai outil » tant que la procédure n'a pas été essayée.
+- La facturation se fera dans OTF (D-093) mais aucun geste OTF n'est encore relevé : la fiche reprend les étapes de la procédure existante (Socleo, d'après la documentation) et le dit en bas ; elle est à refaire quand les gestes seront relevés dans OTF.
+- Aucun chiffre ni nom réels : les repères de camion et de nombre de clients de la procédure ne sont pas repris.
+- Pas d'autres fiches tant que François n'en demande pas.
+Raison : une fiche par tâche répétée, lisible d'un coup d'œil, sans inventer d'information.
+Tranché par : recommandation de Claude (documentation, hors métier, hors budget).
+
+## D-105 — Gabarit d'entretien de l'étape 1 : des faits seulement, à partir de ce qui est déjà su (11/12/2026)
 L'étape 1 (inventaire des tâches des deux anciens cadres) a son gabarit d'entretien et un tableau des tâches pré-rempli, dans docs/inventaire-des-taches/.
 - **Tableau pré-rempli** : 34 tâches (T-01 à T-34) déjà connues par les procédures, les vidéos des anciens cadres, le pense-bête des fermes, le questionnaire de l'employé de la coordination (D-080) et les décisions, avec le moment, l'outil, la durée connue, qui la fait aujourd'hui (par rôle), la procédure écrite ou non, et la source. L'entretien les fait confirmer d'un mot, sans les redemander, et y ajoute l'ancien poste qui les faisait.
 - **Des faits, pas des règles** : l'entretien demande qui faisait quoi, quand et avec quel outil ; il ne fait trancher aucune règle au bureau (D-072). Les règles qui en sortent vont à François.

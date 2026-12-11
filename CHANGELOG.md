@@ -1,7 +1,10 @@
 # Changelog
 
 ## 2026-12-11 (gabarit d'entretien de l'étape 1)
-- docs/inventaire-des-taches/ : gabarit-entretien.md et tableau-des-taches.md (nouveaux). docs/DECISIONS.md : D-104. docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (étape 1, § 3.1).
+- docs/inventaire-des-taches/ : gabarit-entretien.md et tableau-des-taches.md (nouveaux). docs/DECISIONS.md : D-105. docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (étape 1, § 3.1).
+
+## 2026-12-11 (fiches visuelles : répartitions, mercuriale, facturation)
+- docs/fiches/ : repartition-du-matin, repartition-du-soir, mise-a-jour-de-la-mercuriale, facturation-mensuelle-prestations (HTML et PDF, une page A4 chacune, à vérifier) ; README et fiche.css. docs/DECISIONS.md : D-104. docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (étape 6). Aucune donnée réelle.
 
 ## 2026-12-11 (fin de tournée du livreur dans la maquette)
 - docs/DECISIONS.md : D-103. docs/cahier-des-charges/F17-livraison.md (F17-R08, § 6, F17-T13). docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (9.4).
