@@ -406,18 +406,29 @@ export function produitsPourJauge(produits: ProduitLu[], encombrements: Map<stri
 	return parId;
 }
 
+const SANS_VEHICULE = {
+	volume: null,
+	poidsGrammes: null,
+	reserveVolume: ZERO,
+	reservePoidsGrammes: 0,
+	origineReserve: 'aucune' as const
+};
+
 /** Jauge d'un chargement un jour donné, avec les réglages de ce jour (LOG-06). */
 export async function jaugeDuJour(
 	ctx: ContexteAction,
 	e: {
-		vehiculeId: string;
+		/** null = tournée sans véhicule : totaux seuls, sans pourcentage ni couleur (F15-T09). */
+		vehiculeId: string | null;
 		jour: Jour;
 		arrets: number;
 		charges: Charge[];
 		reserveDuJour?: ReserveDuJour | null;
 	}
 ): Promise<{ jauge: Jauge; capacite: Awaited<ReturnType<typeof capaciteDuJour>> }> {
-	const cap = await capaciteDuJour(ctx.ex, e.vehiculeId, e.jour, e.reserveDuJour);
+	const cap = e.vehiculeId
+		? await capaciteDuJour(ctx.ex, e.vehiculeId, e.jour, e.reserveDuJour)
+		: SANS_VEHICULE;
 	const [caisses, encombrements, produits, seuils] = await Promise.all([
 		caissesDuJour(ctx.ex, e.jour),
 		encombrementsDuJour(ctx.ex, e.jour),

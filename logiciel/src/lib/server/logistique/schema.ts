@@ -5,6 +5,7 @@ import {
 	boolean,
 	date,
 	integer,
+	jsonb,
 	pgTable,
 	smallint,
 	text,
@@ -147,4 +148,72 @@ export const appelVente = pgTable('logistique_appel_vente', {
 	jour: date('jour', { mode: 'string' }).notNull(),
 	nature: text('nature', { enum: ['commandes', 'referentiels'] }).notNull(),
 	source: text('source').notNull()
+});
+
+// Lot 14.4 : tournées de livraison (migration 0020).
+
+export const tourneeType = pgTable('logistique_tournee_type', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	nom: text('nom').notNull(),
+	jours: smallint('jours').array().notNull(),
+	zone: text('zone'),
+	vehiculeId: uuid('vehicule_id').references(() => vehicule.id),
+	arrets: jsonb('arrets').notNull().default([]),
+	chargements: jsonb('chargements').notNull().default([]),
+	actif: boolean('actif').notNull().default(true),
+	creeLe: instant('cree_le').notNull().defaultNow(),
+	creePar: uuid('cree_par'),
+	modifieLe: instant('modifie_le').notNull().defaultNow(),
+	modifiePar: uuid('modifie_par'),
+	version: integer('version').notNull().default(1)
+});
+
+export const tourneeJour = pgTable('logistique_tournee_jour', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	jour: date('jour', { mode: 'string' }).notNull(),
+	typeId: uuid('type_id').references(() => tourneeType.id),
+	nom: text('nom').notNull(),
+	zone: text('zone'),
+	vehiculeId: uuid('vehicule_id').references(() => vehicule.id),
+	reserveN: integer('reserve_n'),
+	reserveD: integer('reserve_d'),
+	reserveGrammes: integer('reserve_grammes'),
+	reserveMotif: text('reserve_motif'),
+	arrets: jsonb('arrets').notNull().default([]),
+	chargements: jsonb('chargements').notNull().default([]),
+	etat: text('etat', { enum: ['a_valider', 'validee', 'partie', 'terminee', 'supprimee'] })
+		.notNull()
+		.default('a_valider'),
+	jaugeDepart: jsonb('jauge_depart'),
+	partieLe: instant('partie_le'),
+	avis: jsonb('avis').notNull().default([]),
+	creeLe: instant('cree_le').notNull().defaultNow(),
+	creePar: uuid('cree_par'),
+	modifieLe: instant('modifie_le').notNull().defaultNow(),
+	modifiePar: uuid('modifie_par'),
+	version: integer('version').notNull().default(1)
+});
+
+export const sortieClient = pgTable('logistique_sortie_client', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	jour: date('jour', { mode: 'string' }).notNull(),
+	clientRef: text('client_ref').notNull(),
+	nature: text('nature', { enum: ['transporteur', 'report'] }).notNull(),
+	motif: text('motif'),
+	creeLe: instant('cree_le').notNull().defaultNow(),
+	creePar: uuid('cree_par'),
+	annuleeLe: instant('annulee_le'),
+	annuleePar: uuid('annulee_par')
+});
+
+export const journee = pgTable('logistique_journee', {
+	jour: date('jour', { mode: 'string' }).primaryKey(),
+	id: uuid('id').notNull().defaultRandom(),
+	etat: text('etat', { enum: ['a_valider', 'validee', 'a_valider_de_nouveau'] })
+		.notNull()
+		.default('a_valider'),
+	valideeLe: instant('validee_le'),
+	valideePar: uuid('validee_par'),
+	modifieLe: instant('modifie_le').notNull().defaultNow(),
+	version: integer('version').notNull().default(1)
 });
