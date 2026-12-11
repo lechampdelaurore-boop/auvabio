@@ -1,7 +1,10 @@
 # Changelog
 
 ## 2026-12-11 (gabarit d'entretien de l'étape 1)
-- docs/inventaire-des-taches/ : gabarit-entretien.md et tableau-des-taches.md (nouveaux). docs/DECISIONS.md : D-105. docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (étape 1, § 3.1).
+- docs/inventaire-des-taches/ : gabarit-entretien.md et tableau-des-taches.md (nouveaux). docs/DECISIONS.md : D-106. docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (étape 1, § 3.1).
+
+## 2026-12-11 (questions au développeur d'OTF pour le lot 14)
+- docs/cooperation-otf/questions-lot-14.md (nouveau). docs/DECISIONS.md : D-105. docs/cahier-des-charges/questions-ouvertes.md (Q-066), F21-lien-avec-otf.md (§ 9), fonctions-cote-otf.md (§ 5). docs/cooperation-otf/README.md (§ 8). docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (étape 10, § 3.10).
 
 ## 2026-12-11 (fiches visuelles : répartitions, mercuriale, facturation)
 - docs/fiches/ : repartition-du-matin, repartition-du-soir, mise-a-jour-de-la-mercuriale, facturation-mensuelle-prestations (HTML et PDF, une page A4 chacune, à vérifier) ; README et fiche.css. docs/DECISIONS.md : D-104. docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (étape 6). Aucune donnée réelle.

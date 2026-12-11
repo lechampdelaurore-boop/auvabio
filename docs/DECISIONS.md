@@ -719,7 +719,18 @@ Tranché par : François (11/12/2026) ; détails par Claude, modifiables.
 Raison : une fiche par tâche répétée, lisible d'un coup d'œil, sans inventer d'information.
 Tranché par : recommandation de Claude (documentation, hors métier, hors budget).
 
-## D-105 — Gabarit d'entretien de l'étape 1 : des faits seulement, à partir de ce qui est déjà su (11/12/2026)
+## D-105 — Questions au développeur d'OTF pour le lot 14, et hypothèses du code en attendant (11/12/2026)
+Étape 10. Les questions au développeur d'OTF utiles au lot 14 sont préparées dans docs/cooperation-otf/questions-lot-14.md (L14-01 à L14-17) : commandes réparties entre les fermes, provenance stock ou apport du jour, date de livraison, commandes modifiées après la fermeture, colis par ligne, coordonnées des clients, colis par type et poids sur le bon de livraison, accès de l'application, structure de test, notifications, lecture groupée et quotas. **Rien n'est envoyé** : séance de détail avec François d'abord (Q-062), puis relecture de la référence détaillée des routes de l'API ; Q-066.
+Hypothèses de travail du code du lot 14 en attendant les réponses (choix sans enjeu métier, par recommandation, règle 4), modifiables :
+- un **format neutre** de ligne de commande lue (vente, client, date de livraison, produit, ferme, quantité en colis, provenance « stock », « apport du jour » ou « à préciser », état), derrière une **prise fictive** ; les réponses d'OTF ne changent que l'adaptateur du branchement unique (F21 § 2.4) ;
+- **rien n'est deviné** : une donnée absente (provenance, poids, adresse) est marquée « à préciser » et signalée, jamais inventée (F15-R23) ;
+- le **compteur d'appels** est réglé sur l'offre la plus petite (8 par seconde, 30 par minute, 100 par jour, arrêt à 90 %) tant qu'aucune réponse écrite ne dit autre chose (D-024, F21-R06) ;
+- les **coordonnées** sont lues dans OTF quand elles y sont ; Le Cageot ne tient que ce qui manque, et toujours le point GPS (F17-R18) ;
+- les **caisses par type** déposées chez le client se calculent avec le référentiel du Cageot (type de caisse du produit × nombre de colis, F18-R10) : la demande L-11 à OTF sert le papier remis au client, pas le pré-remplissage.
+Raison : le code du lot 14 avance en données fictives sans attendre OTF, et les questions ne redemandent rien de ce que la documentation d'OTF, les registres ou la note du 9/12/2026 disent déjà.
+Tranché par : Claude, par recommandation (règle 4) ; envoi et formulation finale : François, après la séance.
+
+## D-106 — Gabarit d'entretien de l'étape 1 : des faits seulement, à partir de ce qui est déjà su (11/12/2026)
 L'étape 1 (inventaire des tâches des deux anciens cadres) a son gabarit d'entretien et un tableau des tâches pré-rempli, dans docs/inventaire-des-taches/.
 - **Tableau pré-rempli** : 34 tâches (T-01 à T-34) déjà connues par les procédures, les vidéos des anciens cadres, le pense-bête des fermes, le questionnaire de l'employé de la coordination (D-080) et les décisions, avec le moment, l'outil, la durée connue, qui la fait aujourd'hui (par rôle), la procédure écrite ou non, et la source. L'entretien les fait confirmer d'un mot, sans les redemander, et y ajoute l'ancien poste qui les faisait.
 - **Des faits, pas des règles** : l'entretien demande qui faisait quoi, quand et avec quel outil ; il ne fait trancher aucune règle au bureau (D-072). Les règles qui en sortent vont à François.

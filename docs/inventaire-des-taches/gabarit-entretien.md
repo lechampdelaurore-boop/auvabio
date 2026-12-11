@@ -1,6 +1,6 @@
 # Gabarit d'entretien : inventaire des tâches des deux anciens cadres (étape 1)
 
-Statut : **prêt le 11/12/2026** (Opus 5.5 · Élevé), décision D-105. Il ne déclenche **aucune relance** : l'entretien a lieu quand François le fixe avec les personnes concernées.
+Statut : **prêt le 11/12/2026** (Opus 5.5 · Élevé), décision D-106. Il ne déclenche **aucune relance** : l'entretien a lieu quand François le fixe avec les personnes concernées.
 
 ## 0. En bref
 - **Avec qui** : les deux membres du bureau qui ont reçu la passation, ensemble si possible. Mené par François ou par la personne qu'il désigne.
