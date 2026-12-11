@@ -412,6 +412,7 @@ Toutes commencent par « logistique. ». Lectures : niveau 1 ; préparation et s
 | logistique.preparation.terminer / envoyer_maintenant / rouvrir / recommencer | fin de préparation, envoi groupé en requête, effacement confirmé | 14.5 |
 | logistique.preparation.bon_papier | bon papier en blocs, mention « LISTE PARTIELLE » | 14.5 |
 | logistique.livraisons.lire / valider / non_livre / rouvrir | livraison d'un arrêt, caisses, réserves | 14.6 |
-| logistique.livraisons.vendre | vente à la sauvette | 14.6 |
+| logistique.livraisons.reserver / retirer_reserve | réserves à la livraison | 14.6 |
+| logistique.livraisons.vendre / retirer_vente | vente à la sauvette | 14.6 |
 | logistique.caisses_clients.lister | stock de caisses par client | 14.6 |
 | logistique.tournees.finir | fin de tournée | 14.6 |

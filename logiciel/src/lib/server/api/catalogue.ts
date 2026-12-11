@@ -15,6 +15,7 @@ import * as socle from './actions/socle';
 import * as stock from './actions/stock';
 import * as logistiqueCommandes from '../logistique/actions/commandes';
 import * as logistiqueJauge from '../logistique/actions/jauge';
+import * as logistiqueLivraison from '../logistique/actions/livraison';
 import * as logistiquePreparation from '../logistique/actions/preparation';
 import * as logistiqueTournees from '../logistique/actions/tournees';
 
@@ -39,7 +40,8 @@ export const ACTIONS: readonly DefinitionAction[] = [
 	...Object.values(logistiqueJauge).filter(estAction),
 	...Object.values(logistiqueCommandes).filter(estAction),
 	...Object.values(logistiqueTournees).filter(estAction),
-	...Object.values(logistiquePreparation).filter(estAction)
+	...Object.values(logistiquePreparation).filter(estAction),
+	...Object.values(logistiqueLivraison).filter(estAction)
 ];
 
 const parNom = new Map(ACTIONS.map((action) => [action.nom, action]));

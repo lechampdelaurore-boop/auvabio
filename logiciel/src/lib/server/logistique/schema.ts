@@ -3,6 +3,7 @@
 import {
 	bigserial,
 	boolean,
+	customType,
 	date,
 	integer,
 	jsonb,
@@ -277,4 +278,110 @@ export const anomalie = pgTable('logistique_anomalie', {
 	colisValides: integer('colis_valides'),
 	saisieLe: instant('saisie_le').notNull(),
 	creePar: uuid('cree_par')
+});
+
+// Lot 14.6 : livraison, caisses par client, fin de tournée (migration 0022).
+
+const octets = customType<{ data: Buffer }>({ dataType: () => 'bytea' });
+
+export const photoLivraison = pgTable('logistique_photo', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	typeMime: text('type_mime').notNull(),
+	octets: octets('octets').notNull(),
+	empreinte: text('empreinte').notNull(),
+	priseLe: instant('prise_le').notNull(),
+	creePar: uuid('cree_par'),
+	creeLe: instant('cree_le').notNull().defaultNow()
+});
+
+export const livraison = pgTable('logistique_livraison', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	tourneeId: uuid('tournee_id')
+		.notNull()
+		.references(() => tourneeJour.id),
+	arretId: text('arret_id').notNull(),
+	clientRef: text('client_ref').notNull(),
+	etat: text('etat', { enum: ['en_cours', 'livree', 'non_livree'] })
+		.notNull()
+		.default('en_cours'),
+	receptionnaire: text('receptionnaire'),
+	clientAbsent: boolean('client_absent').notNull().default(false),
+	photoDepotId: uuid('photo_depot_id').references(() => photoLivraison.id),
+	motifNonLivre: text('motif_non_livre'),
+	saisieDifferee: boolean('saisie_differee').notNull().default(false),
+	caissesDeposees: jsonb('caisses_deposees').notNull().default({}),
+	caissesReprises: jsonb('caisses_reprises').notNull().default({}),
+	valideeLe: instant('validee_le'),
+	valideePar: uuid('validee_par'),
+	version: integer('version').notNull().default(1)
+});
+
+export const mouvementCaisse = pgTable('logistique_mouvement_caisse', {
+	id: bigserial('id', { mode: 'number' }).primaryKey(),
+	clientRef: text('client_ref').notNull(),
+	code: text('code').notNull(),
+	quantite: integer('quantite').notNull(),
+	nature: text('nature', { enum: ['depot', 'reprise', 'annulation'] }).notNull(),
+	livraisonId: uuid('livraison_id')
+		.notNull()
+		.references(() => livraison.id),
+	instant: instant('instant').notNull(),
+	creePar: uuid('cree_par')
+});
+
+const etatEnvoi = ['a_envoyer', 'envoyee', 'validee', 'retiree'] as const;
+
+export const reserve = pgTable('logistique_reserve', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	livraisonId: uuid('livraison_id')
+		.notNull()
+		.references(() => livraison.id),
+	ligneRef: uuid('ligne_ref').notNull(),
+	categorie: text('categorie', {
+		enum: ['manquant', 'deteriore', 'dlc_ddm', 'agreage', 'etiquetage', 'autre']
+	}).notNull(),
+	colis: integer('colis').notNull(),
+	repris: boolean('repris'),
+	commentaire: text('commentaire'),
+	photoId: uuid('photo_id').references(() => photoLivraison.id),
+	etat: text('etat', { enum: etatEnvoi }).notNull().default('a_envoyer'),
+	requeteId: uuid('requete_id'),
+	ligneRequeteId: uuid('ligne_requete_id'),
+	saisieLe: instant('saisie_le').notNull(),
+	creePar: uuid('cree_par')
+});
+
+export const vente = pgTable('logistique_vente', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	livraisonId: uuid('livraison_id')
+		.notNull()
+		.references(() => livraison.id),
+	produitRef: uuid('produit_ref').notNull(),
+	fermeRef: uuid('ferme_ref').notNull(),
+	colis: integer('colis').notNull(),
+	caisse: text('caisse'),
+	commentaire: text('commentaire'),
+	etat: text('etat', { enum: etatEnvoi }).notNull().default('a_envoyer'),
+	requeteId: uuid('requete_id'),
+	ligneRequeteId: uuid('ligne_requete_id'),
+	saisieLe: instant('saisie_le').notNull(),
+	creePar: uuid('cree_par')
+});
+
+export const finTournee = pgTable('logistique_fin_tournee', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	tourneeId: uuid('tournee_id')
+		.notNull()
+		.references(() => tourneeJour.id),
+	vehiculeId: uuid('vehicule_id').references(() => vehicule.id),
+	etat: text('etat', { enum: ['terminee', 'a_refaire'] }).notNull(),
+	compteurDepart: integer('compteur_depart').notNull(),
+	compteurRetour: integer('compteur_retour').notNull(),
+	heureRetour: instant('heure_retour').notNull(),
+	caissesRamenees: jsonb('caisses_ramenees').notNull().default({}),
+	ecarts: jsonb('ecarts').notNull().default([]),
+	requeteId: uuid('requete_id'),
+	valideeLe: instant('validee_le').notNull(),
+	valideePar: uuid('validee_par'),
+	version: integer('version').notNull().default(1)
 });
