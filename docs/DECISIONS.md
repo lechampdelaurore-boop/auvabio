@@ -709,3 +709,12 @@ François (11/12/2026), à la question posée après l'audit (D-102) : ajouter �
 - Choix par recommandation (règle 4), modifiables : le compteur de départ est repris du dernier retour ; l'heure proposée est celle du téléphone ; les caisses ramenées sont déjà remplies d'après les reprises ; un écart ne bloque pas. À confirmer en séance d'essai avec le chauffeur-livreur.
 Raison : sans fin de tournée, le parcours du livreur n'avait pas de fin, et le coût de la tournée (F15-R13) n'était pas relevé.
 Tranché par : François (11/12/2026) ; détails par Claude, modifiables.
+
+## D-104 — Autres fiches visuelles à afficher : quatre fiches tirées des procédures (11/12/2026)
+Étape 6 de la roadmap. Quatre fiches ajoutées à docs/fiches/ : répartition du matin, répartition du soir, mercuriale, facturation de fin de mois. Choix par recommandation (règle 4), modifiables :
+- Chaque fiche reprend sa procédure sans ajouter de règle et porte « à vérifier sur le vrai outil » tant que la procédure n'a pas été essayée.
+- La facturation se fera dans OTF (D-093) mais aucun geste OTF n'est encore relevé : la fiche reprend les étapes de la procédure existante (Socleo, d'après la documentation) et le dit en bas ; elle est à refaire quand les gestes seront relevés dans OTF.
+- Aucun chiffre ni nom réels : les repères de camion et de nombre de clients de la procédure ne sont pas repris.
+- Pas d'autres fiches tant que François n'en demande pas.
+Raison : une fiche par tâche répétée, lisible d'un coup d'œil, sans inventer d'information.
+Tranché par : recommandation de Claude (documentation, hors métier, hors budget).

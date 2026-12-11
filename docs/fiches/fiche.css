@@ -22,3 +22,4 @@ li.alerte::before { background: #c0392b; }
 .bas { margin-top: 3mm; display: flex; justify-content: space-between; align-items: flex-end; font-size: 4.2mm; color: #444; gap: 6mm; }
 .bas .contact { font-size: 5.4mm; font-weight: 700; color: #111; border: .6mm dashed #888; border-radius: 2mm; padding: 1.5mm 4mm; }
 .verif { background: #eee; border-radius: 2mm; padding: 1.2mm 3mm; font-weight: 700; }
+.regle.outil{font-size:4.6mm;font-weight:600;background:#e8f1fb;border-color:#5b8fc7;margin:3mm 0 0;padding:2mm 4mm}.regle.outil .ico{font-size:7mm}
