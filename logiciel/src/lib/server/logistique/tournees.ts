@@ -990,3 +990,67 @@ export async function syntheseTransporteur(ctx: ContexteAction, tourneeId: strin
 	};
 	return { ligne: t, synthese: synthese(versTournee(t), lignes, coordonnees, poidsDuColis) };
 }
+
+/**
+ * État d'un arrêt client changé par sa livraison (lot 14.6) : livré, non livré, ou de nouveau à livrer quand
+ * la livraison est rouverte. Tracé ; ni avis au livreur, ni journée à revalider (ce n'est pas un changement
+ * de tournée).
+ */
+export async function marquerArret(
+	ctx: ContexteAction,
+	tourneeId: string,
+	arretId: string,
+	etat: Arret['etat']
+) {
+	const t = await lireTournee(ctx.ex, tourneeId);
+	await verrouillerJour(ctx.ex, t.jour);
+	const tournee = versTournee(t);
+	const avant = tournee.arrets.find((a) => a.id === arretId);
+	if (!avant) throw new Introuvable('arrêt de cette tournée');
+	const arrets = tournee.arrets.map((a) => (a.id === arretId ? { ...a, etat } : a));
+	await ctx.ex
+		.update(tourneeJour)
+		.set({
+			arrets,
+			modifieLe: ctx.instant,
+			modifiePar: auteurId(ctx.contexte),
+			version: t.version + 1
+		})
+		.where(eq(tourneeJour.id, t.id));
+	await tracer(ctx.ex, ctx.contexte, {
+		objetType: 'logistique_tournee_jour',
+		objetId: t.id,
+		action: 'modification',
+		avant: { arret_id: arretId, etat: avant.etat },
+		apres: { arret_id: arretId, etat }
+	});
+}
+
+/** Passe une tournée partie à « terminée », ou une tournée terminée de nouveau à « partie ». */
+export async function changerEtatTournee(
+	ctx: ContexteAction,
+	tourneeId: string,
+	etat: 'partie' | 'terminee'
+) {
+	const [t] = await ctx.ex.select().from(tourneeJour).where(eq(tourneeJour.id, tourneeId));
+	if (!t) throw new Introuvable('tournée du jour');
+	if (t.etat === etat) return t;
+	const [apres] = await ctx.ex
+		.update(tourneeJour)
+		.set({
+			etat,
+			modifieLe: ctx.instant,
+			modifiePar: auteurId(ctx.contexte),
+			version: t.version + 1
+		})
+		.where(eq(tourneeJour.id, t.id))
+		.returning();
+	await tracer(ctx.ex, ctx.contexte, {
+		objetType: 'logistique_tournee_jour',
+		objetId: t.id,
+		action: 'modification',
+		avant: { etat: t.etat },
+		apres: { etat }
+	});
+	return apres;
+}

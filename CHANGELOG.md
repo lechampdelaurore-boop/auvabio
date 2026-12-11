@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-11 (lot 14.6 du code : livraison, caisses par client, fin de tournée)
+- logiciel/ : src/lib/logistique/livraison.ts (caisses déposées pré-remplies, contrôle des réserves, compte de caisses sous zéro, fin de tournée) ; src/lib/server/logistique/livraison.ts (livraison d'un arrêt, réserves, vente à la sauvette, mouvements de caisses comptés une fois, photos du dépôt et des réserves, requêtes « reserve_livraison », « vente_sauvette », « ecart_caisses », rouvrir, fin de tournée) ; 10 actions « logistique.livraisons… », « logistique.caisses_clients.lister », « logistique.tournees.finir » ; migration 0022 ; sauvegarde des nouvelles tables ; tests (S14-34 à S14-40). docs/DECISIONS.md (précision de D-107). docs/cahier-des-charges/modele-des-donnees.md (§ 10.8). docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (étape 11).
+
 ## 2026-12-11 (lot 14.5 du code : liste de préparation)
 - logiciel/ : src/lib/logistique/preparation.ts (tris, unité, filtres, avancement, bloc du transit, contrôle des anomalies) ; src/lib/server/logistique/preparation.ts (coches, anomalies, fin de préparation, envoi groupé par une requête « anomalie_preparation », rouvrir, recommencer) ; correction des colis par les anomalies validées (jauge, synthèse « modifié à la préparation ») ; 11 actions « logistique.preparation… » ; migration 0021 ; sauvegarde des nouvelles tables ; jeu d'essai du lot 14 mis en commun ; tests (S14-28 à S14-33). docs/DECISIONS.md (précision de D-107). docs/cahier-des-charges/modele-des-donnees.md (§ 10.8). docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (étape 11).
 
