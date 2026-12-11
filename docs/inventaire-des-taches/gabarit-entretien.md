@@ -101,6 +101,7 @@ Un accès **encore ouvert** est signalé à François le jour même. Recommandat
 
 ## 7. Les faits que l'employé de la coordination n'a pas pu donner (10 min)
 Il a répondu « je ne sais pas » à ces points le 8/12/2026 (D-080). Les anciens cadres le savaient peut-être, et la passation l'a peut-être transmis. Ce sont des faits ; les règles qui en découlent restent à François.
+
 | Question | Ce qu'on cherche |
 |---|---|
 | Q-005 | existe-t-il un tableau de correspondance entre les produits de Zandoly et ceux de Socleo ? |
