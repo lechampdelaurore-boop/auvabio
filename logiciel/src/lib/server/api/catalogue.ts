@@ -13,6 +13,7 @@ import * as requetes from './actions/requetes';
 import * as sites from './actions/sites';
 import * as socle from './actions/socle';
 import * as stock from './actions/stock';
+import * as logistiqueCommandes from '../logistique/actions/commandes';
 import * as logistiqueJauge from '../logistique/actions/jauge';
 
 /** Un module d'actions peut aussi exporter des outils : seules les définitions d'action comptent. */
@@ -33,7 +34,8 @@ export const ACTIONS: readonly DefinitionAction[] = [
 	...Object.values(alertes),
 	...Object.values(cles),
 	...Object.values(livreurs),
-	...Object.values(logistiqueJauge).filter(estAction)
+	...Object.values(logistiqueJauge).filter(estAction),
+	...Object.values(logistiqueCommandes).filter(estAction)
 ];
 
 const parNom = new Map(ACTIONS.map((action) => [action.nom, action]));

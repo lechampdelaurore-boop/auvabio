@@ -1,6 +1,7 @@
 // Tables de l'ensemble « logistique » (lot 14 ; D-091, D-107 ; modèle des données § 10), en miroir des
 // migrations SQL, qui font foi. Aucune clé étrangère vers le reste du Cageot (LOG-01).
 import {
+	bigserial,
 	boolean,
 	date,
 	integer,
@@ -80,4 +81,70 @@ export const encombrement = pgTable('logistique_encombrement', {
 	volumeD: integer('volume_d').notNull(),
 	creeLe: instant('cree_le').notNull().defaultNow(),
 	creePar: uuid('cree_par')
+});
+
+// Lot 14.3 : commandes lues (migration 0019).
+
+export const lecture = pgTable('logistique_lecture', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	source: text('source').notNull(),
+	jour: date('jour', { mode: 'string' }).notNull(),
+	commenceeLe: instant('commencee_le').notNull(),
+	finieLe: instant('finie_le'),
+	appels: integer('appels').notNull().default(0),
+	commandesLues: integer('commandes_lues').notNull().default(0),
+	lignesLues: integer('lignes_lues').notNull().default(0),
+	clientsLus: integer('clients_lus').notNull().default(0),
+	resultat: text('resultat', { enum: ['complete', 'arretee_quota', 'erreur'] }).notNull(),
+	message: text('message'),
+	lanceePar: uuid('lancee_par')
+});
+
+export const commandeLue = pgTable('logistique_commande_lue', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	source: text('source').notNull(),
+	ref: text('ref').notNull(),
+	jour: date('jour', { mode: 'string' }).notNull(),
+	clientRef: text('client_ref').notNull(),
+	etat: text('etat', { enum: ['active', 'annulee', 'absente'] }).notNull(),
+	empreinte: text('empreinte').notNull(),
+	premiereLectureLe: instant('premiere_lecture_le').notNull(),
+	lueLe: instant('lue_le').notNull(),
+	changeeLe: instant('changee_le')
+});
+
+export const ligneLue = pgTable('logistique_ligne_lue', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	commandeId: uuid('commande_id')
+		.notNull()
+		.references(() => commandeLue.id),
+	ref: text('ref').notNull(),
+	produitRefVente: text('produit_ref_vente').notNull(),
+	produitRef: uuid('produit_ref'),
+	libelle: text('libelle').notNull(),
+	fermeRefVente: text('ferme_ref_vente'),
+	fermeRef: uuid('ferme_ref'),
+	colis: integer('colis').notNull(),
+	unites: integer('unites'),
+	provenance: text('provenance', { enum: ['stock', 'apport_du_jour', 'a_preciser'] }).notNull(),
+	presente: boolean('presente').notNull().default(true)
+});
+
+export const clientLu = pgTable('logistique_client_lu', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	source: text('source').notNull(),
+	ref: text('ref').notNull(),
+	nom: text('nom').notNull(),
+	adresse: text('adresse'),
+	telephone: text('telephone'),
+	observations: text('observations'),
+	luLe: instant('lu_le').notNull()
+});
+
+export const appelVente = pgTable('logistique_appel_vente', {
+	id: bigserial('id', { mode: 'number' }).primaryKey(),
+	instant: instant('instant').notNull(),
+	jour: date('jour', { mode: 'string' }).notNull(),
+	nature: text('nature', { enum: ['commandes', 'referentiels'] }).notNull(),
+	source: text('source').notNull()
 });
