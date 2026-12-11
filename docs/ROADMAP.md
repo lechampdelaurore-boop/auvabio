@@ -3,7 +3,7 @@
 ## 1. Tableau des étapes
 | N° | Étape | Volet | Modèle · effort | État |
 |---|---|---|---|---|
-| 1 | Inventaire des tâches des deux anciens cadres (entretien avec les deux membres du bureau, un gabarit de questions) | B | Opus 5.5 · Élevé | à faire |
+| 1 | Inventaire des tâches des deux anciens cadres (entretien avec les deux membres du bureau, un gabarit de questions) | B | Opus 5.5 · Élevé | en cours : gabarit d'entretien et tableau des tâches pré-rempli (34 tâches) prêts le 11/12/2026 (docs/inventaire-des-taches/, D-106) ; restent l'entretien (date et participants fixés par François), le tableau complété et sa relecture |
 | 2 | Carte de Zandoly : scan complet des écrans et boutons, avec captures | A/B | Sonnet 5.5 · Moyen | en cours (carte avec positions faite le 14/11 ; captures et compte administrateur à faire) |
 | 3 | Carte de Socleo : idem | A/B | Sonnet 5.5 · Moyen | carte faite le 14/11 (docs/outils/socleo.md), aide lue en entier ; écrans de saisie, compte administrateur et captures à faire |
 | 3 bis | Carte d'OTF (vente) et comparatif avec le duo Zandoly + Socleo | C | Opus 5.5 · Élevé | cartes et comparatif faits le 14/11 (docs/outils/), documentation OTF lue en entier ; mesure des clics abandonnée (D-006) |
@@ -42,9 +42,10 @@ Pour chaque étape : objectif, livrable, critère de fin, dépendances, points o
 ### 3.1 Étape 1 — Inventaire des tâches des deux anciens cadres
 - Objectif : savoir qui faisait quoi, quand et avec quel outil, pour ne rien oublier dans les procédures et dans le module.
 - Livrable : un gabarit de questions, puis un tableau des tâches (tâche, fréquence, jour, outil, durée, qui la fait aujourd'hui, procédure écrite ou non), sans nom de personne dans le dépôt.
+- Fait le 11/12/2026 (D-106) : [gabarit d'entretien](inventaire-des-taches/gabarit-entretien.md) (environ 1 h 30 : anciens postes et passation, tableau ligne par ligne, tâches écrites nulle part, accès laissés par les anciens cadres, faits que l'employé de la coordination n'a pas pu donner) et [tableau des tâches](inventaire-des-taches/tableau-des-taches.md) pré-rempli avec ce que le dépôt sait déjà (T-01 à T-34). L'entretien ne fait trancher aucune règle au bureau (D-072).
 - Critère de fin : tableau relu par les deux membres du bureau qui ont reçu la passation, et par Romain.
 - Dépendances : aucune. Sert aux étapes 4, 5 et 9.2 (beaucoup de questions Q-xxx du cahier des charges peuvent être posées dans le même entretien).
-- Points ouverts : date de l'entretien ; qui y participe.
+- Points ouverts : date de l'entretien ; qui y participe (François le fixe, sans relance).
 - Réglage : Opus 5.5 · Élevé (changé le 5/12/2026, D-039 ; Sonnet seulement pour rassembler).
 
 ### 3.2 Étape 2 — Carte de Zandoly
