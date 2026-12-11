@@ -2,7 +2,7 @@
 // D-107 ; modèle des données § 10.4). Le calcul (ordre, à placer, charges, synthèse) est dans le cœur
 // ($lib/logistique/tournees.ts) ; ici, les tournées enregistrées, les verrous et l'historique.
 import { randomUUID } from 'node:crypto';
-import { and, asc, eq, isNull, ne, sql } from 'drizzle-orm';
+import { and, asc, eq, inArray, isNull, ne, sql } from 'drizzle-orm';
 import { estJour, type Jour } from '../../logistique/dates';
 import { type Fraction, lireFraction } from '../../logistique/fraction';
 import { ChargeInvalide } from '../../logistique/jauge';
@@ -37,7 +37,8 @@ import { fiche } from '../referentiels/fiche';
 import { commandesDuJour } from './commandes';
 import { caissesDuJour, jaugeDuJour, vehicules } from './jauge';
 import { lireParLApi, lireProduits } from './passerelle';
-import { journee, sortieClient, tourneeJour, tourneeType } from './schema';
+import { anomalie, journee, sortieClient, tourneeJour, tourneeType } from './schema';
+import { NATURES_EN_MOINS } from '../../logistique/preparation';
 
 type LigneTournee = typeof tourneeJour.$inferSelect;
 type LigneType = typeof tourneeType.$inferSelect;
@@ -260,13 +261,41 @@ export async function lireTournee(ex: Executant, id: string, pourChanger = true)
 	return t;
 }
 
-/** Lignes des commandes actives d'un jour, dans la forme du cœur. */
-export async function lignesDuJour(ex: Executant, jour: Jour): Promise<LigneDuJour[]> {
+/**
+ * Lignes des commandes actives d'un jour, dans la forme du cœur. Les anomalies de préparation validées par la
+ * coordination (manquant, refus à l'agréage, quantité modifiée) retirent leurs colis : la jauge, la synthèse
+ * et la fiche du livreur suivent, avec la mention « modifié à la préparation » (F16-R21). `telles_que_lues`
+ * rend les colis prévus, sans correction (liste de préparation).
+ */
+export async function lignesDuJour(
+	ex: Executant,
+	jour: Jour,
+	tellesQueLues = false
+): Promise<LigneDuJour[]> {
 	const { commandes, lignes } = await commandesDuJour(ex, jour);
 	const actives = new Map(commandes.filter((c) => c.etat === 'active').map((c) => [c.id, c]));
+	const enMoins = new Map<string, number>();
+	if (!tellesQueLues && lignes.length) {
+		const validees = await ex
+			.select({ ligneRef: anomalie.ligneRef, colis: anomalie.colisValides })
+			.from(anomalie)
+			.where(
+				and(
+					eq(anomalie.etat, 'validee'),
+					inArray(anomalie.nature, [...NATURES_EN_MOINS]),
+					inArray(
+						anomalie.ligneRef,
+						lignes.map((l) => l.id)
+					)
+				)
+			);
+		for (const a of validees)
+			enMoins.set(a.ligneRef, (enMoins.get(a.ligneRef) ?? 0) + (a.colis ?? 0));
+	}
 	return lignes.flatMap((l) => {
 		const c = actives.get(l.commandeId);
 		if (!c) return [];
+		const moins = enMoins.get(l.id) ?? 0;
 		return [
 			{
 				ref: l.id,
@@ -275,8 +304,10 @@ export async function lignesDuJour(ex: Executant, jour: Jour): Promise<LigneDuJo
 				produitRef: l.produitRef,
 				libelle: l.libelle,
 				fermeRef: l.fermeRef,
-				colis: l.colis,
-				provenance: l.provenance
+				colis: Math.max(0, l.colis - moins),
+				unites: l.unites,
+				provenance: l.provenance,
+				modifiee: moins > 0
 			}
 		];
 	});

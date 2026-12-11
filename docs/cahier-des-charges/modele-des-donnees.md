@@ -409,7 +409,7 @@ Toutes commencent par « logistique. ». Lectures : niveau 1 ; préparation et s
 | logistique.tournees.synthese | synthèse transporteur (mentions obligatoires, sans jauge ni chargement en plus, F15-R23) | 14.4 |
 | logistique.preparation.lire | liste triée, filtrée, avancement, bloc transit | 14.5 |
 | logistique.preparation.cocher / decocher / noter_anomalie / retirer_anomalie | coches et anomalies | 14.5 |
-| logistique.preparation.terminer / envoyer_maintenant / rouvrir | fin de préparation, envoi groupé en requête | 14.5 |
+| logistique.preparation.terminer / envoyer_maintenant / rouvrir / recommencer | fin de préparation, envoi groupé en requête, effacement confirmé | 14.5 |
 | logistique.preparation.bon_papier | bon papier en blocs, mention « LISTE PARTIELLE » | 14.5 |
 | logistique.livraisons.lire / valider / non_livre / rouvrir | livraison d'un arrêt, caisses, réserves | 14.6 |
 | logistique.livraisons.vendre | vente à la sauvette | 14.6 |

@@ -7,6 +7,7 @@ import {
 	integer,
 	jsonb,
 	pgTable,
+	primaryKey,
 	smallint,
 	text,
 	timestamp,
@@ -216,4 +217,64 @@ export const journee = pgTable('logistique_journee', {
 	valideePar: uuid('validee_par'),
 	modifieLe: instant('modifie_le').notNull().defaultNow(),
 	version: integer('version').notNull().default(1)
+});
+
+// Lot 14.5 : préparation (migration 0021).
+
+export const preparation = pgTable('logistique_preparation', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	tourneeId: uuid('tournee_id')
+		.notNull()
+		.references(() => tourneeJour.id),
+	etat: text('etat', { enum: ['en_cours', 'terminee'] })
+		.notNull()
+		.default('en_cours'),
+	termineeLe: instant('terminee_le'),
+	termineePar: uuid('terminee_par'),
+	rouverteLe: instant('rouverte_le'),
+	rouvertePar: uuid('rouverte_par'),
+	creeLe: instant('cree_le').notNull().defaultNow(),
+	modifieLe: instant('modifie_le').notNull().defaultNow(),
+	version: integer('version').notNull().default(1)
+});
+
+export const coche = pgTable(
+	'logistique_coche',
+	{
+		preparationId: uuid('preparation_id')
+			.notNull()
+			.references(() => preparation.id),
+		ligneRef: uuid('ligne_ref').notNull(),
+		cocheeLe: instant('cochee_le').notNull(),
+		cocheePar: uuid('cochee_par')
+	},
+	(t) => [primaryKey({ columns: [t.preparationId, t.ligneRef] })]
+);
+
+export const NATURES_ANOMALIE = [
+	'manquant',
+	'refuse_agreage',
+	'quantite_modifiee',
+	'autre_lot',
+	'autre'
+] as const;
+
+export const anomalie = pgTable('logistique_anomalie', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	preparationId: uuid('preparation_id')
+		.notNull()
+		.references(() => preparation.id),
+	ligneRef: uuid('ligne_ref').notNull(),
+	nature: text('nature', { enum: NATURES_ANOMALIE }).notNull(),
+	colis: integer('colis').notNull(),
+	commentaire: text('commentaire'),
+	lotRef: text('lot_ref'),
+	etat: text('etat', { enum: ['a_envoyer', 'envoyee', 'validee', 'retiree'] })
+		.notNull()
+		.default('a_envoyer'),
+	requeteId: uuid('requete_id'),
+	ligneRequeteId: uuid('ligne_requete_id'),
+	colisValides: integer('colis_valides'),
+	saisieLe: instant('saisie_le').notNull(),
+	creePar: uuid('cree_par')
 });
