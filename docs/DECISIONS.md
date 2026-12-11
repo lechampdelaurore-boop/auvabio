@@ -702,3 +702,10 @@ François (10/12/2026) a demandé un audit en profondeur de la maquette cliquabl
 - Choix par recommandation (règle 4), modifiables ; ceux qui touchent au métier (transit à cocher, photo obligatoire, stock de caisses négatif, liste figée) sont à confirmer en séance d'essai avec le chauffeur-livreur et l'employé de la coordination.
 Raison : le chauffeur-livreur est le premier testeur prévu ; ce sont ses écrans qui portent les risques d'erreur.
 Tranché par : François (11/12/2026) pour l'ordre et le périmètre des corrections ; détails par Claude, modifiables.
+
+## D-103 — Fin de tournée du livreur montrée dans la maquette (11/12/2026)
+François (11/12/2026), à la question posée après l'audit (D-102) : ajouter à la maquette l'écran de **fin de tournée** du livreur, **seul** ; l'écran « Charger » (F16-R05, F16-R11) attend, c'est un chantier à lui seul. La version 14 de la maquette, publiée le 11/12/2026 après une recette aux trois largeurs, le montre.
+- F17-R08 est précisée : la fin de tournée est proposée quand chaque client est livré ou noté « non livré » ; compteur au retour, heure de retour, caisses vides ramenées par type, écart signalé ; la coordination voit la tournée « terminée » (F17-T13).
+- Choix par recommandation (règle 4), modifiables : le compteur de départ est repris du dernier retour ; l'heure proposée est celle du téléphone ; les caisses ramenées sont déjà remplies d'après les reprises ; un écart ne bloque pas. À confirmer en séance d'essai avec le chauffeur-livreur.
+Raison : sans fin de tournée, le parcours du livreur n'avait pas de fin, et le coût de la tournée (F15-R13) n'était pas relevé.
+Tranché par : François (11/12/2026) ; détails par Claude, modifiables.
