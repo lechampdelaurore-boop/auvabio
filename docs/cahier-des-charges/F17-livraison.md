@@ -33,7 +33,7 @@ Chauffeur-livreur ou livreur extérieur (sur téléphone) ; coordination (suit e
 | F17-R05 | **Hors ligne** : toute la tournée est chargée sur le téléphone au départ ; les saisies sont gardées et renvoyées au retour du réseau ; pause et reprise sans perte | [D] défaut ; E2.1 |
 | F17-R06 | Suivi en direct pour la coordination : arrêts faits, en cours, retard ; alerte si un créneau est dépassé de plus de 30 minutes, avec message préparé pour le client | [S] |
 | F17-R07 | Arrêt de **collecte** : réception des colis des fermes (F11-R14) | [C] pense-bête |
-| F17-R08 | Fin de tournée : kilomètres, heure de retour, caisses ramenées ; la tournée passe « terminée » | [D] états ; [S] |
+| F17-R08 | **Fin de tournée**, en bas de l'écran du livreur, proposée quand chaque client est livré ou noté « non livré » : le livreur relève le **compteur du camion au retour** (le compteur de départ est repris du dernier retour ; les kilomètres parcourus sont calculés ; un compteur vide ou inférieur au départ est refusé avec un message), l'**heure de retour** (proposée : l'heure du téléphone) et les **caisses vides ramenées** par type, déjà remplies d'après les caisses reprises chez les clients (F18-R10) et corrigées au déchargement ; un **écart** est montré et signalé à la coordination. L'écran rappelle la marchandise qui revient (colis non livrés, colis refusés et repris), dont la coordination décide la suite (F14). La tournée passe « **terminée** » ; la coordination le voit, avec les kilomètres et l'heure (F15-R13). Rouvrir une livraison rouvre la fin de tournée | [D] états ; [S] ; François (11/12/2026), D-103 |
 | F17-R09 | Le bon de livraison papier reste possible (plan papier) ; une livraison faite sur papier se saisit après coup avec la mention « saisie différée » | fiche principale E2.2 ; [S] |
 | F17-R10 | Les quantités livrées sont la base de la facturation des clients (F20) : la facture ne part qu'après la livraison et l'ajustement des quantités | [D] conseil officiel de Socleo |
 | F17-R11 | **Suivi de livraison par le client** (ambition AMB-06) : le client voit l'état de sa livraison (prévue, en route, livrée, en retard) ; l'alerte de retard (F17-R06) lui est envoyée selon la règle du bureau (Q-043) | D-018 ; Q-043 |
@@ -56,7 +56,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 ## 6. Écrans (téléphone)
 1. **Ma tournée** : liste ordonnée, état de chaque arrêt, bouton « Démarrer ».
 2. **Arrêt** : adresse et consignes ; colis à déposer avec « tout conforme » ou correction ligne par ligne ; caisses ; réserves ; signature ; « Valider ».
-3. **Fin de tournée** : récapitulatif.
+3. **Fin de tournée** : récapitulatif des livraisons, compteur au retour, heure de retour, caisses vides ramenées par type (F17-R08) ; côté coordination, un bloc « Fins de tournée » avec les écarts de caisses à regarder.
 4. **Suivi** (coordination) : avancement des tournées.
 
 ## 7. Cas d'erreur et garde-fous
@@ -77,6 +77,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F17-T10 : le client C n'a qu'une adresse : le bouton de navigation ouvre l'itinéraire vers l'adresse et la fiche dit « adresse seule » ; le livreur colle un lien Google Maps contenant un point : la fiche dit « position GPS », le bouton mène au point, et la coordination voit la correction à valider ; un texte qui n'est ni un lien Google Maps ni des coordonnées est refusé.
 - F17-T11 : chez le client C, le livreur choisit « client absent » et valide sans photo : refus, avec le message « photo du dépôt obligatoire » ; il note une réserve de 3 colis sur une ligne de 2 : refus, « 2 colis au plus » ; il valide avec la photo : l'écran revient en haut, sur le client D, et confirme la livraison de C.
 - F17-T12 : la coordination renvoie une réserve sans commentaire : refus ; avec le commentaire « photo à refaire » : la fiche du client montre « renvoyée » et le commentaire au livreur ; la coordination annule sa décision : la réserve redevient « à traiter ».
+- F17-T13 : la tournée T1 a 5 clients, tous livrés, 2 caisses GH reprises : la fin de tournée propose 2 GH ramenées ; le livreur valide sans compteur : refus, « noter le compteur du camion au retour » ; il saisit un compteur supérieur de 96 km au départ, garde l'heure proposée et corrige à 1 GH : la tournée passe « terminée », la coordination voit le retour, les 96 km et l'écart d'une caisse GH ; le livreur rouvre une livraison : la fin de tournée est à refaire.
 
 ## 9. Questions ouvertes
 Q-017 (usage actuel), Q-038 (appareils), Q-043 (messages automatiques).
