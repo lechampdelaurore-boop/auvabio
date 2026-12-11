@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-11 (audit de la maquette de préparation et de tournée, corrections en deux versions)
+- docs/DECISIONS.md : D-102. docs/cahier-des-charges/F15-tournees-et-collecte.md (F15-R25, F15-R26, F15-T21, F15-T22), F16-preparation-et-chargement.md (F16-R20 à R23, F16-T13 à T15), F17-livraison.md (F17-R19 à R21, F17-T11, F17-T12), F18-caisses-consignees.md (F18-R14, F18-T07). docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (9.4).
+
 ## 2026-12-10 (la coordination modifie les tournées à tout moment)
 - docs/DECISIONS.md : D-101. docs/cahier-des-charges/F15-tournees-et-collecte.md (F15-R07, F15-R24, § 6, F15-T20). docs/ETAT_DU_PROJET.md.
 
