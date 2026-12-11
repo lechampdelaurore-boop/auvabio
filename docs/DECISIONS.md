@@ -710,7 +710,7 @@ François (11/12/2026), à la question posée après l'audit (D-102) : ajouter �
 Raison : sans fin de tournée, le parcours du livreur n'avait pas de fin, et le coût de la tournée (F15-R13) n'était pas relevé.
 Tranché par : François (11/12/2026) ; détails par Claude, modifiables.
 
-## D-104 — Questions au développeur d'OTF pour le lot 14, et hypothèses du code en attendant (11/12/2026)
+## D-105 — Questions au développeur d'OTF pour le lot 14, et hypothèses du code en attendant (11/12/2026)
 Étape 10. Les questions au développeur d'OTF utiles au lot 14 sont préparées dans docs/cooperation-otf/questions-lot-14.md (L14-01 à L14-17) : commandes réparties entre les fermes, provenance stock ou apport du jour, date de livraison, commandes modifiées après la fermeture, colis par ligne, coordonnées des clients, colis par type et poids sur le bon de livraison, accès de l'application, structure de test, notifications, lecture groupée et quotas. **Rien n'est envoyé** : séance de détail avec François d'abord (Q-062), puis relecture de la référence détaillée des routes de l'API ; Q-066.
 Hypothèses de travail du code du lot 14 en attendant les réponses (choix sans enjeu métier, par recommandation, règle 4), modifiables :
 - un **format neutre** de ligne de commande lue (vente, client, date de livraison, produit, ferme, quantité en colis, provenance « stock », « apport du jour » ou « à préciser », état), derrière une **prise fictive** ; les réponses d'OTF ne changent que l'adaptateur du branchement unique (F21 § 2.4) ;

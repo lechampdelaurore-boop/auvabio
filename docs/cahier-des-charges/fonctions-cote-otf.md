@@ -42,5 +42,5 @@ Ces points ne bloquent rien aujourd'hui. Ils sont repris dans la liste des quest
 
 ## 5. Ce qui n'est pas fait
 - Pas encore de code : ces fonctions entrent au découpage du premier chantier comme lots 14 et 15 (premier-chantier-lots.md), codés un à la fois, Q-065 répondue : lecture par l'API d'OTF (D-092).
-- Pas de demande au développeur d'OTF : François veut d'abord en parler. Les questions utiles au lot 14 (dont L-9 et L-11) sont préparées, non envoyées : [../cooperation-otf/questions-lot-14.md](../cooperation-otf/questions-lot-14.md) (D-104, Q-066).
+- Pas de demande au développeur d'OTF : François veut d'abord en parler. Les questions utiles au lot 14 (dont L-9 et L-11) sont préparées, non envoyées : [../cooperation-otf/questions-lot-14.md](../cooperation-otf/questions-lot-14.md) (D-105, Q-066).
 - Les règles ajoutées aux fiches F15, F16 et F20 sont des propositions de rédaction ([S] quand elles vont au-delà des mots de François), modifiables.

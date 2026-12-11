@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-11 (questions au développeur d'OTF pour le lot 14)
-- docs/cooperation-otf/questions-lot-14.md (nouveau). docs/DECISIONS.md : D-104. docs/cahier-des-charges/questions-ouvertes.md (Q-066), F21-lien-avec-otf.md (§ 9), fonctions-cote-otf.md (§ 5). docs/cooperation-otf/README.md (§ 8). docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (étape 10, § 3.10).
+- docs/cooperation-otf/questions-lot-14.md (nouveau). docs/DECISIONS.md : D-105. docs/cahier-des-charges/questions-ouvertes.md (Q-066), F21-lien-avec-otf.md (§ 9), fonctions-cote-otf.md (§ 5). docs/cooperation-otf/README.md (§ 8). docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (étape 10, § 3.10).
 
 ## 2026-12-11 (fin de tournée du livreur dans la maquette)
 - docs/DECISIONS.md : D-103. docs/cahier-des-charges/F17-livraison.md (F17-R08, § 6, F17-T13). docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (9.4).

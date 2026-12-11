@@ -8,7 +8,7 @@ Le lot 14 du Cageot (fiches de tournée, jauge des camions, liste de préparatio
 - les **coordonnées de livraison** des clients (adresse, téléphone, consignes) ;
 - le **nombre de colis** de chaque ligne.
 
-Le code du lot 14 avance en données fictives, derrière une **prise fictive** (D-104). Les réponses du développeur d'OTF décident de la forme du vrai branchement, de l'accès et du budget d'appels. Elles ne bloquent pas le code ; elles bloquent la mise en service.
+Le code du lot 14 avance en données fictives, derrière une **prise fictive** (D-105). Les réponses du développeur d'OTF décident de la forme du vrai branchement, de l'accès et du budget d'appels. Elles ne bloquent pas le code ; elles bloquent la mise en service.
 
 ## 2. Ce que l'on sait déjà (ne pas redemander)
 **Déjà lu dans la documentation d'OTF** (docs/outils/otf-vente.md § 5 ; F21 § 3) :
@@ -24,7 +24,7 @@ Le code du lot 14 avance en données fictives, derrière une **prise fictive** (
 **Pas encore relu** : la référence détaillée des routes de l'API, champ par champ (ROADMAP § 3.10). Les questions marquées « peut-être dans la référence » s'y trouvent peut-être : **la relire avant d'envoyer**, pour ne garder que ce qu'elle ne dit pas.
 
 ## 3. Les questions
-Pour chacune : pourquoi on la pose, notre hypothèse de travail en attendant (D-104), et ce qu'elle bloque.
+Pour chacune : pourquoi on la pose, notre hypothèse de travail en attendant (D-105), et ce qu'elle bloque.
 
 ### A. Commandes réparties
 **L14-01 — Où sera rangée la vente de l'association ?** Une seule structure « association » qui vend tout, avec une vente par client et par date de livraison ? Ou une boutique collective, qui découpe chaque commande en une vente par producteur, dans la structure de chaque ferme ?
@@ -110,4 +110,4 @@ Recommandation : un seul message, avec ces questions, la confirmation écrite de
 ## 5. Après les réponses
 - Recopier les réponses dans ce dossier, sans nom ni adresse ; une réponse qui tranche une règle va dans DECISIONS.md.
 - Mettre à jour F21 et préparer le contrat d'échange (méthode, étape 3).
-- Ne changer que l'adaptateur du branchement : le reste du lot 14 ne dépend que du format neutre (D-104).
+- Ne changer que l'adaptateur du branchement : le reste du lot 14 ne dépend que du format neutre (D-105).
