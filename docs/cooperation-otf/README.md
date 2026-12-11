@@ -137,6 +137,8 @@ Points à poser à OTF :
 18. **Annonce** : peut-on le nommer dans nos documents publics ? *Recommandation : non tant qu'il ne l'a pas dit ; pas de nom de personne dans le dépôt.*
 19. **Répartition côté OTF** (D-077) : la répartition des commandes entre les fermes, les commandes des clients et les bons de commande seront dans la partie d'OTF, jamais dans Le Cageot. Est-il d'accord pour les porter, avec les règles écrites et équitables de l'association (F09, AMB-02) ? Pour répartir, OTF devra lire dans Le Cageot les offres, la planification par lots et le stock, et renvoyer les attributions et sorties de stock validées. *Recommandation : convenir tôt de ce contrat d'échange (F21 § 4.3) et de cas de test communs.*
 
+Pour le lot 14 (logistique et préparation), questions plus précises, préparées le 11/12/2026 et non envoyées : [questions-lot-14.md](questions-lot-14.md) (D-104).
+
 ## 9. Mise en regard de la première version (PR 12, Q-052)
 La proposition de première version (PR 12, en attente de décision, Q-052) recommande le **chemin A** : un module à côté de Socleo, **sans OTF**. Si François la retient, la coordination avec OTF **n'est plus sur le chemin de la première version** ; elle le redevient au chemin B (vente dans OTF). Ce que la méthode ci-dessus recommande dans les deux cas :
 - Les étapes 1 et 2 (accord de rôles, confirmation écrite) se lancent **maintenant**, car elles ne coûtent rien, prennent du temps et ne dépendent pas du chemin ; ce sont les actions déjà en attente de François (ETAT_DU_PROJET).

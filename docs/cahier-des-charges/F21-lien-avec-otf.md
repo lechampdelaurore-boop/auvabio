@@ -90,7 +90,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F21-T07 : aucun jeton n'apparaît dans les journaux ni dans les exports (recherche automatique).
 
 ## 9. Questions ouvertes
-Q-029 (questions à OTF : écriture, quotas, OAuth2, environnement de test, structure unique ou par ferme), plus les dix questions de la section 2.5 de la fiche principale.
+Q-029 (questions à OTF : écriture, quotas, OAuth2, environnement de test, structure unique ou par ferme), plus les dix questions de la section 2.5 de la fiche principale. Pour le lot 14 (commandes réparties, coordonnées des clients, colis, accès, quotas) : Q-066 et [../cooperation-otf/questions-lot-14.md](../cooperation-otf/questions-lot-14.md) (D-104).
 
 ## 10. Ce qui est mieux qu'aujourd'hui
 Aujourd'hui, aucun lien entre les outils : recopie à la main. Demain, un lien unique, sûr, économe en appels, qui ne crée jamais de doublon et ne bloque jamais le travail si OTF tombe.
