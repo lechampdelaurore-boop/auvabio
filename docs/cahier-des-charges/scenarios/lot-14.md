@@ -1,6 +1,6 @@
 # Scénarios du lot 14 : logistique et préparation (données fictives)
 
-Statut : rédigé le 11/12/2026 (Opus 5.5 · Élevé), décision D-106. Tout est **inventé** : capacités, poids, coefficients, clients, adresses, quantités. Les vraies capacités des camions sont tenues hors dépôt et se saisissent dans les réglages (Q-060). Données de départ : le [jeu de base](README.md#1-jeu-de-données-de-base) (fermes, produits P1 à P6), complété ci-dessous. Chaque scénario porte un identifiant (S14-01…) repris tel quel par le test automatique ; la colonne « Couvre » renvoie aux critères de recette des fiches. Modèle : [modèle des données § 10](../modele-des-donnees.md#10-lot-14--logistique-et-préparation-ensemble-séparé-d-091-d-106).
+Statut : rédigé le 11/12/2026 (Opus 5.5 · Élevé), décision D-107. Tout est **inventé** : capacités, poids, coefficients, clients, adresses, quantités. Les vraies capacités des camions sont tenues hors dépôt et se saisissent dans les réglages (Q-060). Données de départ : le [jeu de base](README.md#1-jeu-de-données-de-base) (fermes, produits P1 à P6), complété ci-dessous. Chaque scénario porte un identifiant (S14-01…) repris tel quel par le test automatique ; la colonne « Couvre » renvoie aux critères de recette des fiches. Modèle : [modèle des données § 10](../modele-des-donnees.md#10-lot-14--logistique-et-préparation-ensemble-séparé-d-091-d-107).
 
 ## 1. Jeu du lot 14
 

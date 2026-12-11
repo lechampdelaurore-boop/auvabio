@@ -1,6 +1,6 @@
 # Modèle des données du premier chantier (sous-étape 9.5)
 
-Statut : **version 1, figée pour les lots 0 à 4** du premier chantier, complétée le 11/12/2026 pour le lot 14 (§ 10, D-106) (D-033, découpage : [premier-chantier-lots.md](premier-chantier-lots.md)) ; rédigée le 5/12/2026 en Opus 5.5 · Élevé ; décision D-043. Les objets des lots 5 à 13 sont **esquissés** (§ 8) et seront figés après les retours sur la maquette. Ce modèle précise le cadre commun § 5 ; en cas d'écart, il l'emporte pour le premier chantier. Aucune donnée réelle : les exemples sont fictifs.
+Statut : **version 1, figée pour les lots 0 à 4** du premier chantier, complétée le 11/12/2026 pour le lot 14 (§ 10, D-107) (D-033, découpage : [premier-chantier-lots.md](premier-chantier-lots.md)) ; rédigée le 5/12/2026 en Opus 5.5 · Élevé ; décision D-043. Les objets des lots 5 à 13 sont **esquissés** (§ 8) et seront figés après les retours sur la maquette. Ce modèle précise le cadre commun § 5 ; en cas d'écart, il l'emporte pour le premier chantier. Aucune donnée réelle : les exemples sont fictifs.
 
 Sources : cadre commun (§ 5 objets, § 12 requêtes), F01, F02, F03, F12, F24, F25, exigences de la maquette (E-01 à E-31), D-035, et la **structure** (noms des tables et des champs, sans les valeurs) de l'extraction de Zandoly du 3/12/2026 (voir § 9).
 
@@ -263,7 +263,7 @@ Chaque geste d'écran correspond à une action (F25-R01, F25-T01). Colonne « Ni
 | idees.signaler | boîte à idées (F24-R09) | tous | 2 |
 
 ## 8. Objets esquissés pour les lots 5 à 13 (à figer après les retours)
-Les lignes « Véhicule », « Compléments pour la jauge » et « Chargement en plus » sont **figées au § 10** (lot 14, D-106), qui l'emporte.
+Les lignes « Véhicule », « Compléments pour la jauge » et « Chargement en plus » sont **figées au § 10** (lot 14, D-107), qui l'emporte.
 | Objet | Champs pressentis | Question qui peut le changer |
 |---|---|---|
 | Offre, ligne d'offre | ferme, date de vente, débouché, état (brouillon, envoyée, validée, close), mot pour la coordination (facultatif, F05-R11) ; produit, quantité en colis | retours des producteurs (E-21, E-22) |
@@ -295,8 +295,8 @@ Les lignes « Véhicule », « Compléments pour la jauge » et « Chargement en
 | commande | à décider (rôle des « commandes » à confirmer avec Romain) | ventes de mai 2023 à début décembre 2026 dans la copie complète de la base (D-075) ; reprises en totaux (plan de reprise, ligne 11) |
 Le détail (ordre, transformations, contrôles) est dans le [plan de reprise](plan-reprise-zandoly.md) ; les totaux de contrôle réels sont tenus hors dépôt.
 
-## 10. Lot 14 : logistique et préparation (ensemble séparé, D-091, D-106)
-Statut : **version 1, figée pour le lot 14** (11/12/2026, Opus 5.5 · Élevé, D-106). Elle remplace, pour ce lot, les lignes « Véhicule », « Compléments pour la jauge » et « Chargement en plus » du § 8. Exemples et chiffres : [scénarios du lot 14](scenarios/lot-14.md), entièrement fictifs.
+## 10. Lot 14 : logistique et préparation (ensemble séparé, D-091, D-107)
+Statut : **version 1, figée pour le lot 14** (11/12/2026, Opus 5.5 · Élevé, D-107). Elle remplace, pour ce lot, les lignes « Véhicule », « Compléments pour la jauge » et « Chargement en plus » du § 8. Exemples et chiffres : [scénarios du lot 14](scenarios/lot-14.md), entièrement fictifs.
 
 ### 10.1 Règles propres au lot 14
 | N° | Règle | Source |

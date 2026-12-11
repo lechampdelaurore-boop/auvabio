@@ -1,7 +1,10 @@
 # Changelog
 
 ## 2026-12-11 (lot 14.1 : modèle des données et scénarios fictifs de la logistique)
-- docs/DECISIONS.md : D-106. docs/cahier-des-charges/modele-des-donnees.md (§ 10, renvoi au § 8), scenarios/lot-14.md (nouveau), scenarios/README.md, premier-chantier-lots.md (lot 14). docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (étape 11).
+- docs/DECISIONS.md : D-107. docs/cahier-des-charges/modele-des-donnees.md (§ 10, renvoi au § 8), scenarios/lot-14.md (nouveau), scenarios/README.md, premier-chantier-lots.md (lot 14). docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (étape 11).
+
+## 2026-12-11 (gabarit d'entretien de l'étape 1)
+- docs/inventaire-des-taches/ : gabarit-entretien.md et tableau-des-taches.md (nouveaux). docs/DECISIONS.md : D-106. docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (étape 1, § 3.1).
 
 ## 2026-12-11 (questions au développeur d'OTF pour le lot 14)
 - docs/cooperation-otf/questions-lot-14.md (nouveau). docs/DECISIONS.md : D-105. docs/cahier-des-charges/questions-ouvertes.md (Q-066), F21-lien-avec-otf.md (§ 9), fonctions-cote-otf.md (§ 5). docs/cooperation-otf/README.md (§ 8). docs/ETAT_DU_PROJET.md. docs/ROADMAP.md (étape 10, § 3.10).
