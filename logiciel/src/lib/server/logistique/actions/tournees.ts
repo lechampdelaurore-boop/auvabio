@@ -724,7 +724,8 @@ export const tourneesSynthese = definirAction({
 				observations: l.observations,
 				colis: l.colis,
 				poids_grammes: l.poidsGrammes,
-				manque: l.manque
+				manque: l.manque,
+				modifie_a_la_preparation: l.modifiee
 			})),
 			total_colis: synthese.totalColis,
 			total_poids_grammes: synthese.totalPoidsGrammes,

@@ -72,7 +72,11 @@ export interface LigneDuJour {
 	libelle: string;
 	fermeRef: string | null;
 	colis: number;
+	/** Unités, quand l'outil de vente les donne. */
+	unites?: number | null;
 	provenance: Provenance;
+	/** Colis changés par une anomalie de préparation validée (F16-R21). */
+	modifiee?: boolean;
 }
 
 export class RefusTournee extends Error {
@@ -459,6 +463,8 @@ export interface LigneSynthese {
 	poidsGrammes: number | null;
 	/** Mentions obligatoires manquantes, à régler avant l'impression. */
 	manque: string[];
+	/** « modifié à la préparation » : une anomalie validée a changé les colis (F16-R21). */
+	modifiee: boolean;
 }
 
 /**
@@ -497,7 +503,8 @@ export function synthese(
 			observations: c?.observations ?? null,
 			colis: siennes.reduce((s, l) => s + l.colis, 0),
 			poidsGrammes: poids,
-			manque
+			manque,
+			modifiee: siennes.some((l) => l.modifiee === true)
 		});
 	}
 	const poidsTotal = resultat.every((r) => r.poidsGrammes !== null)

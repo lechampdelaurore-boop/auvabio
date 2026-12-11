@@ -52,6 +52,9 @@ export const TABLES = [
 	'logistique_tournee_jour',
 	'logistique_sortie_client',
 	'logistique_journee',
+	'logistique_preparation',
+	'logistique_coche',
+	'logistique_anomalie',
 	'proposition',
 	'alerte',
 	'journal_acces',
@@ -79,7 +82,8 @@ const ORDRE = {
 	mouvement_stock: 'numero',
 	tournee_regle_debouche: 'regle_id, debouche_id',
 	tournee_regle_livraison: 'regle_id, secteur_id',
-	jour_ferie: 'jour'
+	jour_ferie: 'jour',
+	logistique_coche: 'preparation_id, ligne_ref'
 };
 
 /**
