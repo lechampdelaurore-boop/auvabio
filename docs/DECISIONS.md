@@ -709,3 +709,14 @@ François (11/12/2026), à la question posée après l'audit (D-102) : ajouter �
 - Choix par recommandation (règle 4), modifiables : le compteur de départ est repris du dernier retour ; l'heure proposée est celle du téléphone ; les caisses ramenées sont déjà remplies d'après les reprises ; un écart ne bloque pas. À confirmer en séance d'essai avec le chauffeur-livreur.
 Raison : sans fin de tournée, le parcours du livreur n'avait pas de fin, et le coût de la tournée (F15-R13) n'était pas relevé.
 Tranché par : François (11/12/2026) ; détails par Claude, modifiables.
+
+## D-104 — Gabarit d'entretien de l'étape 1 : des faits seulement, à partir de ce qui est déjà su (11/12/2026)
+L'étape 1 (inventaire des tâches des deux anciens cadres) a son gabarit d'entretien et un tableau des tâches pré-rempli, dans docs/inventaire-des-taches/.
+- **Tableau pré-rempli** : 34 tâches (T-01 à T-34) déjà connues par les procédures, les vidéos des anciens cadres, le pense-bête des fermes, le questionnaire de l'employé de la coordination (D-080) et les décisions, avec le moment, l'outil, la durée connue, qui la fait aujourd'hui (par rôle), la procédure écrite ou non, et la source. L'entretien les fait confirmer d'un mot, sans les redemander, et y ajoute l'ancien poste qui les faisait.
+- **Des faits, pas des règles** : l'entretien demande qui faisait quoi, quand et avec quel outil ; il ne fait trancher aucune règle au bureau (D-072). Les règles qui en sortent vont à François.
+- **Anciens postes** désignés « poste A » et « poste B » dans le dépôt ; intitulés, noms et chiffres notés hors dépôt.
+- **Accès laissés par les anciens cadres** : l'entretien fait la liste des outils et services dont ils avaient l'accès, et dit si chaque accès est fermé ou passé à quelqu'un ; aucun mot de passe ni identifiant n'est dicté ni noté ; un accès encore ouvert est signalé à François le jour même.
+- **Faits que l'employé de la coordination n'a pas pu donner** le 8/12/2026 (Q-005, Q-012, Q-014, Q-016, Q-017, Q-020, Q-021, Q-023, Q-026, Q-056, carnets de stock des fermes) : posés dans le même entretien.
+- **Sans relance** : l'entretien a lieu quand François le fixe ; l'employé de la coordination relit le tableau à sa prochaine séance.
+Raison : la passation s'est faite en une semaine avec des pertes ; il faut retrouver les tâches oubliées sans faire perdre de temps aux membres du bureau avec ce que le dépôt sait déjà. Choix de méthode sans enjeu métier, tranchés par l'option recommandée (règle 4 des instructions du projet), modifiables.
+Tranché par : Claude, option recommandée (11/12/2026), dans le fil lancé par François (« Enchaîne tous les chantiers parallèles possibles »).
