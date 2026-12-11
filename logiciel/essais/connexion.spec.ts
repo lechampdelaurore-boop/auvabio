@@ -344,7 +344,7 @@ async function essayerReferentiels(page: Page, idAdam: string) {
 	await page.getByRole('button', { name: 'Faire entrer' }).click();
 	await expect(page.getByRole('status')).toContainText('Enregistré');
 	const lot = page.getByRole('row', { name: /Carotte, colis 10 kg/ });
-	await expect(lot.getByRole('cell').nth(7)).toHaveText('10');
+	await expect(lot.getByRole('cell').nth(8)).toHaveText('10');
 	const numero = (await lot.getByRole('button').first().textContent())?.trim() ?? '';
 	expect(numero).toMatch(/^L-\d{2}-\d{5}$/);
 	await lot.getByLabel(`Colis du lot ${numero}`).fill('4');
@@ -354,7 +354,7 @@ async function essayerReferentiels(page: Page, idAdam: string) {
 		page
 			.getByRole('row', { name: /Carotte, colis 10 kg/ })
 			.getByRole('cell')
-			.nth(7)
+			.nth(8)
 	).toHaveText('6');
 	// Trop de colis : refus clair, rien ne change.
 	await page
