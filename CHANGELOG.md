@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-13 (retours écrits de l'employé de la coordination sur les maquettes)
+- docs/cahier-des-charges/exigences-maquette.md : tableau T-03 à T-19 (ce qui existait déjà, ce qui est nouveau, suite) ; renvoi vers Q-067.
+- docs/cahier-des-charges/ : F04-R13, F04-R14 ; F12-R26, F12-R27 ; F14-R16 ; fonctions-cote-otf.md L-14 à L-17 ; questions-ouvertes.md Q-067 et indice pour Q-058 ; renvois vers Q-067 dans modele-des-donnees.md et grille-seance-essais.md.
+- docs/ : D-109 ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 9).
+
 ## 2026-12-11 (complément du lot 3 : alertes J+12 et J+15)
 - logiciel/ : migration 0023 (ferme concernée d'une alerte destinée aux fermes, une seule alerte d'âge par lot, seuil et destinataire) ; src/lib/metier/regle-15-jours.ts (âge d'un lot, seuil atteint, message) ; src/lib/server/stock/age-des-lots.ts (création et fermeture des alertes, au plus une fois par heure depuis src/hooks.server.ts) ; src/lib/server/comptes/alertes.ts (une alerte destinée aux fermes n'est vue que par la ferme concernée) ; liste du stock : âge et seuil de chaque lot de courte durée, colonne « Âge » de l'écran « Stock » ; essais (regle-15-jours.spec.ts, age-des-lots.base.test.ts).
 - docs/ : D-108 ; D-085 (précision) ; ETAT_DU_PROJET.md, ROADMAP.md.
