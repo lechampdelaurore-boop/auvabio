@@ -86,7 +86,7 @@ nom (unique), ordre d'affichage.
 |---|---|---|
 | nom | texte | unique parmi les actifs |
 | famille | lien | obligatoire |
-| unité de planification | liste : colis, kg, pièce | question ouverte « colis ou kg » : réglable par produit planifiable |
+| unité de planification | liste : colis, kg, pièce | question ouverte « colis ou kg » (Q-067) : réglable par produit planifiable |
 | actif | booléen | seuls les actifs se planifient (F04-R04) |
 | référence Zandoly | texte | reprise |
 
@@ -268,7 +268,7 @@ Les lignes « Véhicule », « Compléments pour la jauge » et « Chargement en
 |---|---|---|
 | Offre, ligne d'offre | ferme, date de vente, débouché, état (brouillon, envoyée, validée, close), mot pour la coordination (facultatif, F05-R11) ; produit, quantité en colis | retours des producteurs (E-21, E-22) |
 | Campagne | année, du, au, état | — |
-| Lot de planification | campagne, produit planifiable, débouché (ou commun), quantité par mois, période, unité | lots par débouché ou communs ; colis ou kg |
+| Lot de planification | campagne, produit planifiable, débouché (ou commun), quantité par mois, période, unité | lots par débouché ou communs ; colis ou kg (Q-067) |
 | Part de lot | lot de planification, ferme, fraction (¼, ½, ¾, 1 ou autre), état ; la planification de la ferme **se déduit** des parts (E-10 : aucune double saisie) | parts autres que lot entier ou demi-lot |
 | Aléa de planification | requête de type « aléa » : mois, pourcentage, motif (mauvaises conditions climatiques, maladie ou ravageur, erreur humaine, autre), commentaire (E-15, E-16) | — |
 | Prix | produit, débouché (vide = tous), prix client HT commission incluse (centimes), valable du, saisi par (E-04) | un prix par débouché ; qui saisit |

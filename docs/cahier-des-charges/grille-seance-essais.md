@@ -65,7 +65,7 @@ Chaque question donne la recommandation déjà écrite au cahier ; si la personn
 |---|---|---|
 | E-21, E-22 | Faire une offre en choisissant d'abord la date, puis le débouché : est-ce naturel ? Le rappel du calendrier est-il utile ? | garder |
 | maquette | Se positionner sur un lot entier ou un demi-lot suffit-il, ou faut-il d'autres parts (un quart, trois quarts) ? | lot entier, demi-lot, et parts libres en réunion seulement |
-| maquette | Planifier en colis, en kg, ou les deux selon le produit ? | réglage par produit planifiable |
+| maquette (Q-067) | Planifier en colis, en kg, ou les deux selon le produit ? | réglage par produit planifiable |
 | Q-027 | Comment préférez-vous recevoir vos bons de commande et rappels ? | courriel + message court |
 | E-03 | Préférez-vous saisir sur téléphone ou sur ordinateur ? | les deux restent possibles |
 
