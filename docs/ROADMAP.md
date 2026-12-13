@@ -3,7 +3,7 @@
 ## 1. Tableau des étapes
 | N° | Étape | Volet | Modèle · effort | État |
 |---|---|---|---|---|
-| 1 | Inventaire des tâches des deux anciens cadres (entretien avec les deux membres du bureau, un gabarit de questions) | B | Opus 5.5 · Élevé | en cours : gabarit d'entretien et tableau des tâches pré-rempli (34 tâches) prêts le 11/12/2026 (docs/inventaire-des-taches/, D-106) ; restent l'entretien (date et participants fixés par François), le tableau complété et sa relecture |
+| 1 | Inventaire des tâches des deux anciens cadres (entretien avec les deux membres du bureau, un gabarit de questions) | B | Opus 5.5 · Élevé | en cours : gabarit d'entretien et tableau des tâches pré-rempli (34 tâches) prêts le 11/12/2026 (docs/inventaire-des-taches/, D-106) ; part du temps de chaque tâche mesurée le 13/12/2026 d'après le tableau hebdomadaire de l'employé de la coordination, 4 tâches ajoutées (38 en tout, D-111, mesure-du-temps.md) ; restent l'entretien (date et participants fixés par François), le tableau complété et sa relecture |
 | 2 | Carte de Zandoly : scan complet des écrans et boutons, avec captures | A/B | Sonnet 5.5 · Moyen | en cours (carte avec positions faite le 14/11 ; captures et compte administrateur à faire) |
 | 3 | Carte de Socleo : idem | A/B | Sonnet 5.5 · Moyen | carte faite le 14/11 (docs/outils/socleo.md), aide lue en entier ; écrans de saisie, compte administrateur et captures à faire |
 | 3 bis | Carte d'OTF (vente) et comparatif avec le duo Zandoly + Socleo | C | Opus 5.5 · Élevé | cartes et comparatif faits le 14/11 (docs/outils/), documentation OTF lue en entier ; mesure des clics abandonnée (D-006) |
