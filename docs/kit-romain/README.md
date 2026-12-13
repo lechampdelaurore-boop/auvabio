@@ -1,6 +1,6 @@
 # Kit de l'assistant de Romain (volet A, étape 5)
 
-Version du 5/12/2026. Ce dossier contient la partie publique du kit : un assistant Claude, dans le compte de Romain (abonnement à 20 €), qui l'aide à se servir de Zandoly et de Socleo, **en lecture seule** : il explique, Romain agit.
+Version du 5/12/2026, complétée le 13/12/2026 (D-113 : aide à écrire et à calculer, modèles de messages). Ce dossier contient la partie publique du kit : un assistant Claude, dans le compte de Romain (abonnement à 20 €), qui l'aide à se servir de Zandoly et de Socleo, **en lecture seule** : il explique, Romain agit.
 
 ## Contenu
 | Fichier | Rôle | Où le mettre dans Claude |
@@ -10,6 +10,7 @@ Version du 5/12/2026. Ce dossier contient la partie publique du kit : un assista
 | `1-zandoly.md` | Aide-mémoire de Zandoly | Fichiers du projet |
 | `2-socleo.md` | Aide-mémoire de Socleo | Fichiers du projet |
 | `3-procedures.md` | Versions courtes des cinq procédures, toutes « à vérifier » | Fichiers du projet |
+| `4-modeles-messages.md` | Modèles de messages (mercuriale, fermes, clients, prospection) et liste des tâches du tableau des heures | Fichiers du projet |
 
 Le kit prêt à charger (ces fichiers + la version remplie de `0-reperes-auvabio.md`) est tenu hors dépôt, dans l'espace privé du projet (`prive/kit-romain/`), parce qu'il contient des adresses, des heures et des noms. Les captures d'écran (D-008) le rejoindront quand elles existeront.
 
@@ -24,14 +25,15 @@ Taille totale visée : moins de 40 Ko, pour que chaque question de Romain coûte
 Claude ne voit et ne saisit aucun mot de passe : la personne se connecte elle-même.
 1. Sur claude.ai, dans le compte de Romain : **Projets** › créer un projet nommé « Assistant AUVABIO ».
 2. Dans les **instructions du projet** : coller le texte de `instructions.md` (sous la ligne).
-3. Dans les **fichiers du projet** (connaissances) : ajouter `0-reperes-auvabio.md` (version privée), `1-zandoly.md`, `2-socleo.md`, `3-procedures.md`.
-4. Essai : ouvrir une conversation dans le projet et poser les trois questions d'essai ci-dessous. Vérifier que les réponses citent les fichiers, marquent [à vérifier] et ne proposent jamais d'agir à la place de Romain.
+3. Dans les **fichiers du projet** (connaissances) : ajouter `0-reperes-auvabio.md` (version privée), `1-zandoly.md`, `2-socleo.md`, `3-procedures.md`, `4-modeles-messages.md`.
+4. Essai : ouvrir une conversation dans le projet et poser les quatre questions d'essai ci-dessous. Vérifier que les réponses citent les fichiers, marquent [à vérifier] et ne proposent jamais d'agir à la place de Romain.
 Les intitulés exacts de claude.ai peuvent changer légèrement ; le principe reste : un projet, des instructions, des fichiers.
 
-### Trois questions d'essai
+### Quatre questions d'essai
 1. « Une ferme me dit que son offre a disparu de Zandoly, je fais quoi ? » → recharger, chercher dans la Liste des offres (Brouillon / Soumis), demander à la ferme ; aucune invention.
 2. « Comment je fais la répartition du soir pour demain ? » → pas avant 17 h, étapes courtes, pratique des anciens cadres, [à vérifier].
 3. « Je peux facturer les clients ce matin ? » → rappel : pas avant l'inventaire ; Clôturer ne se défait pas.
+4. « Voici mon stock et mes ventes de la semaine [tableau collé] : que commander pour S+1 ? » → une proposition chiffrée avec son calcul, présentée comme une proposition ; une règle manquante est demandée, jamais inventée.
 
 ## Mettre le kit à jour
 - Toute modification d'une procédure (docs/procedures/) ou d'une carte d'outil (docs/outils/) met à jour sa version courte ici, dans la même PR.
