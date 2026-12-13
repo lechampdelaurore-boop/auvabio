@@ -284,7 +284,7 @@ Les messages automatiques (AMB-07) restent soumis aux règles de F10 : un bon de
 | N° | Règle | Source |
 |---|---|---|
 | AIDE-01 | Chaque écran a un bouton « Aide » qui ouvre la procédure écrite de sa tâche (docs/procedures/, notre documentation), à l'étape où l'on se trouve | D-018 |
-| AIDE-02 | **Mode « débutant »**, activable par chaque personne : le module guide pas à pas (étape suivante mise en avant, explication courte, piège à éviter) ; on le quitte d'un geste ; il ne ralentit jamais une personne qui ne l'a pas choisi | D-018 ; VITE-01 |
+| AIDE-02 | **Mode « débutant »**, activable par chaque personne : le module guide pas à pas (étape suivante mise en avant, explication courte, piège à éviter) ; on le quitte d'un geste ; il ne ralentit jamais une personne qui ne l'a pas choisi. Sur les écrans de la coordination, il est dans la première version (D-112) : à quoi sert l'écran, étapes numérotées avec « Montrer » (la zone concernée est mise en évidence) et « C'est fait », progression gardée, piège à éviter, mots de l'écran expliqués, guide repliable | D-018 ; VITE-01 ; D-112 |
 | AIDE-03 | **Une seule source** : les mêmes procédures servent à l'aide des écrans, au plan papier (E2.2) et à l'assistant IA (F25-R26) ; une procédure encore « à vérifier » est signalée comme telle | D-018 ; règle « ne pas inventer » |
 | AIDE-04 | Chaque tranche de code (étape 11) livre ses procédures à jour ; une tranche sans aide à jour n'est pas acceptée | D-018 |
 | AIDE-T01 | Recette : une personne qui n'a jamais vu le module fait, en mode débutant et sans aide extérieure, la réception d'une livraison conforme et l'offre d'une ferme (données fictives) | D-018 |

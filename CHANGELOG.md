@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 (retours de l'employé validés, mode débutant de la coordination, D-112)
+- docs/cahier-des-charges/ : F04-R14, F12-R26, F12-R27, F14-R16 validées ; L-14 à L-17 validées comme demandes ; exigences-maquette.md (T-06, T-08, T-09, T-11, T-13, T-14, T-16, T-17) ; AIDE-02 précisée ; premiere-version.md (mode débutant de la coordination avancé).
+- docs/ : D-112 ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 9).
+
 ## 2026-12-13 (mesure du temps de la coordination, D-111)
 - docs/inventaire-des-taches/mesure-du-temps.md : part du temps mesuré par tâche (deux semaines de décembre 2026), leviers, écarts, gains possibles, questions pour l'entretien.
 - docs/inventaire-des-taches/tableau-des-taches.md : source H ; parts du temps sur T-02, T-03, T-06, T-07, T-10, T-11, T-14, T-16, T-17, T-20, T-21, T-24, T-29 ; T-35 à T-38 ajoutées ; gabarit-entretien.md (l'entretien commence à T-39).

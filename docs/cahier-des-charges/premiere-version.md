@@ -133,7 +133,7 @@ La répartition, les bons de commande, les tournées et les factures se font com
 | Un logiciel qui ne rame pas (D-015) | **gardé** : seuils PERF-01 à PERF-04 ; le jeu de test de cinq campagnes attend l'étape 2 |
 | API d'abord (D-017) | **gardé pour la construction** : les écrans passent par l'API, parce que cela ne s'ajoute pas après coup. **Reporté** : connecteur pour assistant IA, simulation, niveaux d'autorisation, bac à sable |
 | Requêtes de saisie à contrôler (D-020) | **gardé** : c'est la brique 3, et la version simple du changement de disponibilité |
-| Aide dans chaque écran (D-018) | **allégé** : un lien vers la procédure écrite ; le mode débutant attend |
+| Aide dans chaque écran (D-018) | **allégé** : un lien vers la procédure écrite. **Avancé** (D-112) : le mode débutant guidé (AIDE-02) sur chaque écran de la coordination ; ailleurs, il attend |
 | Fiabilité de très haut niveau (D-010) | **allégée, à valider par le bureau** : voir ci-dessous |
 
 Fiabilité proposée pour la première version : elle ne porte ni clients, ni factures, ni coordonnées bancaires, ni tournées, et en cas de panne on revient à Zandoly ou au téléphone le jour même. Proposition : sauvegarde chaque nuit en deux endroits, un test de restauration réussi avant la mise en service, export complet, double authentification pour la coordination et l'administration, hébergement dans l'Union européenne, comptes au nom de l'association. Le serveur de bascule, les clés physiques, l'audit extérieur, la 4G de secours et les exercices de panne (E6) attendent l'étape 3, quand l'outil portera les tournées. C'est un allègement d'une décision de François (D-010) : il ne vaut que s'il est accepté (Q-055).
