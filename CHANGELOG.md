@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 (unité de la planification : kg ou pièces, D-110)
+- docs/cahier-des-charges/ : F04-R15, F04-T07 ; Q-067 répondue ; modèle des données (unité de planification, conditionnement de référence, lot de planification) ; exigences-maquette.md (T-07, questions de la maquette) ; grille-seance-essais.md.
+- docs/ : D-110 ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 9).
+
 ## 2026-12-13 (retours écrits de l'employé de la coordination sur les maquettes)
 - docs/cahier-des-charges/exigences-maquette.md : tableau T-03 à T-19 (ce qui existait déjà, ce qui est nouveau, suite) ; renvoi vers Q-067.
 - docs/cahier-des-charges/ : F04-R13, F04-R14 ; F12-R26, F12-R27 ; F14-R16 ; fonctions-cote-otf.md L-14 à L-17 ; questions-ouvertes.md Q-067 et indice pour Q-058 ; renvois vers Q-067 dans modele-des-donnees.md et grille-seance-essais.md.

@@ -30,6 +30,7 @@ Fermes (saisissent) ; production (anime, relance, valide, arbitre) ; coordinatio
 | F04-R12 | **Prévisions** (ambition AMB-01, par étapes) : chaque semaine, le module compare planifié, offert et vendu (campagne en cours et précédentes) et annonce, par produit planifiable, les manques ou surplus probables **au moins six semaines à l'avance** (« manque probable de carottes en février ») ; c'est une indication pour la production et les fermes, jamais une décision automatique | D-018 ; [S] |
 | F04-R13 | **Aléa de planification** (E-15, E-16, déjà montré dans la maquette) : la ferme signale par une requête qu'elle aura plus ou moins que planifié, pour un mois, avec une ampleur **en pourcentage** (une estimation), un motif (mauvaises conditions climatiques, maladie ou ravageur, erreur humaine, autre) et un commentaire ; la coordination est informée sans coup de téléphone. La planification ne change pas d'elle-même. L'employé de la coordination juge ces messages très utiles : ils disent ce que la planification seule ne dit pas, les produits planifiés mais non disponibles (T-05, 13/12/2026) | E-15, E-16 (François, 4/12/2026) ; T-05 |
 | F04-R14 | **Fermes sans disponibilité mises à l'écart des vues** (proposition de l'employé de la coordination, T-08, **à confirmer**) : quand une ferme n'a plus de disponibilité sur un produit planifiable (aléa à −100 % ou disponible réel à zéro, F12-R26), elle reste dans la planification, qui ne change pas d'elle-même (F04-R13), mais elle est **grisée et rangée en bas** dans la planification commune, « Planifié, offert, vendu » et l'aide aux entrées en stock, avec un filtre « masquer les fermes sans disponibilité ». Aujourd'hui, cette information se lit dans un tableau à part | [C] employé de la coordination (13/12/2026) ; [S] pour la présentation |
+| F04-R15 | **Unité de la planification** (Q-067, D-110) : lots fixés par le conseil d'administration, positionnement des fermes, planification de chaque ferme, vue commune et « Planifié, offert, vendu » se comptent **dans l'unité du produit planifiable, kg ou pièces**, comme dans Zandoly ; une seule unité par produit sur tous les écrans de planification. À côté, l'**équivalent approximatif en colis** est affiché quand le produit planifiable a un conditionnement de référence (quantité ÷ poids ou nombre de pièces de ce colis, arrondi, marqué « environ ») ; il n'est jamais saisi | François (13/12/2026) ; T-07 ; E-09 |
 
 ## 5. Données
 Crée et modifie : *Planification*. Lit : *Campagne*, *Produit planifiable*, *Débouché*, *Attribution* (ventes), *Ligne d'offre* (offert).
@@ -54,9 +55,10 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F04-T04 : tentative de doublon : refus et ouverture de la ligne existante.
 - F04-T05 : « Reprendre la campagne précédente » copie les lignes avec leurs quantités, en brouillon.
 - F04-T06 : produit P planifié à 100 en février, ventes de février de la campagne précédente à 150 : dès la mi-décembre, alerte « manque probable d'environ 50 en février ».
+- F04-T07 : produit planifiable P en kg, conditionnement de référence en colis de 10 kg ; lot de 500 kg par mois : l'écran affiche « 500 kg (environ 50 colis) » ; sans conditionnement de référence, seulement « 500 kg ».
 
 ## 9. Questions ouvertes
-Q-003 (qui valide, clôture), Q-006 (règle de répartition et parts), Q-022 (origine des ventes de Zandoly), Q-067 (unité de la planification collective : kg ou pièces comme Zandoly, ou colis).
+Q-003 (qui valide, clôture), Q-006 (règle de répartition et parts), Q-022 (origine des ventes de Zandoly), Q-067 réglée le 13/12/2026 : kg ou pièces, colis affichés à côté (F04-R15, D-110).
 
 ## 10. Ce qui est mieux qu'aujourd'hui
 Les ventes sont à jour tout de suite (plus de colonne « ventes » à zéro), le rapport est rapide, et le taux de réalisation sert directement à la répartition sans calcul sur brouillon.
