@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-13 (mesure du temps de la coordination, D-111)
+- docs/inventaire-des-taches/mesure-du-temps.md : part du temps mesuré par tâche (deux semaines de décembre 2026), leviers, écarts, gains possibles, questions pour l'entretien.
+- docs/inventaire-des-taches/tableau-des-taches.md : source H ; parts du temps sur T-02, T-03, T-06, T-07, T-10, T-11, T-14, T-16, T-17, T-20, T-21, T-24, T-29 ; T-35 à T-38 ajoutées ; gabarit-entretien.md (l'entretien commence à T-39).
+- docs/ : D-111 ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 1).
+
 ## 2026-12-13 (unité de la planification : kg ou pièces, D-110)
 - docs/cahier-des-charges/ : F04-R15, F04-T07 ; Q-067 répondue ; modèle des données (unité de planification, conditionnement de référence, lot de planification) ; exigences-maquette.md (T-07, questions de la maquette) ; grille-seance-essais.md.
 - docs/ : D-110 ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 9).

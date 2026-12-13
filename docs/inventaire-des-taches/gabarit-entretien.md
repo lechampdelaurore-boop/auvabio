@@ -125,6 +125,6 @@ Relire ensemble les notes avant de se quitter.
 
 ## 9. Après l'entretien
 1. **Notes brutes**, avec les noms : `prive/inventaire-taches/entretien-AAAA-MM-JJ.md`, hors dépôt.
-2. **Tableau des tâches** mis à jour dans le dépôt par une PR, sans aucun nom ni chiffre réel : colonne « Ancien poste », corrections, lignes nouvelles à partir de T-35.
+2. **Tableau des tâches** mis à jour dans le dépôt par une PR, sans aucun nom ni chiffre réel : colonne « Ancien poste », corrections, lignes nouvelles à partir de T-39 (T-35 à T-38 viennent de la mesure du temps, D-111).
 3. Suites : chaque tâche sans procédure rejoint la liste de l'étape 4 ; chaque fait va dans [questions-ouvertes.md](../cahier-des-charges/questions-ouvertes.md) (donnée réelle hors dépôt) ; chaque règle à trancher va à François (D-072) ; chaque accès encore ouvert est signalé à François le jour même.
 4. **Relecture** du tableau par les deux membres du bureau, puis par l'employé de la coordination lors de sa prochaine séance, sans relance. C'est le critère de fin de l'étape 1 (ROADMAP § 3.1).
