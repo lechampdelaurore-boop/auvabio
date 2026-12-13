@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 (kit de Romain : écrire et calculer, D-113)
+- docs/kit-romain/ : instructions.md (section « écrire et calculer », source 4-modeles-messages) ; nouveau 4-modeles-messages.md ; README.md (fichier ajouté, quatrième question d'essai).
+- docs/ : D-113 ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 5).
+
 ## 2026-12-13 (retours de l'employé validés, mode débutant de la coordination, D-112)
 - docs/cahier-des-charges/ : F04-R14, F12-R26, F12-R27, F14-R16 validées ; L-14 à L-17 validées comme demandes ; exigences-maquette.md (T-06, T-08, T-09, T-11, T-13, T-14, T-16, T-17) ; AIDE-02 précisée ; premiere-version.md (mode débutant de la coordination avancé).
 - docs/ : D-112 ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 9).
