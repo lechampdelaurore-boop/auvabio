@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 (tous les soldes d'emballages au même endroit, D-118)
+- docs/cahier-des-charges/F18-caisses-consignees.md : F18-R11 précisée, écran 1.
+- docs/ : D-118 ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 9).
+
 ## 2026-12-14 (planches et palettes : un solde par client, D-117)
 - docs/cahier-des-charges/ : F18-R15 (solde par client) ; questions-ouvertes.md (Q-068 répondue en partie) ; exigences-maquette.md (T-21, T-23).
 - docs/ : D-117 ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 9).
