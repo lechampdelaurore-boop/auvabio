@@ -92,7 +92,7 @@ nom (unique), ordre d'affichage.
 | référence Zandoly | texte | reprise |
 
 ### Emballage (type de caisse)
-code (unique : PB, PH, GB, GH, et autres si besoin), nom (« petite basse »…), contenance, valeur de consigne (centimes, peut rester vide). F01-R13, E-05.
+code (unique : PB, PH, GB, GH, et autres si besoin, dont les planches ou dessous de pile, les palettes EUR consignées et les palettes non consignées, F18-R15), nom (« petite basse »…), contenance, valeur de consigne (centimes, peut rester vide). F01-R13, E-05.
 
 ### Conditionnement
 | Champ | Type | Contraintes |
@@ -360,6 +360,8 @@ La **liste** se calcule à partir des lignes lues et des tournées du jour : une
 
 **État d'une ligne de préparation** (seulement ce qui a été touché) : préparation, référence de la ligne lue, cochée (par, le), anomalies.
 
+**Prise d'un lot** (F16-R24, D-116 ; pas encore au code) : préparation, lot à prendre (produit, ferme, provenance et, pour le stock, lot), colis pris (de 0 au total du lot), par, le. Le total du lot se calcule à partir des lignes lues ; seule la prise est gardée.
+
 **Anomalie de préparation** : ligne, nature (**manquant**, **refusé à l'agréage**, **quantité modifiée**, **autre lot**, **autre**), colis (au moins 1, au plus ce qui reste sur la ligne, F16-R21), commentaire, photo (refus à l'agréage), lot (autre lot), envoyée dans la requête n°, état (à envoyer, envoyée, validée, renvoyée).
 
 **Transit entre départements** (F16-R22) : une ligne lue dont la ferme remet ses colis à un point de collecte d'une tournée d'une **autre zone** que celle de la tournée du client ; elle va dans un **bloc à part**, hors de l'avancement, avec le sens (« transit 03 vers 63 »). Règle de rapprochement à confirmer avec le chauffeur-livreur (Q-061, Q-063).
@@ -367,9 +369,9 @@ La **liste** se calcule à partir des lignes lues et des tournées du jour : une
 **Bon papier** (calcul) : mêmes lignes, blocs par groupe avec total (lignes, colis), « LISTE PARTIELLE » avec le filtre et « n lignes sur N » quand un filtre est appliqué (F16-R23).
 
 ### 10.6 Livraison, caisses, fin de tournée (lot 14.6)
-**Livraison d'un arrêt** : arrêt du jour, état (livré, non livré), réceptionnaire (texte) ou **client absent** (photo du dépôt obligatoire, F17-R19), signature (fichier, facultative), motif du non livré, validée le, par, voie (téléphone, saisie différée F17-R09).
+**Livraison d'un arrêt** : arrêt du jour, état (livré, non livré), réceptionnaire (texte) ou **client absent** (photo du dépôt obligatoire, F17-R19), signature (fichier, facultative), motif du non livré, **note libre** (texte facultatif, pour information, F17-R22, D-116, pas encore au code), validée le, par, voie (téléphone, saisie différée F17-R09).
 
-**Caisses d'une livraison** : par code (GH, GB, PH, PB, palox producteur, palox de l'association) : **déposées** (pré-remplies d'après les lignes lues, moins les colis refusés ou manquants, F18-R10), **reprises** (saisies) ; enregistrées en **mouvements de caisses** (client, code, quantité signée, livraison) à la validation, une seule fois (F18-R04, F18-T03). Le **stock de caisses d'un client** est la somme de ses mouvements ; un stock qui deviendrait négatif **avertit sans bloquer** et l'écart est signalé (F18-R14).
+**Caisses d'une livraison** : par code (GH, GB, PH, PB, palox producteur, palox de l'association ; plus tard planches, palettes EUR consignées, palettes non consignées, jamais pré-remplies, F18-R15, D-116, pas encore au code) : **déposées** (pré-remplies d'après les lignes lues, moins les colis refusés ou manquants, F18-R10), **reprises** (saisies) ; enregistrées en **mouvements de caisses** (client, code, quantité signée, livraison) à la validation, une seule fois (F18-R04, F18-T03). Le **stock de caisses d'un client** est la somme de ses mouvements ; un stock qui deviendrait négatif **avertit sans bloquer** et l'écart est signalé (F18-R14).
 
 **Réserve à la livraison** (F17-R16) : livraison, ligne lue, catégorie (manquant, détérioré, défaut de DLC ou DDM, défaut d'agréage, défaut d'étiquetage, autre), colis (au plus ce que la ligne compte, réserves déjà notées déduites), repris ou laissé (sans objet pour un manquant), commentaire (obligatoire pour « autre »), photo. Part en **requête** à la coordination à la validation de la livraison (F17-R15).
 

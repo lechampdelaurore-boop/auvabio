@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 (retours du chauffeur-livreur sur la maquette de préparation et de tournée, D-116)
+- docs/cahier-des-charges/ : F16-R24 et F16-T16 (prise par lot, puis répartition par client) ; F17-R22 et F17-T14 (note libre à chaque arrêt) ; F18-R15 et F18-T08 (planches, palettes EUR consignées, palettes non consignées) ; exigences-maquette.md (T-20 à T-25) ; questions-ouvertes.md (Q-068) ; modele-des-donnees.md (emballages, prise d'un lot, note de livraison).
+- docs/ : D-116 ; ETAT_DU_PROJET.md ; ROADMAP.md (étapes 9 et 9.4).
+
 ## 2026-12-14 (veille des prix : protocole défini par Romain, D-115)
 - docs/ : D-115 ; ROADMAP.md (étape 7, tableau et § 3.7) ; ETAT_DU_PROJET.md.
 - docs/kit-romain/README.md : une ligne, le protocole viendra plus tard.
