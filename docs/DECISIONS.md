@@ -818,3 +818,8 @@ Le kit du 5/12 interdisait à l'assistant tout pilotage du navigateur (D-049). C
 - Le projet « Assistant AUVABIO » garde sa règle : il n'agit dans aucun outil ; seule exception, ce projet d'essai et ses limites. Taille du kit chargé dans « Assistant AUVABIO » : environ 38 Ko, sous la cible de 40 Ko.
 Raison : gagner du temps sur une saisie répétitive sans lâcher la validation humaine action par action ; essayer sur une seule tâche avant d'étendre.
 Tranché par : François (14/12/2026, « Ok » à la proposition d'essai) ; choix de la tâche et des règles par Claude, option recommandée (instructions du projet, règle 4), modifiable par François.
+
+## D-115 — Veille des prix : le protocole sera défini par Romain (14/12/2026)
+Complète D-073. Il faudra un protocole de veille des prix (étape 7), mais **c'est Romain qui le définira** : sources des relevés, fréquence, forme du récapitulatif avec prix et suggestions selon les règles de l'association. François n'en connaît pas les modalités. Rien n'est donc rédigé ni supposé d'avance au dépôt. Les limites de la délégation de Romain sur les prix restent à régler entre Romain et le bureau (D-073). Une fois le protocole défini, il entre au dépôt sans aucun prix réel ni nom de fournisseur ou de client, puis dans le kit de son assistant ; les relevés eux-mêmes restent hors dépôt.
+Raison : les procédures réelles se reconstituent auprès de ceux qui les font, elles ne se supposent pas (contexte du projet).
+Tranché par : François (14/12/2026).

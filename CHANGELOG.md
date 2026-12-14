@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 (veille des prix : protocole défini par Romain, D-115)
+- docs/ : D-115 ; ROADMAP.md (étape 7, tableau et § 3.7) ; ETAT_DU_PROJET.md.
+- docs/kit-romain/README.md : une ligne, le protocole viendra plus tard.
+
 ## 2026-12-14 (kit de Romain : essai de pré-remplissage, D-114)
 - docs/kit-romain/ : nouveau 5-pre-remplissage.md (règles de l'essai, à coller dans un projet à part de l'application de bureau) ; README.md (section « Essai de pré-remplissage » : tâche choisie, installation, déroulé, relecture, forfait, arrêt, bilan, message type) ; instructions.md (seule exception à la règle « tu ne fais rien toi-même »).
 - docs/ : D-114 ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 5).
