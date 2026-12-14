@@ -19,7 +19,7 @@ Taille totale visée : moins de 40 Ko, pour que chaque question de Romain coûte
 
 ## Ce que le kit n'est pas
 - **Aucune procédure n'est validée.** Les cinq procédures viennent des vidéos des anciens cadres et de la documentation des éditeurs ; aucune n'a été faite en entier sur nos vrais outils. Le kit le dit à chaque réponse ([vu], [doc], [à vérifier]).
-- Pas de recopie automatique Zandoly → Socleo (étape 8, à faire), pas de veille des prix (étape 7).
+- Pas de recopie automatique Zandoly → Socleo (étape 8, à faire), pas de veille des prix (étape 7) : son protocole sera défini plus tard par Romain lui-même (D-115), puis ajouté au kit.
 - Pas de pilotage du navigateur dans le projet « Assistant AUVABIO » : l'assistant n'y touche à aucun outil. Le seul pilotage permis est l'essai de pré-remplissage ci-dessous, dans un projet à part, où Romain valide toujours lui-même.
 
 ## Installation (par François ou par Romain, connecté à son propre compte)
