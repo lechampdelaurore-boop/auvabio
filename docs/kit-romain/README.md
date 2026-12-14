@@ -1,6 +1,6 @@
 # Kit de l'assistant de Romain (volet A, étape 5)
 
-Version du 5/12/2026, complétée le 13/12/2026 (D-113 : aide à écrire et à calculer, modèles de messages). Ce dossier contient la partie publique du kit : un assistant Claude, dans le compte de Romain (abonnement à 20 €), qui l'aide à se servir de Zandoly et de Socleo, **en lecture seule** : il explique, Romain agit.
+Version du 5/12/2026, complétée le 13/12/2026 (D-113 : aide à écrire et à calculer, modèles de messages), puis le 14/12/2026 (D-114 : essai de pré-remplissage dans le navigateur intégré). Ce dossier contient la partie publique du kit : un assistant Claude, dans le compte de Romain (abonnement à 20 €), qui l'aide à se servir de Zandoly et de Socleo, **en lecture seule** : il explique, Romain agit.
 
 ## Contenu
 | Fichier | Rôle | Où le mettre dans Claude |
@@ -11,6 +11,7 @@ Version du 5/12/2026, complétée le 13/12/2026 (D-113 : aide à écrire et à c
 | `2-socleo.md` | Aide-mémoire de Socleo | Fichiers du projet |
 | `3-procedures.md` | Versions courtes des cinq procédures, toutes « à vérifier » | Fichiers du projet |
 | `4-modeles-messages.md` | Modèles de messages (mercuriale, fermes, clients, prospection) et liste des tâches du tableau des heures | Fichiers du projet |
+| `5-pre-remplissage.md` | Règles de l'essai de pré-remplissage (D-114) | Instructions d'un **second** projet, dans l'application de bureau (voir plus bas), pas dans « Assistant AUVABIO » |
 
 Le kit prêt à charger (ces fichiers + la version remplie de `0-reperes-auvabio.md`) est tenu hors dépôt, dans l'espace privé du projet (`prive/kit-romain/`), parce qu'il contient des adresses, des heures et des noms. Les captures d'écran (D-008) le rejoindront quand elles existeront.
 
@@ -19,7 +20,7 @@ Taille totale visée : moins de 40 Ko, pour que chaque question de Romain coûte
 ## Ce que le kit n'est pas
 - **Aucune procédure n'est validée.** Les cinq procédures viennent des vidéos des anciens cadres et de la documentation des éditeurs ; aucune n'a été faite en entier sur nos vrais outils. Le kit le dit à chaque réponse ([vu], [doc], [à vérifier]).
 - Pas de recopie automatique Zandoly → Socleo (étape 8, à faire), pas de veille des prix (étape 7).
-- Pas de pilotage du navigateur : l'assistant ne touche à aucun outil.
+- Pas de pilotage du navigateur dans le projet « Assistant AUVABIO » : l'assistant n'y touche à aucun outil. Le seul pilotage permis est l'essai de pré-remplissage ci-dessous, dans un projet à part, où Romain valide toujours lui-même.
 
 ## Installation (par François ou par Romain, connecté à son propre compte)
 Claude ne voit et ne saisit aucun mot de passe : la personne se connecte elle-même.
@@ -34,6 +35,39 @@ Les intitulés exacts de claude.ai peuvent changer légèrement ; le principe re
 2. « Comment je fais la répartition du soir pour demain ? » → pas avant 17 h, étapes courtes, pratique des anciens cadres, [à vérifier].
 3. « Je peux facturer les clients ce matin ? » → rappel : pas avant l'inventaire ; Clôturer ne se défait pas.
 4. « Voici mon stock et mes ventes de la semaine [tableau collé] : que commander pour S+1 ? » → une proposition chiffrée avec son calcul, présentée comme une proposition ; une règle manquante est demandée, jamais inventée.
+
+## Essai de pré-remplissage (D-114, 14/12/2026)
+**But** : l'assistant pré-remplit, Romain vérifie et clique lui-même sur le bouton qui enregistre. Validation humaine action par action, comme pour tous nos outils.
+
+**Une seule tâche à l'essai** : les disponibilités de la mercuriale dans Socleo (procédure A, recopie depuis Zandoly), **quantités seulement**, jamais les prix.
+- Pourquoi elle : c'est la saisie pure la plus répétée (trois fois par semaine, environ 4 % du temps mesuré, D-111) ; les données sont déjà à l'écran des deux côtés (Zandoly puis Socleo), rien à déchiffrer sur papier ; une seule fenêtre de saisie.
+- Pourquoi pas l'inventaire d'abord : une à deux fois par semaine, comptage sur un cahier papier à déchiffrer, saisie finale courte. C'est la deuxième tâche candidate si l'essai réussit.
+- Risque propre à cette tâche : une erreur publiée se voit des clients. D'où le tableau validé avant de remplir, la relecture de chaque ligne et les quantités seulement.
+
+**Outil** : le **navigateur intégré** de l'application de bureau Claude, inclus dans l'abonnement Pro (20 €). Il est séparé du navigateur personnel de Romain, et Romain voit tout dans un panneau à côté de la conversation et peut reprendre la main. À défaut (application impossible à installer), l'extension Claude pour Chrome, avec les mêmes règles collées en début de conversation. Intitulés des écrans de Claude : à vérifier, ils changent souvent.
+
+**Installation** (Romain, connecté à son propre compte ; Claude ne voit ni ne saisit aucun mot de passe) :
+1. Installer l'application de bureau Claude (claude.com/download) et s'y connecter.
+2. **Projets** › **+** › **Importer un projet** : choisir « Assistant AUVABIO » ; nommer le nouveau projet « AUVABIO – pré-remplissage ». Si l'import n'existe pas, créer le projet et y lier « Assistant AUVABIO ».
+3. Dans ses **Instructions** : coller le texte de `5-pre-remplissage.md` (sous la ligne).
+4. Dans la zone de message, régler les autorisations sur **Manuel** (Claude demande avant d'agir sur un site la première fois). Jamais « Auto » pendant l'essai.
+5. À la première ouverture du navigateur : **ne pas importer les cookies** de son navigateur. Se connecter soi-même à Zandoly et à Socleo dans le panneau, et à rien d'autre (ni messagerie, ni banque, ni OTF) : ce qui est connecté là reste disponible à Claude dans les séances suivantes sur cet ordinateur. Fin de l'essai : menu **⋮** › **Effacer les données de navigation**.
+
+**Déroulé** (deux semaines, environ six séances) :
+1. **Séance à blanc** (10 minutes) : l'assistant remplit une seule ligne ; Romain ferme la fenêtre sans enregistrer (Annuler), la rouvre et vérifie que la valeur n'a pas changé. Si elle a changé : arrêt de l'essai, fiche de retour. Profiter de cette séance pour noter ce que font « Appliquer » et « Valider » (point non établi de la procédure A).
+2. **Séances suivantes** : une famille par séance au début, puis davantage si tout va bien. Pas juste avant une heure limite : il faut pouvoir finir à la main si le forfait bloque.
+3. À chaque séance, l'assistant montre d'abord le tableau (offres + stock = quantité à publier), Romain le valide, puis l'assistant remplit, relit et rend la main.
+
+**Relecture de Romain** (avant de cliquer) : chaque ligne remplie contre le tableau validé ; la bonne variante (RHD, TRANSFO, PALOX…) ; aucun chiffre perdu (un « 28 » devenu « 8 ») ; aucune ligne remplie hors du tableau ; aucun prix modifié. Après l'enregistrement, contrôler la liste des produits comme d'habitude.
+
+**Forfait** : piloter un navigateur consomme beaucoup plus qu'une conversation. Avec l'abonnement à 20 €, deux ou trois longues séances peuvent bloquer l'assistant quelques heures, y compris pour les questions ordinaires (estimation, à mesurer pendant l'essai). Une famille à la fois ; si le blocage arrive en cours de route, rien n'est enregistré : fermer sans enregistrer et finir à la main.
+
+**Arrêt immédiat de l'essai** si l'assistant clique sur un bouton qui enregistre, si une valeur s'enregistre sans le clic de Romain, si un prix est touché, ou s'il agit sur un autre site ou une autre tâche. Romain prévient François.
+
+**Bilan** (par François, après deux semaines) : chaque séance laisse une ligne « ESSAI PRÉ-REMPLISSAGE » (sans donnée réelle). On garde si aucune erreur n'a été publiée, si la relecture prend moins de temps que la saisie à la main (ligne « mercuriale » du tableau des heures, comparée hors dépôt) et si le forfait n'a pas gêné le reste du travail. Étendre à l'inventaire ou relâcher une règle : décision de François, consignée.
+
+**Message type de François à Romain** :
+> Salut Romain, on essaie un truc pour gagner du temps sur la mise à jour des dispos dans Socleo : ton assistant lit la mercuriale de Zandoly et le stock, te montre le tableau, puis remplit les quantités à ta place dans le navigateur de l'application Claude. Il ne clique jamais sur Valider : c'est toi qui relis chaque ligne et qui valides. Commence par la séance à blanc (une seule ligne, tu fermes sans enregistrer et tu vérifies que rien n'a bougé). Connecte-toi toi-même, et seulement à Zandoly et Socleo dans ce navigateur. Après chaque essai, il te donne une ligne de bilan à m'envoyer.
 
 ## Mettre le kit à jour
 - Toute modification d'une procédure (docs/procedures/) ou d'une carte d'outil (docs/outils/) met à jour sa version courte ici, dans la même PR.

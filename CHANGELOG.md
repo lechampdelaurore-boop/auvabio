@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 (kit de Romain : essai de pré-remplissage, D-114)
+- docs/kit-romain/ : nouveau 5-pre-remplissage.md (règles de l'essai, à coller dans un projet à part de l'application de bureau) ; README.md (section « Essai de pré-remplissage » : tâche choisie, installation, déroulé, relecture, forfait, arrêt, bilan, message type) ; instructions.md (seule exception à la règle « tu ne fais rien toi-même »).
+- docs/ : D-114 ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 5).
+
 ## 2026-12-13 (kit de Romain : écrire et calculer, D-113)
 - docs/kit-romain/ : instructions.md (section « écrire et calculer », source 4-modeles-messages) ; nouveau 4-modeles-messages.md ; README.md (fichier ajouté, quatrième question d'essai).
 - docs/ : D-113 ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 5).
