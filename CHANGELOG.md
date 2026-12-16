@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 (lot 5.2 : offres des fermes côté serveur, D-120)
+- logiciel/ : migration 0024_offres.sql (offre, ligne_offre) ; src/lib/metier/offres.ts (vraisemblance, totaux) ; src/lib/server/offres/offres.ts ; actions offres.* (livraisons_ouvertes, lire, lire_par_id, ecrire, envoyer, reprendre_derniere, recues, valider, valider_sans_alerte, lignes.refuser, lignes.retablir, corriger) ; sauvegarde (tables offre, ligne_offre) ; tests S05-01 à S05-18 et S05-20.
+- docs/ : modele-des-donnees.md § 11.3 (offres.corriger, offres.lire_par_id) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
+
 ## 2026-12-16 (lot 5.1 : modèle et scénarios des offres, D-120)
 - docs/cahier-des-charges/ : modele-des-donnees.md (§ 11, OFF-01 à OFF-12, catalogue offres.*) ; scenarios/lot-05.md (S05-01 à S05-27) ; scenarios/README.md ; F05 (statut) ; premier-chantier-lots.md (découpage du lot 5).
 - docs/ : D-120 ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
