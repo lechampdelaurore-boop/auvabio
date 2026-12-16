@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16 (lot 5.3 : écrans de la ferme pour les offres, D-120)
+- logiciel/ : écrans /offres (« Mes offres ») et /offres/[date] (« Mon offre ») ; src/lib/offres/affichage.ts ; lien « Mes offres » sur l'accueil des fermes ; totaux de l'écran calculés par la même fonction que le serveur ; raison d'une offre fermée précisée (bon de commande parti, livraison passée) et essayée.
+- docs/cahier-des-charges/scenarios/lot-05.md : offre passée D0 d'Alouettes alignée sur l'essai automatique (P1 28 colis).
+- Recette visuelle à 390, 768 et 1280 px sur une base fictive : aucun débordement, aucun en-tête collant, aucun texte sous 13 px, champs à 16 px, cibles d'au moins 44 px au téléphone.
+
 ## 2026-12-16 (lot 5.2 : offres des fermes côté serveur, D-120)
 - logiciel/ : migration 0024_offres.sql (offre, ligne_offre) ; src/lib/metier/offres.ts (vraisemblance, totaux) ; src/lib/server/offres/offres.ts ; actions offres.* (livraisons_ouvertes, lire, lire_par_id, ecrire, envoyer, reprendre_derniere, recues, valider, valider_sans_alerte, lignes.refuser, lignes.retablir, corriger) ; sauvegarde (tables offre, ligne_offre) ; tests S05-01 à S05-18 et S05-20.
 - docs/ : modele-des-donnees.md § 11.3 (offres.corriger, offres.lire_par_id) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
