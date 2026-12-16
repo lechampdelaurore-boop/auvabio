@@ -9,7 +9,7 @@
 		jourLong,
 		phrase
 	} from '#lib/offres/affichage.js';
-	import { totauxOffre } from '#lib/metier/offres.js';
+	import { MOTIFS_CHANGEMENT, totauxOffre } from '#lib/metier/offres.js';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -104,6 +104,15 @@
 		recherche = '';
 	}
 
+	const ETATS_DEMANDE: Record<string, string> = {
+		en_attente: 'en attente de la coordination',
+		validee: 'validée',
+		renvoyee: 'refusée',
+		a_refaire: 'à refaire : l’offre a changé entre-temps'
+	};
+	const nomDeLaLigne = (id: string) =>
+		data.offre?.lignes.find((l) => l.id === id)?.produit ?? 'produit retiré';
+
 	const aConfirmer = $derived(form && 'aConfirmer' in form ? form.aConfirmer : null);
 	const envoyee = $derived(data.offre && data.offre.etat !== 'brouillon');
 	const vide = $derived(!data.offre || data.offre.lignes.length === 0);
@@ -148,6 +157,11 @@
 			: 'Brouillon enregistré. Pensez à l’envoyer avant l’heure limite.'}
 	</p>
 {/if}
+{#if form && 'demande' in form}
+	<p class="succes" role="status">
+		Demande envoyée à la coordination. {form.demande}.
+	</p>
+{/if}
 {#if form && 'repris' in form}
 	<p class="succes" role="status">
 		Votre dernière offre est reprise en brouillon : revoyez les quantités, puis envoyez.
@@ -183,10 +197,62 @@
 			</p>
 			{#if data.offre.mot}<p>Votre mot : « {data.offre.mot} »</p>{/if}
 		{/if}
-		{#if !data.close && data.offre && data.rappel.etat_date === 'ouverte'}
-			<p>Une récolte change ? Prévenez la coordination.</p>
-		{/if}
 	</section>
+
+	{#if data.changement_possible && data.offre}
+		<form method="POST" action="?/changer" class="bloc changer">
+			<h2>Changer ma disponibilité</h2>
+			<p class="discret">
+				Une récolte change après l’heure limite ? Votre demande part à la coordination, qui la
+				valide ou la refuse. Votre offre ne change qu’une fois la demande validée.
+			</p>
+			<input type="hidden" name="cle" value={data.cle} />
+			<label for="ch-produit" class="titre-champ">Produit</label>
+			<select id="ch-produit" name="produit" required>
+				{#each data.offre.lignes.filter((l) => !l.refusee) as l (l.id)}
+					<option value={l.produit_id}>{l.produit} ({colis(l.quantite)})</option>
+				{/each}
+			</select>
+			<label for="ch-quantite" class="titre-champ">Nouvelle quantité, en colis</label>
+			<input
+				id="ch-quantite"
+				name="quantite"
+				class="quantite"
+				inputmode="numeric"
+				autocomplete="off"
+				required
+				placeholder="0"
+			/>
+			<p class="discret">0 si vous ne livrez plus ce produit.</p>
+			<label for="ch-motif" class="titre-champ">Motif</label>
+			<select id="ch-motif" name="motif" required>
+				<option value="" disabled selected>Choisissez le motif</option>
+				{#each MOTIFS_CHANGEMENT as m (m)}<option value={m}>{phrase(m)}</option>{/each}
+			</select>
+			<label for="ch-commentaire" class="titre-champ">
+				Précision <span>(facultatif)</span>
+			</label>
+			<textarea id="ch-commentaire" name="commentaire" rows="2" maxlength="500"></textarea>
+			<button type="submit">Envoyer la demande</button>
+		</form>
+	{/if}
+
+	{#if data.changements.length}
+		<section class="bloc">
+			<h2>Mes demandes de changement</h2>
+			<ul class="demandes">
+				{#each data.changements as c (c.requete_id)}
+					<li>
+						<strong>{nomDeLaLigne(c.ligne_offre_id)}</strong> : {c.avant ?? '?'} → {c.demandee ?? 0}
+						colis · <span class="etat-demande">{ETATS_DEMANDE[c.etat] ?? c.etat}</span>
+						{#if c.commentaire_controle}<br /><span class="discret">
+								Coordination : {c.commentaire_controle}
+							</span>{/if}
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
 {:else}
 	{#if vide && lignes.every((l) => !l.quantite)}
 		<form method="POST" action="?/reprendre" class="bloc reprendre">
@@ -309,6 +375,35 @@
 {/if}
 
 <style>
+	.changer {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+	}
+	.changer h2 {
+		margin: 0;
+		font-size: 1.15rem;
+	}
+	.changer select,
+	.changer textarea {
+		width: 100%;
+		min-height: 48px;
+		box-sizing: border-box;
+	}
+	.changer .quantite {
+		max-width: 10rem;
+	}
+	.changer button {
+		align-self: flex-start;
+		margin-top: 0.5rem;
+	}
+	.demandes {
+		margin: 0;
+		padding-left: 1.2rem;
+	}
+	.demandes li {
+		margin: 0.4rem 0;
+	}
 	.sous-titre {
 		margin-top: -0.5rem;
 		color: #444;

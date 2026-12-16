@@ -83,9 +83,17 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 			if (r.statut === 200) propositions[l.id] = r.corps.resultat as PropositionVue;
 		}
 	}
+	// Libellé de chaque type de requête, pour l'écrire en clair (« Changement de disponibilité »).
+	const types = await executerAction(db, appelant, 'requetes.types', { parametres: {} });
+	const libellesTypes = Object.fromEntries(
+		(types.statut === 200 ? (types.corps.resultat as { code: string; libelle: string }[]) : []).map(
+			(t) => [t.code, t.libelle]
+		)
+	);
 	return {
 		aControler,
 		miennes,
+		libellesTypes,
 		fermes,
 		photos,
 		propositions,

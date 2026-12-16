@@ -13,7 +13,7 @@ import { lireHistorique } from '../base/historique';
 import { alerte, dateVente, ligneOffre, offre, tourneeType } from '../base/schema';
 import { droitsDe } from '../comptes/droits';
 
-// Scénarios du lot 5 (docs/cahier-des-charges/scenarios/lot-05.md) : S05-01 à S05-18 et S05-20 (lot 5.2).
+// Scénarios du lot 5 (docs/cahier-des-charges/scenarios/lot-05.md) : S05-01 à S05-27.
 // Le jeu de base est chargé le lundi 2/11/2026 : les tournées valent dès ce jour, ce qui permet les offres passées
 // de novembre (vraisemblance, reprise). Base à part : le calendrier est commun à toute l'installation.
 describe.skipIf(sansBase)('offres des fermes (lot 5.2)', () => {
@@ -622,6 +622,141 @@ describe.skipIf(sansBase)('offres des fermes (lot 5.2)', () => {
 		// La ferme n'a pas ce bloc : il est réservé à la coordination et au bureau.
 		const sienne = await ok(anne, 'journee.resume', {}, VENDREDI('12:00'));
 		expect(sienne.mots_des_fermes).toBeNull();
+	});
+
+	describe('changement de disponibilité (lot 5.5)', () => {
+		const quantiteDe = async (produit: string, instant: Date) => {
+			const v = await lire(anne, D1, instant);
+			return v.offre.lignes.find((l: { produit_id: string }) => l.produit_id === jeu.ids[produit])
+				?.quantite as number;
+		};
+		const demander = (qui: Appelant, produit: string, quantite: number, motif: string, h: string) =>
+			agir(
+				qui,
+				'offres.changer_disponibilite',
+				{ date_vente_id: D1, produit_id: jeu.ids[produit], quantite, motif },
+				VENDREDI(h)
+			);
+		const requeteLue = (id: string, h: string) => ok(claire, 'requetes.lire', { id }, VENDREDI(h));
+		let premiere: string;
+
+		it('S05-27 : avant l’heure limite, renvoi vers « Mon offre »', async () => {
+			const r = await demander(anne, 'P1', 10, 'récolte plus faible', '09:00');
+			expect(r.statut).toBe(422);
+			expect((r.corps as { erreur: { message: string } }).erreur.message).toMatch(
+				/avant l’heure limite.*Mon offre/
+			);
+			const v = await lire(anne, D1, VENDREDI('09:00'));
+			expect(v.changement_possible).toBe(false);
+		});
+
+		it('S05-21 : après la limite, Anne demande une baisse ; l’offre ne change pas avant le contrôle', async () => {
+			const avant = await quantiteDe('P1', VENDREDI('11:30'));
+			const r = await demander(anne, 'P1', avant - 4, 'récolte plus faible', '11:30');
+			expect(r.statut, JSON.stringify(r.corps)).toBe(200);
+			const res = r.corps.resultat as Record<string, unknown>;
+			expect(res).toMatchObject({
+				avant,
+				demandee: avant - 4,
+				impact: 'baisse de 4 colis ; commandes prises : pas encore lues dans l’outil de vente'
+			});
+			premiere = res.requete_id as string;
+			expect(await quantiteDe('P1', VENDREDI('11:31'))).toBe(avant);
+			const v = await lire(anne, D1, VENDREDI('11:31'));
+			expect(v.changement_possible).toBe(true);
+			expect(v.changements[0]).toMatchObject({ etat: 'en_attente', demandee: avant - 4 });
+			const journee = await ok(claire, 'journee.resume', {}, VENDREDI('11:32'));
+			expect(journee.requetes_a_controler.ids).toContain(premiere);
+			// Un motif hors liste est refusé.
+			expect((await demander(anne, 'P1', 3, 'météo', '11:33')).statut).toBe(400);
+		});
+
+		it('S05-26 : ni Paul (même ferme) ni Anne elle-même ne valident la demande', async () => {
+			const q = await requeteLue(premiere, '11:40');
+			for (const qui of [paul, anne]) {
+				const r = await agir(
+					qui,
+					'requetes.valider_lignes',
+					{ id: premiere, version: q.version, lignes: [q.lignes[0].id] },
+					VENDREDI('11:40')
+				);
+				expect(r.statut).toBe(403);
+			}
+		});
+
+		it('S05-22 : Claire valide ; la ligne prend la nouvelle quantité, « À reporter dans l’outil de vente »', async () => {
+			const q = await requeteLue(premiere, '11:45');
+			expect(q.lignes[0].libelle).toMatch(/Alouettes · Carotte.*À reporter dans l’outil de vente/);
+			const demandee = q.lignes[0].quantite as number;
+			await ok(
+				claire,
+				'requetes.valider_lignes',
+				{ id: premiere, version: q.version, lignes: [q.lignes[0].id] },
+				VENDREDI('11:45')
+			);
+			expect(await quantiteDe('P1', VENDREDI('11:46'))).toBe(demandee);
+			const v = await lire(anne, D1, VENDREDI('11:46'));
+			expect(v.changements[0]).toMatchObject({
+				etat: 'validee',
+				a_reporter: 'À reporter dans l’outil de vente'
+			});
+			const h = await lireHistorique(db, 'offre', v.offre.id);
+			expect(h.at(-1)?.apres).toMatchObject({
+				par: 'changement de disponibilité',
+				quantite: demandee,
+				a_reporter: 'À reporter dans l’outil de vente'
+			});
+		});
+
+		it('S05-23 : une hausse n’est jamais validée seule ; Claire la valide en un geste', async () => {
+			const avant = await quantiteDe('P1', VENDREDI('12:00'));
+			const r = await demander(anne, 'P1', avant + 3, 'récolte plus forte', '12:00');
+			const id = (r.corps.resultat as { requete_id: string }).requete_id;
+			let q = await requeteLue(id, '12:01');
+			const sansEcart = await ok(
+				claire,
+				'requetes.valider_lignes',
+				{ id, version: q.version, sans_ecart: true },
+				VENDREDI('12:01')
+			);
+			expect(sansEcart.validees).toEqual([]);
+			expect(await quantiteDe('P1', VENDREDI('12:02'))).toBe(avant);
+			q = await requeteLue(id, '12:02');
+			await ok(
+				claire,
+				'requetes.valider_lignes',
+				{ id, version: q.version, lignes: [q.lignes[0].id] },
+				VENDREDI('12:02')
+			);
+			expect(await quantiteDe('P1', VENDREDI('12:03'))).toBe(avant + 3);
+		});
+
+		it('S05-24 : Claire refuse avec un motif ; rien ne change et Anne voit le motif', async () => {
+			const avant = await quantiteDe('P3', VENDREDI('12:10'));
+			const r = await demander(anne, 'P3', 2, 'casse', '12:10');
+			const id = (r.corps.resultat as { requete_id: string }).requete_id;
+			const q = await requeteLue(id, '12:11');
+			await ok(
+				claire,
+				'requetes.renvoyer_ligne',
+				{ ligne_id: q.lignes[0].id, commentaire: 'commandes déjà préparées' },
+				VENDREDI('12:11')
+			);
+			expect(await quantiteDe('P3', VENDREDI('12:12'))).toBe(avant);
+			const v = await lire(anne, D1, VENDREDI('12:12'));
+			expect(v.changements.find((c: { requete_id: string }) => c.requete_id === id)).toMatchObject({
+				etat: 'renvoyee',
+				commentaire_controle: 'commandes déjà préparées'
+			});
+		});
+
+		it('S05-25 : après le bon de commande, refus : appeler la coordination', async () => {
+			const r = await demander(anne, 'P1', 1, 'casse', '16:30');
+			expect(r.statut).toBe(422);
+			expect((r.corps as { erreur: { message: string } }).erreur.message).toBe(
+				'le bon de commande est parti : appelez la coordination'
+			);
+		});
 	});
 
 	it('S05-13 : une livraison annulée se lit encore mais ne se modifie plus', async () => {

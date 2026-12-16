@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 (lot 5.5 : changement de disponibilité, D-120)
+- logiciel/ : type de requête « changement_disponibilite » (cible = ligne d'offre ; jamais validé « sans écart ») ; action offres.changer_disponibilite ; réglage offres.changement.jusqua (« bon_commande » par défaut, ou « livraison ») ; offres.lire rend changement_possible et les demandes de changement ; « Mon offre » : formulaire « Changer ma disponibilité » et « Mes demandes de changement » ; écran « Requêtes » : libellé du type, motif de la ferme, « Refuser » pour ces demandes, gestes sous chaque ligne ; essais S05-21 à S05-27.
+- docs/cahier-des-charges/modele-des-donnees.md : offres.changer_disponibilite au catalogue (§ 11.3).
+
 ## 2026-12-16 (lot 5.4 : offres reçues par la coordination, D-120)
 - logiciel/ : écran /offres-recues (vue par ferme et par produit, validation des offres sans alerte, validation, refus et rétablissement d'une ligne, correction avec motif ; lecture seule pour le bureau) ; lien « Offres reçues » sur l'accueil de la coordination et du bureau ; action offres.mots et bloc mots_des_fermes de journee.resume ; essai S05-19.
 - docs/cahier-des-charges/modele-des-donnees.md : offres.mots au catalogue (§ 11.3).

@@ -4,11 +4,13 @@ import { estUnJour } from '../../../metier/jours';
 import type { LigneDemandee } from '../../../metier/offres';
 import { RegleNonRespectee } from '../../base/objets';
 import {
+	changerDisponibilite,
 	corrigerOffre,
 	ecrireOffre,
 	lireOffre,
 	lireOffreParId,
 	livraisonsOuvertes,
+	MOTIFS_CHANGEMENT,
 	motsDesFermes,
 	offresRecues as lireOffresRecues,
 	refuserLigne,
@@ -190,6 +192,54 @@ export const offresReprendreDerniere = definirAction({
 			contexte,
 			appelant.droits,
 			{ dateVenteId: p.date_vente_id, fermeId: p.ferme_id },
+			instant
+		)
+});
+
+export const offresChangerDisponibilite = definirAction({
+	nom: 'offres.changer_disponibilite',
+	description:
+		'« Changer ma disponibilité » : après l’heure limite et jusqu’au bon de commande (réglage offres.changement.jusqua), la ferme demande une nouvelle quantité pour un produit de son offre envoyée, avec un motif. La demande part en contrôle à la coordination ; l’offre ne change qu’à sa validation. Avant l’heure limite, la ferme modifie son offre elle-même.',
+	niveau: 2,
+	ecriture: true,
+	roles: ['ferme'],
+	parametres: {
+		...DATE_ET_FERME,
+		produit_id: { type: 'uuid', obligatoire: true, description: 'Produit de l’offre' },
+		quantite: {
+			type: 'entier',
+			obligatoire: true,
+			min: 0,
+			max: 9999,
+			description: 'Nouvelle quantité en colis (0 = je ne livre plus ce produit)'
+		},
+		motif: {
+			type: 'liste',
+			valeurs: MOTIFS_CHANGEMENT,
+			obligatoire: true,
+			description: 'Motif du changement'
+		},
+		commentaire: { type: 'texte', longueurMax: 500, description: 'Précision pour la coordination' }
+	},
+	exemple: {
+		date_vente_id: UUID_EXEMPLE,
+		produit_id: UUID_EXEMPLE,
+		quantite: 6,
+		motif: 'récolte plus faible'
+	},
+	executer: async ({ ex, appelant, contexte, instant }, p) =>
+		changerDisponibilite(
+			ex,
+			contexte,
+			appelant.droits,
+			{
+				dateVenteId: p.date_vente_id,
+				fermeId: p.ferme_id,
+				produitId: p.produit_id,
+				quantite: p.quantite,
+				motif: p.motif,
+				commentaire: p.commentaire
+			},
 			instant
 		)
 });
