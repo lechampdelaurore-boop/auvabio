@@ -30,6 +30,8 @@ Taille estimée : **12 à 14 PR** (lot 0 : 5, lot 1 : 3, lot 2 : 1, lot 3 : 3, l
 
 ## 3. Lots qui attendent les retours sur la maquette
 
+**16/12/2026 (D-119)** : maquettes validées par François ; ces lots se codent désormais, dans cet ordre : 5, 7, 8, 6, 10 bis, 9, 10, 11, écrans du lot 14, puis 13. Chaque lot commence par une PR « modèle et scénarios fictifs ». Une question encore ouverte devient un réglage avec une valeur de départ prudente, jamais une règle inventée.
+
 | Lot | Contenu | Ce qui le débloque |
 |---|---|---|
 | 5. Offres | offre pour toute livraison ouverte, date puis débouché, rappel du calendrier (E-21, E-22) ; reprise de l'offre précédente ; changement de disponibilité en requête (D-022) ; affichage téléphone et ordinateur pour la ferme (E-03) | retours des producteurs sur la maquette |
