@@ -854,3 +854,14 @@ François considère les deux maquettes comme **validées** : la maquette princi
 - Restent non faits, et notés comme tels : l'essai de la maquette « préparation et tournée » sur un vrai téléphone, et l'essai du mode débutant par l'employé de la coordination. La licence du code ne bloque pas (D-038) ; seule la bascule vers l'AGPL attend la licence d'OTF, un juriste et le « vas-y » de François.
 Raison : les retours de l'employé de la coordination, d'un producteur et du chauffeur-livreur ont été reçus et appliqués (D-084, D-109 à D-112, D-116 à D-118) ; François juge les maquettes assez sûres pour coder.
 Tranché par : François (16/12/2026, par écrit : « On considère que les maquettes sont validées, tu peux commencer à coder ? »).
+
+## D-120 — Lot 5 (offres des fermes) : découpage et modèle (16/12/2026)
+Premier lot codé après la validation des maquettes (D-119). Découpage en cinq PR : **5.1** modèle et scénarios fictifs (modèle des données § 11, règles OFF-01 à OFF-12 ; [scenarios/lot-05.md](cahier-des-charges/scenarios/lot-05.md), S05-01 à S05-27) ; **5.2** offres côté serveur et API ; **5.3** écrans de la ferme (téléphone et ordinateur) ; **5.4** écrans de la coordination, validation et « ma journée » ; **5.5** changement de disponibilité en requête. Choix pris d'après la maquette validée et les décisions déjà prises, sans règle inventée :
+- une offre = une ferme × une date de vente, donc un débouché (D-082) ; la date montrée à la ferme est le jour où elle livre la plateforme (E-38) ;
+- quantités en **colis entiers**, comme la maquette ; aucun prix saisi par la ferme (E-04) ; prix et total en euros au lot 7 ;
+- la ferme garde la main jusqu'à l'heure limite, même sur une offre validée, et toute modification remet l'offre à valider (E-44) ; après l'heure limite, seule la coordination modifie, avec un motif ; la ferme passe par le changement de disponibilité (D-022) ;
+- contrôle de vraisemblance et heure limite des changements de disponibilité en **réglages**, avec la proposition de départ du cahier des charges (F05-R07 ; Q-050 : jusqu'au bon de commande, jamais de validation automatique) ;
+- attributions, reste d'une ligne, site marchand et bons de commande restent dans l'outil de vente (D-077) : Le Cageot ne les devine pas ; il affiche « pas encore lues » et « À reporter dans l'outil de vente » jusqu'à la lecture par l'API d'OTF (D-092) ;
+- la relance automatique des fermes sans offre attend les messages ; la liste des fermes sans offre est faite.
+Raison : avancer par petites PR vérifiables, comme pour le lot 14 (D-107), sur une règle écrite avant le code.
+Tranché par : Claude (16/12/2026), par application de D-119 et des décisions citées ; François peut changer un choix d'un mot.
