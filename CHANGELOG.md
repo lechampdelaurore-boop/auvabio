@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 (maquettes validées, le code des écrans reprend, D-119)
+- docs/ : D-119 ; ETAT_DU_PROJET.md (où on en est, actions en attente) ; ROADMAP.md (étape 11, § 2).
+- docs/cahier-des-charges/premier-chantier-lots.md (§ 3 : ordre des lots).
+
 ## 2026-12-14 (tous les soldes d'emballages au même endroit, D-118)
 - docs/cahier-des-charges/F18-caisses-consignees.md : F18-R11 précisée, écran 1.
 - docs/ : D-118 ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 9).
