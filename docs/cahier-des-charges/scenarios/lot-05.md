@@ -18,7 +18,7 @@ Le lieu de livraison est toujours la plateforme principale.
 | Ferme | Date de vente | État | Lignes |
 |---|---|---|---|
 | Alouettes | T-LUN magasin, lundis 9/11, 16/11, 23/11 et 30/11 | validées | P1 : 28, 30, 26 et 28 colis (moyenne 28) |
-| Alouettes | D0 (lundi 7/12) | validée | P1 12 colis, P3 6 colis, P6 4 colis |
+| Alouettes | D0 (lundi 7/12) | validée | P1 28 colis, P3 6 colis, P6 4 colis |
 | Dolmen | T-LUN magasin, lundi 30/11 | validée | P4 20 colis |
 
 ### 1.3 Autres données
@@ -40,7 +40,7 @@ Le lieu de livraison est toujours la plateforme principale.
 | S05-07 | Anne saisit 8 colis de P1 (moyenne 28) et envoie | l'envoi demande confirmation : « 8 colis, d'habitude 28 » ; confirmée, l'offre est « envoyée » et l'alerte reste visible à la coordination ; Dolmen, avec une seule offre passée, n'a aucun contrôle | F05-T03, OFF-07 |
 | S05-08 | Anne ajoute P7 (réservé à la restauration collective) à son offre magasin D1 | refus : « ce produit n'est pas proposé pour le débouché magasin » | F05-R09, OFF-08 |
 | S05-09 | Gaëlle (Genêt) ouvre D1 et clique « Reprendre ma dernière offre » alors qu'elle n'en a aucune | message « aucune offre précédente pour cette tournée et ce débouché » ; rien n'est créé | F05-R06 |
-| S05-10 | Anne, sur D1 vide, clique « Reprendre ma dernière offre » ; P6 a été désactivé entre-temps | brouillon avec P1 12 et P3 6, quantités modifiables ; P6 signalé « n'est plus proposé » ; rien n'est envoyé | F05-T06, OFF-12 |
+| S05-10 | Anne, sur D1 vide, clique « Reprendre ma dernière offre » ; P6 a été désactivé entre-temps | brouillon avec P1 28 et P3 6, quantités modifiables ; P6 signalé « n'est plus proposé » ; rien n'est envoyé | F05-T06, OFF-12 |
 | S05-11 | Houx (suspendue), Iris (sortie), Bouleau (indisponible du 12 au 20/12) ouvrent D1 | refus pour les trois, avec la raison | F05-T07, F03-R07, OFF-08 |
 | S05-12 | Anne envoie une offre sans aucune ligne | refus : « ajoutez au moins un produit » | OFF-08 |
 | S05-13 | Claire annule D1 avec le motif « route coupée » ; Anne ouvre D1 | l'offre se lit, ne se modifie plus ; le motif de l'annulation est affiché | F03, OFF-08 |

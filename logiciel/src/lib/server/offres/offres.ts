@@ -123,6 +123,9 @@ async function raisonFermee(
 	if (absence) {
 		return `votre ferme est déclarée indisponible ce jour-là${absence.motif ? ` (${absence.motif})` : ''}`;
 	}
+	// Après la livraison aux clients, puis après le bon de commande, « Changer ma disponibilité » ne sert plus.
+	if (date_passee(d, instant)) return 'cette livraison est passée';
+	if (instant >= d.bonCommande) return 'le bon de commande est parti : appelez la coordination';
 	if (instant >= d.limiteOffres) {
 		return 'l’heure limite est passée : utilisez « Changer ma disponibilité »';
 	}
@@ -269,6 +272,7 @@ function rappel(
 		livraison_clients: d.date.jour,
 		tournee: d.tournee,
 		debouche: d.debouche,
+		debouche_id: d.date.deboucheId,
 		etat_date: d.date.etat,
 		motif_date: d.date.motif,
 		limite_offres: d.date.limiteOffres,

@@ -18,7 +18,8 @@ export const load: PageServerLoad = ({ locals }) => {
 			referentiels: session.droits.roles.some(
 				(r) => r === 'coordination' || r === 'bureau' || r === 'administration'
 			),
-			alertes: session.droits.roles.some((r) => r === 'bureau' || r === 'administration')
+			alertes: session.droits.roles.some((r) => r === 'bureau' || r === 'administration'),
+			ferme: session.droits.roles.includes('ferme')
 		}
 	};
 };

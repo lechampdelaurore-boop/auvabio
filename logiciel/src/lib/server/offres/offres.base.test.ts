@@ -324,6 +324,16 @@ describe.skipIf(sansBase)('offres des fermes (lot 5.2)', () => {
 			VENDREDI('10:01')
 		);
 		expect(corps.message).toMatch(/heure limite est passée.*Changer ma disponibilité/);
+		// Après le bon de commande (vendredi 16 h), puis après la livraison, la raison change (lot 5.3).
+		const apresBon = await ok(anne, 'offres.lire', { date_vente_id: D1 }, VENDREDI('16:00'));
+		expect(apresBon.raison).toBe('le bon de commande est parti : appelez la coordination');
+		const apres = await ok(
+			anne,
+			'offres.lire',
+			{ date_vente_id: D1 },
+			new Date('2026-12-15T08:00:00+01:00')
+		);
+		expect(apres).toMatchObject({ modifiable: false, raison: 'cette livraison est passée' });
 	});
 
 	it('S05-06 : deux personnes de la même ferme ne s’écrasent pas', async () => {
