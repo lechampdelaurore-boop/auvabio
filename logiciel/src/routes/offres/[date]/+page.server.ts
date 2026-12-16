@@ -56,6 +56,18 @@ export interface OffreLue {
 	raison: string | null;
 	close: boolean;
 	produits_habituels: { produit_id: string; produit: string }[];
+	changement_possible: boolean;
+	changements: {
+		requete_id: string;
+		ligne_offre_id: string;
+		avant: number | null;
+		demandee: number | null;
+		etat: string;
+		commentaire: string | null;
+		commentaire_controle: string | null;
+		saisie_le: string;
+		a_reporter: string | null;
+	}[];
 }
 export interface AConfirmer {
 	produit_id: string;
@@ -156,6 +168,28 @@ export const actions: Actions = {
 		enregistrer(locals, request, params, url, 'offres.ecrire'),
 	envoyer: ({ locals, request, params, url }) =>
 		enregistrer(locals, request, params, url, 'offres.envoyer'),
+	changer: async ({ locals, request, params, url }) => {
+		// « Changer ma disponibilité » (OFF-09) : une demande part en contrôle à la coordination.
+		const appelant = appelantDeLaSession(locals, ['ferme']);
+		const d = await request.formData();
+		const ferme = url.searchParams.get('ferme');
+		const quantite = champ(d, 'quantite').trim();
+		const commentaire = champ(d, 'commentaire').trim();
+		const r = await executerAction(baseDeDonnees(), appelant, 'offres.changer_disponibilite', {
+			parametres: {
+				date_vente_id: params.date,
+				...(ferme ? { ferme_id: ferme } : {}),
+				produit_id: champ(d, 'produit'),
+				quantite: /^\d{1,4}$/.test(quantite) ? Number(quantite) : -1,
+				motif: champ(d, 'motif'),
+				...(commentaire ? { commentaire } : {})
+			},
+			cleDemande: champ(d, 'cle') || randomUUID()
+		});
+		if (r.statut !== 200) return fail(r.statut, { erreur: messageDeRefus(r.corps) });
+		const res = r.corps.resultat as { produit: string; impact: string };
+		return { demande: `${res.produit} : ${res.impact}` };
+	},
 	reprendre: async ({ locals, request, params, url }) => {
 		const appelant = appelantDeLaSession(locals, ['ferme']);
 		const d = await request.formData();

@@ -24,6 +24,8 @@
 	const signe = (n: number | null) => (n === null ? '—' : n > 0 ? `+${n}` : String(n));
 	const saisie = (l: { quantite: number | null; non_trouve: boolean }) =>
 		l.non_trouve ? 'non trouvé' : String(l.quantite);
+	/** Une demande de la ferme (changement de disponibilité) se refuse avec un motif ; jamais « sans écart ». */
+	const refuse = (type: string) => type === 'changement_disponibilite';
 </script>
 
 <svelte:head>
@@ -44,117 +46,128 @@
 {#each data.aControler as q (q.id)}
 	<section class="bloc" aria-label={`Requête du ${heure(q.saisie_le)}`}>
 		<p>
-			<strong>{q.type}</strong>, saisie le {heure(q.saisie_le)} · {ETATS[q.etat]}
+			<strong>{data.libellesTypes[q.type] ?? q.type}</strong>, saisie le {heure(q.saisie_le)} ·
+			{ETATS[q.etat]}
 			{#if q.en_retard}<span class="retard">en retard</span>{/if}
 		</p>
-		<table>
-			<thead>
-				<tr>
-					<th scope="col">N°</th><th scope="col">Quoi</th><th scope="col">Saisi</th>
-					<th scope="col">Officiel</th><th scope="col">Écart</th><th scope="col">État</th>
-					<th scope="col"><span class="invisible">Décision</span></th>
-				</tr>
-			</thead>
-			<tbody>
-				{#each q.lignes as l (l.id)}
+		{#if q.commentaire}<p class="commentaire">« {q.commentaire} »</p>{/if}
+		<div class="defile">
+			<table>
+				<thead>
 					<tr>
-						<td>{l.numero}</td>
-						<td>
-							{l.libelle}
-							{#each data.photos[l.id] ?? [] as photo (photo)}
-								<a href={resolve('/photos/[id]', { id: photo })} target="_blank" rel="noopener">
-									<img
-										class="vignette"
-										src={resolve('/photos/[id]', { id: photo })}
-										alt={`Photo de la ligne ${l.numero}`}
-										loading="lazy"
-									/>
-								</a>
-							{/each}
-							{#if l.autres_saisies > 0}
-								<span class="retard" role="note">
-									aussi compté dans {l.autres_saisies} autre{l.autres_saisies > 1 ? 's' : ''} relevé{l.autres_saisies >
-									1
-										? 's'
-										: ''} : choisissez
-								</span>
-							{/if}
-						</td>
-						<td>{saisie(l)}</td><td>{l.theorique ?? '—'}</td>
-						<td><span class={`ecart ${l.couleur}`}>{signe(l.ecart)}</span></td>
-						<td>{ETATS[l.etat]}</td>
-						<td class="actions">
-							{#if l.etat === 'en_attente'}
-								<form method="POST" action="?/validerLigne">
-									<input type="hidden" name="id" value={q.id} />
-									<input type="hidden" name="version" value={q.version} />
-									<input type="hidden" name="ligne_id" value={l.id} />
-									<input type="hidden" name="cle" value={`${data.cle}-v-${l.id}`} />
-									<button type="submit" class="petit">
-										{l.cible.startsWith('nouveau:')
-											? 'Valider l’entrée, ligne'
-											: 'Valider la ligne'}
-										{l.numero}
-									</button>
-								</form>
-								{#if l.cible.startsWith('nouveau:')}
-									<form method="POST" action="?/choisirFerme">
-										<input type="hidden" name="ligne_id" value={l.id} />
-										<input type="hidden" name="cle" value={`${data.cle}-f-${l.id}`} />
-										<select
-											name="ferme_id"
-											required
-											aria-label={`Ferme du lot non prévu, ligne ${l.numero}`}
-										>
-											{#each data.fermes as f (f.id)}
-												<option value={f.id} selected={l.complement?.ferme_id === f.id}>
-													{f.nom}
-												</option>
-											{/each}
-										</select>
-										<button type="submit" class="secondaire petit">Choisir la ferme</button>
-									</form>
-								{:else if l.ecart !== null && l.ecart < 0}
-									<form method="POST" action="?/validerEnPerte">
-										<input type="hidden" name="ligne_id" value={l.id} />
-										<input type="hidden" name="cle" value={`${data.cle}-p-${l.id}`} />
-										<input
-											name="motif"
-											aria-label={`Motif de la perte, ligne ${l.numero}`}
-											placeholder="Motif de la perte"
-										/>
-										{#if data.propositions[l.id]}
-											<RegleQuinzeJours
-												proposition={data.propositions[l.id]}
-												suffixe={`ligne ${l.numero}`}
-											/>
-										{/if}
-										<button type="submit" class="secondaire petit">Valider en perte</button>
-									</form>
-								{/if}
-								<form method="POST" action="?/renvoyerLigne">
-									<input type="hidden" name="ligne_id" value={l.id} />
-									<input type="hidden" name="cle" value={`${data.cle}-r-${l.id}`} />
-									<input
-										name="commentaire"
-										required
-										aria-label={`Commentaire ligne ${l.numero}`}
-										placeholder="Commentaire"
-									/>
-									<button type="submit" class="secondaire petit">Renvoyer</button>
-								</form>
-							{/if}
-						</td>
+						<th scope="col">N°</th><th scope="col">Quoi</th><th scope="col">Saisi</th>
+						<th scope="col">Officiel</th><th scope="col">Écart</th><th scope="col">État</th>
 					</tr>
-				{/each}
-			</tbody>
-		</table>
-		<form method="POST" action="?/validerSansEcart">
-			<input type="hidden" name="id" value={q.id} />
-			<input type="hidden" name="version" value={q.version} />
-			<input type="hidden" name="cle" value={`${data.cle}-s-${q.id}`} />
-			<button type="submit">Valider toutes les lignes sans écart</button>
-		</form>
+				</thead>
+				<tbody>
+					{#each q.lignes as l (l.id)}
+						<tr>
+							<td>{l.numero}</td>
+							<td>
+								{l.libelle}
+								{#each data.photos[l.id] ?? [] as photo (photo)}
+									<a href={resolve('/photos/[id]', { id: photo })} target="_blank" rel="noopener">
+										<img
+											class="vignette"
+											src={resolve('/photos/[id]', { id: photo })}
+											alt={`Photo de la ligne ${l.numero}`}
+											loading="lazy"
+										/>
+									</a>
+								{/each}
+								{#if l.autres_saisies > 0}
+									<span class="retard" role="note">
+										aussi compté dans {l.autres_saisies} autre{l.autres_saisies > 1 ? 's' : ''} relevé{l.autres_saisies >
+										1
+											? 's'
+											: ''} : choisissez
+									</span>
+								{/if}
+							</td>
+							<td>{saisie(l)}</td><td>{l.theorique ?? '—'}</td>
+							<td><span class={`ecart ${l.couleur}`}>{signe(l.ecart)}</span></td>
+							<td>{ETATS[l.etat]}</td>
+						</tr>
+						<tr class="decision">
+							<td colspan="6">
+								<div class="actions">
+									{#if l.etat === 'en_attente'}
+										<form method="POST" action="?/validerLigne">
+											<input type="hidden" name="id" value={q.id} />
+											<input type="hidden" name="version" value={q.version} />
+											<input type="hidden" name="ligne_id" value={l.id} />
+											<input type="hidden" name="cle" value={`${data.cle}-v-${l.id}`} />
+											<button type="submit" class="petit">
+												{l.cible.startsWith('nouveau:')
+													? 'Valider l’entrée, ligne'
+													: 'Valider la ligne'}
+												{l.numero}
+											</button>
+										</form>
+										{#if l.cible.startsWith('nouveau:')}
+											<form method="POST" action="?/choisirFerme">
+												<input type="hidden" name="ligne_id" value={l.id} />
+												<input type="hidden" name="cle" value={`${data.cle}-f-${l.id}`} />
+												<select
+													name="ferme_id"
+													required
+													aria-label={`Ferme du lot non prévu, ligne ${l.numero}`}
+												>
+													{#each data.fermes as f (f.id)}
+														<option value={f.id} selected={l.complement?.ferme_id === f.id}>
+															{f.nom}
+														</option>
+													{/each}
+												</select>
+												<button type="submit" class="secondaire petit">Choisir la ferme</button>
+											</form>
+										{:else if q.type === 'releve_stock' && l.ecart !== null && l.ecart < 0}
+											<form method="POST" action="?/validerEnPerte">
+												<input type="hidden" name="ligne_id" value={l.id} />
+												<input type="hidden" name="cle" value={`${data.cle}-p-${l.id}`} />
+												<input
+													name="motif"
+													aria-label={`Motif de la perte, ligne ${l.numero}`}
+													placeholder="Motif de la perte"
+												/>
+												{#if data.propositions[l.id]}
+													<RegleQuinzeJours
+														proposition={data.propositions[l.id]}
+														suffixe={`ligne ${l.numero}`}
+													/>
+												{/if}
+												<button type="submit" class="secondaire petit">Valider en perte</button>
+											</form>
+										{/if}
+										<form method="POST" action="?/renvoyerLigne">
+											<input type="hidden" name="ligne_id" value={l.id} />
+											<input type="hidden" name="cle" value={`${data.cle}-r-${l.id}`} />
+											<input
+												name="commentaire"
+												required
+												aria-label={`Commentaire ligne ${l.numero}`}
+												placeholder={refuse(q.type) ? 'Motif du refus' : 'Commentaire'}
+											/>
+											<button type="submit" class="secondaire petit">
+												{refuse(q.type) ? 'Refuser' : 'Renvoyer'}
+											</button>
+										</form>
+									{/if}
+								</div>
+							</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
+		{#if !refuse(q.type)}
+			<form method="POST" action="?/validerSansEcart">
+				<input type="hidden" name="id" value={q.id} />
+				<input type="hidden" name="version" value={q.version} />
+				<input type="hidden" name="cle" value={`${data.cle}-s-${q.id}`} />
+				<button type="submit">Valider toutes les lignes sans écart</button>
+			</form>
+		{/if}
 	</section>
 {:else}
 	<p class="bloc">Rien à contrôler.</p>
@@ -201,6 +214,24 @@
 {/each}
 
 <style>
+	.defile {
+		overflow-x: auto;
+		position: relative;
+	}
+	/* Les gestes de la ligne sous la ligne, sur toute la largeur : visibles aussi au téléphone. */
+	.decision td {
+		border-top: none;
+		padding-top: 0;
+	}
+	.actions :global(button),
+	.actions :global(input),
+	.actions :global(select) {
+		min-height: 44px;
+		box-sizing: border-box;
+	}
+	.commentaire {
+		font-style: italic;
+	}
 	table {
 		border-collapse: collapse;
 		width: 100%;

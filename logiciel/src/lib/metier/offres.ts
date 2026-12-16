@@ -126,3 +126,12 @@ export function lignesValides(lignes: readonly LigneDemandee[]): {
 	}
 	return { lignes: gardees };
 }
+
+/** Motifs d'un changement de disponibilité après l'heure limite (OFF-09, modèle des données § 11). */
+export const MOTIFS_CHANGEMENT = [
+	'récolte plus faible',
+	'récolte plus forte',
+	'casse',
+	'erreur de saisie',
+	'autre'
+] as const;

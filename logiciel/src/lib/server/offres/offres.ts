@@ -2,10 +2,11 @@
 // Une offre = une ferme × une date de vente (donc un débouché) ; colis entiers ; aucun prix (E-04).
 // Les attributions, le reste d'une ligne et le site marchand sont dans l'outil de vente (D-077) : jamais devinés.
 import { and, asc, desc, eq, inArray, isNull, lt, lte, gte, ne } from 'drizzle-orm';
-import { ajouterJours, jourDeParis } from '../../metier/jours';
+import { ajouterJours, instantDeParis, jourDeParis } from '../../metier/jours';
 import {
 	lignesValides,
 	lireVraisemblance,
+	MOTIFS_CHANGEMENT,
 	quantiteInhabituelle,
 	totauxOffre,
 	type LigneDemandee
@@ -23,8 +24,10 @@ import {
 	ferme,
 	indisponibiliteFerme,
 	ligneOffre,
+	ligneRequete,
 	offre,
 	produit,
+	requete,
 	site,
 	tourneeRegleLivraison,
 	tourneeType
@@ -32,6 +35,8 @@ import {
 import { fermerAlertesDe } from '../comptes/alertes';
 import { aLeRole, peutVoirFerme, type Droits } from '../comptes/droits';
 import { Refus } from '../comptes/erreurs';
+import { creerBrouillon, envoyer } from '../requetes/requetes';
+import { enregistrerTypeRequete } from '../requetes/types';
 
 type Offre = typeof offre.$inferSelect;
 type DateVente = typeof dateVente.$inferSelect;
@@ -123,13 +128,26 @@ async function raisonFermee(
 	if (absence) {
 		return `votre ferme est déclarée indisponible ce jour-là${absence.motif ? ` (${absence.motif})` : ''}`;
 	}
-	// Après la livraison aux clients, puis après le bon de commande, « Changer ma disponibilité » ne sert plus.
+	// Après la livraison aux clients, puis après la fin des changements, « Changer ma disponibilité » ne sert plus.
 	if (date_passee(d, instant)) return 'cette livraison est passée';
-	if (instant >= d.bonCommande) return 'le bon de commande est parti : appelez la coordination';
+	if (instant >= (await finDesChangements(ex, d, instant))) {
+		return instant >= d.bonCommande
+			? 'le bon de commande est parti : appelez la coordination'
+			: 'c’est le jour de la livraison : appelez la coordination';
+	}
 	if (instant >= d.limiteOffres) {
 		return 'l’heure limite est passée : utilisez « Changer ma disponibilité »';
 	}
 	return null;
+}
+
+/**
+ * Jusqu'à quand une ferme peut demander un changement de disponibilité (OFF-09) : le bon de commande au départ
+ * (réglage « offres.changement.jusqua » = « bon_commande »), ou le début du jour de livraison (« livraison »).
+ */
+async function finDesChangements(ex: Executant, d: DateVente, instant: Date) {
+	const jusqua = await lireReglage(ex, 'offres.changement.jusqua', instant);
+	return jusqua === 'livraison' ? instantDeParis(d.jour, '00:00') : d.bonCommande;
 }
 
 // ——— Droits ———
@@ -322,6 +340,16 @@ export async function lireOffre(
 		raison: fermee,
 		close: date_passee(d.date, instant),
 		produits_habituels: await produitsHabituels(ex, f, d.date, instant),
+		// Changement de disponibilité (OFF-09) : possible après l'heure limite, jusqu'à la fin des changements.
+		changement_possible:
+			fermee !== null &&
+			fermee.startsWith('l’heure limite est passée') &&
+			lignes.length > 0 &&
+			o?.etat !== 'brouillon',
+		changements: await changementsDe(
+			ex,
+			lignes.map((l) => l.id)
+		),
 		// Ce que Le Cageot ne connaît pas encore (OFF-10).
 		attributions: 'pas encore lues dans l’outil de vente'
 	};
@@ -1090,4 +1118,187 @@ export async function lireOffreParId(
 	if (!o) throw new Introuvable('offre');
 	if (!peutVoirFerme(droits, o.fermeId)) throw new Refus('cette ferme n’est pas la vôtre');
 	return lireOffre(ex, droits, { dateVenteId: o.dateVenteId, fermeId: o.fermeId }, instant);
+}
+
+// ——— Changement de disponibilité (lot 5.5 ; OFF-09, OFF-10 ; F05-R18 à R22) ———
+
+export const CHANGEMENT_DISPONIBILITE = 'changement_disponibilite';
+export { MOTIFS_CHANGEMENT };
+const A_REPORTER = 'À reporter dans l’outil de vente';
+
+async function ligneVisee(ex: Executant, ligneId: string) {
+	const [l] = await ex
+		.select({ ligne: ligneOffre, offre, produit: produit.libelle })
+		.from(ligneOffre)
+		.innerJoin(offre, eq(offre.id, ligneOffre.offreId))
+		.innerJoin(produit, eq(produit.id, ligneOffre.produitId))
+		.where(eq(ligneOffre.id, ligneId));
+	return l;
+}
+
+// La cible d'une ligne de requête est la ligne d'offre ; sa valeur officielle, la quantité de cette ligne.
+// Jamais validée en un geste « sans écart » : un changement a toujours un écart (Q-050).
+enregistrerTypeRequete({
+	code: CHANGEMENT_DISPONIBILITE,
+	libelle: 'Changement de disponibilité',
+	reglageParDefaut: {
+		saisissent: ['ferme'],
+		controlent: ['coordination'],
+		seuilEcart: 0,
+		delaiAlerteHeures: 2
+	},
+	async verifierCible(ex, cible) {
+		if (!(await ligneVisee(ex, cible))) throw new RegleNonRespectee('ligne d’offre inconnue');
+	},
+	async theorique(ex, cible) {
+		const l = await ligneVisee(ex, cible);
+		return l ? l.ligne.quantite : null;
+	},
+	async appliquer(ex, contexte, ligne, _saisieLe, q) {
+		const l = await ligneVisee(ex, ligne.cible);
+		if (!l) throw new RegleNonRespectee('ligne d’offre disparue : la requête est à refaire');
+		const quantite = ligne.quantite ?? 0;
+		const [o] = await ex.select().from(offre).where(eq(offre.id, l.offre.id)).for('update');
+		await ex
+			.update(offre)
+			.set({ version: o.version + 1, modifieLe: new Date(), modifiePar: auteurId(contexte) })
+			.where(eq(offre.id, o.id));
+		if (quantite === 0) {
+			await ex.delete(ligneOffre).where(eq(ligneOffre.id, l.ligne.id));
+		} else {
+			await ex
+				.update(ligneOffre)
+				.set({ quantite, version: l.ligne.version + 1 })
+				.where(eq(ligneOffre.id, l.ligne.id));
+		}
+		await tracer(ex, contexte, {
+			objetType: 'offre',
+			objetId: o.id,
+			action: 'modification',
+			avant: { produit: l.produit, quantite: l.ligne.quantite },
+			apres: {
+				produit: l.produit,
+				quantite,
+				par: 'changement de disponibilité',
+				requete_id: q.id,
+				a_reporter: A_REPORTER
+			}
+		});
+	},
+	async decrireCibles(ex, cibles) {
+		const vues = new Map<string, string>();
+		for (const c of cibles) {
+			const l = await ligneVisee(ex, c);
+			if (!l) continue;
+			const d = await chargerDate(ex, l.offre.dateVenteId);
+			const f = await chargerFerme(ex, l.offre.fermeId);
+			vues.set(
+				c,
+				`${f.nomCourt} · ${l.produit} · ${d.debouche}, livraison du ${d.date.jour.split('-').reverse().join('/')} · ${A_REPORTER}`
+			);
+		}
+		return vues;
+	}
+});
+
+/** Les demandes de changement d'une offre, les plus récentes d'abord : ce que la ferme et la coordination voient. */
+async function changementsDe(ex: Executant, ligneIds: string[]) {
+	if (ligneIds.length === 0) return [];
+	const lus = await ex
+		.select({ ligne: ligneRequete, requete })
+		.from(ligneRequete)
+		.innerJoin(requete, eq(requete.id, ligneRequete.requeteId))
+		.where(and(eq(requete.type, CHANGEMENT_DISPONIBILITE), inArray(ligneRequete.cible, ligneIds)))
+		.orderBy(desc(requete.saisieLe));
+	return lus.map(({ ligne, requete: q }) => ({
+		requete_id: q.id,
+		ligne_offre_id: ligne.cible,
+		avant: ligne.theorique,
+		demandee: ligne.quantite,
+		etat: ligne.etat,
+		commentaire: q.commentaire,
+		commentaire_controle: ligne.commentaireControle,
+		saisie_le: q.saisieLe,
+		a_reporter: ligne.etat === 'validee' ? A_REPORTER : null
+	}));
+}
+
+/**
+ * Demande de changement de disponibilité (OFF-09) : après l'heure limite et jusqu'à la fin des changements, sur
+ * un produit de l'offre envoyée. Une requête part en contrôle ; l'offre ne change qu'à sa validation.
+ */
+export async function changerDisponibilite(
+	ex: Executant,
+	contexte: ContexteEcriture,
+	droits: Droits,
+	p: {
+		dateVenteId: string;
+		fermeId?: string;
+		produitId: string;
+		quantite: number;
+		motif: string;
+		commentaire?: string;
+	},
+	instant: Date
+) {
+	const fermeId = fermeVisee(droits, p.fermeId);
+	exigerMembre(droits, fermeId);
+	if (!(MOTIFS_CHANGEMENT as readonly string[]).includes(p.motif)) {
+		throw new RegleNonRespectee(`motif : ${MOTIFS_CHANGEMENT.join(', ')}`);
+	}
+	if (!Number.isInteger(p.quantite) || p.quantite < 0 || p.quantite > 9999) {
+		throw new RegleNonRespectee('la nouvelle quantité est un nombre entier de colis, de 0 à 9 999');
+	}
+	const d = await chargerDate(ex, p.dateVenteId);
+	const f = await chargerFerme(ex, fermeId);
+	const livraison = await livraisonDeLaFerme(ex, d.date, f);
+	const raison = await raisonFermee(ex, d.date, f, livraison, instant);
+	if (raison === null) {
+		throw new RegleNonRespectee(
+			'avant l’heure limite, modifiez votre offre vous-même dans « Mon offre »'
+		);
+	}
+	if (!raison.startsWith('l’heure limite est passée')) throw new RegleNonRespectee(raison);
+	const [o] = await ex
+		.select()
+		.from(offre)
+		.where(and(eq(offre.fermeId, fermeId), eq(offre.dateVenteId, d.date.id)));
+	if (!o || o.etat === 'brouillon') {
+		throw new RegleNonRespectee(
+			'aucune offre envoyée pour cette livraison : appelez la coordination'
+		);
+	}
+	const lignes = await lignesDe(ex, [o.id]);
+	const l = lignes.find((x) => x.produitId === p.produitId);
+	if (!l)
+		throw new RegleNonRespectee('ce produit n’est pas dans votre offre : appelez la coordination');
+	if (l.quantite === p.quantite) throw new RegleNonRespectee('la quantité est la même qu’avant');
+	if (p.quantite === 0 && lignes.filter((x) => x.refuseeLe === null).length <= 1) {
+		throw new RegleNonRespectee('pour retirer toute votre offre, appelez la coordination');
+	}
+	const commentaire = [`Motif : ${p.motif}`, p.commentaire?.trim()].filter(Boolean).join(' — ');
+	const { requete: q } = await creerBrouillon(
+		ex,
+		contexte,
+		droits,
+		{
+			type: CHANGEMENT_DISPONIBILITE,
+			fermeId,
+			saisieLe: instant,
+			commentaire,
+			lignes: [{ cible: l.id, quantite: p.quantite }]
+		},
+		instant
+	);
+	const envoyee = await envoyer(ex, contexte, q.id, q.version, instant);
+	const ecart = p.quantite - l.quantite;
+	return {
+		requete_id: envoyee.requete.id,
+		etat: envoyee.requete.etat,
+		produit: l.produit,
+		avant: l.quantite,
+		demandee: p.quantite,
+		// L'impact sur les commandes n'est pas deviné (OFF-10).
+		impact: `${ecart < 0 ? 'baisse' : 'hausse'} de ${Math.abs(ecart)} colis ; commandes prises : pas encore lues dans l’outil de vente`
+	};
 }
