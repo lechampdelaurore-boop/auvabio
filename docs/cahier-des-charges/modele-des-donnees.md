@@ -264,7 +264,7 @@ Chaque geste d'écran correspond à une action (F25-R01, F25-T01). Colonne « Ni
 | idees.signaler | boîte à idées (F24-R09) | tous | 2 |
 
 ## 8. Objets esquissés pour les lots 5 à 13 (à figer après les retours)
-Les lignes « Véhicule », « Compléments pour la jauge » et « Chargement en plus » sont **figées au § 10** (lot 14, D-107), qui l'emporte.
+Les lignes « Véhicule », « Compléments pour la jauge » et « Chargement en plus » sont **figées au § 10** (lot 14, D-107), qui l'emporte. La ligne « Offre, ligne d'offre » est **figée au § 11** (lot 5, D-120), qui l'emporte.
 | Objet | Champs pressentis | Question qui peut le changer |
 |---|---|---|
 | Offre, ligne d'offre | ferme, date de vente, débouché, état (brouillon, envoyée, validée, close), mot pour la coordination (facultatif, F05-R11) ; produit, quantité en colis | retours des producteurs (E-21, E-22) |
@@ -419,3 +419,45 @@ Toutes commencent par « logistique. ». Lectures : niveau 1 ; préparation et s
 | logistique.livraisons.vendre / retirer_vente | vente à la sauvette | 14.6 |
 | logistique.caisses_clients.lister | stock de caisses par client | 14.6 |
 | logistique.tournees.finir | fin de tournée | 14.6 |
+
+## 11. Lot 5 : offres des fermes (D-119, D-120)
+Statut : **version 1, figée pour le lot 5** (16/12/2026, Opus 5.5 · Élevé, D-120). Elle remplace, pour ce lot, la ligne « Offre, ligne d'offre » du § 8. Exemples et chiffres : [scénarios du lot 5](scenarios/lot-05.md), entièrement fictifs. Écrans : maquette principale validée (v25, D-119), écrans « Mon offre », « Mes offres », « Offres reçues », « Changer ma disponibilité ».
+
+### 11.1 Règles propres au lot 5
+| N° | Règle | Source |
+|---|---|---|
+| OFF-01 | **Une offre = une ferme × une date de vente** ; la date de vente porte déjà le jour de livraison des clients, la tournée et le **débouché** : une offre par débouché (Q-037, D-082). Jamais deux offres d'une même ferme pour la même date de vente | F05-R01, D-082 |
+| OFF-02 | **Date montrée à la ferme = le jour où elle livre la plateforme** (E-38) : jour de livraison des clients + jour relatif de son secteur (lot 4, livraison par secteur). La ferme choisit ce jour, puis le débouché ; le rappel du calendrier (heure limite, bon de commande, jour, heures et lieu de sa livraison) s'affiche dès ce choix (E-21, E-22) | E-21, E-22, E-38 |
+| OFF-03 | **Quantités en colis entiers** du produit vendu (produit = produit planifiable + conditionnement), comme dans la maquette validée ; le total s'affiche en colis, en kg (poids par colis) et par type de caisse (E-05). Pas de prix saisi par la ferme (E-04) ; le prix commun et le total en euros, « commission incluse » (E-35), viendront avec le lot 7 | F05-R01, E-04, E-05, E-35 |
+| OFF-04 | **États** : brouillon → envoyée → validée. Jusqu'à l'**heure limite**, la ferme modifie librement, même une offre envoyée ou validée ; toute modification remet l'offre « envoyée », donc à valider (E-44). Après l'heure limite, la ferme ne modifie plus : elle passe par une **requête de changement de disponibilité** (OFF-09). « Close » n'est pas un état enregistré : une offre est close quand sa date de vente est passée | F05-R03, E-44, D-022 |
+| OFF-05 | Après l'heure limite, **seule la coordination** modifie une offre, **avec un motif**, tracé ; la ferme est prévenue | F05-R03 |
+| OFF-06 | **Validation** par la coordination : offre par offre, ou **toutes les offres envoyées sans alerte** d'une date de vente en un geste ; une ligne peut être **refusée avec un motif** (puis rétablie) ; la ferme voit le refus et son motif et reçoit une alerte. Pas de correction de prix (E-04) | F05-R04, F05-R17, E-04 |
+| OFF-07 | **Contrôle de vraisemblance** à l'envoi : pour chaque ligne, comparaison avec la moyenne des quantités de la ferme pour ce produit dans ses dernières offres envoyées ou validées ; en dessous d'un tiers ou au-dessus du triple, l'envoi demande une confirmation (« 8 colis, d'habitude 28 ») et l'alerte reste visible à la coordination. Réglage `offres.vraisemblance` : nombre d'offres regardées (8), minimum d'offres pour juger (3), seuils (1/3 et 3) | F05-R07 |
+| OFF-08 | **Garde-fous** : pas d'offre pour une date de vente fermée ou annulée, ni pour une ferme suspendue ou sortie, ni pour une ferme indisponible le jour où elle livrerait la plateforme (F03-R07) ; seulement des produits **actifs** et permis pour le débouché ; une offre envoyée a au moins une ligne ; deux personnes de la même ferme ne s'écrasent pas (numéro de version, E2.1) | F05-R09, F05-R10, F05 § 7 |
+| OFF-09 | **Changement de disponibilité** après l'heure limite (D-022) : requête de la ferme (produit de l'offre, nouvelle quantité en hausse ou en baisse, motif, commentaire, photo facultative) envoyée en contrôle par le circuit des requêtes (§ 4) ; l'offre ne change pas avant la validation ; validée, la ligne prend la nouvelle quantité (tracé « changement de disponibilité ») ; refusée avec un motif, rien ne change. Jamais validée automatiquement, même une hausse (Q-050, proposition de départ). Possible jusqu'au **bon de commande** (réglage `offres.changement.jusqua` : « bon_commande » au départ, ou « livraison ») | F05-R18 à R22, Q-050 |
+| OFF-10 | **Ce que Le Cageot ne connaît pas encore n'est pas deviné** : les attributions (commandes prises, reste d'une ligne, F05-R12), le site marchand et les bons de commande sont dans l'outil de vente (D-077) et se liront plus tard par l'API d'OTF (D-092). D'ici là, l'impact d'un changement affiche « commandes prises : pas encore lues dans l'outil de vente », et une requête validée porte la mention « À reporter dans l'outil de vente » | D-077, D-092 |
+| OFF-11 | **Mot pour la coordination** : un seul champ par offre, toujours ouvert sous la liste des produits ; il remonte dans « Offres reçues » et dans « ma journée » de la coordination, avec le nom court de la ferme | F05-R11, T-01 |
+| OFF-12 | **Produits habituels** et **reprise** : la saisie liste d'office les produits offerts par la ferme dans ses offres récentes (même nombre d'offres que OFF-07) ; « Reprendre ma dernière offre » recopie en brouillon les lignes de sa dernière offre envoyée ou validée pour la même tournée et le même débouché, sauf les produits devenus inactifs ou non permis, qui sont signalés | F05-R06, F05 § 6 |
+
+### 11.2 Objets
+| Objet | Champs | Contraintes |
+|---|---|---|
+| Offre | ferme, date de vente, état (brouillon, envoyée, validée), mot pour la coordination (500 caractères au plus), envoyée le et par, validée le et par, version | unique (ferme, date de vente) ; la ferme et la date de vente ne changent jamais |
+| Ligne d'offre | offre, produit, quantité (colis entiers, 1 à 9 999), alerte de vraisemblance (moyenne de référence, confirmée ou non), refusée (motif, par, le), version | unique (offre, produit) ; une ligne retirée par la ferme est supprimée tant que l'offre est modifiable (l'historique garde avant et après) |
+| Requête « changement de disponibilité » | type du § 4 ; une ligne : ligne d'offre visée, quantité avant, quantité demandée, motif (récolte plus faible, récolte plus forte, casse, erreur de saisie, autre), commentaire, photo facultative | la quantité avant est lue à l'instant de la saisie (CTRL-03) ; personne ne valide sa propre requête (CTRL-06) |
+
+### 11.3 Catalogue des actions du lot 5
+Toutes commencent par « offres. ». Lectures : niveau 1 ; saisie de la ferme : niveau 2 ; validation et modification après l'heure limite : niveau 3. Toute écriture accepte la simulation et la clé de demande (M-10). Rôles : ferme pour ses propres offres (F02-R02) ; coordination pour toutes ; bureau en lecture.
+
+| Action | Effet | Lot |
+|---|---|---|
+| offres.livraisons_ouvertes | pour une ferme : les dates de vente ouvertes, par jour de livraison à la plateforme, avec le rappel du calendrier et l'état de son offre | 5.2 |
+| offres.lire | une offre, ses lignes, totaux (colis, kg, caisses), alertes, produits habituels | 5.2 |
+| offres.ecrire | crée ou modifie le brouillon ou l'offre (lignes, mot), avec le numéro de version | 5.2 |
+| offres.envoyer | envoie (contrôle de vraisemblance, confirmation des lignes inhabituelles) | 5.2 |
+| offres.reprendre_derniere | recopie la dernière offre en brouillon | 5.2 |
+| offres.recues | pour une date de vente : une ligne par ferme (état, lignes, alertes, mot), fermes sans offre | 5.2 |
+| offres.valider / valider_sans_alerte | validation d'une offre, ou de toutes les offres sans alerte d'une date de vente | 5.2 |
+| offres.lignes.refuser / retablir | refus d'une ligne avec motif, ou retour sur ce refus | 5.2 |
+| offres.modifier_apres_limite | modification par la coordination, avec motif | 5.2 |
+| offres.changement.demander | requête de changement de disponibilité (ferme) ; la validation passe par les actions du circuit des requêtes | 5.5 |
