@@ -606,6 +606,24 @@ describe.skipIf(sansBase)('offres des fermes (lot 5.2)', () => {
 		expect(parAnne.statut).toBe(403);
 	});
 
+	it('S05-19 : « ma journée » de Claire montre le mot d’Alouettes, pas l’offre de Dolmen sans mot', async () => {
+		const journee = await ok(claire, 'journee.resume', {}, VENDREDI('12:00'));
+		const surD1 = journee.mots_des_fermes.filter(
+			(m: { livraison: string }) => m.livraison === '2026-12-14'
+		);
+		expect(surD1).toEqual([
+			{
+				ferme: 'Alouettes',
+				livraison: '2026-12-14',
+				debouche: 'Magasin',
+				mot: 'livraison vers 8 h 30'
+			}
+		]);
+		// La ferme n'a pas ce bloc : il est réservé à la coordination et au bureau.
+		const sienne = await ok(anne, 'journee.resume', {}, VENDREDI('12:00'));
+		expect(sienne.mots_des_fermes).toBeNull();
+	});
+
 	it('S05-13 : une livraison annulée se lit encore mais ne se modifie plus', async () => {
 		const D = await dv('2026-12-21', 'T-LUN', 'magasin');
 		const [d] = await db.select().from(dateVente).where(eq(dateVente.id, D));

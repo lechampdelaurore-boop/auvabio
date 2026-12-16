@@ -792,6 +792,51 @@ export async function offresRecues(ex: Executant, dateVenteId: string, instant: 
 	};
 }
 
+/**
+ * Mots des fermes (OFF-11, F05-T12) pour les livraisons aux clients d'une période : ce que « ma journée » montre à
+ * la coordination, avec le nom court de la ferme. Les brouillons jamais envoyés n'y figurent pas.
+ */
+export async function motsDesFermes(ex: Executant, du: string, au: string) {
+	const lus = await ex
+		.select({
+			offreId: offre.id,
+			dateVenteId: offre.dateVenteId,
+			mot: offre.mot,
+			etat: offre.etat,
+			fermeId: ferme.id,
+			nomCourt: ferme.nomCourt,
+			jour: dateVente.jour,
+			tournee: tourneeType.nom,
+			debouche: debouche.nom
+		})
+		.from(offre)
+		.innerJoin(dateVente, eq(dateVente.id, offre.dateVenteId))
+		.innerJoin(tourneeType, eq(tourneeType.id, dateVente.tourneeId))
+		.innerJoin(debouche, eq(debouche.id, dateVente.deboucheId))
+		.innerJoin(ferme, eq(ferme.id, offre.fermeId))
+		.where(
+			and(
+				gte(dateVente.jour, du),
+				lte(dateVente.jour, au),
+				ne(dateVente.etat, 'annulee'),
+				ne(offre.etat, 'brouillon')
+			)
+		)
+		.orderBy(asc(dateVente.jour), asc(ferme.nomCourt));
+	return lus
+		.filter((l) => l.mot && l.mot.trim())
+		.map((l) => ({
+			offre_id: l.offreId,
+			date_vente_id: l.dateVenteId,
+			livraison: l.jour,
+			tournee: l.tournee,
+			debouche: l.debouche,
+			ferme: { id: l.fermeId, nom_court: l.nomCourt },
+			etat: l.etat,
+			mot: l.mot
+		}));
+}
+
 async function offrePourCoordination(ex: Executant, offreId: string, version?: number) {
 	const [o] = await ex.select().from(offre).where(eq(offre.id, offreId)).for('update');
 	if (!o) throw new Introuvable('offre');

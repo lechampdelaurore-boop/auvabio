@@ -20,7 +20,7 @@ type Requete = { id: string; type: string; en_retard: boolean; etat: string };
 export const journeeResume = definirAction({
 	nom: 'journee.resume',
 	description:
-		'« Ma journée » : ce qui attend l’appelant selon son rôle : requêtes à contrôler (et en retard), ses requêtes renvoyées ou en brouillon, propositions d’assistants et alertes à traiter (pour une personne), prochaines limites d’offres des sept jours à venir, indisponibilités en cours. Lecture seule.',
+		'« Ma journée » : ce qui attend l’appelant selon son rôle : requêtes à contrôler (et en retard), ses requêtes renvoyées ou en brouillon, propositions d’assistants et alertes à traiter (pour une personne), prochaines limites d’offres des sept jours à venir, indisponibilités en cours, mots des fermes sur leurs offres (coordination et bureau). Lecture seule.',
 	niveau: 1,
 	ecriture: false,
 	roles: TOUS_LES_ROLES,
@@ -29,8 +29,8 @@ export const journeeResume = definirAction({
 	executer: async (ctx) => {
 		const aujourdhui = jourDeParis(ctx.instant);
 		const personne = ctx.appelant.type === 'utilisateur';
-		const [aControler, miennes, propositions, dates, indisponibilites, alertes] = await Promise.all(
-			[
+		const [aControler, miennes, propositions, dates, indisponibilites, alertes, mots] =
+			await Promise.all([
 				lire<Requete[]>(ctx, 'requetes.a_controler'),
 				lire<Requete[]>(ctx, 'requetes.lister_miennes'),
 				personne
@@ -51,9 +51,14 @@ export const journeeResume = definirAction({
 					? lire<{ id: string; type: string; message: string }[]>(ctx, 'alertes.lister', {
 							etat: 'ouverte'
 						})
-					: Promise.resolve(null)
-			]
-		);
+					: Promise.resolve(null),
+				// Mots des fermes des livraisons à venir (F05-T12) : pour la coordination et le bureau.
+				lire<{ ferme: { nom_court: string }; mot: string; livraison: string; debouche: string }[]>(
+					ctx,
+					'offres.mots',
+					{ du: aujourdhui, au: ajouterJours(aujourdhui, 7) }
+				)
+			]);
 		return {
 			jour: aujourdhui,
 			roles: ctx.appelant.droits.roles,
@@ -84,6 +89,14 @@ export const journeeResume = definirAction({
 			indisponibilites_en_cours: indisponibilites ?? [],
 			alertes_ouvertes: alertes
 				? alertes.slice(0, 20).map((a) => ({ id: a.id, type: a.type, message: a.message }))
+				: null,
+			mots_des_fermes: mots
+				? mots.slice(0, 30).map((m) => ({
+						ferme: m.ferme.nom_court,
+						livraison: m.livraison,
+						debouche: m.debouche,
+						mot: m.mot
+					}))
 				: null
 		};
 	}
