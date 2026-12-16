@@ -447,17 +447,18 @@ Statut : **version 1, figée pour le lot 5** (16/12/2026, Opus 5.5 · Élevé, D
 | Requête « changement de disponibilité » | type du § 4 ; une ligne : ligne d'offre visée, quantité avant, quantité demandée, motif (récolte plus faible, récolte plus forte, casse, erreur de saisie, autre), commentaire, photo facultative | la quantité avant est lue à l'instant de la saisie (CTRL-03) ; personne ne valide sa propre requête (CTRL-06) |
 
 ### 11.3 Catalogue des actions du lot 5
-Toutes commencent par « offres. ». Lectures : niveau 1 ; saisie de la ferme : niveau 2 ; validation et modification après l'heure limite : niveau 3. Toute écriture accepte la simulation et la clé de demande (M-10). Rôles : ferme pour ses propres offres (F02-R02) ; coordination pour toutes ; bureau en lecture.
+Toutes commencent par « offres. ». Lectures : niveau 1 ; saisie de la ferme : niveau 2 ; validation, refus de ligne et correction par la coordination : niveau 3. Toute écriture accepte la simulation et la clé de demande (M-10). Rôles : ferme pour ses propres offres (F02-R02) ; coordination pour toutes ; bureau en lecture.
 
 | Action | Effet | Lot |
 |---|---|---|
 | offres.livraisons_ouvertes | pour une ferme : les dates de vente ouvertes, par jour de livraison à la plateforme, avec le rappel du calendrier et l'état de son offre | 5.2 |
 | offres.lire | une offre, ses lignes, totaux (colis, kg, caisses), alertes, produits habituels | 5.2 |
+| offres.lire_par_id | la même chose, à partir de l'identifiant de l'offre | 5.2 |
 | offres.ecrire | crée ou modifie le brouillon ou l'offre (lignes, mot), avec le numéro de version | 5.2 |
 | offres.envoyer | envoie (contrôle de vraisemblance, confirmation des lignes inhabituelles) | 5.2 |
 | offres.reprendre_derniere | recopie la dernière offre en brouillon | 5.2 |
 | offres.recues | pour une date de vente : une ligne par ferme (état, lignes, alertes, mot), fermes sans offre | 5.2 |
 | offres.valider / valider_sans_alerte | validation d'une offre, ou de toutes les offres sans alerte d'une date de vente | 5.2 |
 | offres.lignes.refuser / retablir | refus d'une ligne avec motif, ou retour sur ce refus | 5.2 |
-| offres.modifier_apres_limite | modification par la coordination, avec motif | 5.2 |
+| offres.corriger | modification par la coordination, avec motif, à tout moment jusqu'au jour de livraison (sauf livraison annulée) ; l'état de l'offre ne change pas ; la ferme est prévenue | 5.2 |
 | offres.changement.demander | requête de changement de disponibilité (ferme) ; la validation passe par les actions du circuit des requêtes | 5.5 |

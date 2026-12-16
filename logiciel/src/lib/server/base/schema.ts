@@ -720,3 +720,40 @@ export const accesLivreur = pgTable('acces_livreur', {
 	ouvertures: integer('ouvertures').notNull().default(0),
 	derniereOuverture: instant('derniere_ouverture')
 });
+
+// Lot 5.2 : offres des fermes (migrations/0024_offres.sql ; modèle des données § 11).
+
+export const ETATS_OFFRE = ['brouillon', 'envoyee', 'validee'] as const;
+
+export const offre = pgTable('offre', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	fermeId: uuid('ferme_id')
+		.notNull()
+		.references(() => ferme.id),
+	dateVenteId: uuid('date_vente_id')
+		.notNull()
+		.references(() => dateVente.id),
+	etat: text('etat', { enum: ETATS_OFFRE }).notNull().default('brouillon'),
+	mot: text('mot'),
+	envoyeeLe: instant('envoyee_le'),
+	envoyeePar: uuid('envoyee_par'),
+	valideeLe: instant('validee_le'),
+	valideePar: uuid('validee_par'),
+	...suivi()
+});
+
+export const ligneOffre = pgTable('ligne_offre', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	offreId: uuid('offre_id')
+		.notNull()
+		.references(() => offre.id),
+	produitId: uuid('produit_id')
+		.notNull()
+		.references(() => produit.id),
+	quantite: integer('quantite').notNull(),
+	moyenneReference: integer('moyenne_reference'),
+	refusMotif: text('refus_motif'),
+	refuseeLe: instant('refusee_le'),
+	refuseePar: uuid('refusee_par'),
+	...suivi()
+});

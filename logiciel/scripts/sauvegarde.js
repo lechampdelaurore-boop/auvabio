@@ -37,6 +37,8 @@ export const TABLES = [
 	'jour_ferie',
 	'date_vente',
 	'indisponibilite_ferme',
+	'offre',
+	'ligne_offre',
 	'acces_livreur',
 	'logistique_vehicule',
 	'logistique_capacite',
