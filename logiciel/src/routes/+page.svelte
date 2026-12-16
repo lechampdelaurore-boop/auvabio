@@ -19,6 +19,9 @@
 		{#if data.personne.ferme}
 			<p><a class="bouton" href={resolve('/offres')}>Mes offres</a></p>
 		{/if}
+		{#if data.personne.offresRecues}
+			<p><a class="bouton" href={resolve('/offres-recues')}>Offres reçues</a></p>
+		{/if}
 		<p><a class="bouton" href={resolve('/calendrier')}>Calendrier des ventes</a></p>
 		<p><a class="bouton" href={resolve('/stock')}>Stock</a></p>
 		<p><a class="bouton" href={resolve('/batiment')}>Relevé du bâtiment (téléphone)</a></p>

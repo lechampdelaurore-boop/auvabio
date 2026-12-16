@@ -19,7 +19,8 @@ export const load: PageServerLoad = ({ locals }) => {
 				(r) => r === 'coordination' || r === 'bureau' || r === 'administration'
 			),
 			alertes: session.droits.roles.some((r) => r === 'bureau' || r === 'administration'),
-			ferme: session.droits.roles.includes('ferme')
+			ferme: session.droits.roles.includes('ferme'),
+			offresRecues: session.droits.roles.some((r) => r === 'coordination' || r === 'bureau')
 		}
 	};
 };

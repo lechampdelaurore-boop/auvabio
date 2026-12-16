@@ -458,6 +458,7 @@ Toutes commencent par « offres. ». Lectures : niveau 1 ; saisie de la ferme : 
 | offres.envoyer | envoie (contrôle de vraisemblance, confirmation des lignes inhabituelles) | 5.2 |
 | offres.reprendre_derniere | recopie la dernière offre en brouillon | 5.2 |
 | offres.recues | pour une date de vente : une ligne par ferme (état, lignes, alertes, mot), fermes sans offre | 5.2 |
+| offres.mots | mots des fermes des offres envoyées pour les livraisons d'une période, repris dans « ma journée » de la coordination et du bureau (S05-19) | 5.4 |
 | offres.valider / valider_sans_alerte | validation d'une offre, ou de toutes les offres sans alerte d'une date de vente | 5.2 |
 | offres.lignes.refuser / retablir | refus d'une ligne avec motif, ou retour sur ce refus | 5.2 |
 | offres.corriger | modification par la coordination, avec motif, à tout moment jusqu'au jour de livraison (sauf livraison annulée) ; l'état de l'offre ne change pas ; la ferme est prévenue | 5.2 |

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16 (lot 5.4 : offres reçues par la coordination, D-120)
+- logiciel/ : écran /offres-recues (vue par ferme et par produit, validation des offres sans alerte, validation, refus et rétablissement d'une ligne, correction avec motif ; lecture seule pour le bureau) ; lien « Offres reçues » sur l'accueil de la coordination et du bureau ; action offres.mots et bloc mots_des_fermes de journee.resume ; essai S05-19.
+- docs/cahier-des-charges/modele-des-donnees.md : offres.mots au catalogue (§ 11.3).
+- Recette visuelle à 390, 768 et 1280 px sur une base fictive : aucun débordement, aucun en-tête collant, aucun texte sous 13 px, champs à 16 px, cibles d'au moins 44 px au téléphone, aucune erreur dans la console ; le bureau ne voit aucun bouton d'action.
+
 ## 2026-12-16 (lot 5.3 : écrans de la ferme pour les offres, D-120)
 - logiciel/ : écrans /offres (« Mes offres ») et /offres/[date] (« Mon offre ») ; src/lib/offres/affichage.ts ; lien « Mes offres » sur l'accueil des fermes ; totaux de l'écran calculés par la même fonction que le serveur ; raison d'une offre fermée précisée (bon de commande parti, livraison passée) et essayée.
 - docs/cahier-des-charges/scenarios/lot-05.md : offre passée D0 d'Alouettes alignée sur l'essai automatique (P1 28 colis).

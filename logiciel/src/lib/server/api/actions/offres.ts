@@ -1,5 +1,6 @@
 // Actions des offres des fermes (lot 5.2 ; modèle des données § 11.3 ; D-120). Lectures : niveau 1 ;
 // saisie de la ferme : niveau 2 ; validation, refus et correction par la coordination : niveau 3.
+import { estUnJour } from '../../../metier/jours';
 import type { LigneDemandee } from '../../../metier/offres';
 import { RegleNonRespectee } from '../../base/objets';
 import {
@@ -8,6 +9,7 @@ import {
 	lireOffre,
 	lireOffreParId,
 	livraisonsOuvertes,
+	motsDesFermes,
 	offresRecues as lireOffresRecues,
 	refuserLigne,
 	reprendreDerniere,
@@ -16,7 +18,7 @@ import {
 	validerSansAlerte
 } from '../../offres/offres';
 import { definirAction } from '../action';
-import type { Schema } from '../parametres';
+import { ParametresInvalides, type Schema } from '../parametres';
 
 const UUID_EXEMPLE = '6f1c2b0a-1d2e-4c3b-9a8f-0e1d2c3b4a59';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -202,6 +204,36 @@ export const offresRecues = definirAction({
 	parametres: { date_vente_id: DATE_ET_FERME.date_vente_id },
 	exemple: { date_vente_id: UUID_EXEMPLE },
 	executer: async ({ ex, instant }, p) => lireOffresRecues(ex, p.date_vente_id, instant)
+});
+
+export const offresMots = definirAction({
+	nom: 'offres.mots',
+	description:
+		'Mots des fermes (« Un mot pour la coordination ») des offres envoyées pour les livraisons d’une période, avec le nom court de la ferme. Lecture seule.',
+	niveau: 1,
+	ecriture: false,
+	roles: ['coordination', 'bureau'],
+	parametres: {
+		du: {
+			type: 'texte',
+			obligatoire: true,
+			longueurMax: 10,
+			description: 'Premier jour de livraison (AAAA-MM-JJ)'
+		},
+		au: {
+			type: 'texte',
+			obligatoire: true,
+			longueurMax: 10,
+			description: 'Dernier jour de livraison (AAAA-MM-JJ)'
+		}
+	},
+	exemple: { du: '2026-12-14', au: '2026-12-21' },
+	executer: async ({ ex }, p) => {
+		const du = estUnJour(p.du) ? p.du : null;
+		const au = estUnJour(p.au) ? p.au : null;
+		if (!du || !au) throw new ParametresInvalides('du et au : des jours AAAA-MM-JJ');
+		return motsDesFermes(ex, du, au);
+	}
 });
 
 export const offresValider = definirAction({
