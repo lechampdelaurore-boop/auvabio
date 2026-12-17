@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (lot 8.2 : commandes de stock côté serveur, D-122)
+- logiciel/ : migration 0026_commandes_stock.sql (commande_stock, ligne_commande_stock, reponse_commande_stock ; lignes figées après l'envoi, réponse jamais modifiée) ; src/lib/metier/commandes-stock.ts (jours de livraison, heure limite, horaires, « Je livrerai une partie ») ; src/lib/server/commandes-stock/ ; actions commandes_stock.lister, preparer, envoyer, annuler, repondre ; journee.resume (commandes_stock_a_voir, commandes_stock_a_repondre) ; sauvegarde des trois tables ; tests S08-01 à S08-19.
+- docs/ : ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
+
 ## 2026-12-17 (lot 8.1 : modèle et scénarios des commandes de stock, D-122)
 - docs/cahier-des-charges/ : modele-des-donnees.md (§ 13, CST-01 à CST-13, catalogue commandes_stock.* ; § 8 renvoie au § 13) ; scenarios/lot-08.md (S08-01 à S08-19) ; scenarios/README.md ; premier-chantier-lots.md (ligne du lot 8).
 - docs/ : D-122 ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).

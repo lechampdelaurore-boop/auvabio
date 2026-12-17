@@ -3,6 +3,12 @@
 // les droits de l'appelant : rien de plus que ce qu'il pourrait lire action par action.
 import { ajouterJours, jourDeParis } from '../../../metier/jours';
 import { RegleNonRespectee } from '../../base/objets';
+import {
+	aRepondrePourLaFerme,
+	aVoirPourLaCoordination,
+	type listerCommandes
+} from '../../commandes-stock/commandes-stock';
+import { aLeRole } from '../../comptes/droits';
 import { definirAction, TOUS_LES_ROLES, type ContexteAction } from '../action';
 import { trouverAction } from '../catalogue';
 import { lireParametres } from '../parametres';
@@ -20,7 +26,7 @@ type Requete = { id: string; type: string; en_retard: boolean; etat: string };
 export const journeeResume = definirAction({
 	nom: 'journee.resume',
 	description:
-		'« Ma journée » : ce qui attend l’appelant selon son rôle : requêtes à contrôler (et en retard), ses requêtes renvoyées ou en brouillon, propositions d’assistants et alertes à traiter (pour une personne), prochaines limites d’offres des sept jours à venir, indisponibilités en cours, mots des fermes sur leurs offres et mercuriales à publier (coordination et bureau). Lecture seule.',
+		'« Ma journée » : ce qui attend l’appelant selon son rôle : requêtes à contrôler (et en retard), ses requêtes renvoyées ou en brouillon, propositions d’assistants et alertes à traiter (pour une personne), prochaines limites d’offres des sept jours à venir, indisponibilités en cours, mots des fermes sur leurs offres, mercuriales à publier et réponses aux commandes de stock (coordination et bureau), commandes de stock à répondre (ferme). Lecture seule.',
 	niveau: 1,
 	ecriture: false,
 	roles: TOUS_LES_ROLES,
@@ -29,48 +35,60 @@ export const journeeResume = definirAction({
 	executer: async (ctx) => {
 		const aujourdhui = jourDeParis(ctx.instant);
 		const personne = ctx.appelant.type === 'utilisateur';
-		const [aControler, miennes, propositions, dates, indisponibilites, alertes, mots, mercuriales] =
-			await Promise.all([
-				lire<Requete[]>(ctx, 'requetes.a_controler'),
-				lire<Requete[]>(ctx, 'requetes.lister_miennes'),
-				personne
-					? lire<{ id: string }[]>(ctx, 'propositions.lister', { etat: 'proposee' })
-					: Promise.resolve(null),
-				lire<
-					{
-						id: string;
-						jour: string;
-						tournee: string;
-						debouche: string;
-						limite_offres: Date;
-						offres_ouvertes: boolean;
-					}[]
-				>(ctx, 'calendrier.dates.lister', { du: aujourdhui, au: ajouterJours(aujourdhui, 7) }),
-				lire<unknown[]>(ctx, 'calendrier.indisponibilites.lister'),
-				personne
-					? lire<{ id: string; type: string; message: string }[]>(ctx, 'alertes.lister', {
-							etat: 'ouverte'
-						})
-					: Promise.resolve(null),
-				// Mots des fermes des livraisons à venir (F05-T12) : pour la coordination et le bureau.
-				lire<{ ferme: { nom_court: string }; mot: string; livraison: string; debouche: string }[]>(
-					ctx,
-					'offres.mots',
-					{ du: aujourdhui, au: ajouterJours(aujourdhui, 7) }
-				),
-				// Mercuriales des livraisons à venir (lot 7, D-121) : pour la coordination et le bureau.
-				lire<
-					{
-						date_vente_id: string;
-						jour: string;
-						tournee: string;
-						debouche: string;
-						etat: string;
-						limite_offres: string | Date;
-						derniere_version: { numero: number; publiee_le: Date } | null;
-					}[]
-				>(ctx, 'mercuriale.dates')
-			]);
+		const [
+			aControler,
+			miennes,
+			propositions,
+			dates,
+			indisponibilites,
+			alertes,
+			mots,
+			mercuriales,
+			commandesStock
+		] = await Promise.all([
+			lire<Requete[]>(ctx, 'requetes.a_controler'),
+			lire<Requete[]>(ctx, 'requetes.lister_miennes'),
+			personne
+				? lire<{ id: string }[]>(ctx, 'propositions.lister', { etat: 'proposee' })
+				: Promise.resolve(null),
+			lire<
+				{
+					id: string;
+					jour: string;
+					tournee: string;
+					debouche: string;
+					limite_offres: Date;
+					offres_ouvertes: boolean;
+				}[]
+			>(ctx, 'calendrier.dates.lister', { du: aujourdhui, au: ajouterJours(aujourdhui, 7) }),
+			lire<unknown[]>(ctx, 'calendrier.indisponibilites.lister'),
+			personne
+				? lire<{ id: string; type: string; message: string }[]>(ctx, 'alertes.lister', {
+						etat: 'ouverte'
+					})
+				: Promise.resolve(null),
+			// Mots des fermes des livraisons à venir (F05-T12) : pour la coordination et le bureau.
+			lire<{ ferme: { nom_court: string }; mot: string; livraison: string; debouche: string }[]>(
+				ctx,
+				'offres.mots',
+				{ du: aujourdhui, au: ajouterJours(aujourdhui, 7) }
+			),
+			// Mercuriales des livraisons à venir (lot 7, D-121) : pour la coordination et le bureau.
+			lire<
+				{
+					date_vente_id: string;
+					jour: string;
+					tournee: string;
+					debouche: string;
+					etat: string;
+					limite_offres: string | Date;
+					derniere_version: { numero: number; publiee_le: Date } | null;
+				}[]
+			>(ctx, 'mercuriale.dates'),
+			// Commandes de stock (lot 8, D-122) : réponses pour la coordination, à répondre pour la ferme.
+			lire<Awaited<ReturnType<typeof listerCommandes>>>(ctx, 'commandes_stock.lister')
+		]);
+		const commune = aLeRole(ctx.appelant.droits, 'coordination', 'bureau');
 		return {
 			jour: aujourdhui,
 			roles: ctx.appelant.droits.roles,
@@ -126,7 +144,12 @@ export const journeeResume = definirAction({
 							tournee: m.tournee,
 							debouche: m.debouche
 						}))
-				: null
+				: null,
+			// Réponses partielles, refus et fermes sans réponse : la coordination est prévenue sans rien à accepter.
+			commandes_stock_a_voir:
+				commandesStock && commune ? aVoirPourLaCoordination(commandesStock, aujourdhui) : null,
+			commandes_stock_a_repondre:
+				commandesStock && !commune ? aRepondrePourLaFerme(commandesStock) : null
 		};
 	}
 });

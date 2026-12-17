@@ -42,6 +42,9 @@ export const TABLES = [
 	'prix',
 	'mercuriale',
 	'ligne_mercuriale',
+	'commande_stock',
+	'ligne_commande_stock',
+	'reponse_commande_stock',
 	'acces_livreur',
 	'logistique_vehicule',
 	'logistique_capacite',
@@ -165,7 +168,7 @@ export async function restaurer(sql, sauvegarde) {
 				[JSON.stringify(lignes)]
 			);
 		}
-		for (const table of ['journal_acces', 'historique', 'mouvement_stock']) {
+		for (const table of ['journal_acces', 'historique', 'mouvement_stock', 'commande_stock']) {
 			await tx.unsafe(
 				`SELECT setval(pg_get_serial_sequence('${table}', 'numero'), coalesce((SELECT max(numero) FROM ${table}), 0) + 1, false)`
 			);
