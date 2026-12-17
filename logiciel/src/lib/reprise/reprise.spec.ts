@@ -333,11 +333,51 @@ describe('lot 13 : simulation', () => {
 		const f = avec((j) => {
 			j.item[300].unite = j.item[0].unite;
 			j.item[300].facteur_conversion = j.item[0].facteur_conversion;
+			j.item[300].item_name = j.item[0].item_name;
 		});
 		const plan = simuler(lireFichiers(f), lireDecisions(DECISIONS_S13_08));
 		const ouverts = plan.cas.filter((c) => !c.decision);
 		expect(ouverts.map((c) => c.ref)).toEqual(['R0301']);
 		expect(ouverts[0].motif).toContain('même combinaison que R0001');
+	});
+
+	it('S13-10 bis : une variante au libellé différent est reprise ; RHD et TRANSFO proposent un débouché réservé', () => {
+		const f = avec((j) => {
+			j.item[300].unite = j.item[0].unite;
+			j.item[300].facteur_conversion = j.item[0].facteur_conversion;
+			j.item[300].item_name = `${j.item[0].item_name} gros calibre`;
+			j.item[1].item_name = `${j.item[1].item_name} RHD`;
+			j.item[2].item_name = `${j.item[2].item_name} TRANSFO`;
+		});
+		const plan = simuler(lireFichiers(f), lireDecisions(DECISIONS_S13_08));
+		expect(plan.cas.filter((c) => !c.decision)).toEqual([]);
+		const parRef = new Map(plan.produits.map((p) => [p.ref, p]));
+		expect(parRef.get('R0301')?.debouche).toBeNull();
+		expect(parRef.get('R0002')?.debouche).toBe('restauration_collective');
+		expect(parRef.get('R0003')?.debouche).toBe('transformation');
+		expect(
+			plan.propositions.filter((p) => p.decision === 'debouche').map((p) => [p.ref, p.valeur])
+		).toEqual([
+			['R0002', 'restauration_collective'],
+			['R0003', 'transformation']
+		]);
+		// La coordination peut retirer la réserve (valeur vide) ou en choisir une autre.
+		const change = simuler(
+			lireFichiers(f),
+			lireDecisions(
+				`${DECISIONS_S13_08}\nproduit;R0002;debouche;;tous débouchés\nproduit;R0003;debouche;magasin;`
+			)
+		);
+		const changes = new Map(change.produits.map((p) => [p.ref, p.debouche]));
+		expect(changes.get('R0002')).toBeNull();
+		expect(changes.get('R0003')).toBe('magasin');
+		const inconnu = simuler(
+			lireFichiers(f),
+			lireDecisions(`${DECISIONS_S13_08}\nproduit;R0002;debouche;cantine;`)
+		);
+		expect(inconnu.cas.filter((c) => !c.decision).map((c) => c.motif)).toEqual([
+			'débouché réservé inconnu « cantine »'
+		]);
 	});
 
 	it('S13-11 : somme des périodes différente de la quantité totale, nommée au contrôle', () => {

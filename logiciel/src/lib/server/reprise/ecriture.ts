@@ -320,11 +320,11 @@ export async function ecrireReprise(
 			}
 			const planifiableId = idPlanifiable.get(p.planifiable);
 			const conditionnementId = idConditionnement.get(cle(p.conditionnement));
-			if (!planifiableId || !conditionnementId) {
+			if (!planifiableId || !conditionnementId || (p.debouche && !idDebouche.has(p.debouche))) {
 				refus.push({
 					objet: 'produit',
 					ref: p.ref,
-					motif: 'produit planifiable ou conditionnement non créé'
+					motif: 'produit planifiable, conditionnement ou débouché réservé non créé'
 				});
 				continue;
 			}
@@ -336,6 +336,7 @@ export async function ecrireReprise(
 				fichesProduits.creer(tx, ctx, {
 					produitPlanifiableId: planifiableId,
 					conditionnementId,
+					deboucheId: p.debouche ? (idDebouche.get(p.debouche) ?? null) : null,
 					libelle: p.libelle,
 					uniteStock: p.uniteStock,
 					poidsColisGrammes: p.poidsColisGrammes,
