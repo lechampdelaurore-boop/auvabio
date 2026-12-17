@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (lot 8.1 : modèle et scénarios des commandes de stock, D-122)
+- docs/cahier-des-charges/ : modele-des-donnees.md (§ 13, CST-01 à CST-13, catalogue commandes_stock.* ; § 8 renvoie au § 13) ; scenarios/lot-08.md (S08-01 à S08-19) ; scenarios/README.md ; premier-chantier-lots.md (ligne du lot 8).
+- docs/ : D-122 ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
+
 ## 2026-12-17 (lot 7.4 : prix dans « Mon offre », mercuriales à publier, D-121)
 - logiciel/ : offres.lire rend les prix en vigueur des produits permis et le montant de l'offre ; « Mon offre » affiche le prix de chaque produit et le montant, commission incluse ; journee.resume rend mercuriales_a_publier ; mercuriale.dates rend la limite des offres ; montantOffre dans src/lib/metier/prix.ts ; essais S07-09 et « ma journée ».
 - docs/ : F05 (statut) ; modele-des-donnees.md § 12.3 (journee.resume) ; ETAT_DU_PROJET.md ; ROADMAP.md.

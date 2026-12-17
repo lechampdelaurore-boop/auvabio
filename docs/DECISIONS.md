@@ -876,3 +876,13 @@ Deuxième lot codé après la validation des maquettes (D-119), lancé sur la de
 - pas dans ce lot : écriture dans la boutique d'OTF, bons plans, PDF, veille des prix (D-115).
 Raison : avancer par petites PR vérifiables, comme pour les lots 5 et 14, sur une règle écrite avant le code.
 Tranché par : Claude (17/12/2026), par application de D-119 et des décisions citées ; François peut changer un choix d'un mot.
+
+## D-122 — Lot 8 (commandes de stock aux fermes) : découpage et modèle (17/12/2026)
+Troisième lot codé après la validation des maquettes (D-119), dans l'ordre demandé par François le 17/12/2026 (« enchaîne les chantiers de code »). Découpage en trois PR : **8.1** modèle et scénarios fictifs (modèle des données § 13, règles CST-01 à CST-13 ; [scenarios/lot-08.md](cahier-des-charges/scenarios/lot-08.md), S08-01 à S08-19) ; **8.2** serveur et API (commandes, lignes, réponses, « ma journée ») ; **8.3** écrans : « Mes commandes » de la ferme et « Commandes de stock » de la coordination (préparer, envoyer, annuler, suivi). Choix pris d'après la maquette validée et les décisions déjà prises, sans règle inventée :
+- une commande de stock a un jour de livraison et des lignes **par ferme** (comme la maquette) ; chaque ferme ne voit que ses lignes et répond une fois ;
+- **réglages à valeur prudente** pour les deux questions encore ouvertes (Q-059) : jours de livraison lundi et jeudi, horaires du pense-bête (retenus par François le 4/12/2026), heure limite de réponse 18 h le jour de l'envoi (proposition de Q-059), motifs d'une baisse tels que la maquette ; l'horaire est copié sur la commande à l'envoi ;
+- « Je livrerai une partie » à la baisse seulement, coordination prévenue sans rien à accepter (D-084) ;
+- la coordination tape elle-même les colis de chaque ferme : la proposition automatique et le partage au prorata viennent avec l'aide aux entrées en stock (lot 10 bis), comme le lien avec l'entrée en stock (« livrée ») ;
+- aucun message envoyé hors de l'outil : la ferme voit la commande en se connectant.
+Raison : avancer par petites PR vérifiables, comme pour les lots 5 et 7, sur une règle écrite avant le code.
+Tranché par : Claude (17/12/2026), par application de D-119, D-084 et des décisions citées ; François peut changer un choix d'un mot.
