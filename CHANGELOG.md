@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (lot 7.2 : prix communs et mercuriale côté serveur, D-121)
+- logiciel/ : migration 0025_prix_mercuriale.sql (prix, mercuriale, ligne_mercuriale, jamais modifiés) ; src/lib/metier/prix.ts (unités, prix du colis, prix en vigueur, montants) ; versCsv dans src/lib/metier/csv.ts ; src/lib/server/prix/prix.ts ; src/lib/server/mercuriale/mercuriale.ts ; actions prix.lire, prix.historique, prix.fixer, mercuriale.dates, mercuriale.calculer, mercuriale.publier, mercuriale.lire_publiee ; tables ajoutées à la sauvegarde ; essais S07-01 à S07-25 (sauf S07-09, lot 7.4).
+- docs/ : ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
+
 ## 2026-12-17 (lot 7.1 : modèle et scénarios des prix et de la mercuriale, D-121)
 - docs/cahier-des-charges/ : modele-des-donnees.md (§ 12, PRX-01 à PRX-05, MER-01 à MER-12, catalogue prix.* et mercuriale.*) ; scenarios/lot-07.md (S07-01 à S07-25) ; scenarios/README.md ; F06 et F19 (statut) ; premier-chantier-lots.md (découpage du lot 7).
 - docs/ : D-121 ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).

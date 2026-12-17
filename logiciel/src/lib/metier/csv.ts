@@ -74,3 +74,14 @@ export function lireTableau<C extends string>(
 		) as Partial<Record<C, string>>
 	}));
 }
+
+/** Un champ entre guillemets s'il contient un séparateur, un guillemet ou un retour à la ligne. */
+const champCsv = (v: string) => (/[;"\r\n]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v);
+
+/**
+ * Écriture d'un tableau CSV qu'un tableur français ouvre tel quel : séparateur « ; », fins de ligne CRLF,
+ * BOM en tête pour les accents. Relu par lireCsv à l'identique.
+ */
+export function versCsv(entete: string[], lignes: string[][]): string {
+	return '\uFEFF' + [entete, ...lignes].map((l) => l.map(champCsv).join(';')).join('\r\n') + '\r\n';
+}
