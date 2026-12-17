@@ -34,7 +34,10 @@ export default defineConfig({
 					include: ['src/**/*.base.test.ts'],
 					globalSetup: ['src/lib/server/base/essais/preparer.ts'],
 					fileParallelism: false,
-					testTimeout: 15000
+					testTimeout: 15000,
+					// Chaque fichier crée sa base, applique toutes les migrations et charge le jeu de base :
+					// plus de dix secondes sur une machine de contrôle chargée.
+					hookTimeout: 60000
 				}
 			}
 		]
