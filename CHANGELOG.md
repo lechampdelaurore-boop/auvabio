@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (circuit de facturation précisé : facture client unique avec la ferme par ligne, factures d'apport, commission, D-139)
+- docs/DECISIONS.md (D-139, titre de D-138) ; procedures/facturation-mensuelle-prestations.md, cahier-des-charges/F20 (§ 3) : la note de D-138 est remplacée ; questions-ouvertes.md (Q-074) ; outils/ecart-otf-vente.md (§ 1, 3, 4, 5) ; ETAT_DU_PROJET.md.
+- Aucun code ; aucune donnée réelle.
+
 ## 2026-12-17 (facture du client au nom de chaque ferme, D-138)
 - docs/DECISIONS.md (D-138, renvoi dans D-137) ; procedures/facturation-mensuelle-prestations.md (avertissement) ; cahier-des-charges/F20 (§ 3), questions-ouvertes.md (Q-074) ; outils/ecart-otf-vente.md (§ 1, 4, 5) ; ETAT_DU_PROJET.md.
 - Aucun code ; aucune donnée réelle.
