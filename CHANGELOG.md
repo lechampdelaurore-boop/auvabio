@@ -5,6 +5,11 @@
 - docs/ : F22 (statut) ; premier-chantier-lots.md (lot 10 terminé) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
 - Recette visuelle à 390, 768 et 1280 px sur une base fictive (coordination et bureau : « Rapports », « Planifié, offert, vendu » par mois, déplié, par semaine, par campagne, stock en longue conservation, offres par produit, planification en cours ; deux exports CSV téléchargés et relus) ; recette du lot 9 rejouée après le changement des boutons-liens : aucun défaut relevé par les contrôles automatiques ; captures relues.
 
+## 2026-12-17 (révision de la roadmap après l'ouverture du code d'OTF, D-129)
+- docs/ROADMAP.md : deux jalons (§ 2) ; étape 3 ter (lecture du code d'OTF et étude d'écart) ; étape 10 renommée et découpée en cinq sous-étapes ; étape 12 (contributions au code d'OTF, pas ouverte) ; 9.3 et 9.7 précisées ; tableau « où vivra chaque fonction » (§ 3.12). L'ordre des lots en cours n'est pas modifié.
+- docs/DECISIONS.md (D-129, complément de D-024) ; questions-ouvertes.md (Q-070 à Q-072, posées à François) ; cooperation-otf/code-otf-libre.md (questions 12 à 14 pour OTF, § 5) ; outils/otf-vente.md et F21 (limites de l'API relues le 17/12/2026) ; AGENTS.md (limite écrite, règle sur le code d'OTF) ; ETAT_DU_PROJET.md.
+- Aucun code dans cette PR.
+
 ## 2026-12-17 (lot 10.2 : rapports côté serveur, D-128)
 - logiciel/ : src/lib/metier/rapports.ts (période, répartition jour par jour du planifié et des ventes, taux, mois de la campagne, CSV) ; src/lib/server/rapports/rapports.ts ; actions `rapports.planifie_offert_vendu` et `rapports.exporter` (journal des accès) ; `referentiel` de l'aide aux entrées partagé (quantité d'un colis dans l'unité du produit planifiable) ; tests S10-02 à S10-14 et `rapports.spec.ts`. Aucune migration.
 - docs/ : ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).

@@ -23,7 +23,8 @@ Toute modification de l'état du projet met les registres à jour dans la même 
 - Jamais de mot de passe, clé, jeton, code ou e-mail vu, saisi ou écrit par Claude.
 - Zandoly, Socleo, OTF : lecture seule. Toute écriture exige la validation humaine écrite, action par action.
 - Le dépôt est PUBLIC (décision D-004) : aucune donnée réelle dedans (clients, adhérents, prix, noms, e-mails, secrets). Captures floutées ou prises en données de test. En cas de doute, ne pas déposer et demander à François.
-- API OTF : 8 requêtes par seconde au plus (indiqué oralement par OTF le 29/11/2026, à confirmer par écrit ; limite passée de 4 à 8 sur demande expresse de François, D-024), un jeton par ferme, lecture seule sans accord écrit d'OTF (accord oral du 29/11/2026 : aucune écriture réelle avant la confirmation écrite).
+- API OTF : 8 requêtes par seconde au plus (limite écrite dans la documentation publique d'OTF, lue le 17/12/2026, D-129 ; D-024), un jeton par ferme, lecture seule sans accord écrit d'OTF (accord oral du 29/11/2026 : aucune écriture réelle avant la confirmation écrite).
+- Code d'OTF (libre depuis le 17/12/2026, AGPL-3.0 ou ultérieure, D-126) : on peut le lire pour comprendre. Aucune ligne n'en est copiée ni traduite dans `logiciel/` tant que ce dossier n'est pas passé sous AGPL (D-127) ; ensuite, toute reprise est notée dans le fichier NOTICE. Le lien avec OTF se code d'après la documentation de son API, pas d'après son code (D-129).
 
 ## Code (volet C)
 Tout le code va dans le dossier `logiciel/`, sous la mention « Copyright 2026 GAEC Le Champ de l'Aurore » (D-038, fichier NOTICE) ; aucun code hors de ce dossier, sauf le fichier de contrôles automatiques `.github/workflows/logiciel.yml` (D-047). Technique : TypeScript, SvelteKit, PostgreSQL, aucun frais pendant le développement (D-047) ; `npm run verifier` dans `logiciel/` lance lint, typage, tests et build. Les documents restent sous la mention AUVABIO.
