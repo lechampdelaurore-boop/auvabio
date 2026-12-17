@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (réponse de François à Q-074, en partie, D-137)
+- docs/DECISIONS.md (D-137) ; cahier-des-charges/questions-ouvertes.md (Q-074) ; outils/ecart-otf-vente.md (§ 1 et § 4) ; ETAT_DU_PROJET.md.
+- Aucun code ; aucune donnée réelle.
+
 ## 2026-12-17 (étude d'écart sur la vente d'OTF, étape 3 ter, D-136)
 - docs/outils/ecart-otf-vente.md (nouveau) ; outils/README.md, outils/couverture.md, outils/otf-vente.md ; cooperation-otf/questions-lot-14.md, code-otf-libre.md (§ 8), installation-locale-otf.md ; cahier-des-charges/fonctions-cote-otf.md, questions-ouvertes.md (Q-074) ; DECISIONS.md (D-136) ; ROADMAP.md (étape 3 ter, sous-étape 10.1) ; ETAT_DU_PROJET.md.
 - Aucun code ; rien du code d'OTF dans ce dépôt ; aucune donnée réelle.

@@ -1064,3 +1064,12 @@ Choix de méthode (règle 4 du projet, option recommandée) : connexion aux écr
 Suite : **Q-074** (où vivent la répartition, les bons de commande et les factures des fermes, et la forme de la vente dans OTF) à décider par François avec Q-070, après le rendez-vous du 18/12/2026 ; D-077 reste en vigueur d'ici là.
 **Non vérifié** : la boutique collective et le groupement de producteurs à l'écran (absents de la base de démonstration) ; aucun appel d'API ; le service en ligne d'OTF peut avoir une semaine d'avance sur la copie lue.
 Tranché par : Claude (17/12/2026), pour la méthode ; rien de métier n'est tranché.
+
+## D-137 — Réponse de François à Q-074 (en partie) : l'association vend dans OTF, en une seule structure (17/12/2026)
+François, 17/12/2026, après l'étude d'écart (D-136) : « L'association vend dans OTF. » ; « c'est l'association qui vend au nom des producteurs. Ce n'est pas chaque producteur qui met ce qu'il veut sur la boutique. » ; la répartition entre les fermes, « c'est Romain qui s'en occupe », selon les règles de la planification culturale collective.
+- **Forme de la vente** : une seule structure OTF, celle de l'association, vend aux clients. La **boutique collective** d'OTF (une vente et une facture par ferme, chaque ferme met ses produits) **n'est pas retenue**.
+- **Répartition** : faite par la coordination (Romain), au prorata de la planification culturale collective ; c'est déjà la règle de F09 (§ 3, F09-R08 à R10). La répartition lit donc la planification du Cageot (D-077, « ce que Le Cageot fournit »).
+- **Conséquence lue dans le code d'OTF (D-136)** : dans une structure unique, une ligne de vente ne dit pas quelle ferme fournit. La répartition (F09), les bons de commande aux fermes (F10) et la facturation des fermes (F20) restent **à construire** ; **où** les construire (contribution à OTF, ou Le Cageot par l'API) est rattaché à **Q-070**, après le rendez-vous du 18/12/2026. D-077 reste en vigueur d'ici là.
+- **Reste à préciser** : « au nom des producteurs » peut se lire de deux façons sur la facture du client : l'association vendeuse (achat-revente, comme la procédure de facturation mensuelle des prestations, D-031) ou une facture faite pour le compte de chaque ferme. Question posée à François le 17/12/2026 ; rien n'est tranché sur ce point.
+Raison : réponse de François.
+Tranché par : François (17/12/2026), sauf le point « reste à préciser ».
