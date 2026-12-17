@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17 (lot 13.2 : extraction de la copie et simulation de la reprise, D-133)
+- logiciel/src/lib/reprise/ (liste fermée, lecture de la sauvegarde, lecture et contrôle des fichiers, décisions, simulation, rapport, dossier ; jeu fictif « R » ; 19 tests) ; logiciel/scripts/reprise.ts et reprise-extraire.ts ; package.json (commandes `reprise` et `reprise:extraire`).
+- docs : modèle des données § 19 (REP-06 : lignes en attente de leur fournisseur) ; scenarios/lot-13.md (jeu R précisé : 18 unités de vente, rattachements de S13-08, S13-09) ; ROADMAP (ligne 11) ; ETAT_DU_PROJET.md.
+- Aucune migration ; rien n'est écrit dans Le Cageot. Données toutes fictives au dépôt.
+
 ## 2026-12-17 (lot 13.1 : répétition générale de la reprise de Zandoly, modèle et scénarios, D-133)
 - docs/DECISIONS.md (D-133) ; modele-des-donnees.md § 19 (REP-01 à REP-13, liste fermée, objets, commandes) ; scenarios/lot-13.md (S13-01 à S13-20) et README des scénarios ; plan-reprise-zandoly.md § 5 (renvoi) ; premier-chantier-lots.md (ligne du lot 13) ; docs/ROADMAP.md (lignes 10 bis et 11) ; ETAT_DU_PROJET.md.
 - Aucun code dans cette PR ; données toutes fictives.
