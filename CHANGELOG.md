@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17 (lot 8.3 : écrans des commandes de stock, D-122)
+- logiciel/ : écrans /commandes (« Mes commandes » de la ferme) et /commandes-stock (coordination, bureau en lecture) ; liens et rappels sur l'accueil ; src/lib/commandes-stock/types.ts.
+- docs/ : F12 (statut) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
+- Recette visuelle à 390, 768 et 1280 px sur une base fictive (lecture et gestes : répondre, préparer, envoyer) : aucun défaut relevé par les contrôles automatiques ; captures relues.
+
 ## 2026-12-17 (lot 8.2 : commandes de stock côté serveur, D-122)
 - logiciel/ : migration 0026_commandes_stock.sql (commande_stock, ligne_commande_stock, reponse_commande_stock ; lignes figées après l'envoi, réponse jamais modifiée) ; src/lib/metier/commandes-stock.ts (jours de livraison, heure limite, horaires, « Je livrerai une partie ») ; src/lib/server/commandes-stock/ ; actions commandes_stock.lister, preparer, envoyer, annuler, repondre ; journee.resume (commandes_stock_a_voir, commandes_stock_a_repondre) ; sauvegarde des trois tables ; tests S08-01 à S08-19.
 - docs/ : ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
