@@ -90,6 +90,7 @@
 				<a class="bouton" href={resolve('/planification/reunion')}>Planification collective</a>
 			</p>
 			<p><a class="bouton" href={resolve('/planification/commune')}>Planification en cours</a></p>
+			<p><a class="bouton" href={resolve('/rapports')}>Rapports</a></p>
 		{/if}
 		<p><a class="bouton" href={resolve('/calendrier')}>Calendrier des ventes</a></p>
 		<p><a class="bouton" href={resolve('/stock')}>Stock</a></p>

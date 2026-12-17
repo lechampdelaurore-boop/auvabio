@@ -128,6 +128,17 @@
 			</a>
 			<!-- eslint-enable svelte/no-navigation-without-resolve -->
 		</div>
+		{#if data.choisie}
+			<!-- eslint-disable svelte/no-navigation-without-resolve -- adresse construite avec resolve -->
+			<a
+				class="bouton secondaire"
+				href={`${resolve('/rapports/csv')}?tableau=offres&date_vente_id=${data.choisie}`}
+				download
+			>
+				Exporter en CSV
+			</a>
+			<!-- eslint-enable svelte/no-navigation-without-resolve -->
+		{/if}
 		{#if data.peutAgir}
 			{#if sansAlerte.length}
 				<form method="POST" action="?/valider_sans_alerte">

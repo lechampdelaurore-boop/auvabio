@@ -104,6 +104,18 @@
 {#if !c}
 	<p>Aucune campagne de planification pour l’instant.</p>
 {:else}
+	<p class="exports">
+		<a
+			class="bouton secondaire"
+			href={`${resolve('/rapports/csv')}?tableau=planification&campagne_id=${c.id}`}
+			download
+		>
+			Exporter en CSV
+		</a>
+		<a href={`${resolve('/planification/planifie-offert-vendu')}?campagne=${c.annee}`}>
+			Planifié, offert, vendu
+		</a>
+	</p>
 	<section class="bloc" id="aleas">
 		<h2>Aléas signalés par les fermes</h2>
 		{#if c.aleas.length === 0}
@@ -367,5 +379,16 @@
 	.discret {
 		color: #555;
 		font-size: 0.9rem;
+	}
+	.exports {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.5rem;
+		align-items: center;
+	}
+	.exports a:not(.bouton) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
 	}
 </style>

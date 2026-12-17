@@ -88,9 +88,11 @@ button,
 	text-decoration: none;
 	cursor: pointer;
 	min-height: 44px;
+	box-sizing: border-box;
 }
 
-button.secondaire {
+button.secondaire,
+.bouton.secondaire {
 	background: #fff;
 	color: var(--vert);
 	border: 1px solid var(--vert);

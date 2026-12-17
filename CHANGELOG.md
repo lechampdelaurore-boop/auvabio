@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17 (lot 10.3 : écrans des rapports, D-128)
+- logiciel/ : écran /rapports (cinq raccourcis) ; écran /planification/planifie-offert-vendu (mois, semaine, campagne ; détail par ferme ; fiches sous 900 px) ; téléchargement /rapports/csv (action `rapports.exporter`) ; boutons d'export sur « Offres reçues », « Planification en cours » et « Stock » ; filtre par type sur « Stock », tableau défilant au téléphone, cibles de 44 px ; bouton « Rapports » sur l'accueil ; boutons-liens recentrés (box-sizing).
+- docs/ : F22 (statut) ; premier-chantier-lots.md (lot 10 terminé) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
+- Recette visuelle à 390, 768 et 1280 px sur une base fictive (coordination et bureau : « Rapports », « Planifié, offert, vendu » par mois, déplié, par semaine, par campagne, stock en longue conservation, offres par produit, planification en cours ; deux exports CSV téléchargés et relus) ; recette du lot 9 rejouée après le changement des boutons-liens : aucun défaut relevé par les contrôles automatiques ; captures relues.
+
 ## 2026-12-17 (révision de la roadmap après l'ouverture du code d'OTF, D-129)
 - docs/ROADMAP.md : deux jalons (§ 2) ; étape 3 ter (lecture du code d'OTF et étude d'écart) ; étape 10 renommée et découpée en cinq sous-étapes ; étape 12 (contributions au code d'OTF, pas ouverte) ; 9.3 et 9.7 précisées ; tableau « où vivra chaque fonction » (§ 3.12). L'ordre des lots en cours n'est pas modifié.
 - docs/DECISIONS.md (D-129, complément de D-024) ; questions-ouvertes.md (Q-070 à Q-072, posées à François) ; cooperation-otf/code-otf-libre.md (questions 12 à 14 pour OTF, § 5) ; outils/otf-vente.md et F21 (limites de l'API relues le 17/12/2026) ; AGENTS.md (limite écrite, règle sur le code d'OTF) ; ETAT_DU_PROJET.md.
