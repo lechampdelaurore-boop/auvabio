@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17 (lot 11.2 : étiquettes de lot côté serveur, D-130)
+- logiciel/ : `src/lib/metier/code128.ts` (Code 128, jeu B, sans dépendance) et ses essais ; `src/lib/server/stock/etiquettes.ts` et action `stock.lots.etiquettes` (coordination, bureau ; au plus 200 ; format `a4` ou `rouleau`) ; essais sur base des scénarios S11.
+- docs/ : premier-chantier-lots.md, ETAT_DU_PROJET.md, ROADMAP.md (étape 11).
+- Aucune migration.
+
 ## 2026-12-17 (lot 11.1 : étiquette de lot, modèle et scénarios, D-130)
 - docs/DECISIONS.md (D-130) ; modele-des-donnees.md § 18 (ETQ-01 à ETQ-07, action `stock.lots.etiquettes`, réglage `stock.etiquettes.format`) ; scenarios/lot-11.md (S11-01 à S11-12) et README des scénarios ; F11 (statut) ; exigences-maquette.md (E-23) ; premier-chantier-lots.md (lot 11) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
 - Aucun code dans cette PR.
