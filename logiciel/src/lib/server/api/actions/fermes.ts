@@ -25,6 +25,7 @@ const versFerme = (f: Awaited<ReturnType<typeof lireFerme>>) => ({
 	ref_zandoly: f.refZandoly,
 	ref_socleo: f.refSocleo,
 	ref_otf: f.refOtf,
+	minimum_livraison_colis: f.minimumLivraisonColis,
 	version: f.version
 });
 
@@ -50,8 +51,18 @@ const champsFerme = {
 		longueurMax: 60,
 		description: 'Ancienne référence Socleo (reprise)'
 	},
-	ref_otf: { type: 'texte', longueurMax: 60, description: 'Référence Ouvre ta ferme' }
+	ref_otf: { type: 'texte', longueurMax: 60, description: 'Référence Ouvre ta ferme' },
+	minimum_livraison_colis: {
+		type: 'entier',
+		min: 0,
+		max: 10000,
+		description:
+			'Minimum de livraison en colis pour une entrée en stock (aide aux entrées en stock, ENT-12) ; 0 : aucun'
+	}
 } as const;
+
+/** 0 efface le minimum (aucun) ; rien : inchangé. */
+const minimum = (v: number | undefined) => (v === undefined ? undefined : v === 0 ? null : v);
 
 export const secteursLister = definirAction({
 	nom: 'secteurs.lister',
@@ -152,7 +163,8 @@ export const fermesCreer = definirAction({
 				nomMasqueClients: p.nom_masque_clients,
 				refZandoly: p.ref_zandoly,
 				refSocleo: p.ref_socleo,
-				refOtf: p.ref_otf
+				refOtf: p.ref_otf,
+				minimumLivraisonColis: minimum(p.minimum_livraison_colis)
 			})
 		)
 });
@@ -179,7 +191,8 @@ export const fermesModifier = definirAction({
 				nomMasqueClients: p.nom_masque_clients,
 				refZandoly: p.ref_zandoly,
 				refSocleo: p.ref_socleo,
-				refOtf: p.ref_otf
+				refOtf: p.ref_otf,
+				minimumLivraisonColis: minimum(p.minimum_livraison_colis)
 			})
 		)
 });

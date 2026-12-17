@@ -1140,3 +1140,33 @@ export async function aVoirPourLaFerme(ex: Executant, droits: Droits, instant: D
 		reponses: reponses.map((r) => vueDemande(r.demande, r.lot))
 	};
 }
+
+// ——— Pour l'aide aux entrées en stock (lot 10 bis, ENT-09) ———
+
+/**
+ * Planification calculée de toutes les fermes pour la campagne d'une année de départ, débouchés additionnés
+ * (clé « ferme|produit planifiable », douze mois), et fermes sans disponibilité (aléa « moins, 100 % »).
+ * Rien si la campagne n'existe pas.
+ */
+export async function planifieDeLaCampagne(ex: Executant, annee: number) {
+	const [c] = await ex
+		.select()
+		.from(campagnePlanification)
+		.where(eq(campagnePlanification.annee, annee));
+	if (!c) return null;
+	const d = await donneesCampagne(ex, c.id);
+	const parFerme = new Map<string, number[]>();
+	for (const f of planificationDes(d))
+		for (const l of f.lignes) {
+			const cle = `${f.ferme_id}|${l.produit_planifiable_id}`;
+			parFerme.set(cle, additionner(parFerme.get(cle) ?? Array<number>(12).fill(0), l.quantites));
+		}
+	const sansDisponibilite = (await aleasDe(ex, { campagneId: c.id }))
+		.filter((a) => a.sans_disponibilite)
+		.map((a) => ({
+			ferme_id: a.ferme_id,
+			produit_planifiable_id: a.produit_planifiable_id,
+			envoye_le: a.envoye_le
+		}));
+	return { parFerme, sansDisponibilite };
+}

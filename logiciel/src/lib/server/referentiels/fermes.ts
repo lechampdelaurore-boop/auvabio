@@ -16,6 +16,7 @@ export interface DonneesFerme {
 	refZandoly?: string | null;
 	refSocleo?: string | null;
 	refOtf?: string | null;
+	minimumLivraisonColis?: number | null;
 }
 
 const fichesFermes = fiche(ferme, {
@@ -43,7 +44,8 @@ const fichesFermes = fiche(ferme, {
 		nom_masque_clients: f.nomMasqueClients,
 		ref_zandoly: f.refZandoly,
 		ref_socleo: f.refSocleo,
-		ref_otf: f.refOtf
+		ref_otf: f.refOtf,
+		minimum_livraison_colis: f.minimumLivraisonColis
 	})
 });
 
@@ -61,7 +63,8 @@ const nettoyer = (d: Partial<DonneesFerme>) => ({
 	nomMasqueClients: d.nomMasqueClients,
 	refZandoly: texteOuRien(d.refZandoly),
 	refSocleo: texteOuRien(d.refSocleo),
-	refOtf: texteOuRien(d.refOtf)
+	refOtf: texteOuRien(d.refOtf),
+	minimumLivraisonColis: d.minimumLivraisonColis
 });
 
 export const creerFerme = (ex: Executant, contexte: ContexteEcriture, donnees: DonneesFerme) =>
