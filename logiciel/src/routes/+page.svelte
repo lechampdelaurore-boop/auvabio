@@ -21,6 +21,8 @@
 		{/if}
 		{#if data.personne.offresRecues}
 			<p><a class="bouton" href={resolve('/offres-recues')}>Offres reçues</a></p>
+			<p><a class="bouton" href={resolve('/mercuriale')}>Mercuriale</a></p>
+			<p><a class="bouton" href={resolve('/prix')}>Prix</a></p>
 		{/if}
 		<p><a class="bouton" href={resolve('/calendrier')}>Calendrier des ventes</a></p>
 		<p><a class="bouton" href={resolve('/stock')}>Stock</a></p>

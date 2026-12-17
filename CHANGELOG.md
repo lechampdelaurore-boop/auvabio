@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (lot 7.3 : écrans « Prix » et « Mercuriale », D-121)
+- logiciel/ : écrans /prix, /prix/historique, /mercuriale et téléchargement /mercuriale/csv ; liens « Mercuriale » et « Prix » sur l'accueil de la coordination et du bureau ; prix.lire rend aussi le colisage (poids et pièces par colis) pour le prix du colis calculé à l'écran.
+- Recette visuelle à 390, 768 et 1280 px sur une base fictive : aucun débordement, aucun en-tête collant, aucun texte sous 13 px, champs à 16 px, cibles d'au moins 44 px au téléphone, aucune erreur dans la console ; CSV sans nom de ferme ; le bureau ne voit ni champ de prix ni bouton.
+
 ## 2026-12-17 (lot 7.2 : prix communs et mercuriale côté serveur, D-121)
 - logiciel/ : migration 0025_prix_mercuriale.sql (prix, mercuriale, ligne_mercuriale, jamais modifiés) ; src/lib/metier/prix.ts (unités, prix du colis, prix en vigueur, montants) ; versCsv dans src/lib/metier/csv.ts ; src/lib/server/prix/prix.ts ; src/lib/server/mercuriale/mercuriale.ts ; actions prix.lire, prix.historique, prix.fixer, mercuriale.dates, mercuriale.calculer, mercuriale.publier, mercuriale.lire_publiee ; tables ajoutées à la sauvegarde ; essais S07-01 à S07-25 (sauf S07-09, lot 7.4).
 - docs/ : ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
