@@ -70,6 +70,7 @@ Les clients ne sont pas dans Zandoly (la copie le confirme : aucune fiche client
 - Il refuse un fichier d'entrée qui contient une colonne hors de la liste fermée (principe 7), pour qu'aucune colonne sensible ne passe par erreur.
 - Il s'essaie au dépôt sur des **fichiers fictifs** de même structure (mêmes noms de colonnes), avec les tests F23-T01 à F23-T04.
 - Les vraies données restent hors dépôt ; le rapport de reprise aussi.
+- Règles de code, liste fermée des tables et colonnes, objets et commandes : [modèle des données](modele-des-donnees.md) § 19 (D-133, 17/12/2026) ; scénarios fictifs : [scenarios/lot-13.md](scenarios/lot-13.md).
 
 ## 6. Répétition générale et bascule
 1. **Répétition générale** dans un Cageot de test, à partir de la copie complète (§ 2.1) : reprise complète, comparaison des totaux avec ceux de l'espace privé ; écart nul ou expliqué (F23-R07). Recommencée jusqu'à un résultat propre. Elle peut commencer dès que le programme de reprise existe, sans attendre la bascule.
