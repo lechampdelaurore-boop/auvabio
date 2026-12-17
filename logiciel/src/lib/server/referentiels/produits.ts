@@ -89,7 +89,7 @@ export const produitsPlanifiables = fiche(produitPlanifiable, {
 	})
 });
 
-/** Le produit actif qui a déjà ce produit planifiable, ce conditionnement et ce débouché (F01-T01). */
+/** Le produit actif qui a déjà ce produit planifiable, ce conditionnement, ce débouché et ce libellé (F01-T01, D-134). */
 async function produitDejaActif(ex: Executant, valeurs: Record<string, unknown>) {
 	let combinaison = valeurs;
 	if (typeof valeurs.id === 'string') {
@@ -106,6 +106,7 @@ async function produitDejaActif(ex: Executant, valeurs: Record<string, unknown>)
 				eq(produit.produitPlanifiableId, String(combinaison.produitPlanifiableId)),
 				eq(produit.conditionnementId, String(combinaison.conditionnementId)),
 				sql`${produit.deboucheId} is not distinct from ${(combinaison.deboucheId as string | null | undefined) ?? null}`,
+				sql`lower(btrim(${produit.libelle})) = lower(btrim(${typeof combinaison.libelle === 'string' ? combinaison.libelle : ''}))`,
 				typeof valeurs.id === 'string' ? sql`${produit.id} <> ${valeurs.id}` : undefined
 			)
 		);
@@ -117,7 +118,7 @@ export const produits = fiche(produit, {
 	libelle: 'produit',
 	doublons: {
 		produit_combinaison:
-			'ce produit existe déjà : même produit planifiable, même conditionnement, même débouché',
+			'ce produit existe déjà : même produit planifiable, même conditionnement, même débouché, même libellé',
 		produit_ref_zandoly: 'référence Zandoly déjà utilisée par un autre produit',
 		produit_ref_socleo: 'référence Socleo déjà utilisée par un autre produit',
 		produit_ref_otf: 'référence OTF déjà utilisée par un autre produit'

@@ -139,11 +139,12 @@ describe.skipIf(sansBase)('produits, conditionnements et caisses (lot 1.2)', () 
 		});
 	});
 
-	it('S1-01 : un produit qui existe déjà (même planifiable, conditionnement, débouché) est refusé, avec le lien vers le premier', async () => {
+	it('S1-01 : un produit qui existe déjà (même planifiable, conditionnement, débouché, libellé) est refusé, avec le lien vers le premier', async () => {
+		// Le libellé est comparé sans tenir compte des majuscules ni des espaces autour (D-134).
 		const r = await agir(claire, 'produits.creer', {
 			produit_planifiable_id: ids.carotte,
 			conditionnement_id: ids.c10,
-			libelle: 'Carotte en colis de 10 kg',
+			libelle: ' carotte, Colis 10 kg ',
 			poids_colis_grammes: 10_000
 		});
 		expect(r.statut).toBe(409);
@@ -153,7 +154,7 @@ describe.skipIf(sansBase)('produits, conditionnements et caisses (lot 1.2)', () 
 			produit_planifiable_id: ids.carotte,
 			conditionnement_id: ids.c10,
 			debouche_id: ids.rhd,
-			libelle: 'Carotte RHD',
+			libelle: 'Carotte, colis 10 kg, restauration collective',
 			poids_colis_grammes: 10_000
 		});
 		expect(r2.corps.erreur).toMatchObject({ code: 'doublon', existant: { id: p.P4.id } });
@@ -177,6 +178,25 @@ describe.skipIf(sansBase)('produits, conditionnements et caisses (lot 1.2)', () 
 			'Carotte, colis 20 kg',
 			'Carotte, colis 5 kg'
 		]);
+	});
+
+	it('S1-09 : une variante (calibre) sur le même planifiable, conditionnement et débouché est acceptée', async () => {
+		const r = await agir(claire, 'produits.creer', {
+			produit_planifiable_id: ids.carotte,
+			conditionnement_id: ids.c10,
+			libelle: 'Carotte, colis 10 kg, gros calibre',
+			poids_colis_grammes: 10_000,
+			caisse_a_preciser: true
+		});
+		expect(r.statut).toBe(200);
+		// Elle ne peut pas ensuite prendre le libellé exact de P1.
+		const cree = resultat<Produit>(r);
+		const r2 = await agir(claire, 'produits.modifier', {
+			id: cree.id,
+			version: cree.version,
+			libelle: 'Carotte, colis 10 kg'
+		});
+		expect(r2.corps.erreur).toMatchObject({ code: 'doublon', existant: { id: p.P1.id } });
 	});
 
 	it('S1-06 : le type de caisse s’affiche : PH, PB, GH, « sans caisse », « caisse à préciser »', () => {
@@ -218,7 +238,8 @@ describe.skipIf(sansBase)('produits, conditionnements et caisses (lot 1.2)', () 
 			await agir(claire, 'produits.creer', {
 				produit_planifiable_id: ids.carotte,
 				conditionnement_id: ids.c5,
-				libelle: 'Carotte, colis 5 kg (nouvelle fiche)',
+				// Même libellé que P2 (D-134) : la nouvelle fiche la remplace.
+				libelle: 'Carotte, colis 5 kg',
 				poids_colis_grammes: 5_000
 			})
 		);

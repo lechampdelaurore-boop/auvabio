@@ -88,6 +88,8 @@ export interface PlanReprise {
 		uniteStock: Unite;
 		poidsColisGrammes: number | null;
 		caisse: Caisse;
+		/** Code du débouché réservé ; vide : tous les débouchés permis. */
+		debouche: string | null;
 		actif: boolean;
 		refAncienne: string | null;
 		existe: boolean;
@@ -190,6 +192,23 @@ function entierOuRien(texte: string | undefined, decimales: number) {
 }
 
 const cle = (t: string) => t.trim().toLowerCase();
+
+/** Suffixes de libellé qui réservent un produit à un débouché (Q-005) : mot cherché dans le nom du débouché. */
+const SUFFIXES_DEBOUCHE: [suffixe: string, motDuDebouche: string][] = [
+	['RHD', 'restauration'],
+	['TRANSFO', 'transformation']
+];
+
+/** Débouché proposé d'après un suffixe du libellé, s'il existe un seul débouché qui convient. */
+export function deboucheDuSuffixe(libelle: string, debouches: { code: string; nom: string }[]) {
+	const mots = libelle.toUpperCase().split(/[^A-Z0-9]+/);
+	for (const [suffixe, mot] of SUFFIXES_DEBOUCHE) {
+		if (!mots.includes(suffixe)) continue;
+		const trouves = debouches.filter((d) => cle(d.nom).includes(mot));
+		return trouves.length === 1 ? { suffixe, code: trouves[0].code } : null;
+	}
+	return null;
+}
 
 /** Code de débouché tiré d'un libellé : minuscules sans accent, « _ » entre les mots, 30 au plus. */
 export function codeDebouche(libelle: string) {
@@ -547,12 +566,48 @@ export function simuler(
 			continue;
 		}
 		const actif = it.disabled !== '1';
-		const combinaison = `${planifiable}|${cle(nomConditionnement)}`;
+		const libelle = (it.item_name ?? ref).trim();
+		// Débouché réservé : choisi au fichier de décisions (vide = tous), sinon proposé d'après le
+		// suffixe RHD ou TRANSFO du libellé (sens confirmé, Q-005).
+		const deboucheChoisi = decision('produit', ref, 'debouche');
+		let deboucheReserve: string | null = null;
+		if (deboucheChoisi) {
+			if (deboucheChoisi.valeur) {
+				const d = debouches.find(
+					(x) => x.code === deboucheChoisi.valeur || cle(x.nom) === cle(deboucheChoisi.valeur)
+				);
+				if (!d) {
+					ajouterCas(bProduits, {
+						objet: 'produit',
+						ref,
+						motif: `débouché réservé inconnu « ${deboucheChoisi.valeur} »`,
+						suggestion: { decision: 'debouche', valeur: '' }
+					});
+					continue;
+				}
+				deboucheReserve = d.code;
+			}
+		} else {
+			const propose = deboucheDuSuffixe(libelle, debouches);
+			if (propose) {
+				deboucheReserve = propose.code;
+				propositions.push({
+					objet: 'produit',
+					ref,
+					decision: 'debouche',
+					valeur: propose.code,
+					note: `débouché réservé d'après le suffixe « ${propose.suffixe} » du libellé`
+				});
+			}
+		}
+		// Pas deux produits actifs pour le même produit planifiable, conditionnement, débouché et libellé
+		// (F01-T01, D-134) : les variantes (calibre, variété, conversion) sont des produits distincts.
+		const combinaison = `${planifiable}|${cle(nomConditionnement)}|${deboucheReserve ?? ''}|${cle(libelle)}`;
 		if (actif && combinaisons.has(combinaison)) {
 			ajouterCas(bProduits, {
 				objet: 'produit',
 				ref,
-				motif: `même combinaison que ${combinaisons.get(combinaison)} (produit planifiable « ${planifiable} », « ${nomConditionnement} »)`,
+				motif: `même combinaison que ${combinaisons.get(combinaison)} (produit planifiable « ${planifiable} », « ${nomConditionnement} », libellé « ${libelle} »)`,
 				suggestion: { decision: 'ignorer', valeur: '' }
 			});
 			continue;
@@ -577,12 +632,13 @@ export function simuler(
 		const caisseChoisie = decision('produit', ref, 'caisse')?.valeur;
 		produits.push({
 			ref,
-			libelle: (it.item_name ?? ref).trim(),
+			libelle,
 			planifiable,
 			conditionnement: c?.nom ?? nomConditionnement,
 			uniteStock,
 			poidsColisGrammes: poids,
 			caisse: caisseChoisie ?? A_PRECISER,
+			debouche: deboucheReserve,
 			actif,
 			refAncienne: it.old_item_code ?? null,
 			existe: refsProduitsExistants.has(ref)

@@ -6,7 +6,12 @@ import { RepriseRefusee } from './lecture';
 
 export const DECISIONS_PERMISES = {
 	fournisseur: { ferme: 'facultative', ignorer: 'aucune' },
-	produit: { rattacher: 'obligatoire', ignorer: 'aucune', caisse: 'obligatoire' },
+	produit: {
+		rattacher: 'obligatoire',
+		ignorer: 'aucune',
+		caisse: 'obligatoire',
+		debouche: 'facultative'
+	},
 	offre: { debouche: 'obligatoire', ignorer: 'aucune' },
 	planification: { ignorer: 'aucune' },
 	stock_long: { explique: 'obligatoire', ignorer: 'aucune' },

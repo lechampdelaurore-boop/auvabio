@@ -30,6 +30,7 @@ Statut : rédigé le 5/12/2026, décision D-045. Données : le [jeu de base](REA
 | S1-06 | Affichage du type de caisse | P1 : PH ; P2 : PB ; P4 : GH ; P5 : « sans caisse » ; P6 : « caisse à préciser » | E-05, E-06 |
 | S1-07 | Gaëlle (Genêt, active) et un utilisateur de la Ferme des Iris (sortie) ouvrent leurs lots | Gaëlle voit L-26-00006 ; l'utilisateur d'Iris peut lire son historique mais toute création lui est refusée | F01-R08 |
 | S1-08 | Claire importe un fichier fictif de 10 produits, dont un doublon de P1 et un produit sans produit planifiable, en simulation | la simulation annonce 8 créations et 2 cas à trancher ; rien n'est écrit ; après accord, 8 produits créés et les 2 cas listés | F01-T01 ; plan de reprise § 5 |
+| S1-09 | Claire crée « Carotte, colis 10 kg, gros calibre » (même produit planifiable, conditionnement et débouché que P1), puis tente de lui donner le libellé de P1 | accepté ; puis refus avec le lien vers P1 | F01-T07, D-134 |
 
 ## Lot 2 — Circuit des requêtes
 Type de requête utilisé : un « comptage d'essai » de trois lignes, de valeurs théoriques 6, 10 et 8 colis (le relevé de stock réel arrive au lot 3).

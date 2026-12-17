@@ -23,7 +23,7 @@ Avoir **une seule liste** de fermes, de produits, de conditionnements, de débou
 | F01-R01 | Un **produit planifiable** est le « type de produit » (par exemple « carotte ») ; on planifie et on répartit toujours sur le produit planifiable, jamais sur une variante | [C] procédure Répartition du soir, étape 6 |
 | F01-R02 | Un **produit** = un produit planifiable + un conditionnement (+ éventuellement un débouché réservé et une étiquette). Deux conditionnements différents font deux produits, comme dans Socleo | [C] carte Socleo ; [D] |
 | F01-R03 | Chaque produit porte en clair ce qui le distingue de ses variantes (« colis 10 kg, restauration collective, sans étiquette »), au lieu d'un suffixe codé | [S] ; défaut constaté dans Zandoly |
-| F01-R04 | Le sens des suffixes actuels (RHD, TRANSFO, HL, PALOX, EAN, « Conversion ») doit être confirmé avant la reprise des données | Q-005 |
+| F01-R04 | Le sens des suffixes actuels (RHD, TRANSFO, HL, PALOX, EAN, « Conversion ») doit être confirmé avant la reprise des données. Confirmé le 8/12/2026 (Q-005) : botte et poids, calibres, variétés et produits en conversion sont des produits distincts ; deux produits actifs peuvent donc partager produit planifiable, conditionnement et débouché s'ils ont des libellés différents (D-134) | Q-005 ; D-134 |
 | F01-R05 | Chaque produit a une **unité de stock** (kg ou pièce) et un **poids par colis** ; toute quantité est convertible en colis et en kg | [C] Zandoly (facteur de conversion) |
 | F01-R06 | Chaque produit garde ses **anciennes références** (Zandoly, Socleo) et sa **référence OTF**, pour la reprise (F23) et le lien (F21). Une référence ne peut pas désigner deux produits | [S] |
 | F01-R07 | Un produit n'est jamais supprimé : il est **désactivé**. Il reste visible dans l'historique et peut être réactivé en début de saison (Socleo retire de lui-même les produits à stock nul le 1er du mois : le module ne le fait pas) | [C] procédure Répartition du matin ; [D] |
@@ -58,12 +58,13 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - Import en masse (reprise, F23) : jamais d'écrasement ni de suppression des fiches absentes du fichier ; bilan avant validation.
 
 ## 8. Critères de recette (données fictives)
-- F01-T01 : créer « produit P, colis 10 kg » puis tenter « produit P, colis 10 kg » : refus et lien vers la première fiche.
+- F01-T01 : créer « produit P, colis 10 kg » puis tenter « produit P, colis 10 kg » (même libellé, aux majuscules et espaces près) : refus et lien vers la première fiche.
 - F01-T02 : créer « produit P, colis 5 kg » : accepté, affiché sous le même produit planifiable que le colis de 10 kg.
 - F01-T03 : désactiver un produit présent dans une offre ouverte : refus avec le nom de l'offre.
 - F01-T04 : afficher 23 kg d'un produit à 10 kg par colis : « 2 colis + 3 kg ».
 - F01-T05 : renommer une famille : tous ses produits affichent le nouveau nom.
 - F01-T06 : une ferme « suspendue » ne peut pas créer d'offre (voir F05-T07).
+- F01-T07 : créer « produit P, colis 10 kg, gros calibre » à côté de « produit P, colis 10 kg » : accepté (variante, D-134) ; lui donner ensuite le libellé exact de la première fiche : refus.
 - F01-T07 : certificat bio de la ferme A expirant dans 29 jours : alerte à la coordination et à la ferme.
 - F01-T08 : le certificat de la ferme fictive A expire hier sans nouveau certificat : son offre en bio est bloquée, le bureau est alerté ; le dossier de contrôle de la période contient les certificats de toutes les fermes concernées.
 
