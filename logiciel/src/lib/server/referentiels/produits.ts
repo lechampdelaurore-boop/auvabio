@@ -84,7 +84,8 @@ export const produitsPlanifiables = fiche(produitPlanifiable, {
 		famille_id: p.familleId,
 		unite_planification: p.unitePlanification,
 		actif: p.actif,
-		ref_zandoly: p.refZandoly
+		ref_zandoly: p.refZandoly,
+		conditionnement_reference_id: p.conditionnementReferenceId
 	})
 });
 
@@ -205,6 +206,7 @@ export const listerProduitsPlanifiables = (ex: Executant, tout = false) =>
 			unitePlanification: produitPlanifiable.unitePlanification,
 			actif: produitPlanifiable.actif,
 			refZandoly: produitPlanifiable.refZandoly,
+			conditionnementReferenceId: produitPlanifiable.conditionnementReferenceId,
 			version: produitPlanifiable.version
 		})
 		.from(produitPlanifiable)
