@@ -65,9 +65,11 @@ Lu en entier :
 
 Lu pour les seuls points cités dans D-129 (lecture complète prévue à l'étape 3 ter de la roadmap) : dans le code, les limites d'appels de l'API, les schémas de la vente, de la boutique, du catalogue et du produit avec son stock, la préparation de commande, la facturation, les routes d'API des commandes de boutique collective, des producteurs d'une boutique collective et du stock, les branchements abstraits du paiement, de l'e-mail et de la plateforme de facture électronique.
 
+Lu le 17/12/2026 au soir pour l'étude d'écart (D-136, [ecart-otf-vente.md](ecart-otf-vente.md)), même copie (`152b3aa`) : schémas complets de la vente, de la boutique, du catalogue, du produit et de la structure (dont le type « groupement de producteurs » et les réseaux) ; préparation, synthèse par produit, étiquettes et documents de vente, facturation mensuelle, achats, duplication de vente, création des commandes de boutique collective, frais de livraison, paliers de prix ; routes d'API des ventes, lignes, factures, clients, prix par client, dates de boutique, points de livraison, offres de catalogue ; notifications ; plafonds d'appels. Écrans vus sur l'installation locale (base de démonstration) : liste des ventes, synthèse par produit d'un jour, mode de préparation, facturation mensuelle des clients.
+
 Pas encore lu, prévu par une étape de la roadmap :
 - le reste de la référence de l'API (autres pages de la vente : clients, produits, ventes, règlements, factures, caisse, paniers ; production, gestion, général) : sous-étape 10.1 ;
-- le reste du code d'OTF : étape 3 ter (étude d'écart) ;
+- le reste du code d'OTF (production, comptabilité, caisse, AMAP, réseaux) : hors du périmètre de la vente, lu au besoin ;
 - la feuille de route d'OTF : pas lisible avant le 2/1/2027.
 
 Jamais ouvert : les pages des accès à l'API et des applications du compte (clés).

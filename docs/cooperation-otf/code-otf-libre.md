@@ -125,4 +125,11 @@ Ce que les réponses du développeur d'OTF changeraient :
 - Aucune date de mise en service d'une contribution ne peut être promise : la roadmap ne fait dépendre aucun jalon d'une contribution à OTF (étape 12 inchangée, voie 1 par l'API d'abord, D-032).
 - La sécurité étant la première exigence d'OTF, une contribution éventuelle sera petite, testée et relue avant d'être proposée.
 
+## 8. Étude d'écart faite (17/12/2026 au soir, D-136)
+Détail : [../outils/ecart-otf-vente.md](../outils/ecart-otf-vente.md). Ce qu'elle apporte au rendez-vous du 18/12/2026 (§ 5 de l'étude) :
+- **Question 14** : la boutique collective coupe la commande par ferme, la ferme étant choisie par le client ; chaque ferme vend et facture en son nom. Aucune répartition d'un même produit entre fermes, ni dans la boutique collective, ni dans une structure unique (aucune ferme sur une ligne de vente).
+- **Questions 2 et 8** : OTF a déjà une préparation commande par commande (case « préparé » par ligne), une synthèse par produit d'un jour, la facture du mois des clients en un geste ; il n'a ni tournées ordonnées, ni préparation par lot avec anomalies, ni facturation des fermes.
+- **Question 10** : OTF a un type de structure « groupement de producteurs », qui hérite du forfait d'une ferme participante de ses boutiques collectives (code, décision d'OTF du 17/11/2026) : à confirmer.
+- **Question 15** : le code publié porte 200 appels par minute et 500 par jour par défaut ; on garde le plus bas tant qu'OTF n'a pas répondu.
+
 
