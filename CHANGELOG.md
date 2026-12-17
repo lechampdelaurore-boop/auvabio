@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (étude d'écart sur la vente d'OTF, étape 3 ter, D-136)
+- docs/outils/ecart-otf-vente.md (nouveau) ; outils/README.md, outils/couverture.md, outils/otf-vente.md ; cooperation-otf/questions-lot-14.md, code-otf-libre.md (§ 8), installation-locale-otf.md ; cahier-des-charges/fonctions-cote-otf.md, questions-ouvertes.md (Q-074) ; DECISIONS.md (D-136) ; ROADMAP.md (étape 3 ter, sous-étape 10.1) ; ETAT_DU_PROJET.md.
+- Aucun code ; rien du code d'OTF dans ce dépôt ; aucune donnée réelle.
+
 ## 2026-12-17 (installation locale d'OTF avec sa base de démonstration, Q-073 ; second complément de D-126)
 - docs/cooperation-otf/installation-locale-otf.md (nouveau : ce qui est installé, place mesurée, usages, façon de la refaire) ; code-otf-libre.md ; cahier-des-charges/questions-ouvertes.md (Q-073 répondue) ; DECISIONS.md ; ROADMAP.md (étape 3 ter) ; ETAT_DU_PROJET.md ; AGENTS.md (« Travailler avec OTF », point 3).
 - Aucun code ; rien du code d'OTF dans ce dépôt.
