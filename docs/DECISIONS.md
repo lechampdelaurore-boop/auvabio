@@ -1047,3 +1047,9 @@ Raison : appliquer la réponse déjà donnée à Q-005 sans reprendre à la main
 Risque accepté : deux fiches presque identiques, à une faute de frappe près, ne sont plus refusées ; la liste des produits par produit planifiable (S1-02) les montre côte à côte.
 **Non vérifié** : que « RHD » corresponde toujours au seul débouché « Restauration collective » (RHD = restauration hors domicile, qui peut aussi viser des restaurants) ; la coordination le relit dans les décisions proposées.
 Tranché par : Claude (17/12/2026), par application de la réponse à Q-005 (consignée au dépôt) et de D-133 ; réversible.
+
+## D-135 — Lot 13.4 : verdict de la répétition générale ; cas à trancher laissés pour la bascule (17/12/2026)
+Verdict de la répétition générale sur la copie de Zandoly (D-133, D-134), faite hors dépôt dans une base d'essai : **aucun écart** sur tout ce qui est repris (chaque nombre et chaque total relus égaux à la source), **aucun refus** des fiches, **relance sans doublon**. Restent des cas à trancher par la coordination (fournisseurs qui ne sont pas des fermes et les lignes qui en dépendent, produits à rattacher à leur produit planifiable, offres sans débouché, stocks de longue conservation dont les chiffres ne tombent pas juste). Le rapport, les décisions proposées et un tableau des cas avec des propositions de Claude sont dans l'espace privé ; aucun chiffre ici.
+Choix de François (carte du 17/12/2026, question « Qui tranche les cas restants de l'essai de reprise ? ») : **on attend la bascule** ; les cas seront tranchés au moment de la vraie reprise, qui reste soumise à l'accord du bureau (Q-057, F23-R08, R10).
+Le lot 13 du code s'arrête donc ici : la bascule (dernière extraction, inventaire du jour, travail en parallèle, arrêt de Zandoly) et l'écran « Reprise » de F23 § 6 restent à faire.
+Tranché par : François (17/12/2026).

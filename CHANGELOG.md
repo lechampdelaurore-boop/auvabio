@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (verdict de la répétition générale de la reprise de Zandoly, D-135)
+- docs/DECISIONS.md (D-135) ; docs/ROADMAP.md (ligne 11) ; docs/ETAT_DU_PROJET.md.
+- Aucun code ; aucun chiffre réel au dépôt.
+
 ## 2026-12-17 (variantes de produit et débouché réservé à la reprise, D-134)
 - logiciel/migrations/0030_produit_variantes.sql (règle d'unicité des produits avec le libellé) ; referentiels/produits.ts (doublon cherché avec le libellé) ; reprise : simulation (combinaison avec libellé et débouché réservé, proposition RHD et TRANSFO, décision `produit;…;debouche`), écriture (débouché réservé passé à la fiche) ; tests S1-01, S1-09, S13-10, S13-10 bis.
 - docs : DECISIONS.md (D-134) ; F01 (R04, T01, T07) ; modèle des données (unicité des produits, REP-06 à REP-09) ; questions-ouvertes.md (Q-005) ; premier-chantier-lots.md ; scénarios S1-09 et S13-10 bis ; ROADMAP (ligne 11) ; ETAT_DU_PROJET.md.
