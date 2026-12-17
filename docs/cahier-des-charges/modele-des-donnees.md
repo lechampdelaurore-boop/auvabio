@@ -630,15 +630,15 @@ Statut : **version 1, figée pour le lot 10 bis** (17/12/2026, Opus 5.5 · Élev
 | Objet | Champs | Contraintes |
 |---|---|---|
 | Ventes de la semaine | produit planifiable, semaine (lundi), colis, à jour au, saisies le et par, version | unique (produit planifiable, semaine) ; colis de 0 à 100 000 ; le produit planifiable a un conditionnement de référence |
-| Ferme (complément) | minimum de livraison (colis, facultatif) | de 1 à 10 000 |
+| Ferme (complément) | minimum de livraison (colis, facultatif) | de 1 à 10 000 ; 0 dans l'API l'efface (aucun minimum) |
 
 ### 15.3 Catalogue des actions du lot 10 bis
-Lecture : niveau 1 ; ventes, minimum, préparation : niveau 2. Toute écriture accepte la simulation et la clé de demande (M-10).
+Lecture : niveau 1 ; ventes, préparation : niveau 2 ; minimum : par la fiche de la ferme (`fermes.modifier`, niveau 3, comme le reste de la fiche). Toute écriture accepte la simulation et la clé de demande (M-10).
 
 | Action | Effet | Lot |
 |---|---|---|
 | entrees.lire | coordination et bureau : la semaine demandée, produit par produit et ferme par ferme (ENT-04 à ENT-14) | 10 bis.2 |
 | entrees.ventes | enregistre les ventes d'une ou plusieurs semaines (lignes : produit planifiable, semaine, colis), avec leur « à jour au » ; refuse tout si une ligne est fautive | 10 bis.2 |
 | entrees.preparer | crée le brouillon de commande de stock (jour de livraison, lignes ferme × produit planifiable × colis, motifs des fermes gardées sous leur minimum) | 10 bis.2 |
-| fermes.modifier (complément) | minimum de livraison | 10 bis.2 |
+| fermes.modifier (complément) | minimum de livraison (0 : aucun) | 10 bis.2 |
 | journee.resume (complément) | coordination : produits à faire entrer et risques de rupture de la semaine | 10 bis.2 |
