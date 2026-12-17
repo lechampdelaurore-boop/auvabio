@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (lot 9.1 : modèle et scénarios du relevé d'inventaire du bâtiment, D-125)
+- docs/ : DECISIONS.md (D-125) ; modèle des données § 16 (règles INV-01 à INV-10, réglages, catalogue) et note du § 8 ; scenarios/lot-09.md (S09-01 à S09-16) et README des scénarios ; premier-chantier-lots.md (lot 9) ; F13 (statut) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
+- Aucun code dans cette PR.
+
 ## 2026-12-17 (lot 10 bis.3 : écran « Entrées en stock », D-124)
 - logiciel/ : écran /entrees (coordination ; bureau en lecture) : semaine choisie, « Ventes à jour au », compteurs, tableau par produit avec détail par ferme et quantités modifiables, par ferme avec minimum et motif, « Préparer la commande de stock » (brouillon du lot 8, quantités et motifs gardés après un refus), saisie des ventes d'une semaine et import d'un fichier CSV ; présentation en fiches sous 900 px de large ; colonne « Minimum (colis) » dans le référentiel des fermes ; lien et rappel sur l'accueil.
 - docs/ : F12 (statut) ; premier-chantier-lots.md (lot 10 bis) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).

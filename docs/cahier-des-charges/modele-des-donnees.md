@@ -275,7 +275,7 @@ Les lignes « Véhicule », « Compléments pour la jauge » et « Chargement en
 | Prix | produit, débouché (vide = tous), prix client HT commission incluse (centimes), valable du, saisi par (E-04) | un prix par débouché ; qui saisit |
 | Mercuriale | date de vente, débouché, version, publiée le, lignes | retours |
 | Commande de stock | ferme, produit, quantité, date et créneau de livraison (réglage), heure limite de réponse (réglage), état (envoyée, « je livrerai », « je livrerai une partie », « je ne peux pas » avec motif, livrée) ; pour une réponse partielle : quantité promise par ligne (jamais au-dessus de la quantité demandée), motif, mot, quand et par qui (E-18, E-19, F12-R24, D-084) | horaires ; heure limite (Q-059) |
-| Inventaire | zones, état, lignes en requête (F13-R17) | procédure avec Romain |
+| Inventaire | zones, état, lignes en requête (F13-R17) ; relevé par zone complété au § 16 (lot 9, D-125) | procédure avec Romain |
 | Véhicule (jauge des camions, D-086 ; plusieurs, D-089) | nom, capacité en équivalent GH (décimal, peut rester vide), charge utile (kg, peut rester vide), réserve en équivalent GH et en kg (0 par défaut ; capacité disponible = capacité − réserve), avec des réserves par période datée et un changement possible sur la tournée du jour (tracé), actif, valable du (une capacité changée ne réécrit pas les jauges passées) | capacités réelles (Q-060) |
 | Compléments pour la jauge | sur *Emballage* (déjà codé au lot 1.2) : coefficient en équivalent GH (fraction exacte, saisie comme « 3 GB = 2 GH » ; GH = 1, départ GB = 2/3, PH = 1/2, PB = 1/3) poids à vide (grammes, vide au départ) et place d'une caisse vide empilée (équivalent GH, par défaut celle d'une caisse pleine) ; sur *Produit* : encombrement en équivalent GH, pour un produit sans caisse ; sur la tournée du jour : jauge au départ gardée (volume, poids, pourcentages, « incomplète ») et état constaté au chargement (F16-R11) | coefficients et poids mesurés (Q-060) |
 | Chargement en plus (D-087) | tournée du jour (ou tournée type, s'il revient chaque semaine), libellé, quantité (caisses par type ou équivalent GH), poids (kg), arrêt de chargement, arrêt de dépose, saisi par ; le **transit entre tournées** n'est pas saisi : il se déduit des commandes et bons de commande lus (F15-R21) | Q-061 |
@@ -642,3 +642,36 @@ Lecture : niveau 1 ; ventes, préparation : niveau 2 ; minimum : par la fiche de
 | entrees.preparer | crée le brouillon de commande de stock (jour de livraison, lignes ferme × produit planifiable × colis, motifs des fermes gardées sous leur minimum) | 10 bis.2 |
 | fermes.modifier (complément) | minimum de livraison (0 : aucun) | 10 bis.2 |
 | journee.resume (complément) | coordination : produits à faire entrer et risques de rupture de la semaine | 10 bis.2 |
+
+## 16. Lot 9 : relevé d'inventaire du bâtiment (D-119, D-125)
+Statut : **version 1, figée pour le lot 9** (17/12/2026, Opus 5.5 · Élevé, D-125). Elle complète le relevé du stock des lots 2 et 3 (§ 4 et § 5) d'après la maquette principale validée (v25, D-119) : « Relever le stock » et l'accueil du bâtiment. Elle met en œuvre F13-R01, F13-R02, F13-R03, F13-R16 et F13-R17 ; le reste de F13 attend la procédure d'inventaire vérifiée (D-125). Exemples : [scénarios du lot 9](scenarios/lot-09.md), entièrement fictifs.
+
+### 16.1 Règles propres au lot 9
+| N° | Règle | Source |
+|---|---|---|
+| INV-01 | **Jours de relevé** : réglage `stock.releve.jours` (jours de la semaine, 1 = lundi … 7 = dimanche), mardi et vendredi au départ. Un relevé reste possible tous les jours | D-080 (Q-012) ; maquette v25 |
+| INV-02 | **Zones à relever** chaque jour de relevé : réglage `stock.releve.zones_par_jour` (pour chaque jour, la liste des zones) ; vide ou jour absent : toutes les zones. Ne comptent que les zones **actives** qui ont au moins un lot non vide, dans leur ordre de relevé | maquette v25 (question « lesquelles ? ») ; F13-R02 |
+| INV-03 | **Dernier relevé d'une zone** : la requête de relevé de cette zone la plus récente, par son instant de saisie sur le téléphone (CTRL-05), envoyée et non annulée (en contrôle, validée, validée en partie ou renvoyée) ; un brouillon ou une requête annulée ne compte pas | CTRL-05 ; § 4 |
+| INV-04 | **Relevé à faire** : un jour de relevé, une zone à relever qui n'a pas de relevé saisi ce jour-là (heure de Paris) ; « relevée aujourd'hui à 7 h 30 » sinon. Un autre jour : le prochain jour de relevé est annoncé | maquette v25 (accueil du bâtiment) |
+| INV-05 | **Zone en retard** : une zone (INV-02, toutes zones confondues) dont le dernier relevé date de plus de `stock.releve.alerte_jours` jours (21 au départ), ou qui n'a jamais été relevée ; signalée à la coordination et au bureau dans « ma journée » | F13-R02 ; Q-012 |
+| INV-06 | **Comptage à l'aveugle** : le bâtiment ne voit jamais la quantité attendue d'un lot ; il voit le numéro, le produit, le conditionnement et la ferme | F13-R03 (déjà au code, lot 3.3) |
+| INV-07 | **Scanner** : le code-barres de l'étiquette porte le **numéro du lot** (E-23). Lu par l'appareil photo quand le téléphone sait le lire, ou tapé (numéro entier, ou ses derniers chiffres s'ils désignent un seul lot). Lot de la zone : sa case vient en vue ; lot attendu dans une autre zone : « attendu en chambre chaude » ; lot inconnu ou vide : « ajoutez-le comme lot non prévu » | F13-R16 ; maquette v25 |
+| INV-08 | **Saisie** : boutons − et + autour du nombre de colis (vide au départ, + donne 1, jamais sous 0), « Non trouvé » ; compteur « X sur Y lots comptés » ; un lot non prévu se choisit en tapant au moins trois lettres du produit | maquette v25 ; E-25 |
+| INV-09 | **Relevés envoyés** : le bâtiment voit ses relevés des 14 derniers jours avec leur état (en attente d'envoi sur le téléphone, en contrôle, validé, validé en partie, renvoyé avec le commentaire) | maquette v25 ; CTRL-T03 |
+| INV-10 | **Droits** : jours et zones lus par le bâtiment, la coordination et le bureau ; réglages changés par la coordination (`reglages.modifier`, tracé) ; aucune ferme | F02 ; F03-R11 |
+
+### 16.2 Objets
+Aucun nouvel objet : le lot 9 lit les requêtes de relevé (§ 4), les zones et les lots (§ 5), et trois réglages (§ 2).
+
+| Réglage | Valeur de départ | Contraintes |
+|---|---|---|
+| `stock.releve.jours` | [2, 5] (mardi, vendredi) | de 1 à 7, au moins un jour |
+| `stock.releve.zones_par_jour` | {} (toutes les zones chaque jour de relevé) | clé : jour de 1 à 7 ; valeur : identifiants de zones |
+| `stock.releve.alerte_jours` | 21 | de 1 à 365 |
+
+### 16.3 Catalogue des actions du lot 9
+| Action | Effet | Lot |
+|---|---|---|
+| stock.releves.calendrier | bâtiment, coordination et bureau, niveau 1 : le jour, s'il est un jour de relevé, le prochain jour de relevé, et pour chaque zone son dernier relevé (quand, par qui, état), « à relever aujourd'hui », « relevée aujourd'hui », jours depuis le dernier relevé, « en retard » (INV-01 à INV-05) | 9.2 |
+| journee.resume (complément) | bâtiment : relevé à faire aujourd'hui et zones à relever, ou prochain jour de relevé ; coordination et bureau : zones en retard | 9.2 |
+| requetes.lister_miennes (déjà là) | relevés envoyés du bâtiment et leur état (INV-09) | 2 |
