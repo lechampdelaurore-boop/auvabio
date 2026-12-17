@@ -138,7 +138,7 @@
 - Interlocuteur chez OTF pour l'API : identifié, c'est le développeur d'OTF (désigné par sa fonction, D-025).
 
 ## Actions en attente de François
-- Rendez-vous du 18/12/2026 avec le développeur d'OTF : poser les questions de docs/cooperation-otf/code-otf-libre.md § 4 (17 questions depuis le second passage du 17/12/2026 ; les cinq premières d'abord, puis les questions 15 et 17 ; le message préparé hors dépôt n'en contient que onze), puis transmettre les réponses pour qu'elles soient recopiées, datées, sans nom ni adresse.
+- Rendez-vous du 18/12/2026 avec le développeur d'OTF : poser les questions de docs/cooperation-otf/code-otf-libre.md § 4 (17 questions depuis le second passage du 17/12/2026 ; les cinq premières d'abord, puis les questions 15 et 17 ; le message préparé hors dépôt, non envoyé, les contient toutes), puis transmettre les réponses pour qu'elles soient recopiées, datées, sans nom ni adresse.
 - Répondre à Q-071 (posée le 17/12/2026) : après le lot 11, mettre ou non les écrans du lot 14 en attente pour faire d'abord la répétition générale de la reprise de Zandoly et l'étude d'écart. Ensuite Q-072 (essais dans le bac à sable d'OTF) ; Q-070 (place du Cageot à terme) se décide après le rendez-vous du 18/12/2026.
 - Si Q-072 est acceptée : créer soi-même la structure de test dans le bac à sable d'OTF (depuis une structure que vous administrez et qui a accès à l'API) et y saisir la clé ; Claude ne voit jamais la clé (ROADMAP 10.2).
 - Après le rendez-vous du 18/12/2026 : « vas-y » ou non pour basculer le dossier `logiciel/` en « AGPL-3.0 ou ultérieure » (D-127 ; plus de juriste exigé pour ce dossier).
