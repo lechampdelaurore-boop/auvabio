@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (lot 6.1 : modèle et scénarios de la planification par lots, D-123)
+- docs/ : DECISIONS.md (D-123) ; modèle des données § 14 (règles PLA-01 à PLA-14, objets, catalogue planification.*) et note du § 8 ; scenarios/lot-06.md (S06-01 à S06-26) et README des scénarios ; premier-chantier-lots.md (lot 6) ; F04 (statut) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
+- Aucun code dans cette PR.
+
 ## 2026-12-17 (lot 8.3 : écrans des commandes de stock, D-122)
 - logiciel/ : écrans /commandes (« Mes commandes » de la ferme) et /commandes-stock (coordination, bureau en lecture) ; liens et rappels sur l'accueil ; src/lib/commandes-stock/types.ts.
 - docs/ : F12 (statut) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).

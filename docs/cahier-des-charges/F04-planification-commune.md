@@ -1,6 +1,6 @@
 # F04 — Planification commune des cultures
 
-Statut : **brouillon à valider**. Marques de source : [README](README.md) § 1.2.
+Statut : **brouillon à valider**. Planification par lots (E-08 à E-17, F04-R13 à R15) **figée pour le lot 6** le 17/12/2026 (D-123, modèle des données § 14) : elle remplace la saisie libre des § 6 et 7 ; « Planifié, offert, vendu », taux de réalisation et prévisions (F04-R02, R05, R06, R12) viennent au lot 10. Marques de source : [README](README.md) § 1.2.
 
 ## 1. Objectif
 Permettre à chaque ferme d'annoncer, pour la campagne, ce qu'elle compte produire pour chaque produit planifiable et chaque débouché, mois par mois ; donner à l'association la vue d'ensemble (planifié, offert, vendu) ; et fournir la **base de la répartition** des ventes entre les fermes (F09).

@@ -264,7 +264,7 @@ Chaque geste d'écran correspond à une action (F25-R01, F25-T01). Colonne « Ni
 | idees.signaler | boîte à idées (F24-R09) | tous | 2 |
 
 ## 8. Objets esquissés pour les lots 5 à 13 (à figer après les retours)
-Les lignes « Véhicule », « Compléments pour la jauge » et « Chargement en plus » sont **figées au § 10** (lot 14, D-107), qui l'emporte. La ligne « Offre, ligne d'offre » est **figée au § 11** (lot 5, D-120), qui l'emporte. Les lignes « Prix » et « Mercuriale » sont **figées au § 12** (lot 7, D-121), qui l'emporte. La ligne « Commande de stock » est **figée au § 13** (lot 8, D-122), qui l'emporte.
+Les lignes « Véhicule », « Compléments pour la jauge » et « Chargement en plus » sont **figées au § 10** (lot 14, D-107), qui l'emporte. La ligne « Offre, ligne d'offre » est **figée au § 11** (lot 5, D-120), qui l'emporte. Les lignes « Prix » et « Mercuriale » sont **figées au § 12** (lot 7, D-121), qui l'emporte. La ligne « Commande de stock » est **figée au § 13** (lot 8, D-122), qui l'emporte. Les lignes « Campagne », « Lot de planification », « Part de lot » et « Aléa de planification » sont **figées au § 14** (lot 6, D-123), qui l'emporte.
 | Objet | Champs pressentis | Question qui peut le changer |
 |---|---|---|
 | Offre, ligne d'offre | ferme, date de vente, débouché, état (brouillon, envoyée, validée, close), mot pour la coordination (facultatif, F05-R11) ; produit, quantité en colis | retours des producteurs (E-21, E-22) |
@@ -550,3 +550,56 @@ Lectures : niveau 1 ; préparer un brouillon : niveau 2 ; envoyer et annuler : n
 | commandes_stock.repondre | réponse d'une ferme : livrerai, partie (quantités promises, motif, mot) ou non (motif) | 8.2 |
 | journee.resume (complément) | coordination : réponses partielles, refus et fermes sans réponse des commandes à livrer ; ferme : ses commandes de stock en attente de réponse | 8.2 |
 
+## 14. Lot 6 : planification par lots (D-119, D-123)
+Statut : **version 1, figée pour le lot 6** (17/12/2026, Opus 5.5 · Élevé, D-123). Elle remplace, pour ce lot, les lignes « Campagne », « Lot de planification », « Part de lot » et « Aléa de planification » du § 8, et l'ancienne saisie libre de F04 (E-08). Exemples : [scénarios du lot 6](scenarios/lot-06.md), entièrement fictifs. Écrans : maquette principale validée (v25, D-119) : « Ma planification » et « Planification collective » côté ferme, « Planification » et « Planification collective » côté coordination.
+
+### 14.1 Règles propres au lot 6
+| N° | Règle | Source |
+|---|---|---|
+| PLA-01 | **Campagne** : de mai à avril, désignée par ses deux années (« 2027-2028 ») ; une seule par année de départ ; créée par la coordination. La campagne **en cours** est celle qui contient le jour ; la campagne **à venir** est la suivante, si elle est créée. Les mois se comptent de mai (1er mois) à avril (12e mois) | F04-R01, E-08, E-09 |
+| PLA-02 | **Unité** : celle du produit planifiable, kg ou pièces (D-110), en nombres entiers, sur tous les écrans de la planification. L'**équivalent en colis** (« environ 30 colis ») s'affiche quand le produit planifiable a un **conditionnement de référence** (nouveau champ facultatif) : quantité ÷ poids net ou nombre de pièces de ce conditionnement, arrondi ; il n'est jamais saisi. Sans conditionnement de référence, rien n'est deviné. Un produit planifiable resté « en colis » s'affiche en colis | F04-R15, F04-T07 |
+| PLA-03 | **Ventes estimées** : la coordination tape, par produit planifiable et par mois, les ventes qu'elle estime (entier, 0 ou plus) ; elle les change quand elle veut ; chaque changement est tracé. Les ventes de l'an passé sont dans l'outil de vente, pas encore lues (D-077, D-092) : rien n'est calculé à leur place | E-09, F04-R08 |
+| PLA-04 | **Lot** : fixé par le conseil d'administration, tapé par la coordination : produit planifiable actif, débouché ou « tous débouchés », **quantité par mois** (de 1 à 1 000 000) et **période** (mois de début et de fin dans la campagne, début avant ou égal à la fin). Numéro dans la campagne (« lot 3 ») pour en parler en réunion. Modifiable à tout moment (quantité, mois, débouché), dupliqué, supprimé puis remis (« Annuler ») ; jamais effacé ; tout est tracé. Aucune règle automatique : trop ou pas assez se tranche en réunion plénière | E-09, E-11, E-13 |
+| PLA-05 | **Positionnement** ouvert ou fermé par la coordination (en général en septembre). Ouvert : les fermes voient tous les lots actifs de la campagne et peuvent en demander. Fermé : elles voient seulement leurs parts et leurs demandes | E-09, E-10 |
+| PLA-06 | **Demande de lot** (ferme) : **lot entier ou demi-lot**, seulement quand le positionnement est ouvert, sur un lot actif, une seule demande en attente par lot et par ferme, ni quand la ferme a déjà une part de ce lot, ni quand le lot est déjà attribué en entier ; elle peut la **retirer** tant qu'elle attend. La coordination la voit tout de suite (repère « demandé » dans le tableau de la réunion) | E-10 ; maquette v25 |
+| PLA-07 | **Parts** (coordination, en réunion) : pour chaque lot, la part de chaque ferme active, qu'elle ait demandé ou non : à l'écran ¼, ½, ¾ ou 1 ; dans l'API, de 1 à 100 % ; 0 retire la part. Enregistrée tout de suite ; « Annuler » à l'écran renvoie la valeur d'avant. Deux personnes qui changent le même lot en même temps : la seconde est refusée (version du lot, E2.1). Une somme des parts au-dessus de 100 % est **signalée** (« plus que le lot »), jamais bloquée | E-11, E-12 |
+| PLA-08 | **Répondre aux demandes** (coordination) : d'un geste, chaque demande en attente de la campagne reçoit sa réponse d'après le tableau : **acceptée**, avec la part attribuée, si la ferme a une part du lot ; sinon **refusée** avec « Non retenu en réunion plénière. », ou « Lot supprimé en réunion plénière. » si le lot est supprimé. La ferme voit la réponse ; aucun message n'est envoyé hors de l'outil | E-10, E-12 ; maquette v25 |
+| PLA-09 | **Planification d'une ferme = calculée**, jamais saisie : pour chaque lot actif où elle a une part, quantité par mois × part, arrondie à l'unité, sur les mois du lot, rangée par produit planifiable et par débouché (« tous débouchés » à part). Un changement de part ou de lot se voit tout de suite. La ferme la lit à tout moment, **en lecture seule**, pour la campagne en cours et pour la campagne à venir si elle y a des parts | E-08, E-10 |
+| PLA-10 | **Aléa de planification** (ferme) : produit planifiable, campagne, débouché (facultatif), **moins ou plus** que planifié, ampleur **en pourcentage** (facultative ; de 1 à 100 en moins, de 1 à 1 000 en plus), mois à partir duquel (facultatif), **motif obligatoire** (mauvaises conditions climatiques, maladie ou ravageur, erreur humaine, autre), un mot (facultatif). Pour information : la planification ne change pas. Jamais modifié ensuite. La coordination le voit tout de suite et le marque « pris en compte » ; la ferme voit « Envoyé, pas encore lu » puis « Pris en compte » | F04-R13, E-15, E-16, T-05 |
+| PLA-11 | **Fermes sans disponibilité** : une ferme qui a signalé un aléa « moins, 100 % » sur un produit planifiable pour la campagne est **grisée et rangée en bas** pour ce produit dans les vues de la coordination, avec un filtre « masquer les fermes sans disponibilité » ; sa planification ne change pas. Le « disponible réel à zéro » (F12-R26) vient avec le lot 10 bis | F04-R14, T-08, D-112 |
+| PLA-12 | **Vues de la coordination** : par produit planifiable et par mois, ventes estimées, total des lots et total attribué (quantité × somme des parts, jusqu'à 100 %), un mois **surligné** quand les lots dépassent les ventes estimées ; tableau lots × fermes de la réunion, avec les demandes ; planification qui en découle, par ferme ; planification en cours, produit par ferme ; aléas non lus d'abord. Listes **repliées** par défaut, « Tout déplier » | E-09, E-12, E-17 |
+| PLA-13 | **Droits** : coordination pour tout ; bureau en lecture ; une ferme lit les lots quand le positionnement est ouvert, ses parts, ses demandes, ses aléas et sa planification ; d'un lot, elle voit la part déjà attribuée et le nombre d'autres demandes, **jamais le nom des autres fermes** ni leur planification | cadre commun |
+| PLA-14 | **Traces** : campagne, ouverture et fermeture du positionnement, ventes estimées, lots, parts, demandes, réponses, aléas, prise en compte, au journal (qui, quand, avant, après). **Pas dans ce lot** : « Planifié, offert, vendu », taux de réalisation, lecture par semaine, prévisions de manque (F04-R02, R05, R06, R12 : lot 10) ; reprise des planifications de Zandoly (lot 13) ; aucun message envoyé hors de l'outil | F24, D-123 |
+
+### 14.2 Objets
+| Objet | Champs | Contraintes |
+|---|---|---|
+| Produit planifiable (complément) | conditionnement de référence (facultatif) | conditionnement actif, avec un poids net (kg) ou un nombre de pièces (pièces) |
+| Campagne de planification | année de départ, positionnement ouvert (oui, non), créée le et par, version | année unique ; mois de mai de l'année de départ à avril de la suivante |
+| Ventes estimées | campagne, produit planifiable, douze quantités (mai à avril), version | unique (campagne, produit planifiable) ; quantités entières, 0 ou plus |
+| Lot de planification | campagne, numéro, produit planifiable, débouché (vide = tous), quantité par mois, mois de début, mois de fin, état (actif, supprimé), version | numéro unique dans la campagne ; quantité de 1 à 1 000 000 ; mois de 1 à 12, début ≤ fin ; jamais effacé |
+| Part de lot | lot, ferme, part (en %, de 1 à 100), changée le et par | unique (lot, ferme) ; retirée quand elle passe à 0 ; tout changement augmente la version du lot |
+| Demande de lot | lot, ferme, part demandée (100 ou 50), état (en attente, retirée, acceptée, refusée), demandée le et par, réponse le et par, part attribuée, motif du refus | une seule demande en attente par (lot, ferme) ; jamais modifiée après la réponse |
+| Aléa de planification | campagne, ferme, produit planifiable, débouché (facultatif), sens (moins, plus), pourcentage (facultatif), mois à partir duquel (facultatif), motif, mot, envoyé le et par, pris en compte le et par | jamais modifié, sauf la prise en compte, une seule fois |
+
+### 14.3 Catalogue des actions du lot 6
+Lectures : niveau 1 ; demander, retirer, signaler un aléa (ferme), ventes estimées, lots, parts, positionnement, « pris en compte » (coordination) : niveau 2 ; créer une campagne, répondre aux demandes : niveau 3. Toute écriture accepte la simulation et la clé de demande (M-10).
+
+| Action | Effet | Lot |
+|---|---|---|
+| planification.campagnes | liste des campagnes, avec la campagne en cours et la campagne à venir | 6.2 |
+| planification.lire | coordination et bureau : une campagne entière (ventes estimées, lots, parts, demandes, aléas, planification de chaque ferme) ; ferme : les lots visibles (PLA-05, PLA-13), ses parts, ses demandes, ses aléas | 6.2 |
+| planification.ma_planification | ferme : sa planification calculée d'une campagne, par produit planifiable, débouché et mois, avec l'équivalent en colis ; coordination et bureau : celle d'une ferme donnée | 6.2 |
+| planification.creer_campagne | crée la campagne d'une année de départ | 6.2 |
+| planification.positionnement | ouvre ou ferme le positionnement d'une campagne (version vue) | 6.2 |
+| planification.estimer | remplace les douze ventes estimées d'un produit planifiable (version vue s'il y en a déjà) | 6.2 |
+| planification.creer_lot | crée un lot (produit planifiable, débouché ou tous, quantité par mois, mois de début et de fin) | 6.2 |
+| planification.modifier_lot | change quantité, mois ou débouché d'un lot, ou le supprime ou le remet (version vue) | 6.2 |
+| planification.changer_part | donne, change ou retire la part d'une ferme dans un lot (version du lot vue) | 6.2 |
+| planification.demander | demande d'une ferme : lot entier ou demi-lot | 6.2 |
+| planification.retirer | retire une demande en attente | 6.2 |
+| planification.repondre | répond d'un geste aux demandes en attente d'une campagne d'après les parts | 6.2 |
+| planification.signaler_alea | aléa de planification d'une ferme | 6.2 |
+| planification.alea_pris_en_compte | la coordination marque un aléa « pris en compte » | 6.2 |
+| produits_planifiables.creer et .modifier (complément) | conditionnement de référence | 6.2 |
+| journee.resume (complément) | coordination : demandes de lot en attente, aléas non lus ; ferme : positionnement ouvert, réponses à ses demandes | 6.2 |
