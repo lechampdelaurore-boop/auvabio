@@ -264,7 +264,7 @@ Chaque geste d'écran correspond à une action (F25-R01, F25-T01). Colonne « Ni
 | idees.signaler | boîte à idées (F24-R09) | tous | 2 |
 
 ## 8. Objets esquissés pour les lots 5 à 13 (à figer après les retours)
-Les lignes « Véhicule », « Compléments pour la jauge » et « Chargement en plus » sont **figées au § 10** (lot 14, D-107), qui l'emporte. La ligne « Offre, ligne d'offre » est **figée au § 11** (lot 5, D-120), qui l'emporte.
+Les lignes « Véhicule », « Compléments pour la jauge » et « Chargement en plus » sont **figées au § 10** (lot 14, D-107), qui l'emporte. La ligne « Offre, ligne d'offre » est **figée au § 11** (lot 5, D-120), qui l'emporte. Les lignes « Prix » et « Mercuriale » sont **figées au § 12** (lot 7, D-121), qui l'emporte.
 | Objet | Champs pressentis | Question qui peut le changer |
 |---|---|---|
 | Offre, ligne d'offre | ferme, date de vente, débouché, état (brouillon, envoyée, validée, close), mot pour la coordination (facultatif, F05-R11) ; produit, quantité en colis | retours des producteurs (E-21, E-22) |
@@ -464,3 +464,47 @@ Toutes commencent par « offres. ». Lectures : niveau 1 ; saisie de la ferme : 
 | offres.lignes.refuser / retablir | refus d'une ligne avec motif, ou retour sur ce refus | 5.2 |
 | offres.corriger | modification par la coordination, avec motif, à tout moment jusqu'au jour de livraison (sauf livraison annulée) ; l'état de l'offre ne change pas ; la ferme est prévenue | 5.2 |
 | offres.changement.demander | requête de changement de disponibilité (ferme) ; la validation passe par les actions du circuit des requêtes | 5.5 |
+
+## 12. Lot 7 : prix communs et mercuriale (D-119, D-121)
+Statut : **version 1, figée pour le lot 7** (17/12/2026, Opus 5.5 · Élevé, D-121). Elle remplace, pour ce lot, les lignes « Prix » et « Mercuriale » du § 8. Exemples et chiffres : [scénarios du lot 7](scenarios/lot-07.md), entièrement fictifs (prix inventés). Écrans : maquette principale validée (v25, D-119), écrans « Prix » et « Mercuriale » de la coordination, prix affiché dans « Mon offre » de la ferme.
+
+### 12.1 Règles propres au lot 7
+| N° | Règle | Source |
+|---|---|---|
+| PRX-01 | **Un prix commun par produit** : le « prix de vente client HT, commission incluse », décidé en commun par le groupe prix et **saisi par la coordination** ; la ferme ne le change jamais et le voit pour information. Le Cageot ne tient ni prix payé à la ferme, ni marge, ni remise, ni règle à coefficient : facturation et remises sont dans l'outil de vente (D-077) ; F19 reste l'exigence de l'association pour cette partie. Les limites de la délégation de l'employé de la coordination se règlent hors de l'outil (D-073) | E-04, E-35, D-073, D-077 |
+| PRX-02 | **Unité du prix** : au kilo, à la pièce ou au colis ; l'écran propose d'office le kilo pour un produit au kilo, la pièce pour un produit à la pièce dont le conditionnement donne le nombre de pièces, le colis sinon. Le **prix du colis** se calcule : prix × poids du colis en kg, ou × nombre de pièces, arrondi au centime le plus proche. Montants en centimes entiers (M-06) | maquette v25 (écran « Prix ») ; M-06 |
+| PRX-03 | **Un prix par débouché ou un seul** (question encore ouverte, D-119) : le modèle permet les deux. Le prix **commun** vaut pour tous les débouchés ; un prix **particulier** à un débouché l'emporte pour ce débouché. L'écran part du prix commun ; le prix particulier se saisit en choisissant le débouché | premier-chantier-lots § 3 ; F06-R03 |
+| PRX-04 | **Prix daté, jamais modifié** : chaque saisie est valable à partir d'un jour (aujourd'hui par défaut, jamais un jour passé) ; un nouveau prix remplace l'ancien à partir de son jour, l'ancien reste dans l'historique ; « retirer le prix » écrit une saisie sans montant. Le prix d'un produit pour une livraison = la dernière saisie valable au plus tard le jour de livraison des clients, prix particulier du débouché d'abord, prix commun ensuite | F19-R04 (daté) ; M-03 |
+| PRX-05 | **Garde-fou de saisie** : un prix plus de trois fois plus haut ou plus bas que le précédent du même produit (même débouché) demande une confirmation (« 21,00 € le kg, avant 2,10 € ») ; montant de 1 centime à 10 000 € par unité | F06 § 7 (écart fort), sur le modèle de OFF-07 |
+| MER-01 | **Une mercuriale par date de vente**, donc par jour de livraison, tournée et débouché (D-082). Ses lignes : les produits actifs permis pour ce débouché qui ont une offre comptée (MER-02) ou du stock vendable (MER-03) | F06-R01, D-082 |
+| MER-02 | **Offert** = somme des lignes non refusées des offres **envoyées ou validées** de la date de vente, dont « à valider » (offres envoyées) affiché à part, avec le bandeau « N colis viennent d'offres pas encore validées » et le lien vers « Offres reçues » ; les brouillons ne comptent pas | maquette v25 ; F05-R04 |
+| MER-03 | **Stock vendable** = lots du produit au niveau positif à l'instant du calcul, sauf les lots en transit et les lots dont la DLC ou la DDM tombe avant le jour de livraison des clients. Le même stock paraît dans la mercuriale de chaque débouché du jour : l'écran le dit (« stock commun à tous les débouchés ») ; un lot dont la date limite tombe dans les 3 jours qui suivent la livraison est signalé « DLC proche » (réglage `mercuriale.dlc_proche_jours`, 3 au départ) | F06-R02, T-18 ; maquette v25 |
+| MER-04 | **Déjà commandé : pas encore connu** : les commandes des clients sont dans l'outil de vente (D-077) ; Le Cageot ne les retranche pas et l'écran l'écrit (« commandes prises : pas encore lues dans l'outil de vente ») ; la soustraction de F06-R01 viendra avec la lecture par l'API d'OTF (D-092), comme pour OFF-10 | D-077, D-092, OFF-10, E-39 |
+| MER-05 | **Disponible** = offert + stock vendable ; **prix** = prix en vigueur pour ce débouché au jour de livraison (PRX-04), à l'unité et au colis | F06-R01, F06-R03 |
+| MER-06 | **Calculée à chaque ouverture**, jamais stockée en brouillon (toujours à jour, F06-R12) ; **« Publier »** fige une **version** numérotée (1, 2…) avec ses lignes, l'heure et l'auteur ; une version publiée ne change jamais ; publier à nouveau crée la version suivante | F06-R04, F06-R05 |
+| MER-07 | **Changements depuis la dernière publication** : produit nouveau, produit retiré, disponible « a → b », prix « a → b » ; la case « Ne voir que les changements et alertes » ne garde que ces lignes et celles en alerte | F06-R04 ; maquette v25 |
+| MER-08 | **Alertes** : prix manquant (la ligne **n'est pas publiée**, message « Prix client manquant pour P ») ; offres à valider ; DLC proche ; écart fort, quand le disponible d'un produit est plus de trois fois plus haut ou plus bas que dans la version précédente : la publication demande une confirmation | F06 § 7 |
+| MER-09 | **Publication** par la coordination seulement (niveau 3), jamais automatique ; refusée pour une date de vente annulée ou dont le jour de livraison est passé ; la personne qui publie donne la dernière version qu'elle a vue, pour que deux personnes ne publient pas l'une sur l'autre sans le savoir (conflit, comme E2.1). La recopie dans l'outil de vente reste faite par une personne (règle 5 du projet, D-033) | F06-R05, E2.1, D-033 |
+| MER-10 | **Tableau prêt à recopier** (D-033) : pour une version publiée, une ligne par produit au disponible positif : produit, conditionnement, disponible en colis, prix HT de l'unité et du colis ; à copier d'un geste (texte séparé par des tabulations) ou à télécharger (CSV) ; **aucun nom de ferme** | D-033, F06-R08, F06-R11 |
+| MER-11 | **Côté ferme** : dans « Mon offre », chaque produit montre son prix en vigueur pour la livraison et son montant ; le total en euros dit « commission incluse » ; le libellé complet « Prix de vente client HT, commission incluse » paraît une fois par écran. La ferme ne voit pas la mercuriale (Q-034 ouverte) | E-04, E-35, E-37 ; OFF-03 |
+| MER-12 | **Pas dans ce lot** : écriture dans la boutique d'OTF (F06-R06, F06-R15, après accord écrit), bons plans et anti-gaspillage (F06-R09, R13, Q-024), alertes de F06-R10, mercuriale imprimable en PDF, veille des prix (D-115) | D-024, D-115 |
+
+### 12.2 Objets
+| Objet | Champs | Contraintes |
+|---|---|---|
+| Prix | produit, débouché (vide = commun), unité (kg, pièce, colis), montant en centimes par unité (vide = prix retiré), valable du (jour), saisi le, saisi par, version | jamais modifié ni effacé (PRX-04) ; unité « kg » seulement si le produit a un poids par colis, « pièce » seulement si son conditionnement donne le nombre de pièces ; montant de 1 à 1 000 000 centimes |
+| Mercuriale (version publiée) | date de vente, numéro de version, publiée le, publiée par, nombre de lignes | unique (date de vente, numéro) ; jamais modifiée |
+| Ligne de mercuriale | mercuriale, produit, offert (colis), dont à valider, stock vendable (colis), disponible (colis), unité du prix, prix de l'unité (centimes), prix du colis (centimes) | unique (mercuriale, produit) ; seulement les produits au prix connu (MER-08) ; jamais modifiée |
+
+### 12.3 Catalogue des actions du lot 7
+Lectures : niveau 1 ; saisie d'un prix et publication : niveau 3 (effet visible aussitôt par les fermes, ou figé). Toute écriture accepte la simulation et la clé de demande (M-10). Rôles : coordination pour tout ; bureau en lecture ; ferme : seulement les prix (lecture), jamais la mercuriale.
+
+| Action | Effet | Lot |
+|---|---|---|
+| prix.lire | les produits actifs avec, pour un jour et un débouché (facultatifs), le prix commun, le prix particulier, le prix en vigueur, l'unité, le prix du colis et la dernière mise à jour ; recherche par nom | 7.2 |
+| prix.historique | toutes les saisies d'un produit, de la plus récente à la plus ancienne | 7.2 |
+| prix.fixer | une ou plusieurs saisies (produit, débouché ou commun, unité, montant ou retrait, valable du) ; confirmation demandée pour un écart fort (PRX-05) ; tout ou rien | 7.2 |
+| mercuriale.dates | les dates de vente à venir (deux semaines) et, pour chacune, la dernière version publiée et l'heure | 7.2 |
+| mercuriale.calculer | pour une date de vente : lignes (offert, à valider, stock, disponible, prix, DLC proche), changements depuis la dernière publication, alertes, dernière version | 7.2 |
+| mercuriale.publier | publie une nouvelle version (dernière version vue, confirmation des écarts forts) | 7.2 |
+| mercuriale.lire_publiee | une version publiée (la dernière par défaut), avec le tableau prêt à recopier | 7.2 |

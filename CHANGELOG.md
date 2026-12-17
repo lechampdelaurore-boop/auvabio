@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (lot 7.1 : modèle et scénarios des prix et de la mercuriale, D-121)
+- docs/cahier-des-charges/ : modele-des-donnees.md (§ 12, PRX-01 à PRX-05, MER-01 à MER-12, catalogue prix.* et mercuriale.*) ; scenarios/lot-07.md (S07-01 à S07-25) ; scenarios/README.md ; F06 et F19 (statut) ; premier-chantier-lots.md (découpage du lot 7).
+- docs/ : D-121 ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
+
 ## 2026-12-16 (lot 5.5 : changement de disponibilité, D-120)
 - logiciel/ : type de requête « changement_disponibilite » (cible = ligne d'offre ; jamais validé « sans écart ») ; action offres.changer_disponibilite ; réglage offres.changement.jusqua (« bon_commande » par défaut, ou « livraison ») ; offres.lire rend changement_possible et les demandes de changement ; « Mon offre » : formulaire « Changer ma disponibilité » et « Mes demandes de changement » ; écran « Requêtes » : libellé du type, motif de la ferme, « Refuser » pour ces demandes, gestes sous chaque ligne ; essais S05-21 à S05-27.
 - docs/cahier-des-charges/modele-des-donnees.md : offres.changer_disponibilite au catalogue (§ 11.3).

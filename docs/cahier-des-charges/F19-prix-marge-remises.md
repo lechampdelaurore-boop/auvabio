@@ -1,6 +1,6 @@
 # F19 — Prix, marge et remises (vente pour le compte des fermes)
 
-Statut : **brouillon à valider**. Toutes les règles de prix et de marge sont des **décisions du bureau** ; ce document décrit le mécanisme, pas les montants. Aucun prix réel dans le dépôt. Marques de source : [README](README.md) § 1.2.
+Statut : **brouillon à valider** ; le prix étant commun et décidé par le groupe prix (E-04), Le Cageot ne tient que ce prix commun (modèle des données § 12, PRX-01 à PRX-05, D-121) ; prix payé à la ferme, marge et remises sont du côté de l'outil de vente (D-077), pour lequel cette fiche reste l'exigence de l'association. Toutes les règles de prix et de marge sont des **décisions du bureau** ; ce document décrit le mécanisme, pas les montants. Aucun prix réel dans le dépôt. Marques de source : [README](README.md) § 1.2.
 
 ## 1. Objectif
 Calculer pour chaque ligne vendue le **prix payé à la ferme**, le **prix facturé au client** et la **marge de l'association**, selon des règles écrites par débouché, par produit ou par client, avec les remises (« bons plans », appels d'offres, promotions), et savoir qui supporte chaque remise.
