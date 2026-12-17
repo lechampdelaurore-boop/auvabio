@@ -4,6 +4,10 @@
 - AGENTS.md (reprise : modèle et effort vérifiés sur le réglage réel ; liste des registres ; nouvelle section « Travailler avec OTF ») ; docs/DECISIONS.md (second complément de D-129) ; docs/cooperation-otf/README.md, projet-accord-collaboration.md, questions-lot-14.md, modeles/README-regles.md ; docs/cahier-des-charges-module-collectif.md (§ 2.2, § 2.5) ; docs/cahier-des-charges/ : F21-lien-avec-otf.md, fonctions-cote-otf.md, premier-chantier-lots.md (§ 4), premiere-version.md, questions-ouvertes.md (Q-029, Q-051, Q-062, Q-066) ; docs/outils/otf-vente.md, comparatif.md, couverture.md (nouveau § 2 bis) ; docs/ROADMAP.md (§ 3.10) ; docs/ETAT_DU_PROJET.md.
 - Corrections datées du 17/12/2026, sans effacer l'état d'origine. Aucun code dans cette PR.
 
+## 2026-12-17 (lot 11.2 : étiquettes de lot côté serveur, D-130)
+- logiciel/ : `src/lib/metier/code128.ts` (Code 128, jeu B, sans dépendance) et ses essais ; `src/lib/server/stock/etiquettes.ts` et action `stock.lots.etiquettes` (coordination, bureau ; au plus 200 ; format `a4` ou `rouleau`) ; essais sur base des scénarios S11.
+- docs/ : premier-chantier-lots.md, ETAT_DU_PROJET.md, ROADMAP.md (étape 11).
+- Aucune migration.
 ## 2026-12-17 (second passage sur la révision de la roadmap, complément de D-129)
 - docs/DECISIONS.md (D-129 : écart de réglage noté, complément du second passage) ; docs/ROADMAP.md (lignes 10 et 12 du tableau, § 2, § 3.4 bis, 9.7, § 3.10, § 3.12, § 3.13) ; docs/cooperation-otf/code-otf-libre.md (§ 1, § 2, § 4 questions 15 à 17, § 5) ; docs/cahier-des-charges/questions-ouvertes.md (Q-070 à Q-072) ; docs/outils/otf-vente.md (§ 5) ; docs/cahier-des-charges/F21-lien-avec-otf.md (limites) ; docs/ETAT_DU_PROJET.md.
 - Aucun code dans cette PR.

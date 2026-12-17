@@ -27,6 +27,7 @@ import {
 } from '../../stock/justificatifs';
 import { ajouterPhoto, listerPhotos } from '../../stock/photos';
 import { calendrierDesReleves } from '../../stock/calendrier-releve';
+import { etiquettesDesLots, ETIQUETTES_MAX } from '../../stock/etiquettes';
 // Enregistre le type de requête « relevé de stock » (lot 3.2).
 import '../../stock/releve';
 import { definirAction, TOUS_LES_ROLES } from '../action';
@@ -458,4 +459,41 @@ export const stockRelevesCalendrier = definirAction({
 	parametres: {},
 	exemple: {},
 	executer: async ({ ex, instant }) => calendrierDesReleves(ex, instant)
+});
+
+export const stockLotsEtiquettes = definirAction({
+	nom: 'stock.lots.etiquettes',
+	description: `Étiquettes de lot à imprimer (10 × 6 cm) : pour les numéros donnés (un lot vide compris), ou à défaut pour tous les lots non vides, d’un type au besoin ; au plus ${ETIQUETTES_MAX}. Chaque étiquette donne le produit, le conditionnement et la caisse, la ferme, l’entrée, la DLC, la zone, le type et les barres du code-barres Code 128 du numéro (« 1 » barre, « 0 » espace) ; avec le format d’impression en vigueur (a4 ou rouleau).`,
+	niveau: 1,
+	ecriture: false,
+	roles: ['coordination', 'bureau'],
+	parametres: {
+		lots: {
+			type: 'json',
+			description: `Liste de numéros de lot (« L-26-00001 »), au plus ${ETIQUETTES_MAX}`
+		},
+		type_stock: {
+			type: 'liste',
+			valeurs: TYPES_STOCK,
+			description: 'Sans numéros : seulement ce type'
+		},
+		a
+	},
+	exemple: { lots: ['L-26-00001'] },
+	executer: async ({ ex, appelant, instant }, p) => {
+		if (
+			p.lots !== undefined &&
+			(!Array.isArray(p.lots) ||
+				p.lots.some((n: unknown) => typeof n !== 'string' || n.length > 30))
+		) {
+			throw new RegleNonRespectee('« lots » : une liste de numéros de lot est attendue');
+		}
+		const r = await etiquettesDesLots(
+			ex,
+			appelant.droits,
+			{ numeros: p.lots as string[] | undefined, typeStock: p.type_stock },
+			p.a ?? instant
+		);
+		return { format: r.format, etiquettes: r.etiquettes.map(versApi) };
+	}
 });
