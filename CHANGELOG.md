@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (premières réponses du développeur d'OTF : question 7)
+- docs/cooperation-otf/code-otf-libre.md (§ 4 question 7 marquée répondue, § 6 tableau, nouveau § 7) ; ETAT_DU_PROJET.md.
+- Aucun code.
+
 ## 2026-12-17 (annonce du développeur d'OTF : installation locale, méthode de contribution à venir ; complément de D-126)
 - docs/ : cooperation-otf/code-otf-libre.md (§ 6) ; DECISIONS.md (complément de D-126) ; cahier-des-charges/questions-ouvertes.md (Q-073) ; ROADMAP.md (étape 3 ter, sous-étape 10.2) ; ETAT_DU_PROJET.md.
 - Aucun code.

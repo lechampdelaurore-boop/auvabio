@@ -54,7 +54,7 @@ Dans l'ordre ; les cinq premières sont les plus importantes. Chacune avec notre
 4. **Écrit pour l'API** : confirmation écrite de l'accord oral du 29/11/2026 pour l'écriture par l'API, de la limite de 8 requêtes par seconde et des quotas par jour selon l'offre (Q-051, D-024). *Recommandation : par courriel, avec le périmètre (disponibilités de la boutique d'abord, D-023).*
 5. **Licence et propriété** : confirme-t-il « AGPL-3.0 ou ultérieure », sans cession de droits, chaque contributeur restant titulaire de son code ? Voit-il un inconvénient à ce que Le Cageot passe sous la même licence ? L'option B (contribution rémunérée, D-030) est-elle envisageable dans ce cadre ? *Recommandation : confirmation par écrit ; l'option B en question ouverte, sans chiffre.*
 6. **Technique** : en voie 3, accepte-t-il une réécriture progressive en PHP et Lime selon ses règles ? Quels documents lui seraient utiles dès maintenant (règles métier, scénarios chiffrés, maquettes) ? *Recommandation : ne pas changer la technique du Cageot pendant la preuve de concept.*
-7. **Dépôt public** : à quel rythme la copie publique est-elle mise à jour, et quel délai entre une contribution fusionnée et sa mise en service ? *Recommandation : le savoir pour planifier.*
+7. **Dépôt public** : à quel rythme la copie publique est-elle mise à jour, et quel délai entre une contribution fusionnée et sa mise en service ? *Recommandation : le savoir pour planifier.* → **Répondue le 17/12/2026 : voir § 7.**
 8. **Fonctions de la vente** (fonctions-cote-otf.md) : la facturation du mois en un clic, le nombre de colis par type de caisse sur le bon de livraison et la facture, le total de colis par client : contributions possibles de notre part, ou développement par OTF ? Comment la facture électronique (dont seul le lien avec la plateforme agréée n'est pas publié) suivrait-elle ? (Q-062, Q-064, D-093) *Recommandation : laisser à OTF ce qui touche la facture électronique.*
 9. **Test** : une structure de test sur l'API de test pour l'association ? Peut-on s'appuyer sur la base de démonstration de l'installation locale pour nos essais ? *Recommandation : oui, avant toute écriture réelle.*
 10. **Offre et prix pour une association** : abonnement unique ou un par ferme, et quelle offre pour l'API (Gestion ou Pilotage) ? *Recommandation : c'est la grande inconnue du budget ; la poser.*
@@ -106,7 +106,7 @@ Ce que les réponses du développeur d'OTF changeraient :
 | 9. Structure de test, base de démonstration | **répondue** | installation locale complète, sur la base de démonstration ou sur les données d'une ferme ; le bac à sable reste décrit par la documentation de l'API |
 | 16. Boutique collective et notifications dans le bac à sable | **à vérifier nous-mêmes** | une installation locale permet de créer plusieurs structures et d'essayer une boutique collective ; en local, les e-mails ne partent que vers les adresses déclarées en développement (INSTALL.md) |
 | 3. Interlocuteur et canal | **en partie** | le canal public est la Discussion de Construire, où publie la développeuse chargée des contributeurs ; reste à savoir qui suit notre projet |
-| 7, 17, et le « comment » des questions 1 et 6 | **en partie** | la méthode pour retenir ou non une contribution n'existe pas encore : annoncée « dans les semaines à venir », présentée en visio début 2027 ; reste à demander une tendance pour la planification et le stock collectifs |
+| 17, et le « comment » des questions 1 et 6 | **en partie** | la méthode pour retenir ou non une contribution n'existe pas encore : annoncée « dans les semaines à venir », présentée en visio début 2027 ; reste à demander une tendance pour la planification et le stock collectifs |
 | 1, 2, 4, 5, 8, 10 à 15 | ouvertes | rien de nouveau |
 
 **Ce que cela change pour nous** [S] :
@@ -114,4 +114,15 @@ Ce que les réponses du développeur d'OTF changeraient :
 - **Données** : la base de démonstration d'OTF suffit pour l'étude d'écart et les essais ; les données réelles d'une ferme n'y sont pas nécessaires. Si on les charge un jour, elles restent sur une machine de François et n'entrent jamais dans ce dépôt (règle 5).
 - **Les manques de l'API** relevés par l'étude d'écart pourront être proposés dans le sujet « Vos besoins pour l'API » de la Discussion de Construire, plutôt qu'en contribution au code : c'est la suite la plus légère. C'est un contact extérieur : François décide.
 - Question posée à François : Q-073.
+
+## 7. Premières réponses du développeur d'OTF (17/12/2026, 20 h 44 et 20 h 47, message privé transmis par François)
+**Question 7 : répondue** [D] :
+- **Rythme du dépôt public** : la copie publique sera mise à jour **toutes les semaines**. OTF ajoute ou modifie environ 300 000 lignes par semaine et pousse 300 à 400 modifications par jour ; le rythme hebdomadaire a été choisi pour faciliter le suivi.
+- **Délai entre une contribution fusionnée et sa mise en service** : pas encore connu, « tout reste à inventer ». La principale difficulté pour OTF sera de **garantir la sécurité** des contributions fusionnées.
+
+**Ce que cela change pour nous** [S] :
+- Le dépôt public peut avoir jusqu'à une semaine de retard sur le service en ligne : l'étude d'écart (étape 3 ter) note la date de la copie lue, et tout écart avec le service en ligne se vérifie dans le bac à sable (Q-073).
+- Aucune date de mise en service d'une contribution ne peut être promise : la roadmap ne fait dépendre aucun jalon d'une contribution à OTF (étape 12 inchangée, voie 1 par l'API d'abord, D-032).
+- La sécurité étant la première exigence d'OTF, une contribution éventuelle sera petite, testée et relue avant d'être proposée.
+
 
