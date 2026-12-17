@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (annonce du développeur d'OTF : installation locale, méthode de contribution à venir ; complément de D-126)
+- docs/ : cooperation-otf/code-otf-libre.md (§ 6) ; DECISIONS.md (complément de D-126) ; cahier-des-charges/questions-ouvertes.md (Q-073) ; ROADMAP.md (étape 3 ter, sous-étape 10.2) ; ETAT_DU_PROJET.md.
+- Aucun code.
+
 ## 2026-12-17 (verdict de la répétition générale de la reprise de Zandoly, D-135)
 - docs/DECISIONS.md (D-135) ; docs/ROADMAP.md (ligne 11) ; docs/ETAT_DU_PROJET.md.
 - Aucun code ; aucun chiffre réel au dépôt.

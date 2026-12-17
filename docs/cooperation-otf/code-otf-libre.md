@@ -92,3 +92,26 @@ Ce que les réponses du développeur d'OTF changeraient :
 | ces fonctions sont déjà prévues par OTF, ou ne sont pas un besoin assez partagé | le jalon 2 attend OTF, ou ces fonctions restent hors d'OTF : à rediscuter avec François, puisque D-077 les place côté OTF |
 | la planification et le stock collectifs peuvent entrer dans OTF, qui les maintiendrait (questions 1 et 11) | la réécriture complète redevient une option ; elle est chiffrée avant toute décision (Q-070) |
 
+## 6. Annonce du développeur d'OTF et sujets de la Discussion de Construire (lus le 17/12/2026 au soir)
+**Ce qui est nouveau** [D] (message du développeur d'OTF sur le salon de discussion « api » d'OTF, 17/12/2026, transmis par François en captures ; sujets publiés par l'équipe d'OTF dans la Discussion de Construire, https://www.ouvretaferme.org/communaute/salon/discussion-de-construire) :
+- OTF parle d'une « première version » du code publié. Le logiciel s'installe **en local avec toutes ses fonctionnalités** ; n'importe quelle IA peut aider à l'installer.
+- **Les données d'une ferme peuvent y être chargées** : on demande l'archive intégrale depuis la page d'export de sa structure, puis on l'importe dans l'installation locale ; la ferme y tourne avec ses produits, ses ventes et son planning ; l'archive ne contient **ni photos, ni e-mails, ni mots de passe** : on crée son accès sur son installation. (INSTALL.md ne décrit pas encore cet import : à faire avec la documentation à venir.)
+- **Dans les semaines à venir**, OTF enrichira la documentation du code source et structurera progressivement une méthode pour **intégrer ou non** les contributions. Une **visio en début d'année** présentera la démarche et ce qu'il sera possible ou non de faire.
+- OTF invite à publier ses expérimentations dans la Discussion de Construire. L'équipe y demande aussi aux développeurs **ce qui leur manque dans l'API** (donnée à lire, action à faire, documentation à éclaircir) pour choisir ce qu'elle ouvre ensuite.
+- Les fichiers README, INSTALL, CONTEXTE-IA et CONTRIBUTING du dépôt public sont inchangés depuis la lecture du matin.
+
+**Les questions du § 4 qui ont déjà une réponse** :
+| Question | État | Réponse lue |
+|---|---|---|
+| 9. Structure de test, base de démonstration | **répondue** | installation locale complète, sur la base de démonstration ou sur les données d'une ferme ; le bac à sable reste décrit par la documentation de l'API |
+| 16. Boutique collective et notifications dans le bac à sable | **à vérifier nous-mêmes** | une installation locale permet de créer plusieurs structures et d'essayer une boutique collective ; en local, les e-mails ne partent que vers les adresses déclarées en développement (INSTALL.md) |
+| 3. Interlocuteur et canal | **en partie** | le canal public est la Discussion de Construire, où publie la développeuse chargée des contributeurs ; reste à savoir qui suit notre projet |
+| 7, 17, et le « comment » des questions 1 et 6 | **en partie** | la méthode pour retenir ou non une contribution n'existe pas encore : annoncée « dans les semaines à venir », présentée en visio début 2027 ; reste à demander une tendance pour la planification et le stock collectifs |
+| 1, 2, 4, 5, 8, 10 à 15 | ouvertes | rien de nouveau |
+
+**Ce que cela change pour nous** [S] :
+- **Une installation locale d'OTF peut servir à l'étude d'écart (étape 3 ter) et aux essais du lien (étape 10)**, en plus du bac à sable : pas de plafond d'appels, la vente et la comptabilité complètes (sauf les liens avec la plateforme de facture électronique, le paiement par carte, la banque et le service d'e-mails), plusieurs structures possibles. Ce qui s'y essaie ne touche pas le vrai service d'OTF. Le bac à sable reste utile pour vérifier le comportement du service en ligne, qui peut être en avance sur le dépôt public.
+- **Données** : la base de démonstration d'OTF suffit pour l'étude d'écart et les essais ; les données réelles d'une ferme n'y sont pas nécessaires. Si on les charge un jour, elles restent sur une machine de François et n'entrent jamais dans ce dépôt (règle 5).
+- **Les manques de l'API** relevés par l'étude d'écart pourront être proposés dans le sujet « Vos besoins pour l'API » de la Discussion de Construire, plutôt qu'en contribution au code : c'est la suite la plus légère. C'est un contact extérieur : François décide.
+- Question posée à François : Q-073.
+
