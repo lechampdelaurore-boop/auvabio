@@ -32,7 +32,8 @@ export interface Ecran {
 export const ECRANS: Record<string, Ecran> = {
 	fermes: {
 		titre: 'Fermes',
-		description: 'Fermes adhérentes : nom court, état, secteur de livraison.',
+		description:
+			'Fermes adhérentes : nom court, état, secteur de livraison, minimum de livraison en colis (commande de stock).',
 		lister: 'fermes.lister',
 		creer: 'fermes.creer',
 		modifier: 'fermes.modifier',
@@ -40,7 +41,8 @@ export const ECRANS: Record<string, Ecran> = {
 			{ cle: 'nom_court', titre: 'Nom court' },
 			{ cle: 'nom', titre: 'Nom' },
 			{ cle: 'etat', titre: 'État' },
-			{ cle: 'secteur_id', titre: 'Secteur' }
+			{ cle: 'secteur_id', titre: 'Secteur' },
+			{ cle: 'minimum_livraison_colis', titre: 'Minimum (colis)' }
 		]
 	},
 	secteurs: {
