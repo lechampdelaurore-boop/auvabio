@@ -70,7 +70,7 @@ type ProduitPlanifiableLu = {
 	parColis: number | null;
 };
 
-async function referentiel(ex: Executant) {
+export async function referentiel(ex: Executant) {
 	const pps = await ex
 		.select({
 			id: produitPlanifiable.id,
@@ -131,9 +131,24 @@ async function referentiel(ex: Executant) {
 	/** Facteur d'un colis du produit vers un colis de référence ; null : ne se convertit pas. */
 	const facteur = new Map<string, number | null>();
 	const ppDuProduit = new Map<string, string>();
+	/** Quantité d'un colis du produit dans l'unité de son produit planifiable (RAP-05) ; null : ne se convertit pas. */
+	const uniteDuProduit = new Map<string, number | null>();
 	for (const pr of produits) {
 		const pp = parPp.get(pr.ppId);
 		ppDuProduit.set(pr.id, pr.ppId);
+		uniteDuProduit.set(
+			pr.id,
+			!pp
+				? null
+				: pp.unite === 'colis'
+					? pr.conditionnementId === pp.referenceId
+						? 1
+						: null
+					: uniteParColis(pp.unite, {
+							poidsNetGrammes: pr.poidsNetGrammes,
+							unitesParColis: pr.unitesParColis
+						})
+		);
 		if (!pp || pp.parColis === null) {
 			facteur.set(pr.id, null);
 			continue;
@@ -164,7 +179,7 @@ async function referentiel(ex: Executant) {
 		);
 		return candidats.find((p) => p.deboucheId === null) ?? candidats[0] ?? null;
 	};
-	return { parPp, facteur, ppDuProduit, produitDeReference };
+	return { parPp, facteur, ppDuProduit, uniteDuProduit, produitDeReference };
 }
 
 // ——— Lecture d'une semaine (ENT-04 à ENT-14) ———

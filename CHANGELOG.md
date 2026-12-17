@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (lot 10.2 : rapports côté serveur, D-128)
+- logiciel/ : src/lib/metier/rapports.ts (période, répartition jour par jour du planifié et des ventes, taux, mois de la campagne, CSV) ; src/lib/server/rapports/rapports.ts ; actions `rapports.planifie_offert_vendu` et `rapports.exporter` (journal des accès) ; `referentiel` de l'aide aux entrées partagé (quantité d'un colis dans l'unité du produit planifiable) ; tests S10-02 à S10-14 et `rapports.spec.ts`. Aucune migration.
+- docs/ : ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
+
 ## 2026-12-17 (lot 10.1 : modèle et scénarios des rapports, D-128)
 - docs/ : DECISIONS.md (D-128) ; modèle des données § 17 (règles RAP-01 à RAP-10, catalogue) ; scenarios/lot-10.md (S10-01 à S10-14) et README des scénarios ; premier-chantier-lots.md (lot 10) ; F22 (statut) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
 - Aucun code dans cette PR.
