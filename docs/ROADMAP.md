@@ -125,8 +125,8 @@ Réglage de toutes les sous-étapes : celui de l'étape 9, **Opus 5.5 · Élevé
 | 9.9 | Version 1 du cahier des charges, figée | fiche principale « version 1 » ; découpage en tranches (§ 3.12) validé | validation écrite du bureau et de François | à faire |
 
 ### 3.10 Étape 10 — Lien avec OTF : accès à l'API, essais, accord
-- Objectif : obtenir les réponses du développeur d'OTF, l'accès d'application, un environnement de test, et, si possible, l'accord écrit pour l'écriture.
-- Livrable : réponses aux questions (fiche principale § 2.5, Q-029, Q-051), confirmation écrite de l'accord oral du 29/11/2026 pour l'écriture et de la limite de 8 requêtes par seconde (D-024), démonstration sur une structure de test.
+- Objectif (rédaction du 29/11/2026) : obtenir les réponses du développeur d'OTF, l'accès d'application, un environnement de test, et, si possible, l'accord écrit pour l'écriture. **Depuis le 17/12/2026** : l'environnement de test est en libre-service et l'étape se fait en cinq sous-étapes (tableau plus bas), dont les quatre premières ne dépendent pas d'OTF.
+- Livrable : réponses aux questions (fiche principale § 2.5, Q-029, Q-051), confirmation écrite de l'accord oral du 29/11/2026 pour l'écriture et de la limite de 8 requêtes par seconde (D-024 ; cette limite est écrite dans la documentation publique d'OTF depuis le 17/12/2026), démonstration sur une structure de test.
 - Critère de fin : lien OTF (F21) confirmé point par point ; budget d'appels vérifié.
 - Points ouverts : interlocuteur chez OTF identifié (le développeur d'OTF, D-025) ; point d'information envoyé par François le 7/12/2026, sans demande ; offre Gestion ou Pilotage (budget d'appels).
 - Questions du lot 14 (11/12/2026, D-105, Q-066) : docs/cooperation-otf/questions-lot-14.md ; à revoir en séance avec François (Q-062), puis à confronter à la référence détaillée des routes avant l'envoi, dans un seul message avec les questions générales et Q-051.
