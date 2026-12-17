@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (correction : la commission n'est pas « à 20 % », c'est sa TVA ; exemple chiffré pour OTF)
+- docs/DECISIONS.md (D-139 corrigée) ; procedures/facturation-mensuelle-prestations.md ; cahier-des-charges/F20, questions-ouvertes.md (Q-074) ; outils/ecart-otf-vente.md (§ 1, 4, 5 et exemple chiffré inventé) ; ETAT_DU_PROJET.md.
+- Aucun code ; aucune donnée réelle (exemple aux fermes, prix et taux inventés).
+
 ## 2026-12-17 (circuit de facturation précisé : facture client unique avec la ferme par ligne, factures d'apport, commission, D-139)
 - docs/DECISIONS.md (D-139, titre de D-138) ; procedures/facturation-mensuelle-prestations.md, cahier-des-charges/F20 (§ 3) : la note de D-138 est remplacée ; questions-ouvertes.md (Q-074) ; outils/ecart-otf-vente.md (§ 1, 3, 4, 5) ; ETAT_DU_PROJET.md.
 - Aucun code ; aucune donnée réelle.
