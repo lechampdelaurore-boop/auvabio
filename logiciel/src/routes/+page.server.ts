@@ -1,3 +1,5 @@
+import { baseDeDonnees } from '#lib/server/application.js';
+import { executerAction } from '#lib/server/api/executer.js';
 import type { PageServerLoad } from './$types';
 
 const LIBELLES = {
@@ -8,9 +10,31 @@ const LIBELLES = {
 	administration: 'Administration'
 } as const;
 
-export const load: PageServerLoad = ({ locals }) => {
+export const load: PageServerLoad = async ({ locals }) => {
 	const session = locals.session;
 	if (!session) return { personne: null };
+	const ferme = session.droits.roles.includes('ferme');
+	const commune = session.droits.roles.some((r) => r === 'coordination' || r === 'bureau');
+	// Commandes de stock (lot 8, D-122) : à répondre pour la ferme, réponses à voir pour la coordination.
+	let commandesStock = { aRepondre: 0, aVoir: 0 };
+	if (ferme || commune) {
+		const r = await executerAction(
+			baseDeDonnees(),
+			{ type: 'utilisateur', id: session.utilisateur.id, droits: session.droits },
+			'journee.resume',
+			{ parametres: {} }
+		);
+		if (r.statut === 200) {
+			const j = r.corps.resultat as {
+				commandes_stock_a_repondre: unknown[] | null;
+				commandes_stock_a_voir: unknown[] | null;
+			};
+			commandesStock = {
+				aRepondre: j.commandes_stock_a_repondre?.length ?? 0,
+				aVoir: j.commandes_stock_a_voir?.length ?? 0
+			};
+		}
+	}
 	return {
 		personne: {
 			nom: session.utilisateur.nomAffiche,
@@ -19,8 +43,9 @@ export const load: PageServerLoad = ({ locals }) => {
 				(r) => r === 'coordination' || r === 'bureau' || r === 'administration'
 			),
 			alertes: session.droits.roles.some((r) => r === 'bureau' || r === 'administration'),
-			ferme: session.droits.roles.includes('ferme'),
-			offresRecues: session.droits.roles.some((r) => r === 'coordination' || r === 'bureau')
+			ferme,
+			offresRecues: commune,
+			commandesStock
 		}
 	};
 };

@@ -335,7 +335,7 @@ async function essayerReferentiels(page: Page, idAdam: string) {
 		).status()
 	).toBe(200);
 	await page.goto('/');
-	await page.getByRole('link', { name: 'Stock' }).click();
+	await page.getByRole('link', { name: 'Stock', exact: true }).click();
 	await expect(page.getByText('Aucun lot.')).toBeVisible();
 	const entree = page.locator('form[action="?/entrer"]');
 	await entree.locator('select[name="produit_id"]').selectOption({ label: 'Carotte, colis 10 kg' });

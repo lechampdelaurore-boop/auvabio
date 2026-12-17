@@ -17,12 +17,28 @@
 		<p>Bonjour {data.personne.nom}.</p>
 		<p>Vos rôles : {data.personne.roles.join(', ')}.</p>
 		{#if data.personne.ferme}
+			{#if data.personne.commandesStock.aRepondre > 0}
+				<p class="presse" role="status">
+					{data.personne.commandesStock.aRepondre === 1
+						? 'Une commande de stock attend votre réponse.'
+						: `${data.personne.commandesStock.aRepondre} commandes de stock attendent votre réponse.`}
+				</p>
+			{/if}
 			<p><a class="bouton" href={resolve('/offres')}>Mes offres</a></p>
+			<p><a class="bouton" href={resolve('/commandes')}>Mes commandes</a></p>
 		{/if}
 		{#if data.personne.offresRecues}
 			<p><a class="bouton" href={resolve('/offres-recues')}>Offres reçues</a></p>
 			<p><a class="bouton" href={resolve('/mercuriale')}>Mercuriale</a></p>
 			<p><a class="bouton" href={resolve('/prix')}>Prix</a></p>
+			{#if data.personne.commandesStock.aVoir > 0}
+				<p class="presse" role="status">
+					Commandes de stock : {data.personne.commandesStock.aVoir === 1
+						? 'une réponse à voir'
+						: `${data.personne.commandesStock.aVoir} réponses à voir`}.
+				</p>
+			{/if}
+			<p><a class="bouton" href={resolve('/commandes-stock')}>Commandes de stock</a></p>
 		{/if}
 		<p><a class="bouton" href={resolve('/calendrier')}>Calendrier des ventes</a></p>
 		<p><a class="bouton" href={resolve('/stock')}>Stock</a></p>
@@ -54,6 +70,11 @@
 {/if}
 
 <style>
+	.presse {
+		border-left: 5px solid #c66a00;
+		background: #fff4e5;
+		padding: 0.5rem 0.75rem;
+	}
 	.discret {
 		color: #666;
 		font-size: 0.85rem;
