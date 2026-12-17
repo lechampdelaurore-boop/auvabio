@@ -11,6 +11,7 @@ Statut : **rédigé le 5/12/2026** (Opus 5.5 · Élevé), décision D-045. Ces s
 | [lot-08.md](lot-08.md) | commandes de stock aux fermes (préparer, envoyer avec heure limite et rappel des horaires, réponses « Je livrerai », « Je livrerai une partie », « Je ne peux pas », suivi et manque) (D-122) | 8 |
 | [lot-06.md](lot-06.md) | planification par lots (campagne, ventes estimées, lots du conseil d'administration, positionnement des fermes, réunion plénière et parts, réponses, planification calculée, aléas) (D-123) | 6 |
 | [lot-09.md](lot-09.md) | relevé d'inventaire du bâtiment (jours et zones de relevé, zones en retard, scanner, compteur, relevés envoyés) (D-125) | 9 |
+| [lot-10.md](lot-10.md) | rapports (écran « Rapports », planifié, offert, vendu par mois, semaine ou campagne, exports CSV au journal des accès) (D-128) | 10 |
 | [lot-10bis.md](lot-10bis.md) | aide aux entrées en stock (ventes de la semaine, offres, stock, commandé, planifié, proposition au prorata, minimum de livraison, brouillon de commande de stock) (D-124) | 10 bis |
 | [lot-14.md](lot-14.md) | véhicules et jauge, lecture des commandes, tournées, préparation, livraison et caisses (D-107) | 14 |
 | [semaine-type.md](semaine-type.md) | une semaine entière, de l'offre au relevé de stock, résultats attendus | 3 à 8 (parties marquées « après les retours ») |

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (lot 10.1 : modèle et scénarios des rapports, D-128)
+- docs/ : DECISIONS.md (D-128) ; modèle des données § 17 (règles RAP-01 à RAP-10, catalogue) ; scenarios/lot-10.md (S10-01 à S10-14) et README des scénarios ; premier-chantier-lots.md (lot 10) ; F22 (statut) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
+- Aucun code dans cette PR.
+
 ## 2026-12-17 (lot 9.3 : écran « Relever le stock » et rappels sur l'accueil, D-125)
 - logiciel/ : écran /batiment refait comme la maquette (rappel du calendrier, zones en boutons avec pastille, compteur de lots comptés, « Scanner » ou numéro du lot, boutons − et +, « Non trouvé », photo, lots non prévus avec recherche du produit, « Envoyer en contrôle », « Mes relevés envoyés » avec état et commentaire des lignes renvoyées) ; fonctionnement sans réseau du lot 3.3 gardé ; accueil : relevé du jour pour le bâtiment, zones en retard pour la coordination et le bureau ; essai de bout en bout mis à jour (nouveau bouton d'envoi).
 - docs/ : modèle des données § 16 (INV-07 : un seul message pour un numéro inconnu ou un lot vide, le téléphone ne gardant que les lots non vides) ; scenarios/lot-09.md (S09-13 aligné) ; F13 (statut) ; premier-chantier-lots.md (lot 9 terminé) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).

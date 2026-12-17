@@ -1,6 +1,6 @@
 # F22 — Tableaux de bord et rapports
 
-Statut : **brouillon à valider**. Marques de source : [README](README.md) § 1.2.
+Statut : **brouillon à valider**. Écran « Rapports » de la maquette validée, rapport « Planifié, offert, vendu » (F22-R01) et exports CSV (F22-R14, sans PDF) **figés pour le lot 10** le 17/12/2026 (D-128, modèle des données § 17) ; les autres rapports attendent leurs données (outil de vente, lots suivants). Marques de source : [README](README.md) § 1.2.
 
 ## 1. Objectif
 Donner à chacun, en un coup d'œil, les chiffres utiles pour décider : ce qui a été planifié, offert et vendu ; ce qui a manqué ; ce qui a été perdu ; ce que rapporte chaque débouché ; où en sont le stock, les caisses, les tournées. Remplacer les rapports lents de Zandoly et l'écran de statistiques de Socleo.
