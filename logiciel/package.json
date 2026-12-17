@@ -22,7 +22,9 @@
 		"base:migrer": "node scripts/migrations.js",
 		"test:base": "vitest --run --project base",
 		"test:bout": "playwright test",
-		"bac-a-sable": "tsx scripts/bac-a-sable.ts"
+		"bac-a-sable": "tsx scripts/bac-a-sable.ts",
+		"reprise": "tsx scripts/reprise.ts",
+		"reprise:extraire": "tsx scripts/reprise-extraire.ts"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
