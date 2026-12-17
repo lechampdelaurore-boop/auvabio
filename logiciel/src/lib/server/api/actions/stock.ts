@@ -26,6 +26,7 @@ import {
 	relireJustificatif
 } from '../../stock/justificatifs';
 import { ajouterPhoto, listerPhotos } from '../../stock/photos';
+import { calendrierDesReleves } from '../../stock/calendrier-releve';
 // Enregistre le type de requête « relevé de stock » (lot 3.2).
 import '../../stock/releve';
 import { definirAction, TOUS_LES_ROLES } from '../action';
@@ -445,4 +446,16 @@ export const stockJustificatifsLister = definirAction({
 	exemple: {},
 	executer: async ({ ex, appelant }, p) =>
 		(await listerJustificatifs(ex, appelant.droits, { lotId: p.lot_id, etat: p.etat })).map(versApi)
+});
+
+export const stockRelevesCalendrier = definirAction({
+	nom: 'stock.releves.calendrier',
+	description:
+		'Calendrier des relevés du stock (lot 9) : si aujourd’hui est un jour de relevé, le prochain jour de relevé, et pour chaque zone active qui a du stock, dans l’ordre de relevé : son dernier relevé envoyé (quand, par qui, état), « à relever aujourd’hui », « relevée aujourd’hui », jours depuis le dernier relevé, « en retard » (plus de N jours, réglage, ou jamais relevée). Lecture seule.',
+	niveau: 1,
+	ecriture: false,
+	roles: ['batiment', 'coordination', 'bureau'],
+	parametres: {},
+	exemple: {},
+	executer: async ({ ex, instant }) => calendrierDesReleves(ex, instant)
 });

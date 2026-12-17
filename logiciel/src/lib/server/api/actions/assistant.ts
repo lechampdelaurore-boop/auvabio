@@ -14,6 +14,7 @@ import {
 	aVoirPourLaFerme as planificationPourLaFerme
 } from '../../planification/planification';
 import { aVoirPourLaCoordination as entreesAVoir } from '../../entrees/entrees';
+import { calendrierDesReleves, releveAVoir } from '../../stock/calendrier-releve';
 import { definirAction, TOUS_LES_ROLES, type ContexteAction } from '../action';
 import { trouverAction } from '../catalogue';
 import { lireParametres } from '../parametres';
@@ -31,7 +32,7 @@ type Requete = { id: string; type: string; en_retard: boolean; etat: string };
 export const journeeResume = definirAction({
 	nom: 'journee.resume',
 	description:
-		'« Ma journée » : ce qui attend l’appelant selon son rôle : requêtes à contrôler (et en retard), ses requêtes renvoyées ou en brouillon, propositions d’assistants et alertes à traiter (pour une personne), prochaines limites d’offres des sept jours à venir, indisponibilités en cours, mots des fermes sur leurs offres, mercuriales à publier, réponses aux commandes de stock, demandes de lot en attente et aléas de planification non lus, produits à faire entrer en stock et risques de rupture de la semaine (coordination et bureau), commandes de stock à répondre, positionnement ouvert et réponses aux demandes de lot (ferme). Lecture seule.',
+		'« Ma journée » : ce qui attend l’appelant selon son rôle : requêtes à contrôler (et en retard), ses requêtes renvoyées ou en brouillon, propositions d’assistants et alertes à traiter (pour une personne), prochaines limites d’offres des sept jours à venir, indisponibilités en cours, mots des fermes sur leurs offres, mercuriales à publier, réponses aux commandes de stock, demandes de lot en attente et aléas de planification non lus, produits à faire entrer en stock et risques de rupture de la semaine (coordination et bureau), commandes de stock à répondre, positionnement ouvert et réponses aux demandes de lot (ferme), relevé du stock à faire aujourd’hui (bâtiment) et zones pas relevées depuis trop longtemps (coordination et bureau). Lecture seule.',
 	niveau: 1,
 	ecriture: false,
 	roles: TOUS_LES_ROLES,
@@ -103,6 +104,13 @@ export const journeeResume = definirAction({
 				: null;
 		// Aide aux entrées en stock (lot 10 bis, ENT-11) : produits à faire entrer et risques de rupture.
 		const entrees = commune ? await entreesAVoir(ctx.ex, ctx.instant) : null;
+		// Relevés du stock (lot 9, INV-04, INV-05) : à relever pour le bâtiment, zones en retard pour la
+		// coordination et le bureau.
+		const batiment = aLeRole(ctx.appelant.droits, 'batiment');
+		const releves =
+			commune || batiment
+				? releveAVoir(await calendrierDesReleves(ctx.ex, ctx.instant), !commune)
+				: null;
 		return {
 			jour: aujourdhui,
 			roles: ctx.appelant.droits.roles,
@@ -165,7 +173,8 @@ export const journeeResume = definirAction({
 			commandes_stock_a_repondre:
 				commandesStock && !commune ? aRepondrePourLaFerme(commandesStock) : null,
 			planification,
-			entrees
+			entrees,
+			releves
 		};
 	}
 });
