@@ -1,6 +1,6 @@
 # F13 — Inventaire et écarts
 
-Statut : **brouillon à valider**. Relevé d'inventaire du bâtiment (F13-R01, R02, R03, R16, R17) **figé pour le lot 9** le 17/12/2026 tel que la maquette validée le montre (D-125, modèle des données § 16) ; le reste attend la procédure d'inventaire vérifiée. Marques de source : [README](README.md) § 1.2. Procédure actuelle : docs/procedures/inventaire-hebdomadaire-du-stock.md (à vérifier).
+Statut : **brouillon à valider**. Relevé d'inventaire du bâtiment (F13-R01, R02, R03, R16, R17) **figé pour le lot 9** le 17/12/2026 tel que la maquette validée le montre (D-125, modèle des données § 16), **codé au lot 9** (PR 137 à 140) ; le reste attend la procédure d'inventaire vérifiée. Marques de source : [README](README.md) § 1.2. Procédure actuelle : docs/procedures/inventaire-hebdomadaire-du-stock.md (à vérifier).
 
 ## 1. Objectif
 Compter régulièrement le stock réel, le comparer au stock du module **lot par lot**, guider l'enquête sur les écarts, et corriger proprement, sans jamais facturer avant que le stock soit validé.
