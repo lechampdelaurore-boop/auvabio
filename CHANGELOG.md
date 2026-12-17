@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (installation locale d'OTF avec sa base de démonstration, Q-073 ; second complément de D-126)
+- docs/cooperation-otf/installation-locale-otf.md (nouveau : ce qui est installé, place mesurée, usages, façon de la refaire) ; code-otf-libre.md ; cahier-des-charges/questions-ouvertes.md (Q-073 répondue) ; DECISIONS.md ; ROADMAP.md (étape 3 ter) ; ETAT_DU_PROJET.md ; AGENTS.md (« Travailler avec OTF », point 3).
+- Aucun code ; rien du code d'OTF dans ce dépôt.
+
 ## 2026-12-17 (premières réponses du développeur d'OTF : question 7)
 - docs/cooperation-otf/code-otf-libre.md (§ 4 question 7 marquée répondue, § 6 tableau, nouveau § 7) ; ETAT_DU_PROJET.md.
 - Aucun code.
