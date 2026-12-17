@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CsvInvalide, lireCsv, lireTableau } from './csv';
+import { CsvInvalide, lireCsv, lireTableau, versCsv } from './csv';
 import { lireKilos, QuantiteInvalide } from './quantites';
 
 describe('lireCsv', () => {
@@ -52,5 +52,18 @@ describe('lireKilos', () => {
 		expect(() => lireKilos('dix')).toThrow(QuantiteInvalide);
 		expect(() => lireKilos('-2')).toThrow(QuantiteInvalide);
 		expect(() => lireKilos('1,2345')).toThrow(QuantiteInvalide);
+	});
+});
+
+describe('versCsv', () => {
+	it('écrit un tableau que lireCsv relit à l’identique', () => {
+		const entete = ['Produit', 'Prix'];
+		const lignes = [
+			['Carotte; colis "10 kg"', '12,00'],
+			['Laitue\npièce', '11,40']
+		];
+		const texte = versCsv(entete, lignes);
+		expect(texte.startsWith('\uFEFFProduit;Prix\r\n')).toBe(true);
+		expect(lireCsv(texte)).toEqual([entete, ...lignes]);
 	});
 });

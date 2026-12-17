@@ -8,6 +8,7 @@ import * as exports from './actions/exports';
 import * as fermes from './actions/fermes';
 import * as livreurs from './actions/livreurs';
 import * as offres from './actions/offres';
+import * as prix from './actions/prix';
 import * as produits from './actions/produits';
 import * as propositions from './actions/propositions';
 import * as requetes from './actions/requetes';
@@ -39,6 +40,7 @@ export const ACTIONS: readonly DefinitionAction[] = [
 	...Object.values(cles),
 	...Object.values(livreurs),
 	...Object.values(offres),
+	...Object.values(prix),
 	...Object.values(logistiqueJauge).filter(estAction),
 	...Object.values(logistiqueCommandes).filter(estAction),
 	...Object.values(logistiqueTournees).filter(estAction),

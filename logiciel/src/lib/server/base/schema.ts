@@ -757,3 +757,47 @@ export const ligneOffre = pgTable('ligne_offre', {
 	refuseePar: uuid('refusee_par'),
 	...suivi()
 });
+
+// Lot 7.2 : prix communs et mercuriale (migrations/0025_prix_mercuriale.sql ; D-121).
+
+export const UNITES_PRIX_BASE = ['kg', 'piece', 'colis'] as const;
+
+export const prix = pgTable('prix', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	produitId: uuid('produit_id')
+		.notNull()
+		.references(() => produit.id),
+	deboucheId: uuid('debouche_id').references(() => debouche.id),
+	unite: text('unite', { enum: UNITES_PRIX_BASE }).notNull(),
+	centimes: integer('centimes'),
+	valableDu: date('valable_du', { mode: 'string' }).notNull(),
+	saisiLe: instant('saisi_le').notNull().defaultNow(),
+	saisiPar: uuid('saisi_par')
+});
+
+export const mercuriale = pgTable('mercuriale', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	dateVenteId: uuid('date_vente_id')
+		.notNull()
+		.references(() => dateVente.id),
+	numero: integer('numero').notNull(),
+	publieeLe: instant('publiee_le').notNull().defaultNow(),
+	publieePar: uuid('publiee_par')
+});
+
+export const ligneMercuriale = pgTable('ligne_mercuriale', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	mercurialeId: uuid('mercuriale_id')
+		.notNull()
+		.references(() => mercuriale.id),
+	produitId: uuid('produit_id')
+		.notNull()
+		.references(() => produit.id),
+	offert: integer('offert').notNull(),
+	aValider: integer('a_valider').notNull(),
+	stock: integer('stock').notNull(),
+	disponible: integer('disponible').notNull(),
+	unite: text('unite', { enum: UNITES_PRIX_BASE }).notNull(),
+	prixUniteCentimes: integer('prix_unite_centimes').notNull(),
+	prixColisCentimes: integer('prix_colis_centimes').notNull()
+});
