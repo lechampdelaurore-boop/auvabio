@@ -1,9 +1,15 @@
 # Changelog
 
+## 2026-12-17 (lot 11.3 : impression des étiquettes de lot, D-130)
+- logiciel/ : page /stock/etiquettes (feuille A4 ou rouleau 10 × 6 cm, « Garder ce format », impression des seules étiquettes, code-barres dessiné en SVG) ; boutons « Imprimer l'étiquette » et « Imprimer les étiquettes des N lots affichés » dans « Stock » ; fiche du lot ouverte après son entrée ; choix de la règle des 15 jours agrandis (cibles de 44 px).
+- docs/ : F11 (statut) ; premier-chantier-lots.md (lot 11 terminé) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
+- Recette visuelle à 390, 768 et 1280 px sur une base fictive (coordination et bureau ; une ferme et le bâtiment refusés) ; PDF A4 et rouleau relus, codes-barres décodés.
+
 ## 2026-12-17 (lot 11.2 : étiquettes de lot côté serveur, D-130)
 - logiciel/ : `src/lib/metier/code128.ts` (Code 128, jeu B, sans dépendance) et ses essais ; `src/lib/server/stock/etiquettes.ts` et action `stock.lots.etiquettes` (coordination, bureau ; au plus 200 ; format `a4` ou `rouleau`) ; essais sur base des scénarios S11.
 - docs/ : premier-chantier-lots.md, ETAT_DU_PROJET.md, ROADMAP.md (étape 11).
 - Aucune migration.
+
 ## 2026-12-17 (second passage sur la révision de la roadmap, complément de D-129)
 - docs/DECISIONS.md (D-129 : écart de réglage noté, complément du second passage) ; docs/ROADMAP.md (lignes 10 et 12 du tableau, § 2, § 3.4 bis, 9.7, § 3.10, § 3.12, § 3.13) ; docs/cooperation-otf/code-otf-libre.md (§ 1, § 2, § 4 questions 15 à 17, § 5) ; docs/cahier-des-charges/questions-ouvertes.md (Q-070 à Q-072) ; docs/outils/otf-vente.md (§ 5) ; docs/cahier-des-charges/F21-lien-avec-otf.md (limites) ; docs/ETAT_DU_PROJET.md.
 - Aucun code dans cette PR.

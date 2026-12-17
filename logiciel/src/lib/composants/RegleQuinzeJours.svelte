@@ -68,8 +68,16 @@
 	}
 	.choix {
 		display: flex;
-		gap: 0.4rem;
+		gap: 0.6rem;
 		align-items: center;
+		min-height: 44px;
+	}
+	/* Cible assez grande au doigt (téléphone) : le choix entier se touche, le rond est agrandi. */
+	.choix input {
+		width: 22px;
+		height: 22px;
+		min-height: 0;
+		flex: none;
 	}
 	.regle-non {
 		color: #555;

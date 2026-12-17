@@ -150,15 +150,26 @@ async function agir(
 const facultatif = (valeur: string) => (valeur.trim() ? valeur.trim() : undefined);
 
 export const actions: Actions = {
-	entrer: ({ locals, request }) =>
-		agir(locals, request, 'stock.lots.creer', (d) => ({
-			produit_id: champ(d, 'produit_id'),
-			ferme_id: champ(d, 'ferme_id'),
-			quantite: Number(champ(d, 'quantite')),
-			type_stock: champ(d, 'type_stock') || undefined,
-			zone_id: facultatif(champ(d, 'zone_id')),
-			limite_le: facultatif(champ(d, 'limite_le'))
-		})),
+	// Après l'entrée, la fiche du nouveau lot s'ouvre avec « Imprimer l'étiquette » (ETQ-05).
+	entrer: async ({ locals, request }) => {
+		const appelant = appelantDeLaSession(locals, TOUS_LES_ROLES);
+		const d = await request.formData();
+		const reponse = await executerAction(baseDeDonnees(), appelant, 'stock.lots.creer', {
+			parametres: {
+				produit_id: champ(d, 'produit_id'),
+				ferme_id: champ(d, 'ferme_id'),
+				quantite: Number(champ(d, 'quantite')),
+				type_stock: champ(d, 'type_stock') || undefined,
+				zone_id: facultatif(champ(d, 'zone_id')),
+				limite_le: facultatif(champ(d, 'limite_le'))
+			},
+			cleDemande: champ(d, 'cle') || randomUUID()
+		});
+		if (reponse.statut !== 200)
+			return fail(reponse.statut, { erreur: messageDeRefus(reponse.corps) });
+		const { numero } = reponse.corps.resultat as { numero: string };
+		redirect(303, `?lot=${encodeURIComponent(numero)}&fait=stock.lots.creer`);
+	},
 	mouvement: ({ locals, request }) =>
 		agir(locals, request, 'stock.mouvements.enregistrer', (d) => ({
 			lot_id: champ(d, 'lot_id'),
