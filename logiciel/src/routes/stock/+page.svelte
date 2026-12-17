@@ -61,11 +61,30 @@
 		Masquer les lots vides
 	</label>
 	<label>
+		Type
+		<select name="type">
+			<option value="">tous</option>
+			{#each Object.entries(TYPES) as [code, nom] (code)}
+				<option value={code} selected={data.typeDemande === code}>{nom}</option>
+			{/each}
+		</select>
+	</label>
+	<label>
 		Lot
 		<input name="lot" value={data.recherche} placeholder="L-26-00001" autocomplete="off" />
 	</label>
 	<button type="submit">Afficher</button>
 </form>
+{#if data.exporter}
+	<p>
+		<!-- eslint-disable svelte/no-navigation-without-resolve -- adresse construite avec resolve -->
+		<a class="bouton secondaire" href={`${resolve('/rapports/csv')}?tableau=stock`} download>
+			Exporter le stock en CSV
+		</a>
+		<span class="discret">tous les lots non vides, inscrit au journal des accès</span>
+		<!-- eslint-enable svelte/no-navigation-without-resolve -->
+	</p>
+{/if}
 
 {#if data.recherche}
 	<section class="bloc" aria-label="Traçabilité du lot">
@@ -191,76 +210,78 @@
 	</section>
 {/if}
 
-<table>
-	<caption>{data.lots.length} lots, {total} colis</caption>
-	<thead>
-		<tr>
-			<th scope="col">Lot</th><th scope="col">Produit</th><th scope="col">Ferme</th>
-			<th scope="col">Type</th><th scope="col">Entré le</th><th scope="col">Âge</th>
-			<th scope="col">DLC</th>
-			<th scope="col">Zone</th><th scope="col">Colis</th>
-			{#if data.coordination}<th scope="col"><span class="invisible">Gestes</span></th>{/if}
-		</tr>
-	</thead>
-	<tbody>
-		{#each data.lots as l (l.id)}
-			<tr class:vide={l.niveau === 0}>
-				<td>
-					<form method="GET">
-						<input type="hidden" name="lot" value={l.numero} />
-						<button type="submit" class="lien">{l.numero}</button>
-					</form>
-				</td>
-				<td>{l.produit}</td><td>{l.ferme}</td><td>{TYPES[l.type_stock]}</td>
-				<td>{jour(l.entre_le)}</td>
-				<td class="nombre">
-					{#if l.age_jours === null}—{:else}{l.age_jours} j{#if l.seuil_age && l.niveau > 0}
-							<span class={`age ${l.seuil_age}`}>
-								{l.seuil_age === 'j15' ? 'J+15' : 'J+12'}
-							</span>{/if}{/if}
-				</td>
-				<td>{jour(l.limite_le)}</td><td>{l.zone ?? '—'}</td>
-				<td class="nombre">{l.niveau}</td>
-				{#if data.coordination}
-					<td class="gestes">
-						<form method="POST" action="?/mouvement">
-							<input type="hidden" name="lot_id" value={l.id} />
-							<input type="hidden" name="cle" value={`${data.cle}-m-${l.id}`} />
-							<select name="type" aria-label={`Mouvement du lot ${l.numero}`}>
-								<option value="sortie">Sortie</option>
-								<option value="retour_ferme">Retour à la ferme</option>
-								<option value="correction">Correction (±)</option>
-							</select>
-							<input
-								name="quantite"
-								type="number"
-								step="1"
-								required
-								class="court"
-								aria-label={`Colis du lot ${l.numero}`}
-							/>
-							<input name="motif" placeholder="Motif" aria-label={`Motif du lot ${l.numero}`} />
-							<button type="submit" class="petit">Enregistrer</button>
-						</form>
-						<form method="POST" action="?/transferer">
-							<input type="hidden" name="lot_id" value={l.id} />
-							<input type="hidden" name="version" value={l.version} />
-							<input type="hidden" name="cle" value={`${data.cle}-t-${l.id}-${l.version}`} />
-							<select name="zone_id" aria-label={`Nouvelle zone du lot ${l.numero}`}>
-								{#each data.zones.filter((z) => z.id !== l.zone_id) as z (z.id)}
-									<option value={z.id}>{z.nom}</option>
-								{/each}
-							</select>
-							<button type="submit" class="secondaire petit">Changer de zone</button>
+<div class="defile">
+	<table>
+		<caption>{data.lots.length} lots, {total} colis</caption>
+		<thead>
+			<tr>
+				<th scope="col">Lot</th><th scope="col">Produit</th><th scope="col">Ferme</th>
+				<th scope="col">Type</th><th scope="col">Entré le</th><th scope="col">Âge</th>
+				<th scope="col">DLC</th>
+				<th scope="col">Zone</th><th scope="col">Colis</th>
+				{#if data.coordination}<th scope="col"><span class="invisible">Gestes</span></th>{/if}
+			</tr>
+		</thead>
+		<tbody>
+			{#each data.lots as l (l.id)}
+				<tr class:vide={l.niveau === 0}>
+					<td>
+						<form method="GET">
+							<input type="hidden" name="lot" value={l.numero} />
+							<button type="submit" class="lien">{l.numero}</button>
 						</form>
 					</td>
-				{/if}
-			</tr>
-		{:else}
-			<tr><td colspan="10">Aucun lot.</td></tr>
-		{/each}
-	</tbody>
-</table>
+					<td>{l.produit}</td><td>{l.ferme}</td><td>{TYPES[l.type_stock]}</td>
+					<td>{jour(l.entre_le)}</td>
+					<td class="nombre">
+						{#if l.age_jours === null}—{:else}{l.age_jours} j{#if l.seuil_age && l.niveau > 0}
+								<span class={`age ${l.seuil_age}`}>
+									{l.seuil_age === 'j15' ? 'J+15' : 'J+12'}
+								</span>{/if}{/if}
+					</td>
+					<td>{jour(l.limite_le)}</td><td>{l.zone ?? '—'}</td>
+					<td class="nombre">{l.niveau}</td>
+					{#if data.coordination}
+						<td class="gestes">
+							<form method="POST" action="?/mouvement">
+								<input type="hidden" name="lot_id" value={l.id} />
+								<input type="hidden" name="cle" value={`${data.cle}-m-${l.id}`} />
+								<select name="type" aria-label={`Mouvement du lot ${l.numero}`}>
+									<option value="sortie">Sortie</option>
+									<option value="retour_ferme">Retour à la ferme</option>
+									<option value="correction">Correction (±)</option>
+								</select>
+								<input
+									name="quantite"
+									type="number"
+									step="1"
+									required
+									class="court"
+									aria-label={`Colis du lot ${l.numero}`}
+								/>
+								<input name="motif" placeholder="Motif" aria-label={`Motif du lot ${l.numero}`} />
+								<button type="submit" class="petit">Enregistrer</button>
+							</form>
+							<form method="POST" action="?/transferer">
+								<input type="hidden" name="lot_id" value={l.id} />
+								<input type="hidden" name="version" value={l.version} />
+								<input type="hidden" name="cle" value={`${data.cle}-t-${l.id}-${l.version}`} />
+								<select name="zone_id" aria-label={`Nouvelle zone du lot ${l.numero}`}>
+									{#each data.zones.filter((z) => z.id !== l.zone_id) as z (z.id)}
+										<option value={z.id}>{z.nom}</option>
+									{/each}
+								</select>
+								<button type="submit" class="secondaire petit">Changer de zone</button>
+							</form>
+						</td>
+					{/if}
+				</tr>
+			{:else}
+				<tr><td colspan="10">Aucun lot.</td></tr>
+			{/each}
+		</tbody>
+	</table>
+</div>
 
 {#if data.coordination}
 	<form method="POST" action="?/entrer" class="bloc">
@@ -300,6 +321,11 @@
 {/if}
 
 <style>
+	.discret {
+		color: #555;
+		font-size: 0.9rem;
+		margin-left: 0.5rem;
+	}
 	.filtres {
 		display: flex;
 		flex-wrap: wrap;
@@ -310,6 +336,25 @@
 		display: flex;
 		gap: 0.4rem;
 		align-items: center;
+		min-height: 44px;
+	}
+	.defile {
+		position: relative;
+		overflow-x: auto;
+	}
+	form input,
+	form select {
+		min-height: 44px;
+		font-size: 16px;
+		box-sizing: border-box;
+	}
+	.filtres input,
+	.filtres select,
+	td input,
+	td select {
+		min-height: 44px;
+		font-size: 16px;
+		box-sizing: border-box;
 	}
 	table {
 		border-collapse: collapse;
@@ -336,7 +381,7 @@
 		background: none;
 		border: none;
 		padding: 0;
-		min-height: 0;
+		min-height: 44px;
 		color: #0b694d;
 		text-decoration: underline;
 		cursor: pointer;
@@ -408,7 +453,7 @@
 		width: 5rem;
 	}
 	.petit {
-		min-height: 0;
+		min-height: 44px;
 		padding: 0.3rem 0.6rem;
 		font-size: 0.9rem;
 	}

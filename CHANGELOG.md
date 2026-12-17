@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17 (lot 10.3 : écrans des rapports, D-128)
+- logiciel/ : écran /rapports (cinq raccourcis) ; écran /planification/planifie-offert-vendu (mois, semaine, campagne ; détail par ferme ; fiches sous 900 px) ; téléchargement /rapports/csv (action `rapports.exporter`) ; boutons d'export sur « Offres reçues », « Planification en cours » et « Stock » ; filtre par type sur « Stock », tableau défilant au téléphone, cibles de 44 px ; bouton « Rapports » sur l'accueil ; boutons-liens recentrés (box-sizing).
+- docs/ : F22 (statut) ; premier-chantier-lots.md (lot 10 terminé) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
+- Recette visuelle à 390, 768 et 1280 px sur une base fictive (coordination et bureau : « Rapports », « Planifié, offert, vendu » par mois, déplié, par semaine, par campagne, stock en longue conservation, offres par produit, planification en cours ; deux exports CSV téléchargés et relus) ; recette du lot 9 rejouée après le changement des boutons-liens : aucun défaut relevé par les contrôles automatiques ; captures relues.
+
 ## 2026-12-17 (lot 10.2 : rapports côté serveur, D-128)
 - logiciel/ : src/lib/metier/rapports.ts (période, répartition jour par jour du planifié et des ventes, taux, mois de la campagne, CSV) ; src/lib/server/rapports/rapports.ts ; actions `rapports.planifie_offert_vendu` et `rapports.exporter` (journal des accès) ; `referentiel` de l'aide aux entrées partagé (quantité d'un colis dans l'unité du produit planifiable) ; tests S10-02 à S10-14 et `rapports.spec.ts`. Aucune migration.
 - docs/ : ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).

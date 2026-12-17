@@ -74,6 +74,8 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	const masquerVides = url.searchParams.get('vides') === 'masquer';
 	const recherche = (url.searchParams.get('lot') ?? '').trim();
 	const coordination = appelant.droits.roles.includes('coordination');
+	const exporter = coordination || appelant.droits.roles.includes('bureau');
+	const typeDemande = url.searchParams.get('type') ?? '';
 
 	const membreDeFerme = appelant.droits.roles.includes('ferme');
 	const [lots, trace, zones, produits, fermes, justificatifs] = await Promise.all([
@@ -103,7 +105,9 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 				])
 			: [null, null];
 	return {
-		lots: lots ?? [],
+		lots: (lots ?? []).filter((l) => !typeDemande || l.type_stock === typeDemande),
+		typeDemande,
+		exporter,
 		jour,
 		masquerVides,
 		recherche,
