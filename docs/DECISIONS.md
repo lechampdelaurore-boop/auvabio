@@ -929,3 +929,9 @@ Tranché par : Claude (17/12/2026), par application de D-119, D-080 et des déci
 - Question ouverte à François : licence cible « AGPL-3.0 ou ultérieure » au lieu de « AGPL-3.0 », pour qu'un code du Cageot puisse un jour entrer dans OTF (Q-069). Questions pour le rendez-vous du 18/12/2026 avec le développeur d'OTF : code-otf-libre.md § 4.
 Raison : François demande de tenir compte de l'infolettre d'OTF « dans un premier temps » ; les registres disaient la licence d'OTF « non vérifiée ».
 Tranché par : constat de Claude (17/12/2026), sources lues à la source ; aucun choix de François encore ; il peut changer chaque conséquence d'un mot.
+
+## D-127 — Licence cible : « AGPL-3.0 ou toute version ultérieure » (17/12/2026)
+Précise D-028. La licence cible du code du Cageot devient la **GNU AGPL-3.0 ou, au choix, toute version ultérieure**, la même forme que le code d'OTF (D-126). Raison : OTF n'accepte les contributions que sous cette forme ; un code sous la seule « AGPL-3.0 » ne pourrait pas entrer tel quel dans OTF, ce qui fermerait la voie 3 (D-032).
+Ce qui ne change pas encore : le dossier `logiciel/` (code du GAEC Le Champ de l'Aurore, D-038) reste sous PolyForm Shield 1.0.0 ; la bascule se fera après le rendez-vous du 18/12/2026 avec le développeur d'OTF, par une PR à part, sur « vas-y » exprès de François ; une version publiée sous AGPL le restera pour toujours. Les documents « Copyright AUVABIO » attendent l'accord écrit de l'association (D-027). Reste ouvert (Q-069) : l'avis d'un juriste est-il encore exigé pour le seul dossier `logiciel/` ? Seule la ligne de la licence cible du fichier NOTICE change.
+Raison : recommandation retenue.
+Tranché par : François (17/12/2026, « Je suis d'accord avec ta recommandation »).

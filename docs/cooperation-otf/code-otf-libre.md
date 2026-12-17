@@ -40,7 +40,7 @@ Marques de source : **[D]** écrit par OTF (infolettre, page web ou fichier de s
 
 ## 3. Recommandations
 1. **Garder la voie 1 pour la preuve de concept, la voie 3 comme suite, la voie 2 écartée** : D-032 inchangée.
-2. **Licence cible « AGPL-3.0 ou ultérieure »** au lieu de « AGPL-3.0 » (Q-069, question à François). Bascule du dossier `logiciel/` **après** le rendez-vous avec le développeur d'OTF, sur « vas-y » exprès de François, par une PR à part. Une version publiée sous AGPL le reste pour toujours : c'est un pas sans retour pour les versions déjà publiées.
+2. **Licence cible « AGPL-3.0 ou ultérieure »** au lieu de « AGPL-3.0 » : **retenue par François le 17/12/2026** (D-127, Q-069). Bascule du dossier `logiciel/` **après** le rendez-vous avec le développeur d'OTF, sur « vas-y » exprès de François, par une PR à part. Une version publiée sous AGPL le reste pour toujours : c'est un pas sans retour pour les versions déjà publiées.
 3. **Ne pas installer OTF maintenant** : un seul chantier de code à la fois (règle 8), et le code des lots est en cours. L'installation locale se fera pour les essais du lien API, plus tard.
 4. **Préparer la voie 3 sans coder** : continuer à écrire les règles métier et les scénarios dans les documents, indépendamment de la technique ; noter, écran par écran, ce qui s'appuie sur des éléments que le design system d'OTF n'a peut-être pas.
 5. **À partir du 2 janvier 2027**, si le développeur d'OTF le conseille, présenter le besoin (planification et stock collectifs d'un groupement) dans la Discussion de Construire, comme le demande le parcours. C'est un contact extérieur : François décide.
