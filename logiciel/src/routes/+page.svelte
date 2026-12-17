@@ -18,6 +18,17 @@
 		].filter(Boolean);
 		return `Planification : ${morceaux.join(', ')}.`;
 	}
+	function aVoirEntrees() {
+		const e = data.personne?.entrees;
+		if (!e) return '';
+		const morceaux = [
+			e.aFaireEntrer
+				? pluriel(e.aFaireEntrer, 'un produit à faire entrer', 'produits à faire entrer')
+				: '',
+			e.risques ? pluriel(e.risques, 'un risque de rupture', 'risques de rupture') : ''
+		].filter(Boolean);
+		return `Entrées en stock cette semaine : ${morceaux.join(', ')}.`;
+	}
 </script>
 
 <svelte:head>
@@ -52,6 +63,10 @@
 			<p><a class="bouton" href={resolve('/offres-recues')}>Offres reçues</a></p>
 			<p><a class="bouton" href={resolve('/mercuriale')}>Mercuriale</a></p>
 			<p><a class="bouton" href={resolve('/prix')}>Prix</a></p>
+			{#if data.personne.entrees.aFaireEntrer > 0 || data.personne.entrees.risques > 0}
+				<p class="presse" role="status">{aVoirEntrees()}</p>
+			{/if}
+			<p><a class="bouton" href={resolve('/entrees')}>Entrées en stock</a></p>
 			{#if data.personne.commandesStock.aVoir > 0}
 				<p class="presse" role="status">
 					Commandes de stock : {data.personne.commandesStock.aVoir === 1

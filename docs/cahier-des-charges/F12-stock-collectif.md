@@ -1,6 +1,6 @@
 # F12 — Stock collectif
 
-Statut : **brouillon à valider**. Commandes de stock aux fermes (F12-R08 sans la proposition automatique, F12-R24, F12-R25) **codées au lot 8** le 17/12/2026 (D-122), avec des réglages à valeur prudente en attendant Q-059. Aide aux entrées en stock (F12-R19 à R23) **figée pour le lot 10 bis** le 17/12/2026 (D-124, modèle des données § 15). Marques de source : [README](README.md) § 1.2.
+Statut : **brouillon à valider**. Commandes de stock aux fermes (F12-R08 sans la proposition automatique, F12-R24, F12-R25) **codées au lot 8** le 17/12/2026 (D-122), avec des réglages à valeur prudente en attendant Q-059. Aide aux entrées en stock (F12-R19 à R23) **codée au lot 10 bis** le 17/12/2026 (D-124, modèle des données § 15 ; écran « Entrées en stock »). Marques de source : [README](README.md) § 1.2.
 
 ## 1. Objectif
 Savoir à tout moment **ce qu'il y a**, où, depuis quand, à qui, jusqu'à quand c'est bon, et ce qui va entrer ou sortir ; éviter les ruptures et les pertes ; couvrir le stock du bâtiment (courte durée, achat-revente, transit) et le **stock de longue conservation** (palox, entrepôt, chez les fermes).

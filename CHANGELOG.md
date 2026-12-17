@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17 (lot 10 bis.3 : écran « Entrées en stock », D-124)
+- logiciel/ : écran /entrees (coordination ; bureau en lecture) : semaine choisie, « Ventes à jour au », compteurs, tableau par produit avec détail par ferme et quantités modifiables, par ferme avec minimum et motif, « Préparer la commande de stock » (brouillon du lot 8, quantités et motifs gardés après un refus), saisie des ventes d'une semaine et import d'un fichier CSV ; présentation en fiches sous 900 px de large ; colonne « Minimum (colis) » dans le référentiel des fermes ; lien et rappel sur l'accueil.
+- docs/ : F12 (statut) ; premier-chantier-lots.md (lot 10 bis) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
+- Recette visuelle à 390, 768 et 1280 px sur une base fictive, coordination et bureau (lecture et gestes : changer une quantité, remettre la proposition, saisir des ventes, import refusé puis accepté, refus sous le minimum puis brouillon préparé) : aucun défaut relevé par les contrôles automatiques ; captures relues.
+
 ## 2026-12-17 (lot 10 bis.2 : aide aux entrées en stock côté serveur, D-124)
 - logiciel/ : migration 0028_entrees_stock.sql (minimum de livraison de la ferme en colis ; table vente_semaine ; fermes sous leur minimum gardées avec la commande de stock préparée) ; src/lib/metier/entrees.ts (semaines, planifié de la semaine, ventes prévues, partage au prorata, état du produit) ; src/lib/server/entrees/entrees.ts (lecture de la semaine, ventes saisies ou importées, préparation du brouillon de commande de stock) ; actions `entrees.lire`, `entrees.ventes`, `entrees.preparer` ; minimum de livraison dans `fermes.creer` et `fermes.modifier` ; entrées à faire et risques de rupture dans « ma journée » ; sauvegarde de la nouvelle table ; tests S10B-01 à S10B-20 (sauf S10B-09, qui se joue à l'écran).
 - docs/ : ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).

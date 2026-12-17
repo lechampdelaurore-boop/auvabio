@@ -20,6 +20,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 	// Planification par lots (lot 6, D-123) : positionnement ouvert et réponses pour la ferme.
 	// Demandes de lot en attente et aléas non lus pour la coordination et le bureau.
 	let planification = { positionnementOuvert: '', reponses: 0, demandes: 0, aleas: 0 };
+	// Entrées en stock (lot 10 bis, D-124) : produits à faire entrer et risques de rupture de la semaine.
+	let entrees = { aFaireEntrer: 0, risques: 0 };
 	if (ferme || commune) {
 		const r = await executerAction(
 			baseDeDonnees(),
@@ -37,6 +39,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 					demandes_de_lot_en_attente?: number;
 					aleas_non_lus?: unknown[];
 				} | null;
+				entrees?: { a_faire_entrer: number; risques: number } | null;
 			};
 			commandesStock = {
 				aRepondre: j.commandes_stock_a_repondre?.length ?? 0,
@@ -47,6 +50,10 @@ export const load: PageServerLoad = async ({ locals }) => {
 				reponses: j.planification?.reponses?.length ?? 0,
 				demandes: j.planification?.demandes_de_lot_en_attente ?? 0,
 				aleas: j.planification?.aleas_non_lus?.length ?? 0
+			};
+			entrees = {
+				aFaireEntrer: j.entrees?.a_faire_entrer ?? 0,
+				risques: j.entrees?.risques ?? 0
 			};
 		}
 	}
@@ -61,7 +68,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 			ferme,
 			offresRecues: commune,
 			commandesStock,
-			planification
+			planification,
+			entrees
 		}
 	};
 };
