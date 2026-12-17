@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (lot 13.1 : répétition générale de la reprise de Zandoly, modèle et scénarios, D-133)
+- docs/DECISIONS.md (D-133) ; modele-des-donnees.md § 19 (REP-01 à REP-13, liste fermée, objets, commandes) ; scenarios/lot-13.md (S13-01 à S13-20) et README des scénarios ; plan-reprise-zandoly.md § 5 (renvoi) ; premier-chantier-lots.md (ligne du lot 13) ; docs/ROADMAP.md (lignes 10 bis et 11) ; ETAT_DU_PROJET.md.
+- Aucun code dans cette PR ; données toutes fictives.
+
 ## 2026-12-17 (réponses de François à Q-071 et Q-072, D-132)
 - docs/DECISIONS.md (D-132 ; note de mise en attente sous D-131) ; docs/ROADMAP.md (lignes 3 ter et 11 du tableau, § 2, sous-étapes 10.2 à 10.4, § 3.12) ; docs/cahier-des-charges/questions-ouvertes.md (Q-071, Q-072) ; premier-chantier-lots.md (ligne du lot 14) ; fonctions-cote-otf.md ; docs/cooperation-otf/code-otf-libre.md (§ 5) ; docs/ETAT_DU_PROJET.md.
 - Écrans du lot 14 en attente ; essais dans le bac à sable d'OTF autorisés sur la structure de test seulement. Aucun code dans cette PR.

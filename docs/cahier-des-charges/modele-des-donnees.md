@@ -748,3 +748,62 @@ Aucun nouvel objet ni migration : le lot 11 lit le stock (§ 5) et les référen
 | Action | Effet | Lot |
 |---|---|---|
 | stock.lots.etiquettes | coordination et bureau, niveau 1 : pour des numéros de lot donnés, ou pour tous les lots non vides d'un type, le contenu de chaque étiquette (ETQ-01) et les barres de son code-barres (ETQ-03), avec le format en vigueur (ETQ-06) | 11.2 |
+
+## 19. Lot 13 : reprise de Zandoly, répétition générale (D-132, D-133)
+Statut : **version 1, figée pour la répétition générale** (17/12/2026, Opus 5.5 · Élevé, D-133). Elle précise le [plan de reprise](plan-reprise-zandoly.md) (§ 3 et § 5) pour le code ; la bascule elle-même (dernière extraction, inventaire du jour, travail en parallèle, arrêt de Zandoly) reste au lot 13, sur accord du bureau. Exemples : [scénarios du lot 13](scenarios/lot-13.md), entièrement fictifs. Aucune donnée réelle ici, ni dans le code, ni dans les tests.
+
+### 19.1 Règles propres au lot 13
+| N° | Règle | Source |
+|---|---|---|
+| REP-01 | **Liste fermée** : la reprise ne lit que les tables et colonnes du § 19.2 ; un fichier d'entrée qui porte une colonne hors de cette liste fait **refuser toute la reprise** (pas seulement la colonne), avec le nom du fichier et de la colonne ; une colonne obligatoire absente aussi ; un fichier inconnu dans le dossier est refusé | plan § 1 principe 7, § 5 |
+| REP-02 | **Fichiers d'entrée** : un CSV par table, nommé `<table>.csv` (ex. `supplier.csv`, `offre--ligne-produit.csv`), séparateur « ; », UTF-8, ligne d'en-tête, mêmes noms de colonnes que l'extraction du 3/12/2026 ; un seul format, que les fichiers viennent de la copie ou d'une extraction | plan § 2.1 |
+| REP-03 | **Extraction de la copie** : une commande lit le fichier de sauvegarde (`…-database.sql.gz`) sans le remonter, ne retient que les tables et colonnes de la liste fermée et écrit les CSV du REP-02 ; elle vérifie d'abord l'empreinte SHA-256 donnée par la personne qui la lance et s'arrête si elle diffère ; elle n'ouvre aucun autre fichier de l'archive (ni configuration du serveur, ni pièces jointes) et ignore toutes les autres tables, dont celles des mots de passe, sessions, jetons et comptes | plan § 2.1, principe 7 |
+| REP-04 | **Simulation d'abord** : la simulation lit tout, ne change rien dans Le Cageot, et rend le rapport (REP-11) avec une **empreinte** du dossier (fichiers d'entrée et fichier de décisions) ; l'écriture exige cette empreinte : un fichier changé entre-temps fait refuser l'écriture | plan § 5 ; F25-R25 |
+| REP-05 | **Base d'essai seulement** pour la répétition : l'écriture est refusée si le nom de la base ne contient pas « essai » ou « reprise » ; la reprise dans la vraie base se décidera à la bascule (accord du bureau, Q-057) | plan § 6 ; F23-R07 |
+| REP-06 | **Cas à trancher** : une ligne qui ne peut pas être reprise sans choix humain n'est pas reprise et entre dans la liste des cas, avec son motif : produit rattaché à plusieurs produits planifiables ou à aucun (F01-R02), fournisseur qui n'est pas du groupe « Producteur », offre sans débouché, stock de longue conservation dont la quantité initiale moins les sorties ne donne pas la quantité restante, produit qui reprendrait la même combinaison (produit planifiable, conditionnement, débouché) qu'un autre, ligne qui renvoie à une fiche absente | plan § 4 ; F23-T02 |
+| REP-07 | **Fichier de décisions** (`decisions.csv`, colonnes `objet;ref_zandoly;decision;valeur;note`), tenu hors dépôt par la coordination : il tranche chaque cas (« rattacher » à un produit planifiable, « ignorer », débouché d'une offre, « expliqué » avec le motif d'un écart de stock) et peut changer une proposition (nom court, caisse, zone) ; la simulation écrit à côté un `decisions-proposees.csv` qui reprend chaque cas et chaque proposition, prêt à relire et à recopier | plan § 4 |
+| REP-08 | **Propositions** appliquées sans décision, listées au rapport pour relecture : nom court d'une ferme tiré de son nom (20 caractères au plus, unique) ; débouché retrouvé par son nom, sinon créé ; entrepôt (hors groupe) → site de même nom, zone « Entrepôt » ; famille = groupe de produits qui n'est pas un groupe parent ; caisse « à préciser » sauf décision (norme des caisses, plan ligne 6) ; types de caisse PB, PH, GB, GH créés s'ils manquent | plan § 3 ; E-05, E-06, E-29 |
+| REP-09 | **Ordre et correspondance** (plan § 3) : familles, débouchés, sites et zones, fermes, produits planifiables (unité K → kg, U → pièce ; désactivé → inactif), conditionnements (lus dans l'unité de vente de l'article et son facteur : « Colis 10 kg » × 10 → poids 10 000 g pour un article au kilo, unités par colis pour un article à la pièce), produits (libellé, produit planifiable, conditionnement, unité de stock, poids par colis ; article désactivé → produit inactif ; aucun débouché réservé avant Q-005), campagnes (année de départ), puis les copies en lecture du § 19.3 | plan § 3 ; F01-R06 |
+| REP-10 | **Relance sans doublon** : chaque objet est retrouvé par sa référence Zandoly (fermes, produits planifiables, produits, copies du § 19.3), son nom (familles, conditionnements, zones), son code (débouchés) ou son année (campagnes) ; relancée, la reprise ne crée rien de plus ; une valeur changée dans la source depuis la reprise précédente est **signalée** au rapport comme différence, jamais écrasée | plan § 5 ; F23-R05 |
+| REP-11 | **Rapport** (Markdown et JSON, écrits dans le dossier de la reprise, hors dépôt) : pour chaque objet, lignes lues, reprises, ignorées sur décision, cas à trancher, et, après écriture, nombre relu dans Le Cageot ; totaux de contrôle (planifications : quantité totale par campagne et par débouché, somme des périodes ; offres : nombre par état, quantité par date de livraison ; stocks de longue conservation : quantités initiales, sorties, restantes ; ventes : lignes, quantité, poids et montant par mois) attendus (source) et obtenus (relus) ; verdict « **écart nul ou expliqué** » seulement si chaque nombre et chaque total concordent, une fois retirés les cas tranchés par décision, et s'il ne reste aucun cas sans décision. La console n'affiche que des nombres | F23-R07 ; plan § 6 |
+| REP-12 | **Qui écrit** : la reprise est une commande lancée sur le serveur par une personne habilitée ; elle écrit par les mêmes fonctions que les actions de l'API (mêmes refus, même historique), au nom du « système » (voie « système ») ; les copies en lecture du § 19.3 sont écrites en bloc, avec une ligne d'historique par lancement ; une action de l'API en lecture rend les lancements et leurs bilans | F25-R01 ; M-04 |
+| REP-13 | **Pas repris** dans la répétition : comptes et contacts (liste des personnes à inviter, faite à la bascule sans lire d'adresse électronique), historique des fiches, commentaires, mercuriale et consultation des offres de chaque date, paramétrage, prix des lignes d'offre et des articles : tout cela reste dans l'archive (plan lignes 12 à 16) ; le stock de départ vient de l'inventaire du jour de bascule, pas de la reprise | plan principes 2, 4, 5 |
+
+### 19.2 Liste fermée des tables et colonnes lues
+| Fichier (`<table>.csv`) | Table de la copie | Colonnes lues (obligatoires en gras) |
+|---|---|---|
+| item-group | tabItem Group | **name**, **is_group**, parent_item_group |
+| warehouse | tabWarehouse | **name**, **is_group**, warehouse_name, parent_warehouse, disabled |
+| supplier-group | tabSupplier Group | **name**, parent_supplier_group, is_group |
+| supplier | tabSupplier | **name**, **supplier_name**, **supplier_group**, disabled, code |
+| produit-planifiable | tabProduit Planifiable | **name**, **label**, **famille**, **unite**, type_selection, disabled |
+| produit-planifiable--multiselect-produit | tabMultiSelect Produit (parent de type « Produit Planifiable ») | **name**, **produit**, **parent**, parenttype |
+| item | tabItem | **name**, **item_name**, **item_group**, **stock_uom**, **disabled**, **unite**, **facteur_conversion**, old_item_code |
+| production-campaign | tabProduction Campaign | **name**, **start_year**, end_year |
+| planification | tabPlanification | **name**, **campagne**, **producteur**, **produit**, **quantite_totale**, **unite**, type_selection, debouche |
+| planification--quantites-planifiees | tabQuantites Planifiees | **name**, **parent**, **periode**, **quantite**, date, parenttype |
+| offre | tabOffre | **name**, **date_livraison**, **producteur**, **docstatus**, debouche, amended_from |
+| offre--ligne-produit | tabLigne Produit (parent de type « Offre ») | **name**, **parent**, **produit**, **quantite**, unite, facteur, parenttype |
+| longue-conservation | tabLongue Conservation | **name**, **producteur**, **produit**, **quantite**, **quantite_restante**, campagne, date, entrepot |
+| longue-conservation--commande-stock-long | tabCommande Stock Long | **name**, **parent**, **poids**, date, parenttype |
+| commande | tabCommande | **name**, **date**, **fournisseur**, **code_produit**, quantite, poids, montant, type_livraison |
+Aucune colonne d'adresse électronique, de téléphone, d'adresse postale, de mot de passe ou de clé n'y figure ; la table des comptes n'y est pas.
+
+### 19.3 Objets (migration du lot 13.3)
+| Objet | Champs | Remarque |
+|---|---|---|
+| Lancement de reprise | début, fin, mode (simulation, écriture), empreinte, base, verdict, bilan (nombres et totaux, liste des cas) | un par lancement, jamais effacé |
+| Planification reprise | référence Zandoly (unique), campagne (année), ferme, produit planifiable, débouché (peut rester vide), unité (kg, pièce), saisie (mois ou semaine), quantité totale | en lecture : la nouvelle planification se fait par lots (E-09, lot 6) |
+| Période de planification reprise | planification reprise, période (libellé lu), date, quantité | somme des périodes = quantité totale, contrôlée |
+| Offre reprise | référence Zandoly (unique), ferme, date de livraison, débouché, état (brouillon, envoyée, annulée), référence de l'offre qu'elle amende | en lecture ; les offres à venir deviendront des offres actives à la bascule |
+| Ligne d'offre reprise | offre reprise, produit (peut rester vide si le produit est un cas à trancher), référence Zandoly du produit, quantité, unité lue, facteur | sans prix (archive) |
+| Stock de longue conservation repris | référence Zandoly (unique), ferme, produit (référence lue), campagne, date, zone, quantité initiale, total des sorties, quantité restante lue, écart | historique seulement ; le niveau de départ vient de l'inventaire du jour de bascule |
+| Ventes reprises par mois | ferme, produit (ou sa référence Zandoly s'il n'est pas repris), mois, type de livraison, nombre de lignes, quantité, poids (kg), montant (centimes) | totaux seulement (F23-R06) ; le détail reste dans l'archive |
+
+### 19.4 Commandes et actions du lot 13
+| Commande ou action | Effet | Lot |
+|---|---|---|
+| `npm run reprise:extraire -- <sauvegarde.sql.gz> <empreinte> <dossier>` | REP-03 : écrit les CSV de la liste fermée dans le dossier | 13.2 |
+| `npm run reprise -- simuler <dossier>` | REP-04 : lit et contrôle les fichiers, applique les décisions, écrit le rapport et les décisions proposées, ne change rien | 13.2 |
+| `npm run reprise -- ecrire <dossier> <empreinte>` | REP-05, REP-10, REP-11 : écrit dans la base d'essai, relit et compare, écrit le rapport | 13.3 |
+| reprise.lancements | administration et coordination, niveau 1 : les lancements de reprise, du plus récent au plus ancien, avec leur verdict et leur bilan | 13.3 |
