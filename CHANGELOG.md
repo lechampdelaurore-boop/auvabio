@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (pas de juriste pour basculer `logiciel/`, complément de D-127)
+- DECISIONS.md (D-127, complément) ; cahier-des-charges/questions-ouvertes.md (Q-069 réglée) ; ETAT_DU_PROJET.md.
+- Aucun code ; la licence en vigueur ne change pas.
+
 ## 2026-12-17 (licence cible « AGPL-3.0 ou ultérieure », D-127)
 - DECISIONS.md (D-127) ; NOTICE (ligne de la licence cible) ; cahier-des-charges/questions-ouvertes.md (Q-069, réponse en partie) ; cooperation-otf/code-otf-libre.md (§ 3) ; ETAT_DU_PROJET.md.
 - Aucun code ; la licence en vigueur ne change pas.
