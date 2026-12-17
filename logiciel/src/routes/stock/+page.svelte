@@ -35,6 +35,14 @@
 		envoye: 'envoyé à la ferme'
 	};
 	const total = $derived(data.lots.reduce((n, l) => n + l.niveau, 0));
+	// Étiquettes des lots affichés et non vides (ETQ-04) : même type et même date que la liste.
+	const nonVides = $derived(data.lots.filter((l) => l.niveau > 0).length);
+	const lienEtiquettes = $derived(
+		new URLSearchParams({
+			...(data.typeDemande ? { type: data.typeDemande } : {}),
+			...(data.jour ? { au: data.jour } : {})
+		}).toString()
+	);
 </script>
 
 <svelte:head>
@@ -84,6 +92,17 @@
 		<span class="discret">tous les lots non vides, inscrit au journal des accès</span>
 		<!-- eslint-enable svelte/no-navigation-without-resolve -->
 	</p>
+	{#if nonVides > 0}
+		<p>
+			<!-- eslint-disable svelte/no-navigation-without-resolve -- adresse construite avec resolve -->
+			<a class="bouton secondaire" href={`${resolve('/stock/etiquettes')}?${lienEtiquettes}`}>
+				Imprimer les étiquettes des {nonVides} lot{nonVides > 1 ? 's' : ''} affiché{nonVides > 1
+					? 's'
+					: ''}
+			</a>
+			<!-- eslint-enable svelte/no-navigation-without-resolve -->
+		</p>
+	{/if}
 {/if}
 
 {#if data.recherche}
@@ -95,6 +114,18 @@
 				le {jour(data.trace.lot.entre_le)} · {data.trace.lot.zone ?? 'zone à préciser'} ·
 				<strong>{data.trace.lot.niveau} colis</strong>
 			</p>
+			{#if data.exporter}
+				<p>
+					<!-- eslint-disable svelte/no-navigation-without-resolve -- adresse construite avec resolve -->
+					<a
+						class="bouton"
+						href={`${resolve('/stock/etiquettes')}?lot=${encodeURIComponent(data.trace.lot.numero)}`}
+					>
+						Imprimer l’étiquette
+					</a>
+					<!-- eslint-enable svelte/no-navigation-without-resolve -->
+				</p>
+			{/if}
 			{#if data.trace.photos.length}
 				<p class="photos">
 					{#each data.trace.photos as ph (ph.id)}
