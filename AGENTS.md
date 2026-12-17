@@ -18,7 +18,7 @@ Ce fichier est lu au début de chaque conversation. Les instructions du projet (
 - docs/outils/zandoly.md et docs/outils/socleo.md : cartes de chaque outil (écrans, boutons, à quoi ils servent).
 - docs/outils/otf-vente.md : carte d'OTF pour la vente. docs/outils/couverture.md : ce qui a été lu de chaque outil, et ce qui reste à lire.
 - docs/cahier-des-charges/ : cahier des charges du volet C (fiches F01 à F25 ; questions-ouvertes.md pour les questions Q-xxx).
-- docs/cooperation-otf/ : travail avec OTF (méthode ; code-otf-libre.md pour l'état du code libre d'OTF et les questions à son développeur ; questions-lot-14.md ; projet d'accord).
+- docs/cooperation-otf/ : travail avec OTF (méthode ; code-otf-libre.md pour l'état du code libre d'OTF et les questions à son développeur ; installation-locale-otf.md pour l'installation locale d'OTF ; questions-lot-14.md ; projet d'accord).
 - docs/kit-romain/ : kit de l'assistant de Romain (D-049). Toute modification d'une procédure ou d'une carte d'outil met à jour sa version courte dans ce dossier, dans la même PR ; la version complète (avec adresses et heures) se régénère hors dépôt.
 Toute modification de l'état du projet met les registres à jour dans la même PR (ou le même commit tant que le dépôt n'existe pas).
 
@@ -32,7 +32,7 @@ Toute modification de l'état du projet met les registres à jour dans la même 
 ## Travailler avec OTF (depuis le 17/12/2026, D-126, D-129)
 1. Lire avant de demander : une question sur OTF se cherche d'abord dans la documentation de son API, puis dans son code publié ; on ne pose à OTF que ce qu'aucune des deux ne dit. Si elles se contredisent, la documentation de l'API fait foi, la valeur la plus prudente est retenue et la question est posée.
 2. Dater et sourcer : tout fait sur OTF s'écrit avec sa source et sa date de lecture. La copie publique du code d'OTF est mise à jour de temps en temps : un fait lu se revérifie avant de s'en servir.
-3. Essayer seulement sur une structure de test du bac à sable d'OTF, créée par François, clé saisie par lui ; jamais sur une vraie structure.
+3. Essayer seulement sur une structure de test du bac à sable d'OTF, créée par François, clé saisie par lui, ou sur une installation locale d'OTF chargée de sa seule base de démonstration (Q-073, docs/cooperation-otf/installation-locale-otf.md) ; jamais sur une vraie structure, jamais avec l'export d'une vraie ferme.
 4. Pour chaque manque du côté de la vente, dans l'ordre : un réglage existant d'OTF, puis Le Cageot par l'API, puis une demande ou une contribution au code d'OTF.
 5. Toute proposition, demande ou message à OTF est un contact extérieur : François le décide et l'envoie lui-même. Claude ne publie rien dans les espaces d'OTF.
 6. Les pages d'OTF réservées aux personnes connectées se lisent en lecture seule ; les pages des clés et des accès ne s'ouvrent jamais.

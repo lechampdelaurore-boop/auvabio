@@ -113,7 +113,7 @@ Ce que les réponses du développeur d'OTF changeraient :
 - **Une installation locale d'OTF peut servir à l'étude d'écart (étape 3 ter) et aux essais du lien (étape 10)**, en plus du bac à sable : pas de plafond d'appels, la vente et la comptabilité complètes (sauf les liens avec la plateforme de facture électronique, le paiement par carte, la banque et le service d'e-mails), plusieurs structures possibles. Ce qui s'y essaie ne touche pas le vrai service d'OTF. Le bac à sable reste utile pour vérifier le comportement du service en ligne, qui peut être en avance sur le dépôt public.
 - **Données** : la base de démonstration d'OTF suffit pour l'étude d'écart et les essais ; les données réelles d'une ferme n'y sont pas nécessaires. Si on les charge un jour, elles restent sur une machine de François et n'entrent jamais dans ce dépôt (règle 5).
 - **Les manques de l'API** relevés par l'étude d'écart pourront être proposés dans le sujet « Vos besoins pour l'API » de la Discussion de Construire, plutôt qu'en contribution au code : c'est la suite la plus légère. C'est un contact extérieur : François décide.
-- Question posée à François : Q-073.
+- Question posée à François : Q-073. **Réponse le 17/12/2026 : oui** ; installation faite le soir même : installation-locale-otf.md.
 
 ## 7. Premières réponses du développeur d'OTF (17/12/2026, 20 h 44 et 20 h 47, message privé transmis par François)
 **Question 7 : répondue** [D] :
