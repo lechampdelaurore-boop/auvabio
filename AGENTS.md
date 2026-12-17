@@ -26,7 +26,7 @@ Toute modification de l'état du projet met les registres à jour dans la même 
 - Jamais de mot de passe, clé, jeton, code ou e-mail vu, saisi ou écrit par Claude.
 - Zandoly, Socleo, OTF : lecture seule. Toute écriture exige la validation humaine écrite, action par action.
 - Le dépôt est PUBLIC (décision D-004) : aucune donnée réelle dedans (clients, adhérents, prix, noms, e-mails, secrets). Captures floutées ou prises en données de test. En cas de doute, ne pas déposer et demander à François.
-- API OTF : 8 requêtes par seconde au plus (limite écrite dans la documentation publique d'OTF, lue le 17/12/2026, D-129 ; D-024), un jeton par ferme, lecture seule sans accord écrit d'OTF (accord oral du 29/11/2026 : aucune écriture réelle avant la confirmation écrite).
+- API OTF : 8 requêtes par seconde au plus (limite écrite dans la documentation publique d'OTF, lue le 17/12/2026, D-129 ; D-024), un jeton par ferme, lecture seule sans accord écrit d'OTF (accord oral du 29/11/2026 : aucune écriture réelle avant la confirmation écrite) ; seule exception, décidée par François le 17/12/2026 (D-132) : lecture puis écriture pilote sur une structure de test du bac à sable d'OTF, créée par lui, données d'exemple seulement.
 - Code d'OTF (libre depuis le 17/12/2026, AGPL-3.0 ou ultérieure, D-126) : on peut le lire pour comprendre. Aucune ligne n'en est copiée ni traduite dans `logiciel/` tant que ce dossier n'est pas passé sous AGPL (D-127) ; ensuite, toute reprise est notée dans le fichier NOTICE. Le lien avec OTF se code d'après la documentation de son API, pas d'après son code (D-129).
 
 ## Travailler avec OTF (depuis le 17/12/2026, D-126, D-129)

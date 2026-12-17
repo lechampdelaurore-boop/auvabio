@@ -48,7 +48,7 @@ Ces points ne bloquent rien aujourd'hui. Ils sont repris dans la liste des quest
 
 ## 5. Ce qui n'est pas fait
 - Pas encore de code : ces fonctions entrent au découpage du premier chantier comme lots 14 et 15 (premier-chantier-lots.md), codés un à la fois, Q-065 répondue : lecture par l'API d'OTF (D-092).
-  - Mise à jour du 17/12/2026 : le dessous du lot 14 est codé sans écran depuis le 11/12/2026 (lots 14.1 à 14.6, D-107) ; les écrans attendent la réponse de François à Q-071.
+  - Mise à jour du 17/12/2026 : le dessous du lot 14 est codé sans écran depuis le 11/12/2026 (lots 14.1 à 14.6, D-107) ; les écrans sont en attente depuis la réponse de François à Q-071 (17/12/2026, D-132) : d'abord la répétition générale de la reprise de Zandoly et l'étude d'écart.
 - Pas de demande au développeur d'OTF : François veut d'abord en parler. Les questions utiles au lot 14 (dont L-9 et L-11) sont préparées, non envoyées : [../cooperation-otf/questions-lot-14.md](../cooperation-otf/questions-lot-14.md) (D-105, Q-066).
   - Mise à jour du 17/12/2026 : une question se cherche d'abord dans la documentation et le code publiés d'OTF (ROADMAP 10.1 et 3 ter) ; liste à jour pour le rendez-vous du 18/12/2026 : [../cooperation-otf/code-otf-libre.md](../cooperation-otf/code-otf-libre.md) § 4.
 - Les règles ajoutées aux fiches F15, F16 et F20 sont des propositions de rédaction ([S] quand elles vont au-delà des mots de François), modifiables.

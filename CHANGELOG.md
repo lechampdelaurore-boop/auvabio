@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (réponses de François à Q-071 et Q-072, D-132)
+- docs/DECISIONS.md (D-132 ; note de mise en attente sous D-131) ; docs/ROADMAP.md (lignes 3 ter et 11 du tableau, § 2, sous-étapes 10.2 à 10.4, § 3.12) ; docs/cahier-des-charges/questions-ouvertes.md (Q-071, Q-072) ; premier-chantier-lots.md (ligne du lot 14) ; fonctions-cote-otf.md ; docs/cooperation-otf/code-otf-libre.md (§ 5) ; docs/ETAT_DU_PROJET.md.
+- Écrans du lot 14 en attente ; essais dans le bac à sable d'OTF autorisés sur la structure de test seulement. Aucun code dans cette PR.
+
 ## 2026-12-17 (lot 14.7 : écrans du lot 14, modèle et scénarios, D-131)
 - docs/DECISIONS.md (D-131) ; modele-des-donnees.md § 10.9 (LOG-08 à LOG-20, objets et actions ajoutés) ; scenarios/lot-14-ecrans.md (S14E-01 à S14E-27) et README des scénarios ; premier-chantier-lots.md (lot 14) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
 - Aucun code dans cette PR.
