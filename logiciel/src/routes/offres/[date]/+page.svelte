@@ -10,6 +10,7 @@
 		phrase
 	} from '#lib/offres/affichage.js';
 	import { MOTIFS_CHANGEMENT, totauxOffre } from '#lib/metier/offres.js';
+	import { formaterEuros, LIBELLE_PRIX, montantOffre, phrasePrix } from '#lib/metier/prix.js';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -83,6 +84,28 @@
 			})
 		)
 	);
+	// Montant pour information (lot 7, E-35) : prix de vente client, commission incluse.
+	const montant = $derived(
+		montantOffre(
+			aEnvoyer.map((l) => ({
+				quantite: l.quantite,
+				prixColis: data.prix[l.produit_id]?.prix_colis_centimes ?? null,
+				refusee: refusees.has(l.produit_id)
+			}))
+		)
+	);
+	/** « 12,00 € le colis (1,20 € le kg) », ou « prix pas encore fixé ». */
+	const prixDe = (id: string) => {
+		const p = data.prix[id];
+		if (!p || p.prix_colis_centimes === null) return 'prix pas encore fixé';
+		return p.unite === 'colis'
+			? `${formaterEuros(p.prix_colis_centimes)} le colis`
+			: `${formaterEuros(p.prix_colis_centimes)} le colis (${phrasePrix(p.centimes, p.unite)})`;
+	};
+	const texteMontant = (m: { centimes: number; incomplet: boolean }) =>
+		m.centimes === 0 && m.incomplet
+			? ''
+			: `${m.incomplet ? 'au moins ' : ''}${formaterEuros(m.centimes)} HT, commission incluse`;
 	const entiers = $derived(
 		lignes.every((l) => l.quantite.trim() === '' || /^\d{1,4}$/.test(l.quantite.trim()))
 	);
@@ -185,7 +208,7 @@
 			<ul class="lecture">
 				{#each data.offre.lignes as l (l.id)}
 					<li class:refusee={l.refusee}>
-						<span>{l.produit}</span>
+						<span>{l.produit}<br /><span class="prix">{prixDe(l.produit_id)}</span></span>
 						<strong>{colis(l.quantite)}</strong>
 						{#if l.refusee}<span class="motif">Refusée : {l.refus_motif}</span>{/if}
 					</li>
@@ -193,8 +216,13 @@
 			</ul>
 			<p>
 				Total : {colis(data.offre.totaux.colis)} · {data.offre.totaux.kg.toLocaleString('fr-FR')} kg ·
-				{caisses(data.offre.totaux.caisses, data.offre.totaux.caissesAPreciser)}
+				{caisses(data.offre.totaux.caisses, data.offre.totaux.caissesAPreciser)}{texteMontant(
+					data.offre.montant
+				)
+					? ` · ${texteMontant(data.offre.montant)}`
+					: ''}
 			</p>
+			<p class="discret">Prix : {LIBELLE_PRIX}, pour information.</p>
 			{#if data.offre.mot}<p>Votre mot : « {data.offre.mot} »</p>{/if}
 		{/if}
 	</section>
@@ -285,7 +313,10 @@
 			</div>
 		{/if}
 
-		<p class="discret">Quantités en colis entiers. Laissez vide ce que vous n’offrez pas.</p>
+		<p class="discret">
+			Quantités en colis entiers. Laissez vide ce que vous n’offrez pas. Prix : {LIBELLE_PRIX},
+			décidé par le groupe prix, pour information.
+		</p>
 		{#if lignes.length === 0}
 			<p>Aucun produit pour l’instant : ajoutez-en un ci-dessous.</p>
 		{/if}
@@ -296,6 +327,7 @@
 					<label for="q-{i}" class="produit">
 						{l.produit}
 						{#if p?.etiquette}<span class="caisse">{p.etiquette}</span>{/if}
+						<span class="prix">{prixDe(l.produit_id)}</span>
 					</label>
 					<input
 						id="q-{i}"
@@ -355,6 +387,7 @@
 				<strong>{colis(totaux.colis)}</strong>
 				· {totaux.kg.toLocaleString('fr-FR')} kg{totaux.poidsIncomplet ? ' au moins' : ''}
 				· {caisses(totaux.caisses, totaux.caissesAPreciser)}
+				{#if texteMontant(montant)}<br />{texteMontant(montant)}{/if}
 			</p>
 			<div class="boutons">
 				<button type="submit" disabled={!entiers || aEnvoyer.length === 0}>
@@ -366,10 +399,6 @@
 					</button>
 				{/if}
 			</div>
-			<p class="discret">
-				Prix de vente client HT, commission incluse : ils s’afficheront ici, pour information, quand
-				le groupe prix les aura saisis.
-			</p>
 		</div>
 	</form>
 {/if}
@@ -506,6 +535,12 @@
 	.trouves button {
 		width: 100%;
 		text-align: left;
+	}
+	.prix {
+		display: block;
+		color: #555;
+		font-size: 0.95rem;
+		font-weight: 400;
 	}
 	.total {
 		margin-top: 1.25rem;

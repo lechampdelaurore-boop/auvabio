@@ -13,8 +13,8 @@ import { lireHistorique } from '../base/historique';
 import { dateVente, ligneOffre, mercuriale, offre, prix, tourneeType } from '../base/schema';
 import { droitsDe } from '../comptes/droits';
 
-// Scénarios du lot 7 (docs/cahier-des-charges/scenarios/lot-07.md) : S07-01 à S07-25, sauf S07-09 (prix dans
-// « Mon offre », lot 7.4). Jeu de base chargé le lundi 2/11/2026, comme pour le lot 5. L'ordre des essais suit la
+// Scénarios du lot 7 (docs/cahier-des-charges/scenarios/lot-07.md) : S07-01 à S07-25, et la mercuriale à publier
+// dans « ma journée ». Jeu de base chargé le lundi 2/11/2026, comme pour le lot 5. L'ordre des essais suit la
 // vie d'une semaine : prix du 1/12, mercuriale de D1 le vendredi 11/12, puis retrait d'un prix et cas à part.
 describe.skipIf(sansBase)('prix communs et mercuriale (lot 7.2)', () => {
 	const nomBase = `cageot_essai_mer_${randomUUID().slice(0, 8)}`;
@@ -314,6 +314,19 @@ describe.skipIf(sansBase)('prix communs et mercuriale (lot 7.2)', () => {
 			expect(avec.enregistre).toBe(true);
 		});
 
+		it('S07-09 : Anne voit le prix de chaque ligne et le montant de son offre, commission incluse', async () => {
+			const vue = await ok(anne, 'offres.lire', { date_vente_id: D1 }, JEUDI);
+			expect(vue.offre.montant).toEqual({ centimes: 20_700, incomplet: false });
+			expect(vue.prix[jeu.ids.P1]).toEqual({
+				unite: 'kg',
+				centimes: 120,
+				prix_colis_centimes: 1200
+			});
+			expect(vue.prix[jeu.ids.P3].prix_colis_centimes).toBe(1050);
+			// Pour un magasin, P2 garde le prix commun (le prix particulier vaut pour la restauration).
+			expect(vue.prix[jeu.ids.P2].prix_colis_centimes).toBe(600);
+		});
+
 		it('une saisie de prix ne se modifie ni ne s’efface', async () => {
 			let erreur: unknown;
 			try {
@@ -382,6 +395,19 @@ describe.skipIf(sansBase)('prix communs et mercuriale (lot 7.2)', () => {
 				.where(eq(ligneOffre.id, lignesCombe.P1));
 		});
 
+		it('« ma journée » : la mercuriale de D1 est à publier une fois la limite des offres passée', async () => {
+			const avant = await ok(claire, 'journee.resume', {}, new Date('2026-12-11T09:30:00+01:00'));
+			expect(
+				avant.mercuriales_a_publier.map((m: { date_vente_id: string }) => m.date_vente_id)
+			).not.toContain(D1);
+			const apres = await ok(claire, 'journee.resume', {}, VENDREDI('11:00'));
+			expect(apres.mercuriales_a_publier).toContainEqual(
+				expect.objectContaining({ date_vente_id: D1, livraison: '2026-12-14', debouche: 'Magasin' })
+			);
+			const ferme = await ok(anne, 'journee.resume', {}, VENDREDI('11:00'));
+			expect(ferme.mercuriales_a_publier).toBeNull();
+		});
+
 		it('S07-16 : publication de la version 1 et tableau prêt à recopier, sans nom de ferme', async () => {
 			const r = await ok(
 				claire,
@@ -417,6 +443,10 @@ describe.skipIf(sansBase)('prix communs et mercuriale (lot 7.2)', () => {
 				VENDREDI('11:06')
 			);
 			expect(sansChangement.nombre_changements).toBe(0);
+			const journee = await ok(claire, 'journee.resume', {}, VENDREDI('11:06'));
+			expect(
+				journee.mercuriales_a_publier.map((m: { date_vente_id: string }) => m.date_vente_id)
+			).not.toContain(D1);
 		});
 
 		it('S07-19 : Ugo publie sans avoir vu la version 1 : conflit, rien n’est publié', async () => {

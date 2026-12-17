@@ -3,6 +3,7 @@
 // totaux, envoi. Chaque geste appelle une action du catalogue avec les droits de la personne connectée (F25-R01).
 import { randomUUID } from 'node:crypto';
 import { error, fail, redirect } from '@sveltejs/kit';
+import type { UnitePrix } from '#lib/metier/prix.js';
 import { baseDeDonnees } from '#lib/server/application.js';
 import { executerAction } from '#lib/server/api/executer.js';
 import { appelantDeLaSession } from '#lib/server/web/appelant.js';
@@ -51,7 +52,9 @@ export interface OffreLue {
 		version: number;
 		lignes: LigneVue[];
 		totaux: Totaux;
+		montant: { centimes: number; incomplet: boolean };
 	} | null;
+	prix: Record<string, { unite: UnitePrix; centimes: number; prix_colis_centimes: number | null }>;
 	modifiable: boolean;
 	raison: string | null;
 	close: boolean;
@@ -104,7 +107,9 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 			etiquette: x.caisse,
 			caisse: x.caisse_a_preciser || x.caisse === 'sans caisse' ? null : x.caisse,
 			caisseAPreciser: x.caisse_a_preciser,
-			poids: x.poids_colis_grammes
+			poids: x.poids_colis_grammes,
+			// Prix de vente client HT, commission incluse, pour information (lot 7, E-04).
+			prix: lue.prix[x.id] ?? null
 		}))
 		.sort((a, b) => a.libelle.localeCompare(b.libelle, 'fr'));
 	return { ...lue, produits, cle: randomUUID(), fait: url.searchParams.get('fait') };

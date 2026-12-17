@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17 (lot 7.4 : prix dans « Mon offre », mercuriales à publier, D-121)
+- logiciel/ : offres.lire rend les prix en vigueur des produits permis et le montant de l'offre ; « Mon offre » affiche le prix de chaque produit et le montant, commission incluse ; journee.resume rend mercuriales_a_publier ; mercuriale.dates rend la limite des offres ; montantOffre dans src/lib/metier/prix.ts ; essais S07-09 et « ma journée ».
+- docs/ : F05 (statut) ; modele-des-donnees.md § 12.3 (journee.resume) ; ETAT_DU_PROJET.md ; ROADMAP.md.
+- Recette visuelle de « Mon offre » à 390, 768 et 1280 px : aucun défaut relevé par les contrôles automatiques.
+
 ## 2026-12-17 (lot 7.3 : écrans « Prix » et « Mercuriale », D-121)
 - logiciel/ : écrans /prix, /prix/historique, /mercuriale et téléchargement /mercuriale/csv ; liens « Mercuriale » et « Prix » sur l'accueil de la coordination et du bureau ; prix.lire rend aussi le colisage (poids et pièces par colis) pour le prix du colis calculé à l'écran.
 - Recette visuelle à 390, 768 et 1280 px sur une base fictive : aucun débordement, aucun en-tête collant, aucun texte sous 13 px, champs à 16 px, cibles d'au moins 44 px au téléphone, aucune erreur dans la console ; CSV sans nom de ferme ; le bureau ne voit ni champ de prix ni bouton.

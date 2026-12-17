@@ -3,6 +3,7 @@ import {
 	ecartFort,
 	formaterEuros,
 	lireEuros,
+	montantOffre,
 	montantSaisi,
 	phrasePrix,
 	prixDuColis,
@@ -146,5 +147,21 @@ describe('prix : calculs sans base (lot 7 ; PRX-02 à PRX-05)', () => {
 			];
 			expect(prixEnVigueur(deux, null, '2026-12-14')?.centimes).toBe(125);
 		});
+	});
+
+	it('S07-09 : montant de l’offre d’Anne, lignes refusées et sans prix à part', () => {
+		expect(
+			montantOffre([
+				{ quantite: 12, prixColis: 1200 },
+				{ quantite: 6, prixColis: 1050 }
+			])
+		).toEqual({ centimes: 20_700, incomplet: false });
+		expect(
+			montantOffre([
+				{ quantite: 12, prixColis: 1200 },
+				{ quantite: 6, prixColis: 1050, refusee: true },
+				{ quantite: 3, prixColis: null }
+			])
+		).toEqual({ centimes: 14_400, incomplet: true });
 	});
 });
