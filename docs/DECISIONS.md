@@ -865,3 +865,14 @@ Premier lot codé après la validation des maquettes (D-119). Découpage en cinq
 - la relance automatique des fermes sans offre attend les messages ; la liste des fermes sans offre est faite.
 Raison : avancer par petites PR vérifiables, comme pour le lot 14 (D-107), sur une règle écrite avant le code.
 Tranché par : Claude (16/12/2026), par application de D-119 et des décisions citées ; François peut changer un choix d'un mot.
+
+## D-121 — Lot 7 (prix communs et mercuriale) : découpage et modèle (17/12/2026)
+Deuxième lot codé après la validation des maquettes (D-119), lancé sur la demande de François du 17/12/2026 d'enchaîner les lots. Découpage en quatre PR : **7.1** modèle et scénarios fictifs (modèle des données § 12, règles PRX-01 à PRX-05 et MER-01 à MER-12 ; [scenarios/lot-07.md](cahier-des-charges/scenarios/lot-07.md), S07-01 à S07-25) ; **7.2** prix et mercuriale côté serveur et API ; **7.3** écrans « Prix » et « Mercuriale » de la coordination ; **7.4** prix et total en euros dans « Mon offre » de la ferme, et mercuriale à publier dans « ma journée ». Choix pris d'après la maquette validée et les décisions déjà prises, sans règle inventée :
+- un **prix commun** par produit, saisi par la coordination, affiché à la ferme pour information (E-04) ; ni prix payé à la ferme, ni marge, ni remise dans Le Cageot : c'est la partie de l'outil de vente (D-077) ; F19 reste l'exigence de l'association pour elle ;
+- les deux questions ouvertes du lot restent ouvertes, sans bloquer : « un prix par débouché ou non » (le modèle permet un prix commun et, au besoin, un prix particulier à un débouché ; l'écran part du prix commun) ; « qui saisit » (rôle coordination ; les limites de la délégation de l'employé se règlent hors de l'outil, D-073) ;
+- prix **daté et jamais modifié** (un nouveau prix le remplace à partir de son jour), au kilo, à la pièce ou au colis, prix du colis calculé ; un écart de plus du triple demande une confirmation ;
+- mercuriale **calculée à chaque ouverture** : offert (offres envoyées ou validées, lignes refusées exclues, « à valider » à part, comme la maquette) + stock vendable (hors transit et hors date limite dépassée, commun à tous les débouchés) ; **rien n'est retranché pour les commandes**, qui sont dans l'outil de vente : l'écran le dit, jusqu'à leur lecture par l'API d'OTF (D-077, D-092) ;
+- « Publier » fige une version numérotée, jamais modifiée ; changements depuis la dernière version ; un produit sans prix n'est pas publié ; tableau prêt à recopier dans l'outil de vente (D-033), sans nom de ferme ; la recopie reste faite par une personne ;
+- pas dans ce lot : écriture dans la boutique d'OTF, bons plans, PDF, veille des prix (D-115).
+Raison : avancer par petites PR vérifiables, comme pour les lots 5 et 14, sur une règle écrite avant le code.
+Tranché par : Claude (17/12/2026), par application de D-119 et des décisions citées ; François peut changer un choix d'un mot.

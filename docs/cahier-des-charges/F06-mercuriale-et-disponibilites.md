@@ -1,6 +1,6 @@
 # F06 — Mercuriale et disponibilités publiées aux clients
 
-Statut : **brouillon à valider**. Marques de source : [README](README.md) § 1.2. Procédure actuelle : docs/procedures/mise-a-jour-de-la-mercuriale.md (très incertaine).
+Statut : **brouillon à valider** ; pour le code, le lot 7 suit le [modèle des données § 12](modele-des-donnees.md#12-lot-7--prix-communs-et-mercuriale-d-119-d-121) (MER-01 à MER-12, D-121) : disponible = offert + stock, sans retrancher les commandes tant qu'elles ne sont pas lues dans l'outil de vente (D-077). Marques de source : [README](README.md) § 1.2. Procédure actuelle : docs/procedures/mise-a-jour-de-la-mercuriale.md (très incertaine).
 
 ## 1. Objectif
 Calculer automatiquement, pour chaque date de vente et chaque débouché, **ce qui peut être vendu** (offres validées des fermes + stock du bâtiment − ce qui est déjà réservé), au prix client, et le publier là où les clients commandent. C'est la fonction qui fait disparaître la recopie de Zandoly vers Socleo, trois fois par semaine.
