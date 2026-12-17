@@ -703,3 +703,25 @@ Lecture : niveau 1 ; export : niveau 2 (il sort des chiffres de plusieurs fermes
 |---|---|---|
 | rapports.planifie_offert_vendu | coordination et bureau : période (du, au), produit par produit et ferme par ferme (RAP-02 à RAP-08) | 10.2 |
 | rapports.exporter | coordination et bureau : le tableau demandé (`offres`, `planification`, `planifie_offert_vendu`, `stock`) en CSV, avec son nom de fichier ; inscrit au journal des accès (RAP-09, RAP-10) | 10.2 |
+
+## 18. Lot 11 : étiquette de lot (D-119, D-130)
+Statut : **version 1, figée pour le lot 11** (17/12/2026, Opus 5.5 · Élevé, D-130). Elle met en œuvre E-23, F11-R06 et la partie « étiquette de lot » de F11-R15. Exemples : [scénarios du lot 11](scenarios/lot-11.md), entièrement fictifs. Écran : maquette principale validée (v25, D-119), « Stock » de la coordination (fiche d'un lot et liste des lots).
+
+### 18.1 Règles propres au lot 11
+| N° | Règle | Source |
+|---|---|---|
+| ETQ-01 | **Contenu de l'étiquette** (10 × 6 cm) : libellé du produit en gros ; numéro du lot en haut à droite ; conditionnement et caisse (« caisse PH », « caisse à préciser », rien pour un produit sans caisse) ; nom de la ferme et date d'entrée ; **DLC ou DDM en gras** quand elle est connue ; zone et type de stock ; code-barres du numéro ; numéro en clair sous le code-barres | E-23 ; F11-R06 ; maquette v25 |
+| ETQ-02 | Un lot à zéro colis garde son étiquette quand on la demande pour lui seul (réimpression) | F12-R04 |
+| ETQ-03 | **Code-barres** : norme **Code 128** (jeu B), du numéro du lot tel qu'il est écrit (« L-26-00123 ») ; caractère de contrôle = somme pondérée modulo 103 ; marge blanche de 10 modules de chaque côté. Il se lit avec l'appareil photo à l'écran « Relever le stock » (INV-07) quand le téléphone sait lire un code-barres, et avec toute douchette | INV-07 ; F11-R15 |
+| ETQ-04 | **Plusieurs étiquettes** : depuis la liste du stock, les lots **affichés et non vides** (type choisi compris), rangés par numéro ; au plus **200** étiquettes à la fois ; un numéro inconnu est refusé et nommé | maquette v25 |
+| ETQ-05 | **Après l'entrée d'un lot**, sa fiche s'ouvre avec « Imprimer l'étiquette » : l'étiquette se colle sur la pile ou la palette à la réception | E-23 ; maquette v25 |
+| ETQ-06 | **Impression par le navigateur** : la page n'imprime que les étiquettes. Deux formats, réglage `stock.etiquettes.format` : `a4` (au départ : feuille A4, 8 étiquettes de 10 × 6 cm par page, 2 colonnes et 4 rangées, à découper ou sur planche adhésive) ou `rouleau` (une étiquette par page de 100 × 60 mm, imprimante d'étiquettes). Le format se change pour une impression sur la page ; « Garder ce format » change le réglage (historique). L'imprimante se choisit dans la fenêtre d'impression | grille de la séance d'essais (imprimante et format à confirmer) |
+| ETQ-07 | **Droits** : coordination et bureau, en lecture ; aucune ferme, ni le bâtiment | E-23 |
+
+### 18.2 Objets
+Aucun nouvel objet ni migration : le lot 11 lit le stock (§ 5) et les référentiels (§ 2) ; seul s'ajoute le réglage `stock.etiquettes.format`.
+
+### 18.3 Catalogue des actions du lot 11
+| Action | Effet | Lot |
+|---|---|---|
+| stock.lots.etiquettes | coordination et bureau, niveau 1 : pour des numéros de lot donnés, ou pour tous les lots non vides d'un type, le contenu de chaque étiquette (ETQ-01) et les barres de son code-barres (ETQ-03), avec le format en vigueur (ETQ-06) | 11.2 |

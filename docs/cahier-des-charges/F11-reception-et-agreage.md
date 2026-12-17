@@ -1,6 +1,6 @@
 # F11 — Réception à la plateforme et agréage
 
-Statut : **brouillon à valider**. Marques de source : [README](README.md) § 1.2.
+Statut : **brouillon à valider**. Étiquette de lot (F11-R06, et la lecture de son code-barres de F11-R15) **figée pour le lot 11** le 17/12/2026 (D-130, modèle des données § 18) ; le reste de la réception attend. Marques de source : [README](README.md) § 1.2.
 
 ## 1. Objectif
 Enregistrer, au moment où la ferme livre, **ce qui est réellement arrivé** (produit, nombre de colis, poids, lot, état), le comparer au bon de commande, contrôler la qualité selon la fiche d'agréage, et créer tout seul les entrées en stock et les lots.
