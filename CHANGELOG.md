@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (lot 10 bis.1 : modèle et scénarios de l'aide aux entrées en stock, D-124)
+- docs/ : DECISIONS.md (D-124) ; modèle des données § 15 (règles ENT-01 à ENT-15, objets, catalogue entrees.*) et note du § 8 ; scenarios/lot-10bis.md (S10B-01 à S10B-20) et README des scénarios ; premier-chantier-lots.md (lot 10 bis) ; F12 (statut) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
+- Aucun code dans cette PR.
+
 ## 2026-12-17 (lot 6.4 : écrans de la planification côté coordination, D-123)
 - logiciel/ : écran /planification/reunion (« Planification collective » : ventes estimées, lots et attribué par mois avec les mois surlignés, saisie des ventes estimées, positionnement ouvert ou fermé, tableau lots × fermes de la réunion plénière avec les demandes en orange, part enregistrée tout de suite et « Annuler ce changement », grand affichage, « Répondre aux demandes », lots modifiés, dupliqués, supprimés et remis, nouveau lot, planification qui en découle, création de la campagne suivante) ; écran /planification/commune (« Planification en cours » : aléas non lus d'abord avec « Pris en compte », planification par produit et par ferme, fermes sans disponibilité grisées et rangées en bas, filtre pour les masquer) ; le bureau lit sans agir ; la coordination et le bureau sont renvoyés vers leurs écrans ; liens et rappel (demandes de lot en attente, aléas non lus) sur l'accueil.
 - logiciel/vite.config.ts : délai de préparation des tests sur base porté à 60 s (dépassé sur la machine de contrôle de GitHub lors de la PR 132).

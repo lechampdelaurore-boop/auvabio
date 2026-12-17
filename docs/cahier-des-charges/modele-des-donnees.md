@@ -264,7 +264,7 @@ Chaque geste d'écran correspond à une action (F25-R01, F25-T01). Colonne « Ni
 | idees.signaler | boîte à idées (F24-R09) | tous | 2 |
 
 ## 8. Objets esquissés pour les lots 5 à 13 (à figer après les retours)
-Les lignes « Véhicule », « Compléments pour la jauge » et « Chargement en plus » sont **figées au § 10** (lot 14, D-107), qui l'emporte. La ligne « Offre, ligne d'offre » est **figée au § 11** (lot 5, D-120), qui l'emporte. Les lignes « Prix » et « Mercuriale » sont **figées au § 12** (lot 7, D-121), qui l'emporte. La ligne « Commande de stock » est **figée au § 13** (lot 8, D-122), qui l'emporte. Les lignes « Campagne », « Lot de planification », « Part de lot » et « Aléa de planification » sont **figées au § 14** (lot 6, D-123), qui l'emporte.
+Les lignes « Véhicule », « Compléments pour la jauge » et « Chargement en plus » sont **figées au § 10** (lot 14, D-107), qui l'emporte. La ligne « Offre, ligne d'offre » est **figée au § 11** (lot 5, D-120), qui l'emporte. Les lignes « Prix » et « Mercuriale » sont **figées au § 12** (lot 7, D-121), qui l'emporte. La ligne « Commande de stock » est **figée au § 13** (lot 8, D-122), qui l'emporte. Les lignes « Campagne », « Lot de planification », « Part de lot » et « Aléa de planification » sont **figées au § 14** (lot 6, D-123), qui l'emporte. L'aide aux entrées en stock (F12-R19 à R23) est **figée au § 15** (lot 10 bis, D-124).
 | Objet | Champs pressentis | Question qui peut le changer |
 |---|---|---|
 | Offre, ligne d'offre | ferme, date de vente, débouché, état (brouillon, envoyée, validée, close), mot pour la coordination (facultatif, F05-R11) ; produit, quantité en colis | retours des producteurs (E-21, E-22) |
@@ -603,3 +603,42 @@ Lectures : niveau 1 ; demander, retirer, signaler un aléa (ferme), ventes estim
 | planification.alea_pris_en_compte | la coordination marque un aléa « pris en compte » | 6.2 |
 | produits_planifiables.creer et .modifier (complément) | conditionnement de référence | 6.2 |
 | journee.resume (complément) | coordination : demandes de lot en attente, aléas non lus ; ferme : positionnement ouvert, réponses à ses demandes | 6.2 |
+
+## 15. Lot 10 bis : aide aux entrées en stock (D-119, D-124)
+Statut : **version 1, figée pour le lot 10 bis** (17/12/2026, Opus 5.5 · Élevé, D-124). Elle met en œuvre F12-R19 à R23 (D-082) et la part « disponible réel à zéro » de F04-R14 (PLA-11). Exemples : [scénarios du lot 10 bis](scenarios/lot-10bis.md), entièrement fictifs. Écran : maquette principale validée (v25, D-119), « Entrées en stock » de la coordination.
+
+### 15.1 Règles propres au lot 10 bis
+| N° | Règle | Source |
+|---|---|---|
+| ENT-01 | **Semaine** : du lundi au dimanche, désignée par son lundi (« semaine du 14/12 ») ; l'écran s'ouvre sur la semaine du jour, la coordination en choisit une autre | F12-R19 ; maquette v25 |
+| ENT-02 | **Unité** : tout l'écran compte en **colis du conditionnement de référence** du produit planifiable (PLA-02), comme les commandes de stock. Un colis d'un autre conditionnement se convertit par son poids net (produit en kg) ou son nombre de pièces (produit en pièces) ; une ligne qui ne se convertit pas n'est pas comptée et l'écran le dit. Un produit planifiable **sans conditionnement de référence** est rangé à part, sans calcul, avec un lien vers sa fiche | D-110, PLA-02 |
+| ENT-03 | **Ventes** : par produit planifiable et par semaine, en colis (entier de 0 à 100 000), saisies par la coordination ou **importées** d'un fichier (colonnes : produit planifiable, lundi de la semaine, colis) ; un fichier avec une ligne fautive est refusé en entier, lignes citées. Chaque saisie dit **jusqu'à quand** les ventes sont connues (« à jour au »). Une nouvelle saisie remplace la valeur de la semaine ; le journal garde l'avant et l'après. Tant qu'aucun lien n'existe avec l'outil de vente (F21), c'est la seule source ; le format réel de l'export de l'outil de vente sera relié quand un exemple fictif ou anonymisé sera fourni | F12-R23, Q-022 |
+| ENT-04 | **Date de mise à jour** toujours affichée en tête ; une semaine dont les ventes sont « à jour au » avant son dimanche soir est marquée **incomplète** | F12-R23 |
+| ENT-05 | **Ventes prévues** de la semaine = moyenne des ventes des N semaines précédentes (réglage `entrees.semaines_moyenne`, 3 au départ), arrondie au colis le plus proche ; une semaine sans ventes saisies compte pour 0 si au moins une des N semaines en a ; aucune des N : « ventes non saisies », aucun calcul | maquette v25 |
+| ENT-06 | **Offres** : lignes non refusées des offres **envoyées ou validées** des fermes pour les dates de vente de la semaine (jour de livraison des clients), converties (ENT-02) ; les brouillons ne comptent pas | F12-R19, F05 |
+| ENT-07 | **Stock** : niveau des lots de **courte durée** et d'**achat-revente** au moment de la lecture, converti ; la **longue conservation** est montrée à part (« + 30 colis en longue conservation »), pas comptée ; dépôt-vente et transit exclus | F12-R07, F12-R12 |
+| ENT-08 | **Commandé** : lignes des commandes de stock **envoyées** (non annulées) à livrer dans la semaine : le promis quand la ferme a répondu « Je livrerai une partie » ou « Je ne peux pas » (0), sinon le demandé. **Besoin** = ventes prévues − offres − stock − commandé, jamais sous 0 | F12-R07, F12-R25 |
+| ENT-09 | **Planifié de la semaine**, par ferme : la planification calculée (PLA-09) répartie jour par jour (quantité du mois ÷ nombre de jours du mois), convertie et arrondie au colis le plus proche. Une ferme **sans disponibilité** sur ce produit (aléa « moins, 100 % » de la campagne, PLA-11) est grisée et ne reçoit aucune proposition | F12-R21, F04-R14 |
+| ENT-10 | **Proposition** : reste de chaque ferme = planifié − offert − commandé (jamais sous 0 ; 0 si la ferme a déjà baissé ou refusé une commande de stock de la semaine sur ce produit) ; à faire entrer = le plus petit du besoin et de la somme des restes, partagé **au prorata des restes**, en colis entiers, le reliquat au plus grand reste fractionnaire (à égalité, par nom de ferme) ; jamais plus que le reste d'une ferme. **Manque** = besoin − somme des restes, s'il est positif : « risque de rupture ». La coordination change toute quantité (« modifié », la valeur proposée reste affichée) ; « Remettre la proposition » | F12-R22, F12-R08, E-43 |
+| ENT-11 | **Signaux** : par produit, « à faire entrer », « risque de rupture » ou « couvert » ; par ferme et produit, « planifiée, aucune offre » et « offre sous le planifié » ; compteurs en tête : produits à faire entrer, risques de rupture, fermes planifiées sans aucune offre dans la semaine, fermes sous leur minimum ; « ma journée » de la coordination reprend les deux premiers | F12-R19, F12-R21 ; maquette v25 |
+| ENT-12 | **Minimum de livraison** par ferme, en colis, sur la fiche de la ferme (vide : aucun), réglé par la coordination (réponse recommandée de Q-058, à confirmer) : une ferme dont le total à faire entrer de la semaine est au-dessus de 0 et sous son minimum est signalée « sous son minimum » | F12-R20, Q-058 |
+| ENT-13 | **Préparer la commande de stock** (coordination, niveau 2) : jour de livraison (CST-02) et quantités choisies ; chaque ferme gardée sous son minimum exige un **motif** ; crée un **brouillon** de commande de stock (lot 8) avec, pour chaque produit planifiable, son **produit de référence** (produit actif au conditionnement de référence, sans débouché de préférence) ; rien ne part avant l'envoi par la coordination (CST-04) | F12-R22, F12-T11, F12-T12 |
+| ENT-14 | **Par ferme** dans le détail d'un produit : planifié, offert, écart, commandé (demandé et promis), **entré** (lots entrés dans la semaine, convertis), minimum, à faire entrer, signaux | F12-R21, CST-13 |
+| ENT-15 | **Droits et traces** : coordination pour tout ; bureau en lecture ; aucune ferme. Ventes, minimum, préparation (lignes, motifs) au journal (qui, quand, avant, après). **Pas dans ce lot** : dernier disponible réel connu et indicateurs vendu ÷ planifié, vendu ÷ disponible réel (F12-R26 : lot 10, avec « Planifié, offert, vendu ») ; palox à l'entrepôt (F12-R27, Q-023) ; lecture des ventes dans l'outil de vente (F21) ; minimum par produit (Q-058) | F24, D-124 |
+
+### 15.2 Objets
+| Objet | Champs | Contraintes |
+|---|---|---|
+| Ventes de la semaine | produit planifiable, semaine (lundi), colis, à jour au, saisies le et par, version | unique (produit planifiable, semaine) ; colis de 0 à 100 000 ; le produit planifiable a un conditionnement de référence |
+| Ferme (complément) | minimum de livraison (colis, facultatif) | de 1 à 10 000 |
+
+### 15.3 Catalogue des actions du lot 10 bis
+Lecture : niveau 1 ; ventes, minimum, préparation : niveau 2. Toute écriture accepte la simulation et la clé de demande (M-10).
+
+| Action | Effet | Lot |
+|---|---|---|
+| entrees.lire | coordination et bureau : la semaine demandée, produit par produit et ferme par ferme (ENT-04 à ENT-14) | 10 bis.2 |
+| entrees.ventes | enregistre les ventes d'une ou plusieurs semaines (lignes : produit planifiable, semaine, colis), avec leur « à jour au » ; refuse tout si une ligne est fautive | 10 bis.2 |
+| entrees.preparer | crée le brouillon de commande de stock (jour de livraison, lignes ferme × produit planifiable × colis, motifs des fermes gardées sous leur minimum) | 10 bis.2 |
+| fermes.modifier (complément) | minimum de livraison | 10 bis.2 |
+| journee.resume (complément) | coordination : produits à faire entrer et risques de rupture de la semaine | 10 bis.2 |
