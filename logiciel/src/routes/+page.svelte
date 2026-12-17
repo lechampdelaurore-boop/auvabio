@@ -26,6 +26,13 @@
 			{/if}
 			<p><a class="bouton" href={resolve('/offres')}>Mes offres</a></p>
 			<p><a class="bouton" href={resolve('/commandes')}>Mes commandes</a></p>
+			{#if data.personne.planification.positionnementOuvert}
+				<p class="presse" role="status">
+					Planification collective {data.personne.planification.positionnementOuvert} : le positionnement
+					sur les lots est ouvert.
+				</p>
+			{/if}
+			<p><a class="bouton" href={resolve('/planification')}>Ma planification</a></p>
 		{/if}
 		{#if data.personne.offresRecues}
 			<p><a class="bouton" href={resolve('/offres-recues')}>Offres reçues</a></p>

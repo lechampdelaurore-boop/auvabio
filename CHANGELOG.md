@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17 (lot 6.3 : écrans de la planification côté ferme, D-123)
+- logiciel/ : écrans /planification (« Ma planification » : campagne en cours et à venir, lecture seule, mois par mois avec l'équivalent en colis, « Signaler un aléa », aléas envoyés) et /planification/lots (« Planification collective » : mes lots, demandes en attente, refus, lots par produit repliés, « Lot entier », « Demi-lot », « Retirer ») ; lien et rappel du positionnement ouvert sur l'accueil ; src/lib/planification/types.ts ; src/lib/server/web/planification.ts.
+- docs/ : ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
+- Recette visuelle à 390, 768 et 1280 px sur une base fictive (lecture et gestes : demander, retirer, signaler un aléa) : aucun défaut relevé par les contrôles automatiques ; captures relues.
+
 ## 2026-12-17 (lot 6.2 : planification par lots côté serveur, D-123)
 - logiciel/ : migration 0027_planification.sql (conditionnement de référence du produit planifiable ; campagne_planification, ventes_estimees, lot_planification, part_lot, demande_lot, alea_planification ; lots, demandes et aléas jamais effacés) ; src/lib/metier/planification.ts (mois de la campagne, planification calculée, équivalent en colis, parts, aléas) ; src/lib/server/planification/planification.ts ; actions `planification.*` ; `produits_planifiables.creer` et `.modifier` (conditionnement de référence) ; « ma journée » (demandes et aléas pour la coordination, positionnement et réponses pour la ferme) ; sauvegarde des six nouvelles tables ; tests S06-01 à S06-26.
 - docs/ : ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).

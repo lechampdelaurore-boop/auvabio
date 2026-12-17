@@ -118,7 +118,8 @@ export function equivalentColis(quantite: number, parColis: number | null) {
 export const libelleUnite = (unite: UnitePlanification, quantite = 2) =>
 	unite === 'kg' ? 'kg' : unite === 'piece' ? (quantite > 1 ? 'pièces' : 'pièce') : 'colis';
 
-const nombre = (n: number) => n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ');
+/** « 1 000 » avec une espace ordinaire (certaines polices n'ont pas l'espace fine). */
+export const nombre = (n: number) => n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ');
 
 /** « 600 kg (environ 60 colis) ». */
 export function texteQuantite(

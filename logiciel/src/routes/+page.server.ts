@@ -17,6 +17,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 	const commune = session.droits.roles.some((r) => r === 'coordination' || r === 'bureau');
 	// Commandes de stock (lot 8, D-122) : à répondre pour la ferme, réponses à voir pour la coordination.
 	let commandesStock = { aRepondre: 0, aVoir: 0 };
+	// Planification par lots (lot 6, D-123) : positionnement ouvert et réponses pour la ferme.
+	let planification = { positionnementOuvert: '', reponses: 0 };
 	if (ferme || commune) {
 		const r = await executerAction(
 			baseDeDonnees(),
@@ -28,10 +30,18 @@ export const load: PageServerLoad = async ({ locals }) => {
 			const j = r.corps.resultat as {
 				commandes_stock_a_repondre: unknown[] | null;
 				commandes_stock_a_voir: unknown[] | null;
+				planification: {
+					positionnement_ouvert?: { libelle: string }[];
+					reponses?: unknown[];
+				} | null;
 			};
 			commandesStock = {
 				aRepondre: j.commandes_stock_a_repondre?.length ?? 0,
 				aVoir: j.commandes_stock_a_voir?.length ?? 0
+			};
+			planification = {
+				positionnementOuvert: j.planification?.positionnement_ouvert?.[0]?.libelle ?? '',
+				reponses: j.planification?.reponses?.length ?? 0
 			};
 		}
 	}
@@ -45,7 +55,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 			alertes: session.droits.roles.some((r) => r === 'bureau' || r === 'administration'),
 			ferme,
 			offresRecues: commune,
-			commandesStock
+			commandesStock,
+			planification
 		}
 	};
 };
