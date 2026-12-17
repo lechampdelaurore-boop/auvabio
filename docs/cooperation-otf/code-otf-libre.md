@@ -59,3 +59,28 @@ Dans l'ordre ; les cinq premières sont les plus importantes. Chacune avec notre
 9. **Test** : une structure de test sur l'API de test pour l'association ? Peut-on s'appuyer sur la base de démonstration de l'installation locale pour nos essais ? *Recommandation : oui, avant toute écriture réelle.*
 10. **Offre et prix pour une association** : abonnement unique ou un par ferme, et quelle offre pour l'API (Gestion ou Pilotage) ? *Recommandation : c'est la grande inconnue du budget ; la poser.*
 11. **Exploitation** : en voie 3, qui porte la maintenance, la sécurité et la conformité, et selon quel modèle (projet d'accord § 4 bis) ? *Recommandation : question ouverte, sans chiffre.*
+
+Questions ajoutées le 17/12/2026 par la révision de la roadmap (D-129) :
+
+12. **Bêta de l'écriture** : la documentation de l'API dit que l'écriture sur une vraie structure est réservée aux structures qui participent à la bêta. L'association peut-elle y entrer, pour quel périmètre, et est-ce cela l'accord écrit attendu (question 4) ? *Recommandation : oui, en commençant par la disponibilité de la boutique (D-023).*
+13. **Outil pour plusieurs structures** : Le Cageot sert l'association et ses fermes. Doit-il passer par l'accès OAuth2 des applications tierces plutôt que par une clé par ferme ? L'association a-t-elle droit à l'API (une structure de type AMAP ne l'a pas) ? *Recommandation : le savoir avant de coder le branchement réel.*
+14. **Boutique collective et produit commun** : une commande de boutique collective est répartie en une vente par producteur. Un même produit offert par plusieurs fermes, vendu par l'association puis réparti entre elles (notre répartition, F09), est-ce possible aujourd'hui, prévu, ou à proposer ? *Recommandation : c'est la question qui décide du jalon 2 (ROADMAP § 2).*
+
+## 5. Conséquences sur la roadmap (révision du 17/12/2026, D-129)
+La roadmap est révisée dans docs/ROADMAP.md : deux jalons (§ 2), étape 3 ter (lecture du code d'OTF et étude d'écart), étape 10 découpée en cinq sous-étapes, étape 12 (contributions au code d'OTF, pas ouverte), tableau « où vivra chaque fonction » (§ 3.12). L'ordre des lots en cours ne change pas avant les réponses de François à Q-070, Q-071 et Q-072.
+
+Compléments au constat du § 1, lus le 17/12/2026 :
+- **Limites de l'API**, par structure : 8 appels par seconde, 100 par minute, par jour 100 avec Gestion, 2 000 avec Pilotage, 500 sinon [D]. La limite de 8 par seconde, indiquée oralement le 29/11/2026 (D-024), est donc écrite.
+- **Bac à sable** : l'administrateur d'une structure crée lui-même une structure de test, avec des données d'exemple, sur une adresse à part ; l'écriture y est ouverte ; sur une vraie structure, elle est réservée aux structures de la bêta de l'écriture [D].
+- **Outil à part** : OTF tient une liste d'applications tierces, propose des notifications après une commande et un accès OAuth2 pour un outil qui sert plusieurs structures [D]. La voie 1 n'est donc pas seulement une preuve de concept : c'est une voie prévue par OTF.
+- Le fichier de contexte pour les IA du dépôt public dit encore que la vente et la comptabilité ne sont pas publiées, alors que leurs dossiers y figurent : ce fichier semble en retard sur le reste [D] ; à confirmer par OTF.
+
+Ce que les réponses du développeur d'OTF changeraient :
+
+| S'il répond… | Alors… |
+|---|---|
+| OTF prévoit lui-même les tournées, la préparation à cocher ou la livraison (question 2) | les écrans du lot 14 ne sont pas codés dans Le Cageot ; le dessous déjà codé sert à lire les commandes et à tenir la jauge et les caisses |
+| la répartition entre les fermes et les factures faites d'un coup peuvent être proposées (questions 1, 8 et 14) | l'étape 12 s'ouvre après le 2/1/2027, par la plus petite contribution d'abord |
+| ces fonctions sont déjà prévues par OTF, ou ne sont pas un besoin assez partagé | le jalon 2 attend OTF, ou ces fonctions restent hors d'OTF : à rediscuter avec François, puisque D-077 les place côté OTF |
+| la planification et le stock collectifs peuvent entrer dans OTF, qui les maintiendrait (questions 1 et 11) | la réécriture complète redevient une option ; elle est chiffrée avant toute décision (Q-070) |
+
