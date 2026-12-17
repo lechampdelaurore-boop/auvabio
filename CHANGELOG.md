@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (lot 14.7 : écrans du lot 14, modèle et scénarios, D-131)
+- docs/DECISIONS.md (D-131) ; modele-des-donnees.md § 10.9 (LOG-08 à LOG-20, objets et actions ajoutés) ; scenarios/lot-14-ecrans.md (S14E-01 à S14E-27) et README des scénarios ; premier-chantier-lots.md (lot 14) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
+- Aucun code dans cette PR.
+
 ## 2026-12-17 (lot 11.3 : impression des étiquettes de lot, D-130)
 - logiciel/ : page /stock/etiquettes (feuille A4 ou rouleau 10 × 6 cm, « Garder ce format », impression des seules étiquettes, code-barres dessiné en SVG) ; boutons « Imprimer l'étiquette » et « Imprimer les étiquettes des N lots affichés » dans « Stock » ; fiche du lot ouverte après son entrée ; choix de la règle des 15 jours agrandis (cibles de 44 px).
 - docs/ : F11 (statut) ; premier-chantier-lots.md (lot 11 terminé) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).

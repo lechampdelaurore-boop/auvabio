@@ -15,6 +15,7 @@ Statut : **rédigé le 5/12/2026** (Opus 5.5 · Élevé), décision D-045. Ces s
 | [lot-10bis.md](lot-10bis.md) | aide aux entrées en stock (ventes de la semaine, offres, stock, commandé, planifié, proposition au prorata, minimum de livraison, brouillon de commande de stock) (D-124) | 10 bis |
 | [lot-11.md](lot-11.md) | étiquette de lot (contenu, code-barres Code 128, plusieurs étiquettes, format A4 ou rouleau, droits) (D-130) | 11 |
 | [lot-14.md](lot-14.md) | véhicules et jauge, lecture des commandes, tournées, préparation, livraison et caisses (D-107) | 14 |
+| [lot-14-ecrans.md](lot-14-ecrans.md) | écrans du lot 14 : tournées de la coordination, préparer et bon papier, tournée du livreur, suivi des tournées et soldes d'emballages (D-131) | 14 |
 | [semaine-type.md](semaine-type.md) | une semaine entière, de l'offre au relevé de stock, résultats attendus | 3 à 8 (parties marquées « après les retours ») |
 | ce fichier, § 2 et § 3 | jeu de performance de cinq campagnes ; fichiers fictifs pour la reprise | performance (§ 9 du cadre commun), lot 13 |
 
