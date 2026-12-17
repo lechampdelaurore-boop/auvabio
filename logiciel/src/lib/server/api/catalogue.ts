@@ -16,6 +16,7 @@ import * as prix from './actions/prix';
 import * as produits from './actions/produits';
 import * as propositions from './actions/propositions';
 import * as requetes from './actions/requetes';
+import * as reprise from './actions/reprise';
 import * as sites from './actions/sites';
 import * as socle from './actions/socle';
 import * as stock from './actions/stock';
@@ -49,6 +50,7 @@ export const ACTIONS: readonly DefinitionAction[] = [
 	...Object.values(planification),
 	...Object.values(entrees),
 	...Object.values(rapports),
+	...Object.values(reprise),
 	...Object.values(logistiqueJauge).filter(estAction),
 	...Object.values(logistiqueCommandes).filter(estAction),
 	...Object.values(logistiqueTournees).filter(estAction),

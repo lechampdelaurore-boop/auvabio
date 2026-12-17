@@ -102,7 +102,7 @@ export interface PlanReprise {
 		unite: Unite;
 		saisie: 'mois' | 'semaine';
 		totalMilliemes: number;
-		periodes: { periode: string; date: string | null; quantiteMilliemes: number }[];
+		periodes: { ref: string; periode: string; date: string | null; quantiteMilliemes: number }[];
 	}[];
 	offres: {
 		ref: string;
@@ -687,7 +687,12 @@ export function simuler(
 		for (const q of periodesDe.get(ref) ?? []) {
 			const quantite = milliemes(q.quantite, bPeriodes, 'periode', q.name!, 'quantité');
 			if (quantite === null) continue;
-			periodes.push({ periode: q.periode!, date: q.date ?? null, quantiteMilliemes: quantite });
+			periodes.push({
+				ref: q.name!,
+				periode: q.periode!,
+				date: q.date?.slice(0, 10) ?? null,
+				quantiteMilliemes: quantite
+			});
 			somme += quantite;
 			bPeriodes.reprises++;
 		}
