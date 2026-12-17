@@ -47,4 +47,4 @@ Statut : rédigé le 17/12/2026 (Opus 5.5 · Élevé), décision D-133. Tout est
 | S13-17 | Relance de l'écriture sur le même dossier | 0 création, 0 doublon ; même verdict | REP-10 |
 | S13-18 | Relance après avoir changé le nom de « Ferme d'essai 12 » dans `supplier.csv` (nouvelle simulation, nouvelle empreinte) | la ferme n'est pas renommée ; le rapport signale « différence : nom » pour FERMER12 | REP-10 |
 | S13-19 | Ventes de juin 2026 | lignes, quantité, poids et montant relus identiques à ceux de `commande.csv` pour ce mois, par type de livraison | REP-11, F23-R06 |
-| S13-20 | `reprise.lancements` par Adam (administration), puis par Anne (ferme) | les deux lancements (simulation, écriture) avec leur verdict ; Anne : refus | REP-12 |
+| S13-20 | `reprise.lancements` par Adam (administration), puis par Anne (ferme), après S13-14, S13-17 et S13-18 | les trois lancements d'écriture, du plus récent au plus ancien, avec leur verdict et le résumé des créations (la simulation n'écrit rien, pas même son lancement) ; Anne : refus | REP-12 |

@@ -792,7 +792,7 @@ Aucune colonne d'adresse électronique, de téléphone, d'adresse postale, de mo
 ### 19.3 Objets (migration du lot 13.3)
 | Objet | Champs | Remarque |
 |---|---|---|
-| Lancement de reprise | début, fin, mode (simulation, écriture), empreinte, base, verdict, bilan (nombres et totaux, liste des cas) | un par lancement, jamais effacé |
+| Lancement de reprise | début, fin, mode (écriture ; « simulation » réservé), empreinte, verdict, bilan (nombres et totaux, liste des cas, différences) | un par écriture, jamais effacé ; la simulation n'en laisse aucun |
 | Planification reprise | référence Zandoly (unique), campagne (année), ferme, produit planifiable, débouché (peut rester vide), unité (kg, pièce), saisie (mois ou semaine), quantité totale | en lecture : la nouvelle planification se fait par lots (E-09, lot 6) |
 | Période de planification reprise | planification reprise, période (libellé lu), date, quantité | somme des périodes = quantité totale, contrôlée |
 | Offre reprise | référence Zandoly (unique), ferme, date de livraison, débouché, état (brouillon, envoyée, annulée), référence de l'offre qu'elle amende | en lecture ; les offres à venir deviendront des offres actives à la bascule |
@@ -804,6 +804,6 @@ Aucune colonne d'adresse électronique, de téléphone, d'adresse postale, de mo
 | Commande ou action | Effet | Lot |
 |---|---|---|
 | `npm run reprise:extraire -- <sauvegarde.sql.gz> <empreinte> <dossier>` | REP-03 : écrit les CSV de la liste fermée dans le dossier | 13.2 |
-| `npm run reprise -- simuler <dossier>` | REP-04 : lit et contrôle les fichiers, applique les décisions, écrit le rapport et les décisions proposées, ne change rien | 13.2 |
-| `npm run reprise -- ecrire <dossier> <empreinte>` | REP-05, REP-10, REP-11 : écrit dans la base d'essai, relit et compare, écrit le rapport | 13.3 |
+| `npm run reprise -- simuler <dossier>` | REP-04 : lit et contrôle les fichiers, applique les décisions, écrit le rapport et les décisions proposées, ne change rien ; avec `DATABASE_URL_REPRISE`, tient compte de ce que la base d'essai contient déjà | 13.2, 13.3 |
+| `npm run reprise -- ecrire <dossier> <empreinte>` | REP-05, REP-10, REP-11 : base `DATABASE_URL_REPRISE` (nom contenant « essai » ou « reprise »), migrations appliquées, tout écrit dans une seule transaction, relu et comparé, rapport écrit ; une création refusée par Le Cageot devient un cas | 13.3 |
 | reprise.lancements | administration et coordination, niveau 1 : les lancements de reprise, du plus récent au plus ancien, avec leur verdict et leur bilan | 13.3 |
