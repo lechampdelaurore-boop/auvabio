@@ -675,3 +675,31 @@ Aucun nouvel objet : le lot 9 lit les requêtes de relevé (§ 4), les zones et 
 | stock.releves.calendrier | bâtiment, coordination et bureau, niveau 1 : le jour, s'il est un jour de relevé, le prochain jour de relevé, et pour chaque zone son dernier relevé (quand, par qui, état), « à relever aujourd'hui », « relevée aujourd'hui », jours depuis le dernier relevé, « en retard » (INV-01 à INV-05) | 9.2 |
 | journee.resume (complément) | bâtiment : relevé à faire aujourd'hui et zones à relever, ou prochain jour de relevé ; coordination et bureau : zones en retard | 9.2 |
 | requetes.lister_miennes (déjà là) | relevés envoyés du bâtiment et leur état (INV-09) | 2 |
+
+## 17. Lot 10 : rapports (D-119, D-128)
+Statut : **version 1, figée pour le lot 10** (17/12/2026, Opus 5.5 · Élevé, D-128). Elle met en œuvre F22-R01, F22-R14 (CSV seulement), F04-R02, F04-R06 (par produit) et F04-R15. Exemples : [scénarios du lot 10](scenarios/lot-10.md), entièrement fictifs. Écran : maquette principale validée (v25, D-119), « Rapports » de la coordination.
+
+### 17.1 Règles propres au lot 10
+| N° | Règle | Source |
+|---|---|---|
+| RAP-01 | **Écran « Rapports »** (coordination et bureau) : les cinq raccourcis de Zandoly et l'écran du Cageot qui remplace chacun : consultation des offres → « Offres reçues », vue par produit ; mercuriale → « Mercuriale » ; rapport planification → « Planification en cours » ; rapport répartition → « Planifié, offert, vendu » ; stocks longue conservation → « Stock », longue conservation | maquette v25 |
+| RAP-02 | **Période** du rapport « Planifié, offert, vendu » : un mois de la campagne, une semaine (du lundi au dimanche) ou la campagne entière (de mai à avril) ; au plus 400 jours. Par défaut : le mois en cours | F22 § 6 ; F04-R02 |
+| RAP-03 | **Unité** : l'unité du produit planifiable (kg ou pièces) ; à côté, l'équivalent approximatif en colis du conditionnement de référence (quantité ÷ poids net ou nombre de pièces de ce colis, arrondi, « environ ») quand il existe ; un produit planifiable compté en colis reste en colis | F04-R15, D-110 |
+| RAP-04 | **Planifié** : planification calculée de chaque ferme (PLA-09), débouchés additionnés, répartie **jour par jour** (quantité du mois ÷ nombre de jours du mois), additionnée sur les jours de la période. Une ferme **sans disponibilité** sur le produit (PLA-11) est grisée et marquée | F04-R02, F04-R14 ; ENT-09 |
+| RAP-05 | **Offert** : lignes non refusées des offres envoyées ou validées des fermes pour les dates de vente de la période (jour de livraison des clients), converties dans l'unité du produit planifiable par le poids net ou le nombre de pièces de leur conditionnement (un colis si le produit planifiable se compte en colis et que le conditionnement est celui de référence) ; une ligne qui ne se convertit pas n'est pas comptée et le rapport en donne le nombre | F05 ; ENT-06 |
+| RAP-06 | **Vendu** : ventes de la semaine saisies ou importées (lot 10 bis, ENT-03), en colis de référence, converties dans l'unité, réparties **jour par jour** (÷ 7), additionnées sur les jours de la période ; par produit planifiable seulement. La date « à jour au » des ventes est affichée ; une période qui finit après cette date est marquée **incomplète** | ENT-03, ENT-04 ; Q-022 |
+| RAP-07 | **Indicateurs** : par produit, **taux de réalisation** = vendu ÷ planifié et **taux d'offre** = offert ÷ planifié ; par ferme, taux d'offre seulement ; en pour cent arrondis, rien si le planifié est nul | F04-R06 ; F22-R01 |
+| RAP-08 | **Lignes** : les produits planifiables qui ont du planifié, de l'offert ou du vendu dans la période, par nom ; sous chacun, les fermes qui ont du planifié ou de l'offert, par nom ; quantités arrondies à l'unité à l'affichage, calculées sans arrondi | F22-R01 |
+| RAP-09 | **Export CSV** (`rapports.exporter`) : offres reçues d'une livraison (une ligne par ferme et produit), planification en cours d'une campagne (une ligne par ferme, produit planifiable et débouché, douze mois), « planifié, offert, vendu » d'une période (une ligne par produit et par ferme, plus une ligne « Total » par produit), stock (une ligne par lot non vide : numéro, produit, ferme, type, zone, colis, entré le, âge en jours, DLC) ; séparateur point-virgule, virgule décimale, UTF-8 avec marque d'ordre des octets, première ligne = noms des colonnes ; nom de fichier avec le tableau et la date | F22-R14 ; maquette v25 |
+| RAP-10 | **Droits et traces** : coordination et bureau seulement, en lecture ; aucune ferme, ni le bâtiment. Chaque export est inscrit au **journal des accès** (qui, quand, tableau, nombre de lignes) | F22 § 7, E3.5 ; F24 |
+
+### 17.2 Objets
+Aucun nouvel objet : le lot 10 lit la planification (§ 14), les offres (§ 10), les ventes de la semaine (§ 15), le stock (§ 5) et écrit seulement au journal des accès (§ 1).
+
+### 17.3 Catalogue des actions du lot 10
+Lecture : niveau 1 ; export : niveau 2 (il sort des chiffres de plusieurs fermes de l'outil).
+
+| Action | Effet | Lot |
+|---|---|---|
+| rapports.planifie_offert_vendu | coordination et bureau : période (du, au), produit par produit et ferme par ferme (RAP-02 à RAP-08) | 10.2 |
+| rapports.exporter | coordination et bureau : le tableau demandé (`offres`, `planification`, `planifie_offert_vendu`, `stock`) en CSV, avec son nom de fichier ; inscrit au journal des accès (RAP-09, RAP-10) | 10.2 |
