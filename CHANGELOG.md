@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (licence cible « AGPL-3.0 ou ultérieure », D-127)
+- DECISIONS.md (D-127) ; NOTICE (ligne de la licence cible) ; cahier-des-charges/questions-ouvertes.md (Q-069, réponse en partie) ; cooperation-otf/code-otf-libre.md (§ 3) ; ETAT_DU_PROJET.md.
+- Aucun code ; la licence en vigueur ne change pas.
+
 ## 2026-12-17 (code d'OTF devenu libre : constat et conséquences, D-126)
 - docs/ : cooperation-otf/code-otf-libre.md (nouveau : ce que disent l'infolettre n° 13 et le dépôt public d'OTF, ce que cela change, recommandations, questions du rendez-vous du 18/12/2026) ; cooperation-otf/README.md (§ 1, § 7, § 8) ; cooperation-otf/projet-accord-collaboration.md (§ 1 bis) ; DECISIONS.md (D-126) ; cahier-des-charges/questions-ouvertes.md (Q-069) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 10).
 - Aucun code, aucune licence changée.
