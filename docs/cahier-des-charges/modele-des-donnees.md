@@ -264,7 +264,7 @@ Chaque geste d'écran correspond à une action (F25-R01, F25-T01). Colonne « Ni
 | idees.signaler | boîte à idées (F24-R09) | tous | 2 |
 
 ## 8. Objets esquissés pour les lots 5 à 13 (à figer après les retours)
-Les lignes « Véhicule », « Compléments pour la jauge » et « Chargement en plus » sont **figées au § 10** (lot 14, D-107), qui l'emporte. La ligne « Offre, ligne d'offre » est **figée au § 11** (lot 5, D-120), qui l'emporte. Les lignes « Prix » et « Mercuriale » sont **figées au § 12** (lot 7, D-121), qui l'emporte.
+Les lignes « Véhicule », « Compléments pour la jauge » et « Chargement en plus » sont **figées au § 10** (lot 14, D-107), qui l'emporte. La ligne « Offre, ligne d'offre » est **figée au § 11** (lot 5, D-120), qui l'emporte. Les lignes « Prix » et « Mercuriale » sont **figées au § 12** (lot 7, D-121), qui l'emporte. La ligne « Commande de stock » est **figée au § 13** (lot 8, D-122), qui l'emporte.
 | Objet | Champs pressentis | Question qui peut le changer |
 |---|---|---|
 | Offre, ligne d'offre | ferme, date de vente, débouché, état (brouillon, envoyée, validée, close), mot pour la coordination (facultatif, F05-R11) ; produit, quantité en colis | retours des producteurs (E-21, E-22) |
@@ -510,3 +510,43 @@ Lectures : niveau 1 ; saisie d'un prix et publication : niveau 3 (effet visible 
 | mercuriale.lire_publiee | une version publiée (la dernière par défaut), avec le tableau prêt à recopier | 7.2 |
 | offres.lire (complément) | prix en vigueur des produits permis pour la livraison et montant de l'offre, pour information (MER-11) | 7.4 |
 | journee.resume (complément) | mercuriales à publier : livraisons des sept jours dont la limite des offres est passée et qui n'ont aucune version publiée | 7.4 |
+
+## 13. Lot 8 : commandes de stock aux fermes (D-119, D-122)
+Statut : **version 1, figée pour le lot 8** (17/12/2026, Opus 5.5 · Élevé, D-122). Elle remplace, pour ce lot, la ligne « Commande de stock » du § 8. Exemples : [scénarios du lot 8](scenarios/lot-08.md), entièrement fictifs. Écrans : maquette principale validée (v25, D-119) : bloc « Commandes de stock » de « Mes commandes » côté ferme, suivi des commandes de stock côté coordination.
+
+### 13.1 Règles propres au lot 8
+| N° | Règle | Source |
+|---|---|---|
+| CST-01 | **Une commande de stock** sert à regarnir le stock de la plateforme ; ce n'est pas une commande d'un client (celles-ci restent dans l'outil de vente, D-077). Elle a **un jour de livraison** et des lignes **par ferme** (ferme, produit, colis) : une même commande peut aller à plusieurs fermes, chacune ne voit que ses lignes. Numéro croissant (1, 2…) pour en parler au téléphone | F12-R08, E-18 ; maquette v25 |
+| CST-02 | **Jour de livraison** : un jour à venir parmi les jours de livraison du stock (réglage `stock.commande.jours_livraison`, lundi et jeudi au départ, d'après le pense-bête, retenus par François le 4/12/2026) | E-19 |
+| CST-03 | **Brouillon** : la coordination prépare la commande (jour, lignes) et la change autant qu'elle veut ; aucune ferme ne la voit. Lignes : produit actif, ferme active, de 1 à 10 000 colis, une seule ligne par ferme et par produit, au moins une ligne. La proposition automatique et le partage au prorata entre fermes (F12-R08, F12-R19 à R23) viennent avec le lot 10 bis : ici, la coordination tape les colis de chaque ferme | F12-R08, F12-R22 |
+| CST-04 | **Envoyer** (coordination, niveau 3) : la commande passe « envoyée » et ne se change plus. Elle reçoit son **heure limite de réponse** : par défaut, le jour de l'envoi à l'heure du réglage `stock.commande.heure_limite` (18 h au départ, proposition de Q-059), ou le lendemain à la même heure si l'envoi a lieu après ; la coordination peut donner une autre heure. L'heure limite doit tomber après l'envoi et **avant le jour de livraison** ; sinon l'envoi est refusé avec le motif. La personne qui envoie donne la version qu'elle a vue (conflit, E2.1) | Q-059, F12-R24 |
+| CST-05 | **Rappel des horaires** : le texte du réglage `stock.commande.horaires` (« Livraison du stock à la plateforme principale : le lundi ou le jeudi, entre 14 h et 17 h. ») est **copié sur la commande à l'envoi** ; un changement de réglage ne touche pas les commandes déjà envoyées | E-19 |
+| CST-06 | **Côté ferme** : dans « Mes commandes », un bloc à part, étiqueté « Commande de stock », avec ses lignes, le jour de livraison, l'heure limite, le rappel des horaires et sa réponse ; les commandes annulées y restent, avec le motif. Les bons de commande des clients n'y sont pas (outil de vente) | E-18, E-19, F12-R24 |
+| CST-07 | **Une réponse par ferme et par commande**, jusqu'à l'heure limite, jamais changée ni effacée ensuite : « Je livrerai », « Je livrerai une partie » ou « Je ne peux pas ». Après l'heure limite ou après sa réponse, la ferme appelle la coordination, comme aujourd'hui | F12-R24, D-084 |
+| CST-08 | **« Je livrerai une partie »** : à la **baisse seulement**, ligne par ligne (de 0 à la quantité demandée), au moins une ligne baissée, jamais de hausse, ni d'autre produit, ni d'autre date ; **motif obligatoire** dans la liste : récolte plus faible, qualité insuffisante, erreur de ma part, autre (liste à confirmer, Q-059) ; un mot facultatif. Toutes les lignes à 0 : refus, « répondez « Je ne peux pas » » | F12-R24, T-02, D-084 |
+| CST-09 | **« Je ne peux pas »** : motif obligatoire, en quelques mots | F12-R24, E-18 |
+| CST-10 | **Coordination prévenue tout de suite, sans rien à accepter** : la réponse est acquise dès l'envoi ; « ma journée » de la coordination montre, pour les commandes dont la livraison n'est pas passée, les réponses partielles et les refus (« Combe livrera une partie : P3 2 → 1 ») et les fermes sans réponse après l'heure limite ; le **suivi** montre, par ferme, demandé, promis, manque, réponse, motif, mot, heure, et le manque total par produit. Le report d'un manque sur une autre ferme se fait par une nouvelle commande de stock (aide aux entrées en stock, lot 10 bis) | F12-R25, D-084 |
+| CST-11 | **Annuler** (coordination, niveau 3, motif obligatoire) un brouillon ou une commande envoyée ; les fermes voient « Commande annulée » et le motif ; plus aucune réponse ensuite | F12-R08 |
+| CST-12 | **Droits** : coordination pour tout ; bureau en lecture ; une ferme lit et répond seulement pour ses lignes, jamais pour une autre ferme | cadre commun |
+| CST-13 | **Traces** : préparation, envoi, réponse, annulation au journal (qui, quand, avant, après). **Pas dans ce lot** : proposition automatique et partage au prorata (lot 10 bis), lien entre la commande et l'entrée en stock (« livrée », comparaison demandé, promis, entré : lot 10 bis), message envoyé hors de l'outil (aucun envoi de message, comme pour les offres) | F12-R25, F24 |
+
+### 13.2 Objets
+| Objet | Champs | Contraintes |
+|---|---|---|
+| Commande de stock | numéro, jour de livraison, état (brouillon, envoyée, annulée), heure limite de réponse, texte des horaires, préparée le et par, envoyée le et par, annulée le et par, motif d'annulation, version | numéro unique ; heure limite et horaires remplis dès l'envoi ; motif rempli si annulée |
+| Ligne de commande de stock | commande, ferme, produit, colis demandés | unique (commande, ferme, produit) ; colis de 1 à 10 000 ; ne change plus après l'envoi |
+| Réponse à une commande de stock | commande, ferme, réponse (livrerai, partie, non), quantités promises par produit (pour « partie »), motif, mot, répondu le, répondu par | unique (commande, ferme) ; jamais modifiée ni effacée ; promis entre 0 et le demandé |
+
+### 13.3 Catalogue des actions du lot 8
+Lectures : niveau 1 ; préparer un brouillon : niveau 2 ; envoyer et annuler : niveau 3 ; répondre (ferme) : niveau 2. Toute écriture accepte la simulation et la clé de demande (M-10).
+
+| Action | Effet | Lot |
+|---|---|---|
+| commandes_stock.lister | coordination et bureau : les commandes (brouillons, envoyées, annulées) d'une période, avec le suivi par ferme et le manque par produit ; ferme : ses commandes envoyées ou annulées, ses lignes seulement, avec sa réponse | 8.2 |
+| commandes_stock.preparer | crée ou remplace un brouillon (jour de livraison, lignes) | 8.2 |
+| commandes_stock.envoyer | envoie un brouillon (version vue, heure limite facultative) | 8.2 |
+| commandes_stock.annuler | annule un brouillon ou une commande envoyée (version vue, motif) | 8.2 |
+| commandes_stock.repondre | réponse d'une ferme : livrerai, partie (quantités promises, motif, mot) ou non (motif) | 8.2 |
+| journee.resume (complément) | coordination : réponses partielles, refus et fermes sans réponse des commandes à livrer ; ferme : ses commandes de stock en attente de réponse | 8.2 |
+
