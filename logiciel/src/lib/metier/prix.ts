@@ -165,3 +165,20 @@ export function saisieAVenir<T extends SaisiePrix>(
 	}
 	return choisie;
 }
+
+/**
+ * Montant d'une offre en centimes (MER-11) : colis × prix du colis, lignes refusées exclues ; « incomplet » quand
+ * une ligne n'a pas de prix. Pour information : le prix est le prix de vente client, commission incluse (E-35).
+ */
+export function montantOffre(
+	lignes: { quantite: number; prixColis: number | null; refusee?: boolean }[]
+): { centimes: number; incomplet: boolean } {
+	let centimes = 0;
+	let incomplet = false;
+	for (const l of lignes) {
+		if (l.refusee || l.quantite <= 0) continue;
+		if (l.prixColis === null) incomplet = true;
+		else centimes += l.quantite * l.prixColis;
+	}
+	return { centimes, incomplet };
+}

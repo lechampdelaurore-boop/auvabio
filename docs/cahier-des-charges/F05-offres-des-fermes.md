@@ -1,6 +1,6 @@
 # F05 — Offres hebdomadaires des fermes
 
-Statut : **brouillon à valider** ; pour le code, le lot 5 suit le [modèle des données § 11](modele-des-donnees.md#11-lot-5--offres-des-fermes-d-119-d-120) (OFF-01 à OFF-12, D-120), qui tranche R03 (E-44), R05 (prix commun, E-04) et R08 (une offre par débouché, D-082). Lot 5 codé le 16/12/2026 (PR 118 à 122) ; prix et total en euros avec le lot 7 ; attributions et site marchand lus plus tard dans l'outil de vente (D-092). Marques de source : [README](README.md) § 1.2.
+Statut : **brouillon à valider** ; pour le code, le lot 5 suit le [modèle des données § 11](modele-des-donnees.md#11-lot-5--offres-des-fermes-d-119-d-120) (OFF-01 à OFF-12, D-120), qui tranche R03 (E-44), R05 (prix commun, E-04) et R08 (une offre par débouché, D-082). Lot 5 codé le 16/12/2026 (PR 118 à 122) ; prix et total en euros ajoutés avec le lot 7 (D-121, MER-11) ; attributions et site marchand lus plus tard dans l'outil de vente (D-092). Marques de source : [README](README.md) § 1.2.
 
 ## 1. Objectif
 Chaque semaine, pour chaque date de vente et chaque débouché, chaque ferme dit ce qu'elle peut livrer (produit, quantité, prix demandé). L'association valide, corrige au besoin, et ces offres forment la mercuriale (F06).

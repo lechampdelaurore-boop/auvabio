@@ -508,3 +508,5 @@ Lectures : niveau 1 ; saisie d'un prix et publication : niveau 3 (effet visible 
 | mercuriale.calculer | pour une date de vente : lignes (offert, à valider, stock, disponible, prix, DLC proche), changements depuis la dernière publication, alertes, dernière version | 7.2 |
 | mercuriale.publier | publie une nouvelle version (dernière version vue, confirmation des écarts forts) | 7.2 |
 | mercuriale.lire_publiee | une version publiée (la dernière par défaut), avec le tableau prêt à recopier | 7.2 |
+| offres.lire (complément) | prix en vigueur des produits permis pour la livraison et montant de l'offre, pour information (MER-11) | 7.4 |
+| journee.resume (complément) | mercuriales à publier : livraisons des sept jours dont la limite des offres est passée et qui n'ont aucune version publiée | 7.4 |

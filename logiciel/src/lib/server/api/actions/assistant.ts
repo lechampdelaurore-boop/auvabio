@@ -20,7 +20,7 @@ type Requete = { id: string; type: string; en_retard: boolean; etat: string };
 export const journeeResume = definirAction({
 	nom: 'journee.resume',
 	description:
-		'« Ma journée » : ce qui attend l’appelant selon son rôle : requêtes à contrôler (et en retard), ses requêtes renvoyées ou en brouillon, propositions d’assistants et alertes à traiter (pour une personne), prochaines limites d’offres des sept jours à venir, indisponibilités en cours, mots des fermes sur leurs offres (coordination et bureau). Lecture seule.',
+		'« Ma journée » : ce qui attend l’appelant selon son rôle : requêtes à contrôler (et en retard), ses requêtes renvoyées ou en brouillon, propositions d’assistants et alertes à traiter (pour une personne), prochaines limites d’offres des sept jours à venir, indisponibilités en cours, mots des fermes sur leurs offres et mercuriales à publier (coordination et bureau). Lecture seule.',
 	niveau: 1,
 	ecriture: false,
 	roles: TOUS_LES_ROLES,
@@ -29,7 +29,7 @@ export const journeeResume = definirAction({
 	executer: async (ctx) => {
 		const aujourdhui = jourDeParis(ctx.instant);
 		const personne = ctx.appelant.type === 'utilisateur';
-		const [aControler, miennes, propositions, dates, indisponibilites, alertes, mots] =
+		const [aControler, miennes, propositions, dates, indisponibilites, alertes, mots, mercuriales] =
 			await Promise.all([
 				lire<Requete[]>(ctx, 'requetes.a_controler'),
 				lire<Requete[]>(ctx, 'requetes.lister_miennes'),
@@ -57,7 +57,19 @@ export const journeeResume = definirAction({
 					ctx,
 					'offres.mots',
 					{ du: aujourdhui, au: ajouterJours(aujourdhui, 7) }
-				)
+				),
+				// Mercuriales des livraisons à venir (lot 7, D-121) : pour la coordination et le bureau.
+				lire<
+					{
+						date_vente_id: string;
+						jour: string;
+						tournee: string;
+						debouche: string;
+						etat: string;
+						limite_offres: string | Date;
+						derniere_version: { numero: number; publiee_le: Date } | null;
+					}[]
+				>(ctx, 'mercuriale.dates')
 			]);
 		return {
 			jour: aujourdhui,
@@ -97,6 +109,23 @@ export const journeeResume = definirAction({
 						debouche: m.debouche,
 						mot: m.mot
 					}))
+				: null,
+			// À publier : limite des offres passée, livraison dans les sept jours, jamais publiée.
+			mercuriales_a_publier: mercuriales
+				? mercuriales
+						.filter(
+							(m) =>
+								m.etat !== 'annulee' &&
+								m.jour <= ajouterJours(aujourdhui, 7) &&
+								m.derniere_version === null &&
+								new Date(m.limite_offres) <= ctx.instant
+						)
+						.map((m) => ({
+							date_vente_id: m.date_vente_id,
+							livraison: m.jour,
+							tournee: m.tournee,
+							debouche: m.debouche
+						}))
 				: null
 		};
 	}

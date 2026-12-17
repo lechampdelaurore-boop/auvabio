@@ -414,6 +414,7 @@ export async function datesMercuriale(ex: Executant, instant: Date, jours = 14) 
 			jour: dateVente.jour,
 			etat: dateVente.etat,
 			motif: dateVente.motif,
+			limiteOffres: dateVente.limiteOffres,
 			tournee: tourneeType.nom,
 			debouche: debouche.nom,
 			deboucheOrdre: debouche.ordre
@@ -450,6 +451,7 @@ export async function datesMercuriale(ex: Executant, instant: Date, jours = 14) 
 			debouche: x.debouche,
 			etat: x.etat,
 			motif: x.motif,
+			limite_offres: x.limiteOffres,
 			derniere_version: derniere
 				? { numero: derniere.numero, publiee_le: derniere.publieeLe }
 				: null

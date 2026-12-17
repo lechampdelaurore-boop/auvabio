@@ -11,6 +11,7 @@ import {
 	totauxOffre,
 	type LigneDemandee
 } from '../../metier/offres';
+import { montantOffre } from '../../metier/prix';
 import type { Executant } from '../base/connexion';
 import type { ContexteEcriture } from '../base/contexte';
 import { tracer } from '../base/historique';
@@ -35,6 +36,7 @@ import {
 import { fermerAlertesDe } from '../comptes/alertes';
 import { aLeRole, peutVoirFerme, type Droits } from '../comptes/droits';
 import { Refus } from '../comptes/erreurs';
+import { prixPourLivraison } from '../prix/prix';
 import { creerBrouillon, envoyer } from '../requetes/requetes';
 import { enregistrerTypeRequete } from '../requetes/types';
 
@@ -315,6 +317,29 @@ function vueOffre(o: Offre | undefined, lignes: LigneLue[]) {
 	};
 }
 
+/**
+ * Prix en vigueur pour la livraison (lot 7, MER-11) des produits actifs permis pour son débouché, par produit :
+ * la ferme les voit pour information, jamais pour les changer (E-04).
+ */
+async function prixDeLaLivraison(ex: Executant, d: DateVente) {
+	const permisIds = (
+		await ex
+			.select({ id: produit.id, actif: produit.actif, deboucheId: produit.deboucheId })
+			.from(produit)
+			.where(eq(produit.actif, true))
+	)
+		.filter((p) => permis(p, d))
+		.map((p) => p.id);
+	const lus = await prixPourLivraison(ex, permisIds, d.deboucheId, d.jour);
+	const prix: Record<
+		string,
+		{ unite: string; centimes: number; prix_colis_centimes: number | null }
+	> = {};
+	for (const [id, v] of lus)
+		prix[id] = { unite: v.unite, centimes: v.centimes, prix_colis_centimes: v.prixColis };
+	return prix;
+}
+
 /** L'offre d'une ferme pour une date de vente, avec le rappel du calendrier et ce qu'elle peut faire. */
 export async function lireOffre(
 	ex: Executant,
@@ -332,10 +357,23 @@ export async function lireOffre(
 		.where(and(eq(offre.fermeId, fermeId), eq(offre.dateVenteId, d.date.id)));
 	const lignes = o ? await lignesDe(ex, [o.id]) : [];
 	const fermee = await raisonFermee(ex, d.date, f, livraison, instant);
+	const prix = await prixDeLaLivraison(ex, d.date);
+	const vue = vueOffre(o, lignes);
 	return {
 		ferme: { id: f.id, nom_court: f.nomCourt },
 		rappel: rappel(d, livraison),
-		offre: vueOffre(o, lignes),
+		offre: vue && {
+			...vue,
+			// Pour information (MER-11, E-35) : prix de vente client HT, commission incluse.
+			montant: montantOffre(
+				vue.lignes.map((l) => ({
+					quantite: l.quantite,
+					prixColis: prix[l.produit_id]?.prix_colis_centimes ?? null,
+					refusee: l.refusee
+				}))
+			)
+		},
+		prix,
 		modifiable: fermee === null,
 		raison: fermee,
 		close: date_passee(d.date, instant),
