@@ -2,6 +2,15 @@
 
 Statut : **proposition à valider par François**, rédigée le 30/11/2026. Rien n'est décidé ici. Aucun message n'a été envoyé à OTF, aucun dépôt commun n'a été créé. Aucune donnée réelle : ni nom d'adhérent, ni prix, ni jeton. Le développeur d'OTF est désigné par sa fonction, sans nom (dépôt public, D-025).
 
+**Mise à jour du 17/12/2026 (D-126, D-129).** Cette méthode date du 30/11/2026, quand OTF était un logiciel fermé. Depuis, son code est libre, la référence de son API est publique et un bac à sable existe. Ce qui change dans la façon de travailler :
+- **Lire avant de demander.** Une question à OTF se cherche d'abord dans la documentation de son API, puis dans son code publié. On ne lui pose que ce qu'aucune des deux ne dit (ROADMAP sous-étape 10.1 et étape 3 ter). Si elles se contredisent, la documentation de l'API fait foi (OTF l'écrit lui-même), on retient la valeur la plus prudente et la question est posée.
+- **Essayer sans attendre OTF.** La structure de test se crée en libre-service (étape 4 du tableau). La lecture, puis une écriture pilote, s'y essaient sur décision de François (Q-072, D-026).
+- **Une troisième façon d'obtenir une fonction** : proposer une contribution par le parcours public « Construire » d'OTF. Pour chaque manque, l'ordre de préférence est : un réglage existant d'OTF, puis Le Cageot par l'API, puis une demande ou une contribution (ROADMAP § 2 et § 3.13). Chaque proposition est un contact extérieur : François la décide et l'envoie lui-même.
+- **Aucune copie de code.** Le code d'OTF se lit pour comprendre ; rien n'en est copié ni traduit dans `logiciel/` avant la bascule AGPL (AGENTS.md).
+- **Ce qui reste vrai** : tout par écrit, des décisions numérotées, aucune écriture réelle sans écrit d'OTF et « vas-y » de François, aucun nom ni donnée réelle au dépôt.
+
+Les passages marqués « 17/12/2026 » ci-dessous sont corrigés ; le reste est l'état du 30/11/2026.
+
 Marques de source (comme dans le cahier des charges) : **[D]** écrit dans une documentation ; **[C]** constaté ; **[S]** suggestion de notre part ; **[O]** dit oralement ; **non vérifié** = à confirmer.
 
 ## 1. D'où vient cette méthode, et pourquoi elle diffère
@@ -9,14 +18,14 @@ François a déjà mené un projet commun avec un autre développeur (module d'i
 
 | | Cas d'origine (irrigation) | Cas OTF |
 |---|---|---|
-| Le partenaire | un développeur indépendant, avec son propre logiciel, qui relit nos PR | l'éditeur d'un **logiciel commercial existant** ; nous sommes un **client de son API** [D] |
-| Ce qui est commun | un moteur de calcul, **écrit ensemble** | **rien au départ** : OTF garde sa plateforme ; nous écrivons notre module ; le lien est **un contrat d'échange** (l'API) |
-| Qui relit quoi | chacun relit le code de l'autre | OTF ne relit pas forcément notre code : il **confirme par écrit** ce qui le concerne (droits, quotas, écriture, objets échangés) |
+| Le partenaire | un développeur indépendant, avec son propre logiciel, qui relit nos PR | l'éditeur d'un **logiciel commercial existant** ; nous sommes un **client de son API** [D] ; depuis le 17/12/2026 son code est libre, mais OTF reste l'éditeur et décide seul de ce qui y entre |
+| Ce qui est commun | un moteur de calcul, **écrit ensemble** | **rien au départ** : OTF garde sa plateforme ; nous écrivons notre module ; le lien est **un contrat d'échange** (l'API) ; depuis le 17/12/2026, une contribution à son code est possible par son parcours « Construire » (ROADMAP étape 12, inscrite, pas ouverte) |
+| Qui relit quoi | chacun relit le code de l'autre | OTF ne relit pas forcément notre code : il **confirme par écrit** ce qui le concerne (droits, quotas, écriture, objets échangés) ; une contribution à son code, elle, doit être retenue par son équipe avant tout code, puis relue [D] |
 | Pouvoir de décision | égal | **inégal** : OTF peut changer son API, ses quotas, son prix. Nous devons rester autonomes (E2.3) |
 | Licence | les deux auteurs, PolyForm Shield | notre dépôt : PolyForm Shield, Copyright AUVABIO [C]. Code d'OTF : **libre depuis le 17/12/2026, AGPL-3.0 ou ultérieure** [D] ([code-otf-libre.md](code-otf-libre.md), D-126) |
-| Support | dépôt public commun | non décidé (question A, § 7). Canal d'OTF : **non vérifié** |
+| Support | dépôt public commun | notre dépôt actuel (question A, tranchée le 30/11/2026, § 10). Canal d'OTF pour une contribution : la Discussion de son parcours « Construire », en service en bêta (vue le 17/12/2026) ; pour le reste, le canal convenu avec son développeur (question 1 du § 8) |
 
-Inconnues (rien n'est supposé) : si OTF utilise GitHub ; s'il a un agent IA ; s'il relit des demandes de fusion ; s'il tient un journal public des changements de l'API ; s'il veut des contributions. D'après François, OTF est d'accord et encourage le développement indépendant [O] ; accord oral d'OTF pour l'écriture par l'API le 29/11/2026, **confirmation écrite à obtenir** (D-024, Q-051).
+Inconnues au 30/11/2026 : si OTF utilise GitHub ; s'il a un agent IA ; s'il relit des demandes de fusion ; s'il tient un journal public des changements de l'API ; s'il veut des contributions. **Levées le 17/12/2026, sauf une** [D] : OTF publie une copie de son code sur GitHub, avec des fichiers de consignes pour les assistants IA ; il accepte des contributions et relit les demandes de fusion, selon les règles de son parcours « Construire » (D-126). Reste ouvert : le préavis des changements de l'API ; sa documentation dit qu'en bêta elle peut changer sans préavis (question 7 du § 8). D'après François, OTF est d'accord et encourage le développement indépendant [O] ; accord oral d'OTF pour l'écriture par l'API le 29/11/2026, **confirmation écrite à obtenir** (D-024, Q-051).
 
 ## 1 bis. Phase actuelle : preuve de concept, sans le bureau (décision de François, 30/11/2026)
 Pour l'instant, le travail avec OTF est une **preuve de concept** menée par François, **sans décision du bureau**. Le bureau n'est consulté qu'une fois la preuve faite : « une fois que ça marchera, on verra avec le bureau ce qu'on fait ».
@@ -34,12 +43,12 @@ Chaque étape : but, livrable écrit, qui décide, fini quand. « Écrit » = co
 | N° | Étape | But | Livrable écrit | Qui décide | Fini quand |
 |---|---|---|---|---|---|
 | 1 | Accord de rôles | dire qui fait quoi : OTF = plateforme et API ; association = module, données propres, jetons ; rien partagé en code | page « Accord de rôles » (§ 4 du contrat) + décision CO-01 | François seul pendant la preuve de concept (§ 1 bis) ; le bureau ensuite, pour ce qui engage l'association ; OTF | OTF a répondu « d'accord » par écrit |
-| 2 | Confirmation écrite des droits | écriture par l'API, périmètre, quotas par seconde/minute/jour, offre (association ou par ferme), un jeton par ferme | courriel de confirmation consigné dans DECISIONS.md (Q-051, Q-029) | OTF accorde ; François accepte | confirmation reçue avec périmètre et quotas chiffrés |
+| 2 | Confirmation écrite des droits | écriture par l'API, périmètre, quotas par seconde/minute/jour, offre (association ou par ferme), un jeton par ferme | courriel de confirmation consigné dans DECISIONS.md (Q-051, Q-029) | OTF accorde ; François accepte | confirmation reçue avec périmètre et quotas chiffrés ; 17/12/2026 : la limite par seconde et le bac à sable sont écrits dans la documentation publique ; restent à obtenir par écrit la participation à la bêta de l'écriture, la bonne version des plafonds par minute et par jour, et l'accès pour plusieurs structures ([code-otf-libre.md](code-otf-libre.md) § 4, questions 12, 13 et 15) |
 | 3 | Contrat d'échange v0.1 | lister, ressource par ressource, ce que nous lisons, ce que nous écrivons, à quelle fréquence, avec quels droits (point de départ : F21 § 4.3) | `contrat-echange.md` avec marques « décidé / à faire / à trancher » et journal des versions | notre côté rédige ; OTF confirme ligne par ligne | chaque ligne « décidée » porte la référence de la confirmation d'OTF |
-| 4 | Environnement de test | ne jamais essayer sur une vraie ferme (F21-R17) | structure de test d'OTF, jeu de données **fictives**, procédure de remise à zéro | OTF fournit ; François valide l'usage | une lecture complète passe sur la structure de test |
+| 4 | Environnement de test | ne jamais essayer sur une vraie ferme (F21-R17) | structure de test d'OTF, jeu de données **fictives**, procédure de remise à zéro | 30/11/2026 : OTF fournit ; **17/12/2026 : libre-service**, François crée lui-même la structure de test dans le bac à sable d'OTF et y saisit la clé (ROADMAP 10.2, Q-072) | une lecture complète passe sur la structure de test |
 | 5 | Cas d'essai des deux côtés | vérifier le contrat sur des exemples chiffrés | scénarios fictifs de l'étape 9.3 + réponses réelles de l'API relevées sur la structure de test ; chaque cas marqué « exécuté » ou « écrit à la main » | nous ; OTF confirme les réponses attendues | tous les cas « à la main » sont soit exécutés, soit signalés dans le rapport |
-| 6 | Branchement unique en lecture seule | un seul endroit du code parle à OTF (§ 2.4 du cahier) ; file d'attente à 8 requêtes par seconde au plus ; budget d'appels par jour | code du branchement, derrière un interrupteur (module seul / avec OTF) | François (une PR à la fois) | essais verts sur la structure de test ; budget mesuré sur la semaine fictive |
-| 7 | Écriture pilote | une seule écriture au début : la disponibilité de la boutique (D-023) | PR dédiée, preuve de l'accord écrit, aperçu avant envoi, confirmation humaine action par action (D-017) | François, par écrit, pour chaque type d'écriture | écriture réussie sur la structure de test, puis accord écrit de François pour la vraie |
+| 6 | Branchement unique en lecture seule | un seul endroit du code parle à OTF (§ 2.4 du cahier) ; file d'attente à 8 requêtes par seconde au plus ; budget d'appels par jour | code du branchement, derrière un interrupteur (module seul / avec OTF) | François (une PR à la fois) | essais verts sur la structure de test ; budget mesuré sur la semaine fictive, calculé pour le plafond le plus bas publié par OTF (ROADMAP 10.3) |
+| 7 | Écriture pilote | une seule écriture au début : la disponibilité de la boutique (D-023) | PR dédiée, preuve de l'accord écrit, aperçu avant envoi, confirmation humaine action par action (D-017) | François, par écrit, pour chaque type d'écriture | écriture réussie sur la structure de test, puis accord écrit de François pour la vraie ; sur une vraie structure, il faut aussi la participation à la bêta de l'écriture d'OTF [D] |
 | 8 | Marche en parallèle | comparer module et OTF sur plusieurs semaines réelles, en lecture | rapport d'écarts (nombre de lignes, totaux, écarts expliqués), sans donnée réelle dans le dépôt | François et Romain | écart nul ou expliqué sur 4 semaines (proposition) |
 | 9 | Bascule | passer la vente d'un outil à l'autre | plan de bascule (étape 10 bis, tranche T7, F23) | bureau et François (après la preuve de concept) | extraction complète faite et contrôlée, anciens outils arrêtés seulement ensuite |
 | 10 | Veille et maintenance | suivre les changements de l'API, les quotas, les prix, l'expiration des clés | contrôle quotidien d'API (F21-R16) ; revue du contrat tous les 3 mois ; alerte 30 jours avant l'expiration d'une clé (F21-R03) ; point annuel sur l'offre | François ; OTF informé | calendrier tenu, journal de versions à jour |
@@ -66,7 +75,7 @@ Chaque étape : but, livrable écrit, qui décide, fini quand. « Écrit » = co
 | NOTICE avec un auteur par ligne | à voir si OTF contribue un jour du code ; sinon seulement « Copyright AUVABIO » (§ 6) |
 | même rythme des deux côtés | le contrat doit supposer qu'OTF **peut changer** : étape 10 et plan de sortie |
 
-**(c) À décider avec OTF** : canal d'échange ; écriture, périmètre et quotas ; offre ; structure de test ; préavis des changements ; licence du code d'OTF ; ce qu'OTF prévoit de développer lui-même ; qui fait quoi en cas de panne. Questions au § 8.
+**(c) À décider avec OTF** : canal d'échange ; écriture, périmètre et quotas ; offre ; structure de test ; préavis des changements ; licence du code d'OTF ; ce qu'OTF prévoit de développer lui-même ; qui fait quoi en cas de panne. Questions au § 8. **17/12/2026** : la licence est connue et la structure de test est en libre-service ; la liste des questions qui fait foi est celle de [code-otf-libre.md](code-otf-libre.md) § 4.
 
 ## 4. Documents de départ
 Trois modèles dans [modeles/](modeles/) :
@@ -89,21 +98,21 @@ Où ils vivent : **décision de François (30/11/2026, question A, précisée le
 - Réponse d'OTF attendue par courriel : Claude **ne lit pas** les courriels (règle de sécurité sur les adresses) ; François colle la réponse (sans adresse). Rappel à François si rien après 7 jours.
 - Dans notre dépôt, dès qu'OTF y participe : relire toutes les 5 minutes quand une réponse est attendue, toutes les 30 minutes sinon, **y compris les commentaires des PR déjà fusionnées** (notifications non fiables).
 - Une fois branché : appel de contrôle quotidien de l'API, alerte en cas d'écart, arrêt propre (F21-R16).
-- Quand la limite change (8 par seconde, 30 par minute, jour selon l'offre) : réglage dans le contrat, jamais dans le code en dur.
+- Quand la limite change (8 par seconde ; par minute et par jour, OTF publie deux versions depuis le 17/12/2026 et la plus basse est retenue, D-129) : réglage dans le contrat, jamais dans le code en dur.
 
 ## 6. Risques et parades
 | N° | Risque | Parade |
 |---|---|---|
 | 1 | OTF change son API ou ses quotas (documentation en bêta [D]) | contrôle quotidien (F21-R16), préavis demandé (question 7), contrat versionné, copie locale (F21-R18), plan de sortie |
 | 2 | Accord oral jamais confirmé par écrit, ou périmètre plus étroit que prévu | aucune écriture réelle sans écrit ; fichiers d'import contrôlés par un humain en attendant (F21-R15) ; consigner le périmètre exact |
-| 3 | Budget d'appels insuffisant (100 par jour avec Gestion [D]) | regrouper en lots de 500, budget chiffré à l'étape 9.3, question de l'offre Pilotage au bureau avec le chiffre (F21-R09) |
+| 3 | Budget d'appels insuffisant (100 par jour avec Gestion [D] ; 17/12/2026 : 500 d'après le code publié par OTF, question 15 de code-otf-libre.md § 4) | regrouper en lots de 500, budget chiffré à l'étape 9.3, question de l'offre Pilotage au bureau avec le chiffre (F21-R09) |
 | 4 | Échange sans réponse, ou réponse non vue | un seul canal convenu, rappel à 7 jours, François alerté  ; dans notre dépôt, relecture y compris des PR fusionnées |
 | 5 | Une donnée réelle (client, prix, jeton) entre dans le dépôt public en recopiant un échange | relecture avant chaque PR (règle 5) ; exemples fictifs seulement ; réponses d'OTF recopiées sans adresse ni nom |
 | 6 | Un cas d'essai « écrit à la main » jamais exécuté se révèle faux | marque « exécuté / écrit à la main » ; exécution sur la structure de test avant toute écriture |
 | 7 | Dépendance trop forte à OTF (panne, tarif, arrêt) | exigence E2.3 : le module garde ses données ; export complet ; exercice de reprise (étape 11) |
 | 8 | Doublons ou écrasement dans OTF (l'import de produits écrase toutes les valeurs [D]) | clés uniques, table de correspondance (F21-R10, R14), aucun import écrasant sans contrôle humain |
-| 9 | Clé personnelle qui expire (un an) ou dont la personne part | alerte 30 jours avant (F21-R03) ; OAuth2 demandé à OTF (question 8) ; clé créée au nom de l'association |
-| 10 | Désaccord de fond : notre module recoupe ce qu'OTF prévoit | question 9 posée dès la première conversation ; décision numérotée ; la limite « produit concurrent » de la licence est dite franchement (§ 7) |
+| 9 | Clé personnelle qui expire (un an) ou dont la personne part | alerte 30 jours avant (F21-R03) ; OAuth2 demandé à OTF (question 8 ; 17/12/2026 : il se demande par un formulaire d'OTF [D]) ; clé créée au nom de l'association |
+| 10 | Désaccord de fond : notre module recoupe ce qu'OTF prévoit | étude d'écart sur le code publié avant de coder ce qu'OTF a peut-être déjà (ROADMAP étape 3 ter, depuis le 17/12/2026) ; question 9 posée dès la première conversation ; décision numérotée ; la limite « produit concurrent » de la licence est dite franchement (§ 7) |
 
 ## 7. Licence et propriété : points à poser (pas un avis juridique)
 Situation connue : notre dépôt est public sous PolyForm Shield 1.0.0, Copyright AUVABIO [C] (D-004). Elle autorise l'usage, l'étude et la modification, mais pas la revente ni l'offre d'un service concurrent.
@@ -113,7 +122,7 @@ Points à poser à OTF :
 3. **Propriété du code et des contrats** : notre code appartient au GAEC Le Champ de l'Aurore (D-038, dossier `logiciel/`) ; le contrat d'échange est-il un document commun ou le nôtre ? Si OTF écrit un jour une partie, une ligne par auteur dans un fichier NOTICE (modèle du cas d'origine).
 4. **Données** : les données des fermes et des clients restent à leurs propriétaires ; qui est responsable de quoi quand elles passent par l'API (RGPD) ?
 5. **Concurrence** : si le module offre sa propre boutique (F07-R02) et se rapproche de ce que fait OTF, la licence Shield interdit à un tiers de revendre notre code comme service concurrent, mais cela n'empêche pas OTF de se sentir concurrencé. À dire dès le début.
-**Un juriste est nécessaire** : avant toute modification du code d'OTF ; avant tout accord où OTF reçoit du code ou des droits sur notre travail ; pour les conditions d'utilisation de l'API et le traitement des données personnelles (RGPD) ; avant de changer la licence. Pendant la preuve de concept, François décide seul (§ 1 bis) ; après, le bureau doit voir et valider tout engagement au nom de l'association.
+**Un juriste est nécessaire** : avant toute modification du code d'OTF ; avant tout accord où OTF reçoit du code ou des droits sur notre travail ; pour les conditions d'utilisation de l'API et le traitement des données personnelles (RGPD) ; avant de changer la licence. **Mise à jour du 17/12/2026** (D-127 et son complément) : pas d'avis de juriste exigé pour passer le seul dossier `logiciel/` sous AGPL ; une contribution au code d'OTF suit ses règles publiques (même licence, pas de cession demandée) ; le juriste reste prévu pour les documents de l'association et pour tout accord avec OTF. Pendant la preuve de concept, François décide seul (§ 1 bis) ; après, le bureau doit voir et valider tout engagement au nom de l'association.
 
 ## 8. Questions pour la première conversation avec le développeur d'OTF
 À poser une par une, dans cet ordre ; chacune avec notre recommandation. Les questions techniques détaillées restent dans cahier § 2.5, Q-029 et Q-051 ; ici, l'ordre de la conversation.
@@ -137,6 +146,8 @@ Points à poser à OTF :
 18. **Annonce** : peut-on le nommer dans nos documents publics ? *Recommandation : non tant qu'il ne l'a pas dit ; pas de nom de personne dans le dépôt.*
 19. **Répartition côté OTF** (D-077) : la répartition des commandes entre les fermes, les commandes des clients et les bons de commande seront dans la partie d'OTF, jamais dans Le Cageot. Est-il d'accord pour les porter, avec les règles écrites et équitables de l'association (F09, AMB-02) ? Pour répartir, OTF devra lire dans Le Cageot les offres, la planification par lots et le stock, et renvoyer les attributions et sorties de stock validées. *Recommandation : convenir tôt de ce contrat d'échange (F21 § 4.3) et de cas de test communs.*
 
+**Mise à jour du 17/12/2026 : ce que les sources publiques d'OTF répondent déjà** (documentation de l'API, parcours « Construire » et code publié ; D-126, D-129). Question 3 : 8 par seconde est écrit ; par minute et par jour, OTF publie deux versions (100 ou 200 par minute ; par jour 100 ou 500 avec Gestion, 2 000 ou 5 000 avec Pilotage) et la plus basse est retenue. Question 5 : oui, un bac à sable en libre-service. Question 6 : réglée. Question 8 : oui, sur demande par un formulaire d'OTF. Question 14 : le chiffre de 1 000 par jour avec Pilotage est dépassé ; voir la question 3. Question 16 : la référence de l'API est publique, route par route. Les autres questions restent à poser. **La liste qui fait foi pour le rendez-vous du 18/12/2026 est celle de [code-otf-libre.md](code-otf-libre.md) § 4 (17 questions).**
+
 Code d'OTF devenu libre (17/12/2026) : constat, conséquences et questions du rendez-vous du 18/12/2026 dans [code-otf-libre.md](code-otf-libre.md) (D-126).
 
 Pour le lot 14 (logistique et préparation), questions plus précises, préparées le 11/12/2026 et non envoyées : [questions-lot-14.md](questions-lot-14.md) (D-105).
@@ -147,6 +158,8 @@ La proposition de première version (PR 12, en attente de décision, Q-052) reco
 - Les étapes 3 à 9 ne démarrent que si le chemin B est choisi ; l'étape 3 peut se préparer sur papier.
 - Le « branchement unique » du cahier (§ 2.4) garde le travail utile dans les deux chemins.
 Cette page ne tranche pas Q-052.
+
+**Mise à jour du 17/12/2026.** Q-052 a été tranchée le 4/12/2026 (D-033 : chemin A, un « nouveau Zandoly » indépendant). Depuis D-129, la suite se lit en deux jalons (ROADMAP § 2) : le jalon 1 (remplacer Zandoly) ne dépend pas d'OTF ; les étapes 3 à 9 de cette méthode servent le jalon 2 (la vente passe de Socleo à OTF). Les étapes 4 à 7 peuvent commencer sur la structure de test sans attendre OTF (ROADMAP 10.2 à 10.4, Q-071 et Q-072).
 
 ## 10. Questions pour François (une à la fois)
 - A. **Tranchée le 30/11/2026 : tout dans notre dépôt actuel** (pas de second dépôt).

@@ -2,6 +2,15 @@
 
 Statut : **préparées le 11/12/2026, rien n'est envoyé.** François veut d'abord reprendre le détail en séance (Q-062) ; ces questions partent seulement après cette séance, par lui. Aucune donnée réelle : les exemples sont fictifs. Le développeur d'OTF est désigné par sa fonction (D-025). Marques de source : **[D]** écrit dans la documentation d'OTF ; **[O]** dit oralement ; **[S]** suggestion de notre part.
 
+**Mise à jour du 17/12/2026 (D-126, D-129) : une partie des réponses se lit désormais dans les sources publiques d'OTF.** Rien n'est envoyé. Avant tout envoi, la liste est à refaire (ROADMAP sous-étape 10.1 et étape 3 ter), pour n'y laisser que ce que ni la documentation ni le code ne disent. Relevé du 17/12/2026, à vérifier par ces deux étapes :
+- **L14-01 et L14-02 (commandes réparties)** : une commande de boutique collective est répartie en une vente par producteur [D]. Un même produit offert par plusieurs fermes puis réparti entre elles reste à demander (question 14 de [code-otf-libre.md](code-otf-libre.md) § 4).
+- **L14-13 (accès)** : clé personnelle d'un administrateur, valable un an, ou accès OAuth2 pour un outil qui sert plusieurs structures, à demander à OTF par un formulaire ; droits par domaine, en lecture ou en écriture [D]. Reste pour OTF : le droit de l'association à l'API (question 13).
+- **L14-14 (structure de test)** : bac à sable en libre-service ; la structure de test porte 6 produits, 3 clients et 3 séries d'exemple, et l'écriture y est ouverte : elle peut donc se remplir de notre côté [D]. Reste pour OTF : peut-on y essayer une boutique collective à plusieurs producteurs (question 16) ?
+- **L14-15 (notifications)** : elles existent ; seule une clé personnelle peut s'y abonner ; une structure de test n'en envoie pas [D].
+- **L14-16 (lecture groupée)** : la référence a une route qui liste, par pages, les articles de toutes les ventes d'une date de vente d'une boutique [D]. Le coût réel en appels se mesurera à la sous-étape 10.3.
+- **L14-17 (comptage)** : les plafonds se comptent par structure ; pour une boutique collective, le plafond du jour est celui de la meilleure offre parmi ses structures ; un dépassement est refusé avec le délai à attendre [D]. Les chiffres par minute et par jour ont deux versions chez OTF (question 15).
+- **Tournées et préparation** : le code publié contient des points de livraison « en tournée » et, sur chaque article d'une vente, une marque « préparé » ; une vente y passe par les états « préparée » puis « livrée ». La phrase du § 2 « absents de l'API et de l'application : tournées » est donc à revoir par l'étude d'écart. Les lots et les dates limites restent absents : le stock d'OTF est un solde unique par produit.
+
 ## 1. Pourquoi ces questions
 Le lot 14 du Cageot (fiches de tournée, jauge des camions, liste de préparation à cocher, réserves, caisses par client) **lit** dans OTF, en lecture seule, ce qui reste dans l'outil de vente (D-077, D-092) :
 - les **commandes des clients et leur répartition entre les fermes** ;
@@ -14,14 +23,18 @@ Le code du lot 14 avance en données fictives, derrière une **prise fictive** (
 **Déjà lu dans la documentation d'OTF** (docs/outils/otf-vente.md § 5 ; F21 § 3) :
 - Ressources lisibles : ventes et articles de vente, clients et groupes de clients, points de retrait, produits, unités, boutiques collectives (une commande de boutique collective est découpée en autant de ventes que de producteurs), événements de vente, factures, mouvements de stock d'un produit (un produit par appel) [D].
 - Absents de l'API et de l'application : **tournées**, lots et DLC, consignes [D]. Les tournées vivront donc dans Le Cageot de toute façon.
+  - À revoir (17/12/2026) : voir « Tournées et préparation » dans la mise à jour en tête.
 - Une clé ou un jeton = une seule structure ; clé personnelle d'un administrateur, valable un an, ou OAuth2 sur demande pour une application qui sert plusieurs structures ; droits par domaine (vente, gestion…), en lecture ou en écriture [D].
 - Limites par structure, toutes clés confondues : 4 requêtes par seconde dans la documentation, **8 annoncées oralement** le 29/11/2026 [O] (D-024) ; 30 par minute ; par jour 100 avec l'offre Gestion, 1 000 avec Pilotage ; jusqu'à 500 éléments par appel ; relecture « identifiant supérieur à » [D].
+  - Corrigé le 17/12/2026 : 8 par seconde est écrit dans la documentation ; pour la minute et le jour, voir la mise à jour en tête (D-129).
 
 **Déjà prêtes ailleurs** (à envoyer dans le même message, mais pas à répéter ici) : les onze questions de la fiche principale § 2.5 (licence, écriture, quotas, offre, structure de test, sauvegarde, préavis, panne, disponibilités en direct) ; Q-029 ; Q-051 (confirmation écrite de l'écriture) ; les dix-neuf questions de la méthode ([README.md](README.md) § 8), dont OAuth2 (8), données personnelles (10) et répartition côté OTF (19).
 
 **Déjà envoyée par François** (9/12/2026, réponse attendue) : une note sur cinq besoins de la vente (frais de transport et d'emballage ajoutés seuls, remises de surplus, relances, offres commerciales). Rien de cette note n'est repris ici.
 
 **Pas encore relu** : la référence détaillée des routes de l'API, champ par champ (ROADMAP § 3.10). Les questions marquées « peut-être dans la référence » s'y trouvent peut-être : **la relire avant d'envoyer**, pour ne garder que ce qu'elle ne dit pas.
+
+**17/12/2026** : la référence est publique. Les pages des boutiques, des ventes de boutique, des points de retrait, des offres de catalogue et de la boutique collective ont été lues (docs/outils/couverture.md § 2 bis) ; le reste se lit à la sous-étape 10.1, avant tout envoi.
 
 ## 3. Les questions
 Pour chacune : pourquoi on la pose, notre hypothèse de travail en attendant (D-105), et ce qu'elle bloque.

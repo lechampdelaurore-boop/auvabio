@@ -55,7 +55,22 @@ Limite : l'aide décrit l'offre complète de Socleo. Certaines fonctions sont «
 - Comptabilité : index, démarrer, banque, cahiers de caisse, cahiers reliés à un compte de paiement, import des ventes, comptabilité d'engagement, justificatifs, autoconsommation, immobilisations, TVA, trames, livre des recettes.
 - Imports : séries, produits, tiers, clients, clients d'AMAP (import et export), prix.
 - Éditeur de texte.
-- **Documentation de l'API : 8 pages lues en entier** (introduction, vue d'ensemble de l'authentification, clé personnelle, OAuth2, scopes, erreurs, limites et journal, vue d'ensemble des routes avec toutes les ressources). Non lue : la référence détaillée route par route (scope, paramètres, corps), qui est derrière une autre page ; à lire quand le module sera cadré.
+- **Documentation de l'API : 8 pages lues en entier** (introduction, vue d'ensemble de l'authentification, clé personnelle, OAuth2, scopes, erreurs, limites et journal, vue d'ensemble des routes avec toutes les ressources). Non lue : la référence détaillée route par route (scope, paramètres, corps), qui est derrière une autre page ; à lire quand le module sera cadré. **17/12/2026 : lecture commencée, voir § 2 bis.**
+
+## 2 bis. Sources publiques d'OTF lues le 17/12/2026 (D-126, D-129)
+Lu en entier :
+- **Dépôt public du code d'OTF** (publication du 16/12/2026) : la liste complète des dossiers et des fichiers (15 368 entrées) ; la présentation, les règles de contribution, le guide d'installation, le fichier de contexte pour les IA et les consignes de relecture des demandes de fusion.
+- **Documentation de l'API** : introduction, authentification (vue d'ensemble, clé personnelle, OAuth2, scopes, erreurs), limites et journal, vue d'ensemble des routes ; dans la référence de la vente (38 pages) : boutique collective (producteurs, rayons), boutiques (boutiques, catalogues, points de retrait, ventes de boutique), offres de catalogue, commandes de boutique collective.
+- **Parcours « Construire »**, pages publiques et pages réservées aux personnes connectées (navigateur connecté de François, lecture seule) : démarrer, kit, bac à sable, contribuer, proposer une contribution, liste des contributions (vide), discussion, nouveautés, ce qui n'est pas publié.
+
+Lu pour les seuls points cités dans D-129 (lecture complète prévue à l'étape 3 ter de la roadmap) : dans le code, les limites d'appels de l'API, les schémas de la vente, de la boutique, du catalogue et du produit avec son stock, la préparation de commande, la facturation, les routes d'API des commandes de boutique collective, des producteurs d'une boutique collective et du stock, les branchements abstraits du paiement, de l'e-mail et de la plateforme de facture électronique.
+
+Pas encore lu, prévu par une étape de la roadmap :
+- le reste de la référence de l'API (autres pages de la vente : clients, produits, ventes, règlements, factures, caisse, paniers ; production, gestion, général) : sous-étape 10.1 ;
+- le reste du code d'OTF : étape 3 ter (étude d'écart) ;
+- la feuille de route d'OTF : pas lisible avant le 2/1/2027.
+
+Jamais ouvert : les pages des accès à l'API et des applications du compte (clés).
 
 ## 3. Écrans de Socleo parcourus (compte de consultation, lecture seule)
 | Écran | Parcouru | Remarque |
@@ -83,10 +98,11 @@ Non vus : liste des utilisateurs (contient des adresses), droits, création de c
 - Menu complet relevé (production, vente, gestion, comptabilité, paramètres) : voir [otf-vente.md](otf-vente.md).
 - Parcourus : ventes, clients, produits (choix du type), catalogues, boutiques, caisse, paramètres de commercialisation, fonctionnalités, export des données.
 - Non vus : écrans avec des données (la ferme est vide), site internet, e-mailing, abonnement, intégrations (clés : jamais ouvertes).
-- La ferme de démonstration publique d'OTF n'a pas été ouverte : à faire.
+- La ferme de démonstration publique d'OTF n'a pas été ouverte : à faire. 17/12/2026 : le bac à sable d'OTF donne aussi une structure de test avec des données d'exemple, à créer par François (ROADMAP 10.2).
 
 ## 6. Ce qui reste à faire pour une couverture complète
 1. Refaire le relevé de Socleo et de Zandoly avec un compte administrateur, en lecture seule (décision de François).
 2. Les neuf manuels de Socleo utiles sont lus. Restent non lus les notes de paiement en ligne des autres prestataires (hors Axepta) et le manuel de nom de domaine, peu utiles au cadrage.
-3. Lire la référence détaillée des routes de l'API d'OTF (utile au volet C).
+3. Lire la référence détaillée des routes de l'API d'OTF (utile au volet C) : commencé le 17/12/2026 (§ 2 bis) ; le reste à la sous-étape 10.1 de la roadmap.
 4. Ouvrir la ferme de démonstration d'OTF pour voir des écrans avec des données.
+5. Lire le code publié d'OTF pour l'étude d'écart (ROADMAP étape 3 ter ; commencé le 17/12/2026, § 2 bis).

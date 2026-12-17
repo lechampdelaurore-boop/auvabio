@@ -2,16 +2,18 @@
 
 Statut : **projet de travail**, 30/11/2026, à la demande de François : un contrat clair de « qui fait quoi » entre OTF et lui, qui protège son travail et sa propriété intellectuelle. Rien n'est envoyé à OTF. Ce texte est une **trame de discussion**, pas un contrat prêt à signer : les clauses marquées ⚖ demandent un juriste (propriété intellectuelle, contrat). Aucun nom de personne : « le développeur d'OTF », « François ».
 
+**Mise à jour du 17/12/2026 (D-126, D-127, D-129).** Ce projet date d'avant l'ouverture du code d'OTF ; il est en partie dépassé. Pour une contribution au code d'OTF, ses règles publiques suffisent : même licence (AGPL-3.0 ou ultérieure), chacun reste auteur de son code, pas de cession demandée. Un accord reste utile pour trois sujets : l'écriture réelle par l'API, l'exploitation (qui porte la maintenance, la sécurité et la conformité) et une éventuelle rémunération (option B, D-030). À reprendre après le rendez-vous du 18/12/2026 ; rien n'est envoyé.
+
 ## 0. Deux points à régler avant d'écrire à OTF
 1. **Qui est la partie ?** **Réglé le 5/12/2026 (D-038)** : le code appartient au GAEC Le Champ de l'Aurore, l'entreprise de François ; il est rangé dans `logiciel/` sous la mention du GAEC. Les documents gardent la mention « Copyright AUVABIO ».
 2. **Qui a écrit quoi ?** En droit français, l'auteur d'une œuvre en détient en principe les droits tant qu'il ne les cède pas **par écrit** ; une mention de copyright n'est pas une cession. Une partie du texte et du code est produite avec l'aide d'un assistant IA : le statut de ces contenus est une **question pour le juriste** ⚖. (Non vérifié : nous ne disposons d'aucune convention interne entre François et l'association.)
 
-**Décision D-027 (30/11/2026) :** l'outil n'appartiendra pas à l'association ; son code finira libre, en accès libre, sur le même principe qu'OTF (**non vérifié** : la licence d'OTF). Conséquences pour cet accord : la propriété et la licence ci-dessous sont à relire dans cette perspective ; la partie à l'accord est François (ou une autre entité à désigner), pas l'association ; la protection du travail passe alors par la **licence choisie**, les mentions d'auteur, la contrepartie (§ 4) et l'accord avec OTF, et non par un droit exclusif. Licence libre : AGPL-3.0, bascule après la licence d'OTF connue et l'avis d'un juriste (D-028) ; les fichiers déjà « Copyright AUVABIO » ne peuvent être relicenciés que par leur titulaire ⚖.
+**Décision D-027 (30/11/2026) :** l'outil n'appartiendra pas à l'association ; son code finira libre, en accès libre, sur le même principe qu'OTF (licence d'OTF connue depuis le 17/12/2026 : AGPL-3.0 ou ultérieure, D-126). Conséquences pour cet accord : la propriété et la licence ci-dessous sont à relire dans cette perspective ; la partie à l'accord est François (ou une autre entité à désigner), pas l'association ; la protection du travail passe alors par la **licence choisie**, les mentions d'auteur, la contrepartie (§ 4) et l'accord avec OTF, et non par un droit exclusif. Licence libre : AGPL-3.0 ou ultérieure (D-127, qui précise D-028) ; bascule du dossier `logiciel/` sur « vas-y » exprès de François, après le rendez-vous du 18/12/2026, sans avis de juriste exigé pour ce seul dossier (complément de D-127) ; les fichiers déjà « Copyright AUVABIO » ne peuvent être relicenciés que par leur titulaire ⚖.
 
 ## 1. Parties et objet
 - Parties : OTF (l'éditeur) et le GAEC Le Champ de l'Aurore (D-038).
 - Objet : un module complémentaire à OTF, relié par son API, pour la planification et le stock collectifs des fermes ; une preuve de concept d'abord, puis, si elle réussit, une suite à définir.
-- Hors objet : toute modification du code d'OTF (voie 1 du cahier des charges, § 2.2) ; elle exigerait un autre accord ⚖.
+- Hors objet : toute modification du code d'OTF (voies 2 et 3 du cahier des charges, § 2.2, numérotation de D-032 ; depuis le 17/12/2026, une contribution au code d'OTF suit ses règles publiques, voir la mise à jour en tête) ; elle exigerait un autre accord ⚖.
 
 ## 1 bis. Voie technique et propriété (décision D-032)
 Voie retenue : **preuve de concept en module séparé relié par l'API (voie 1)**, puis, **en accord avec OTF, intégration des fonctions dans OTF (voie 3)** ; la copie modifiée du code d'OTF (voie 2) est écartée.
@@ -27,15 +29,15 @@ Conséquences à écrire dans l'accord ⚖ :
 | OTF | Partie AUVABIO |
 |---|---|
 | garde sa plateforme, son code, son API | écrit et héberge le module, son code et ses données propres |
-| fournit une structure de test, un accès API, les quotas convenus par écrit | respecte les quotas (8 requêtes par seconde au plus, à confirmer), un jeton par ferme, lecture seule tant que l'écriture n'est pas confirmée par écrit |
+| fournit une structure de test (17/12/2026 : en libre-service dans son bac à sable), un accès API, les quotas convenus par écrit | respecte les quotas (8 requêtes par seconde au plus, écrit dans la documentation publique d'OTF lue le 17/12/2026 ; plafonds par minute et par jour à confirmer, D-129), un jeton par ferme, lecture seule tant que l'écriture n'est pas confirmée par écrit |
 | prévient des changements d'API (préavis à convenir) | adapte le module, détecte les écarts |
 | répond dans un délai convenu | tient le contrat d'échange à jour (modèle dans [modeles/](modeles/)) |
 Ce que chacun **ne** fait **pas** : OTF ne reprend pas notre code sans accord écrit ; nous ne copions ni ne republions le code ou la documentation non publique d'OTF.
 
 ## 3. Propriété intellectuelle ⚖ (décision D-029)
 Principe voulu par François : **chacun son code, et le code fait ensemble appartient aux deux.**
-- **Code de François** (le module et ce qu'il écrit seul) : à lui, publié aujourd'hui sous PolyForm Shield 1.0.0 [C], appelée à être remplacée par l'AGPL-3.0 (D-028).
-- **Code d'OTF** : à OTF, sous sa licence (non vérifiée, question 6 du README). Nous n'y touchons pas.
+- **Code de François** (le module et ce qu'il écrit seul) : à lui, publié aujourd'hui sous PolyForm Shield 1.0.0 [C], appelée à être remplacée par l'AGPL-3.0 ou ultérieure (D-028, D-127).
+- **Code d'OTF** : à « SAS OTF et les contributeurs », sous AGPL-3.0 ou ultérieure (D-126). Nous n'y touchons pas ; une contribution, si François en décide une et si OTF la retient, resterait à son auteur sous la même licence (ROADMAP étape 12, pas ouverte).
 - **Code commun** : à définir **par fichier ou par dossier** (par exemple un dossier `commun/`), jamais par une formule vague. Il appartient aux deux, en copropriété.
 - **Règle de décision sur le code commun** (à écrire) : accord écrit des deux pour changer la licence, le publier ailleurs, le céder ou en concéder l'exploitation à un tiers ; chacun peut l'utiliser et le modifier sous la licence en vigueur ; en cas de désaccord, délai de réponse, puis conciliation, puis choix du juriste ou du tribunal ; un copropriétaire qui se retire garde ce qu'il a déjà reçu sous licence.
 - **Preuve d'auteur** : l'historique du dépôt (commits signés par leur auteur) et un fichier NOTICE avec **une ligne par auteur**, tenu à jour dans la même PR que le code ; une PR d'OTF garde son auteur. Rien n'est changé aujourd'hui dans le NOTICE ni dans la licence.
@@ -58,7 +60,7 @@ Avantage : un seul régime, plus simple à lire. Inconvénient : OTF devient cop
 Options à examiner avec OTF, avec ou sans argent. Aucune n'est supposée acceptée.
 | Option | Principe | À vérifier |
 |---|---|---|
-| Accès et offre | abonnement offert ou remisé, quotas plus larges, structure de test, support prioritaire | ce qu'OTF peut offrir |
+| Accès et offre | abonnement offert ou remisé, quotas plus larges, structure de test (17/12/2026 : déjà en libre-service), support prioritaire | ce qu'OTF peut offrir |
 | Rémunération du temps | forfait ou tarif pour le développement du module, par OTF ou par l'association | qui paie, budget (hors du dépôt) |
 | Redevance | licence payante si OTF intègre ou distribue le module | licence ⚖ |
 | Exclusivité de fait | pas d'exclusivité ; OTF s'engage à prévenir avant de développer une fonction équivalente | faisabilité |

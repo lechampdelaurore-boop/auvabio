@@ -51,3 +51,5 @@ Les « commandes » de Zandoly (D-033) ne sont pas découpées : elles continuen
 
 ## 4. Ce qui n'est pas dans ce chantier
 Lien avec Socleo (D-033 : recopie manuelle, tableau prêt à saisir) ; lien avec OTF (D-032, D-033 : attend l'accord écrit d'OTF) ; règle des 15 jours / 7 jours (E-20, Q-011 ; tranchée le 9/12/2026 par D-081, à ajouter au lot 3 plus tard) ; répartition des commandes entre les fermes (reste dans Socleo, D-035 ; les lots 14 et 15 la lisent seulement, D-091).
+
+Mise à jour du 17/12/2026 (D-129) : les essais du lien avec OTF n'attendent plus son accord : la lecture, puis une écriture pilote, s'essaient sur une structure de test de son bac à sable (ROADMAP 10.2 à 10.4, Q-071 et Q-072) ; seule l'écriture sur une vraie structure attend l'écrit d'OTF. Lot 15 : étudier d'abord ce que l'API d'OTF fait déjà pour les factures, avant de lui demander une option (ROADMAP § 3.12).

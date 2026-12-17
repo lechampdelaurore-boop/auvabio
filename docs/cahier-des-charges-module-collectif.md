@@ -190,10 +190,12 @@ Trois voies ont été examinées ; la numérotation est celle de D-032 (alignée
 
 **Choix fait (D-032)** : la preuve de concept se fait en voie 1 ; ensuite, en accord avec le développeur d'OTF, voie 3 ; la voie 1 reste le plan B. Le premier chantier de code (D-033) est en voie 1, sans lien avec OTF au départ.
 
+**Mise à jour du 17/12/2026 (D-126, D-127, D-129).** Le code d'OTF est libre (AGPL-3.0 ou ultérieure). La voie 2 reste écartée. La voie 3 passe aujourd'hui par le parcours public « Construire » d'OTF : chaque contribution doit être retenue par son équipe avant tout code, avec une demande de fusion par sujet ; un travail commun plus large est une question posée à son développeur ([cooperation-otf/code-otf-libre.md](cooperation-otf/code-otf-libre.md) § 4, question 17). D-032 reste en vigueur ; François la confirme ou la revoit après le rendez-vous du 18/12/2026 (Q-070). Pour chaque manque du côté de la vente, l'ordre de préférence est : un réglage existant d'OTF, puis Le Cageot par l'API, puis une demande ou une contribution (ROADMAP § 2).
+
 | | Voie 1 : logiciel à part relié à OTF par l'API | Voies 2 et 3 : dans le code d'OTF |
 |---|---|---|
 | Principe | Notre module est indépendant et échange avec OTF par son API | Le module est ajouté au code d'OTF : par une copie modifiée (voie 2, écartée) ou avec son développeur (voie 3) |
-| Points à vérifier | Quotas d'appels (8 requêtes par seconde au plus, indiqué oralement par OTF le 29/11/2026, à confirmer par écrit ; offre Gestion limitée à 100 appels par jour à vérifier) ; lecture seule tant qu'OTF n'autorise pas l'écriture par écrit (accord oral du 29/11/2026, D-024) | Licence du code d'OTF ; droit de le modifier et de le redistribuer ; accord écrit d'OTF pour la voie 3 |
+| Points à vérifier | Quotas d'appels (8 requêtes par seconde au plus, indiqué oralement par OTF le 29/11/2026, à confirmer par écrit ; offre Gestion limitée à 100 appels par jour à vérifier ; **17/12/2026** : 8 par seconde est écrit dans la documentation publique d'OTF ; par minute et par jour, OTF publie deux versions et la plus basse est retenue, D-129) ; lecture seule tant qu'OTF n'autorise pas l'écriture par écrit (accord oral du 29/11/2026, D-024) | Licence du code d'OTF : **connue le 17/12/2026**, AGPL-3.0 ou ultérieure, avec le droit de le modifier et de le redistribuer sous la même licence (D-126) ; reste l'accord d'OTF pour la voie 3 (contribution retenue par son équipe) |
 | Vigilance | Dépendre de ce que l'API permet réellement | Voie 2 : suivre chacune de leurs mises à jour et les réappliquer à nos changements ; voie 3 : propriété du code intégré (D-029, D-030) |
 | Fiabilité | Compatible avec E2.3 : le module garde ses données propres | Le module partagerait les pannes d'OTF, ce qui est contraire à E2.3 (autonomie si OTF est en panne), sauf garde-fous à convenir avec OTF |
 
@@ -213,15 +215,17 @@ Les règles réelles viennent des procédures reconstituées (docs/procedures/),
 Le **cœur métier** (calculs et règles) est écrit à part, sans dépendre d'OTF. Tout ce qui touche OTF passe par **un seul « branchement »** : voie 1, il parle à l'API ; voie 3, il greffe le même cœur dans le code d'OTF. Ainsi, une grande partie du travail est conservée quelle que soit la voie, et la section 1 (reprise après panne) est plus facile à tenir.
 
 ### 2.5 Questions à poser au développeur d'OTF
-1. Sous quelle licence est le code d'OTF ? Avons-nous le droit de le modifier, de l'héberger nous-mêmes, d'en publier des extensions ?
+1. Sous quelle licence est le code d'OTF ? Avons-nous le droit de le modifier, de l'héberger nous-mêmes, d'en publier des extensions ? **Réponse publique du 17/12/2026 : AGPL-3.0 ou ultérieure (D-126).**
 2. Comment les mises à jour sont-elles publiées, et comment garder nos changements compatibles ?
-3. Que permet réellement l'API : lecture, écriture, quels objets (stocks, offres, commandes, factures) ?
+3. Que permet réellement l'API : lecture, écriture, quels objets (stocks, offres, commandes, factures) ? **17/12/2026 : la référence de l'API est publique, route par route ; elle se relit à la sous-étape 10.1 de la roadmap avant de poser cette question.**
 4. L'écriture par l'API peut-elle être autorisée par écrit ? À quelles conditions ? (29/11/2026 : accord oral obtenu par François ; demander la confirmation écrite, avec le périmètre)
-5. Quels quotas (par jour, par seconde) selon l'offre ? L'offre Gestion suffit-elle ? (29/11/2026 : 8 requêtes par seconde annoncées oralement ; limite par jour à vérifier)
+5. Quels quotas (par jour, par seconde) selon l'offre ? L'offre Gestion suffit-elle ? (29/11/2026 : 8 requêtes par seconde annoncées oralement ; limite par jour à vérifier) **17/12/2026 : 8 par seconde est écrit ; par minute et par jour, OTF publie deux versions (D-129).**
 6. Offre pour une association : abonnement unique ou par ferme ? Un jeton par ferme est-il toujours exigé ?
-7. Existe-t-il un environnement de test ?
+7. Existe-t-il un environnement de test ? **Réponse publique du 17/12/2026 : oui, un bac à sable en libre-service (D-129).**
 8. Quelles garanties de disponibilité et de sauvegarde, et quel export complet de nos données ?
 9. Quel préavis en cas de changement de l'API ?
 10. Quel interlocuteur et quel délai de réponse en cas de panne ?
 11. Peut-on mettre à jour **en direct** les disponibilités de notre boutique OTF par l'API, à chaque changement en cours de vente ? Avec quel délai d'affichage pour les clients, et combien d'appels cela coûte-t-il ? (ajout du 29/11/2026, Q-051)
+
+Liste à jour pour le rendez-vous du 18/12/2026 (17 questions) : [cooperation-otf/code-otf-libre.md](cooperation-otf/code-otf-libre.md) § 4.
 Ces questions alimentent l'étape 10 de la ROADMAP (accès API OTF).
