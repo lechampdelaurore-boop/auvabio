@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (lot 11.1 : étiquette de lot, modèle et scénarios, D-130)
+- docs/DECISIONS.md (D-130) ; modele-des-donnees.md § 18 (ETQ-01 à ETQ-07, action `stock.lots.etiquettes`, réglage `stock.etiquettes.format`) ; scenarios/lot-11.md (S11-01 à S11-12) et README des scénarios ; F11 (statut) ; exigences-maquette.md (E-23) ; premier-chantier-lots.md (lot 11) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
+- Aucun code dans cette PR.
+
 ## 2026-12-17 (lot 10.3 : écrans des rapports, D-128)
 - logiciel/ : écran /rapports (cinq raccourcis) ; écran /planification/planifie-offert-vendu (mois, semaine, campagne ; détail par ferme ; fiches sous 900 px) ; téléchargement /rapports/csv (action `rapports.exporter`) ; boutons d'export sur « Offres reçues », « Planification en cours » et « Stock » ; filtre par type sur « Stock », tableau défilant au téléphone, cibles de 44 px ; bouton « Rapports » sur l'accueil ; boutons-liens recentrés (box-sizing).
 - docs/ : F22 (statut) ; premier-chantier-lots.md (lot 10 terminé) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
