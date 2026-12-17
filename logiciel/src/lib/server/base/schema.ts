@@ -801,3 +801,59 @@ export const ligneMercuriale = pgTable('ligne_mercuriale', {
 	prixUniteCentimes: integer('prix_unite_centimes').notNull(),
 	prixColisCentimes: integer('prix_colis_centimes').notNull()
 });
+
+// Lot 8.2 : commandes de stock aux fermes (migrations/0026_commandes_stock.sql ; D-122).
+
+export const ETATS_COMMANDE_STOCK = ['brouillon', 'envoyee', 'annulee'] as const;
+export const REPONSES_COMMANDE_STOCK = ['livrerai', 'partie', 'non'] as const;
+
+export const commandeStock = pgTable('commande_stock', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	numero: integer('numero').generatedByDefaultAsIdentity().unique(),
+	jourLivraison: date('jour_livraison', { mode: 'string' }).notNull(),
+	etat: text('etat', { enum: ETATS_COMMANDE_STOCK }).notNull().default('brouillon'),
+	limiteReponse: instant('limite_reponse'),
+	horaires: text('horaires'),
+	envoyeeLe: instant('envoyee_le'),
+	envoyeePar: uuid('envoyee_par'),
+	annuleeLe: instant('annulee_le'),
+	annuleePar: uuid('annulee_par'),
+	motifAnnulation: text('motif_annulation'),
+	...suivi()
+});
+
+export const ligneCommandeStock = pgTable('ligne_commande_stock', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	commandeId: uuid('commande_id')
+		.notNull()
+		.references(() => commandeStock.id),
+	fermeId: uuid('ferme_id')
+		.notNull()
+		.references(() => ferme.id),
+	produitId: uuid('produit_id')
+		.notNull()
+		.references(() => produit.id),
+	colis: integer('colis').notNull()
+});
+
+export interface PromesseCommandeStock {
+	produit_id: string;
+	demande: number;
+	promis: number;
+}
+
+export const reponseCommandeStock = pgTable('reponse_commande_stock', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	commandeId: uuid('commande_id')
+		.notNull()
+		.references(() => commandeStock.id),
+	fermeId: uuid('ferme_id')
+		.notNull()
+		.references(() => ferme.id),
+	reponse: text('reponse', { enum: REPONSES_COMMANDE_STOCK }).notNull(),
+	promis: jsonb('promis').$type<PromesseCommandeStock[]>(),
+	motif: text('motif'),
+	mot: text('mot'),
+	reponduLe: instant('repondu_le').notNull(),
+	reponduPar: uuid('repondu_par')
+});
