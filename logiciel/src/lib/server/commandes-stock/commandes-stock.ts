@@ -31,7 +31,8 @@ import {
 	produit,
 	reponseCommandeStock,
 	utilisateur,
-	type PromesseCommandeStock
+	type PromesseCommandeStock,
+	type SousMinimum
 } from '../base/schema';
 import { aLeRole, type Droits } from '../comptes/droits';
 import { Refus } from '../comptes/erreurs';
@@ -366,7 +367,14 @@ export async function preparerCommande(
 	ex: Executant,
 	contexte: ContexteEcriture,
 	droits: Droits,
-	p: { commandeId?: string; version?: number; jourLivraison: string; lignes: LigneDemandee[] },
+	p: {
+		commandeId?: string;
+		version?: number;
+		jourLivraison: string;
+		lignes: LigneDemandee[];
+		/** Aide aux entrées en stock (lot 10 bis, ENT-13) : fermes gardées sous leur minimum. */
+		sousMinimum?: SousMinimum[];
+	},
 	instant: Date
 ) {
 	const reglages = await reglagesCommandes(ex, instant);
@@ -423,6 +431,7 @@ export async function preparerCommande(
 			.insert(commandeStock)
 			.values({
 				jourLivraison: p.jourLivraison,
+				sousMinimum: p.sousMinimum?.length ? p.sousMinimum : null,
 				creeLe: instant,
 				creePar: auteur,
 				modifieLe: instant,
@@ -436,7 +445,10 @@ export async function preparerCommande(
 			objetType: 'commande_stock',
 			objetId: commande.id,
 			action: 'creation',
-			apres: vueTrace(commande, p.lignes)
+			apres: {
+				...vueTrace(commande, p.lignes),
+				...(commande.sousMinimum ? { sous_minimum: commande.sousMinimum } : {})
+			}
 		});
 	}
 	return lireCommande(ex, droits, commande.id, instant);

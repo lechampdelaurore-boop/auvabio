@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (lot 10 bis.2 : aide aux entrées en stock côté serveur, D-124)
+- logiciel/ : migration 0028_entrees_stock.sql (minimum de livraison de la ferme en colis ; table vente_semaine ; fermes sous leur minimum gardées avec la commande de stock préparée) ; src/lib/metier/entrees.ts (semaines, planifié de la semaine, ventes prévues, partage au prorata, état du produit) ; src/lib/server/entrees/entrees.ts (lecture de la semaine, ventes saisies ou importées, préparation du brouillon de commande de stock) ; actions `entrees.lire`, `entrees.ventes`, `entrees.preparer` ; minimum de livraison dans `fermes.creer` et `fermes.modifier` ; entrées à faire et risques de rupture dans « ma journée » ; sauvegarde de la nouvelle table ; tests S10B-01 à S10B-20 (sauf S10B-09, qui se joue à l'écran).
+- docs/ : ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
+
 ## 2026-12-17 (lot 10 bis.1 : modèle et scénarios de l'aide aux entrées en stock, D-124)
 - docs/ : DECISIONS.md (D-124) ; modèle des données § 15 (règles ENT-01 à ENT-15, objets, catalogue entrees.*) et note du § 8 ; scenarios/lot-10bis.md (S10B-01 à S10B-20) et README des scénarios ; premier-chantier-lots.md (lot 10 bis) ; F12 (statut) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
 - Aucun code dans cette PR.

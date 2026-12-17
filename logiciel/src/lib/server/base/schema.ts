@@ -211,7 +211,9 @@ export const ferme = pgTable('ferme', {
 	refZandoly: text('ref_zandoly'),
 	refSocleo: text('ref_socleo'),
 	refOtf: text('ref_otf'),
-	...suivi()
+	...suivi(),
+	/** Lot 10 bis.2 (migrations/0028) : minimum de livraison en colis ; vide : aucun (ENT-12, Q-058). */
+	minimumLivraisonColis: integer('minimum_livraison_colis')
 });
 
 // Lot 1.2 : produits et ce qui les décrit (migrations/0005_produits.sql).
@@ -823,8 +825,17 @@ export const commandeStock = pgTable('commande_stock', {
 	annuleeLe: instant('annulee_le'),
 	annuleePar: uuid('annulee_par'),
 	motifAnnulation: text('motif_annulation'),
-	...suivi()
+	...suivi(),
+	/** Lot 10 bis.2 (migrations/0028) : fermes gardées sous leur minimum à la préparation (ENT-13). */
+	sousMinimum: jsonb('sous_minimum').$type<SousMinimum[]>()
 });
+
+export interface SousMinimum {
+	ferme_id: string;
+	total: number;
+	minimum: number;
+	motif: string;
+}
 
 export const ligneCommandeStock = pgTable('ligne_commande_stock', {
 	id: uuid('id').primaryKey().defaultRandom(),
@@ -957,4 +968,17 @@ export const aleaPlanification = pgTable('alea_planification', {
 	envoyePar: uuid('envoye_par'),
 	prisEnCompteLe: instant('pris_en_compte_le'),
 	prisEnComptePar: uuid('pris_en_compte_par')
+});
+
+// Lot 10 bis.2 : aide aux entrées en stock (migrations/0028_entrees_stock.sql ; D-124).
+
+export const venteSemaine = pgTable('vente_semaine', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	produitPlanifiableId: uuid('produit_planifiable_id')
+		.notNull()
+		.references(() => produitPlanifiable.id),
+	semaine: date('semaine', { mode: 'string' }).notNull(),
+	colis: integer('colis').notNull(),
+	aJourAu: instant('a_jour_au').notNull(),
+	...suivi()
 });

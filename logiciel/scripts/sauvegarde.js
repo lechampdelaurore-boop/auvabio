@@ -51,6 +51,7 @@ export const TABLES = [
 	'part_lot',
 	'demande_lot',
 	'alea_planification',
+	'vente_semaine',
 	'acces_livreur',
 	'logistique_vehicule',
 	'logistique_capacite',
