@@ -265,7 +265,11 @@ export const produitPlanifiable = pgTable('produit_planifiable', {
 		.default('colis'),
 	actif: boolean('actif').notNull().default(true),
 	refZandoly: text('ref_zandoly'),
-	...suivi()
+	...suivi(),
+	/** Lot 6.2 (migrations/0027) : conditionnement qui donne l'équivalent en colis (PLA-02). */
+	conditionnementReferenceId: uuid('conditionnement_reference_id').references(
+		() => conditionnement.id
+	)
 });
 
 export const ROLES_SITE = ['principale', 'secondaire', 'rendez_vous'] as const;
@@ -856,4 +860,101 @@ export const reponseCommandeStock = pgTable('reponse_commande_stock', {
 	mot: text('mot'),
 	reponduLe: instant('repondu_le').notNull(),
 	reponduPar: uuid('repondu_par')
+});
+
+// Lot 6.2 : planification par lots (migrations/0027_planification.sql ; D-123).
+
+export const ETATS_LOT_PLANIFICATION = ['actif', 'supprime'] as const;
+export const ETATS_DEMANDE_LOT = ['attente', 'retiree', 'acceptee', 'refusee'] as const;
+export const SENS_ALEA = ['moins', 'plus'] as const;
+export const MOTIFS_ALEA = ['climat', 'maladie', 'erreur', 'autre'] as const;
+
+export const campagnePlanification = pgTable('campagne_planification', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	annee: integer('annee').notNull().unique(),
+	positionnementOuvert: boolean('positionnement_ouvert').notNull().default(false),
+	...suivi()
+});
+
+export const ventesEstimees = pgTable('ventes_estimees', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	campagneId: uuid('campagne_id')
+		.notNull()
+		.references(() => campagnePlanification.id),
+	produitPlanifiableId: uuid('produit_planifiable_id')
+		.notNull()
+		.references(() => produitPlanifiable.id),
+	quantites: integer('quantites').array().notNull(),
+	...suivi()
+});
+
+export const lotPlanification = pgTable('lot_planification', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	campagneId: uuid('campagne_id')
+		.notNull()
+		.references(() => campagnePlanification.id),
+	numero: integer('numero').notNull(),
+	produitPlanifiableId: uuid('produit_planifiable_id')
+		.notNull()
+		.references(() => produitPlanifiable.id),
+	deboucheId: uuid('debouche_id').references(() => debouche.id),
+	quantiteMois: integer('quantite_mois').notNull(),
+	moisDebut: smallint('mois_debut').notNull(),
+	moisFin: smallint('mois_fin').notNull(),
+	etat: text('etat', { enum: ETATS_LOT_PLANIFICATION }).notNull().default('actif'),
+	...suivi()
+});
+
+export const partLot = pgTable('part_lot', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	lotId: uuid('lot_id')
+		.notNull()
+		.references(() => lotPlanification.id),
+	fermeId: uuid('ferme_id')
+		.notNull()
+		.references(() => ferme.id),
+	part: integer('part').notNull(),
+	changeLe: instant('change_le').notNull(),
+	changePar: uuid('change_par')
+});
+
+export const demandeLot = pgTable('demande_lot', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	lotId: uuid('lot_id')
+		.notNull()
+		.references(() => lotPlanification.id),
+	fermeId: uuid('ferme_id')
+		.notNull()
+		.references(() => ferme.id),
+	partDemandee: integer('part_demandee').notNull(),
+	etat: text('etat', { enum: ETATS_DEMANDE_LOT }).notNull().default('attente'),
+	demandeeLe: instant('demandee_le').notNull(),
+	demandeePar: uuid('demandee_par'),
+	repondueLe: instant('repondue_le'),
+	repondueePar: uuid('repondue_par'),
+	partAttribuee: integer('part_attribuee'),
+	motifRefus: text('motif_refus')
+});
+
+export const aleaPlanification = pgTable('alea_planification', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	campagneId: uuid('campagne_id')
+		.notNull()
+		.references(() => campagnePlanification.id),
+	fermeId: uuid('ferme_id')
+		.notNull()
+		.references(() => ferme.id),
+	produitPlanifiableId: uuid('produit_planifiable_id')
+		.notNull()
+		.references(() => produitPlanifiable.id),
+	deboucheId: uuid('debouche_id').references(() => debouche.id),
+	sens: text('sens', { enum: SENS_ALEA }).notNull(),
+	pourcentage: integer('pourcentage'),
+	mois: smallint('mois'),
+	motif: text('motif', { enum: MOTIFS_ALEA }).notNull(),
+	mot: text('mot'),
+	envoyeLe: instant('envoye_le').notNull(),
+	envoyePar: uuid('envoye_par'),
+	prisEnCompteLe: instant('pris_en_compte_le'),
+	prisEnComptePar: uuid('pris_en_compte_par')
 });

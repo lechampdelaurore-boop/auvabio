@@ -9,6 +9,10 @@ import {
 	type listerCommandes
 } from '../../commandes-stock/commandes-stock';
 import { aLeRole } from '../../comptes/droits';
+import {
+	aVoirPourLaCoordination as planificationAVoir,
+	aVoirPourLaFerme as planificationPourLaFerme
+} from '../../planification/planification';
 import { definirAction, TOUS_LES_ROLES, type ContexteAction } from '../action';
 import { trouverAction } from '../catalogue';
 import { lireParametres } from '../parametres';
@@ -26,7 +30,7 @@ type Requete = { id: string; type: string; en_retard: boolean; etat: string };
 export const journeeResume = definirAction({
 	nom: 'journee.resume',
 	description:
-		'« Ma journée » : ce qui attend l’appelant selon son rôle : requêtes à contrôler (et en retard), ses requêtes renvoyées ou en brouillon, propositions d’assistants et alertes à traiter (pour une personne), prochaines limites d’offres des sept jours à venir, indisponibilités en cours, mots des fermes sur leurs offres, mercuriales à publier et réponses aux commandes de stock (coordination et bureau), commandes de stock à répondre (ferme). Lecture seule.',
+		'« Ma journée » : ce qui attend l’appelant selon son rôle : requêtes à contrôler (et en retard), ses requêtes renvoyées ou en brouillon, propositions d’assistants et alertes à traiter (pour une personne), prochaines limites d’offres des sept jours à venir, indisponibilités en cours, mots des fermes sur leurs offres, mercuriales à publier, réponses aux commandes de stock, demandes de lot en attente et aléas de planification non lus (coordination et bureau), commandes de stock à répondre, positionnement ouvert et réponses aux demandes de lot (ferme). Lecture seule.',
 	niveau: 1,
 	ecriture: false,
 	roles: TOUS_LES_ROLES,
@@ -89,6 +93,13 @@ export const journeeResume = definirAction({
 			lire<Awaited<ReturnType<typeof listerCommandes>>>(ctx, 'commandes_stock.lister')
 		]);
 		const commune = aLeRole(ctx.appelant.droits, 'coordination', 'bureau');
+		// Planification par lots (lot 6, D-123) : demandes et aléas pour la coordination et le bureau ;
+		// positionnement ouvert et réponses à ses demandes pour la ferme.
+		const planification = commune
+			? await planificationAVoir(ctx.ex)
+			: aLeRole(ctx.appelant.droits, 'ferme')
+				? await planificationPourLaFerme(ctx.ex, ctx.appelant.droits, ctx.instant)
+				: null;
 		return {
 			jour: aujourdhui,
 			roles: ctx.appelant.droits.roles,
@@ -149,7 +160,8 @@ export const journeeResume = definirAction({
 			commandes_stock_a_voir:
 				commandesStock && commune ? aVoirPourLaCoordination(commandesStock, aujourdhui) : null,
 			commandes_stock_a_repondre:
-				commandesStock && !commune ? aRepondrePourLaFerme(commandesStock) : null
+				commandesStock && !commune ? aRepondrePourLaFerme(commandesStock) : null,
+			planification
 		};
 	}
 });

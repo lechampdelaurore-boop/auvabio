@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (lot 6.2 : planification par lots côté serveur, D-123)
+- logiciel/ : migration 0027_planification.sql (conditionnement de référence du produit planifiable ; campagne_planification, ventes_estimees, lot_planification, part_lot, demande_lot, alea_planification ; lots, demandes et aléas jamais effacés) ; src/lib/metier/planification.ts (mois de la campagne, planification calculée, équivalent en colis, parts, aléas) ; src/lib/server/planification/planification.ts ; actions `planification.*` ; `produits_planifiables.creer` et `.modifier` (conditionnement de référence) ; « ma journée » (demandes et aléas pour la coordination, positionnement et réponses pour la ferme) ; sauvegarde des six nouvelles tables ; tests S06-01 à S06-26.
+- docs/ : ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
+
 ## 2026-12-17 (lot 6.1 : modèle et scénarios de la planification par lots, D-123)
 - docs/ : DECISIONS.md (D-123) ; modèle des données § 14 (règles PLA-01 à PLA-14, objets, catalogue planification.*) et note du § 8 ; scenarios/lot-06.md (S06-01 à S06-26) et README des scénarios ; premier-chantier-lots.md (lot 6) ; F04 (statut) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
 - Aucun code dans cette PR.

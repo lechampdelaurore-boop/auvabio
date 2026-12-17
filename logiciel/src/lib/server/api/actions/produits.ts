@@ -24,6 +24,8 @@ import { versApi } from './commun';
 import { empreinte } from '../../base/json-canonique';
 import { importerProduits } from '../../referentiels/import-produits';
 import { RegleNonRespectee } from '../../base/objets';
+import type { Executant } from '../../base/connexion';
+import { verifierConditionnementReference } from '../../planification/planification';
 
 const UUID_EXEMPLE = '6f1c2b0a-1d2e-4c3b-9a8f-0e1d2c3b4a59';
 const versProduit = (p: ProduitListe) => ({ ...versApi(p), caisse: caisseAffichee(p) });
@@ -301,8 +303,19 @@ const champsPlanifiable = {
 		valeurs: UNITES_PLANIFICATION,
 		description: 'Unité dans laquelle on planifie ce produit'
 	},
-	ref_zandoly: { type: 'texte', longueurMax: 60, description: 'Ancienne référence Zandoly' }
+	ref_zandoly: { type: 'texte', longueurMax: 60, description: 'Ancienne référence Zandoly' },
+	conditionnement_reference_id: {
+		type: 'uuid',
+		description:
+			'Conditionnement de référence, pour afficher l’équivalent en colis de la planification (lot 6)'
+	}
 } as const;
+
+/** Vérifie le conditionnement de référence de la fiche écrite (PLA-02) ; l'écriture est annulée sinon. */
+async function avecReference<T extends { id: string }>(ex: Executant, fiche: T) {
+	await verifierConditionnementReference(ex, fiche.id);
+	return fiche;
+}
 
 export const planifiablesLister = definirAction({
 	nom: 'produits_planifiables.lister',
@@ -331,12 +344,15 @@ export const planifiablesCreer = definirAction({
 	exemple: { nom: 'Carotte', famille_id: UUID_EXEMPLE, unite_planification: 'colis' },
 	executer: async ({ ex, contexte }, p) =>
 		versApi(
-			await produitsPlanifiables.creer(ex, contexte, {
-				nom: p.nom.trim(),
-				familleId: p.famille_id,
-				unitePlanification: p.unite_planification,
-				refZandoly: refsProduit({ refZandoly: p.ref_zandoly }).refZandoly
-			})
+			await produitsPlanifiables
+				.creer(ex, contexte, {
+					nom: p.nom.trim(),
+					familleId: p.famille_id,
+					unitePlanification: p.unite_planification,
+					refZandoly: refsProduit({ refZandoly: p.ref_zandoly }).refZandoly,
+					conditionnementReferenceId: p.conditionnement_reference_id
+				})
+				.then((f) => avecReference(ex, f))
 		)
 });
 
@@ -346,17 +362,29 @@ export const planifiablesModifier = definirAction({
 	niveau: 3,
 	ecriture: true,
 	roles: ['coordination'],
-	parametres: { id, version, ...champsPlanifiable, actif },
+	parametres: {
+		id,
+		version,
+		...champsPlanifiable,
+		sans_reference: {
+			type: 'booleen',
+			description: 'Vrai : retire le conditionnement de référence'
+		},
+		actif
+	},
 	exemple: { id: UUID_EXEMPLE, version: 1, unite_planification: 'kg' },
 	executer: async ({ ex, contexte }, p) =>
 		versApi(
-			await produitsPlanifiables.modifier(ex, contexte, p.id, p.version, {
-				nom: p.nom?.trim(),
-				familleId: p.famille_id,
-				unitePlanification: p.unite_planification,
-				refZandoly: refsProduit({ refZandoly: p.ref_zandoly }).refZandoly,
-				actif: p.actif
-			})
+			await produitsPlanifiables
+				.modifier(ex, contexte, p.id, p.version, {
+					nom: p.nom?.trim(),
+					familleId: p.famille_id,
+					unitePlanification: p.unite_planification,
+					refZandoly: refsProduit({ refZandoly: p.ref_zandoly }).refZandoly,
+					conditionnementReferenceId: p.sans_reference ? null : p.conditionnement_reference_id,
+					actif: p.actif
+				})
+				.then((f) => avecReference(ex, f))
 		)
 });
 
