@@ -91,7 +91,7 @@ Rappel : Zandoly et Socleo vont par deux chez nous. On compare donc le duo à OT
 **OTF**
 - Une vente ne peut pas être supprimée (avoir par vente négative).
 - Une réimportation de produits écrase toutes les valeurs.
-- Pas de demandes de fonctionnalités acceptées.
+- Pas de demandes de fonctionnalités acceptées. (17/12/2026 : OTF a ouvert un parcours de contributions à son code, « Construire » ; une proposition retenue par son équipe peut y entrer, D-126. Ce n'est pas un engagement d'OTF à développer une fonction demandée.)
 
 ## 5. Clics et pièges pour les tâches courantes (estimations)
 | Tâche | Parcours aujourd'hui | Clics estimés | Pièges |
@@ -121,7 +121,7 @@ Rappel : Zandoly et Socleo vont par deux chez nous. On compare donc le duo à OT
 - duplication de commandes, calendrier des dates de livraison, demandes et non-conformités.
 
 Sources de risque et de décision :
-- OTF dit ne pas prendre de demandes de fonctionnalités et conseille de ne pas l'utiliser si une fonction structurante manque. Le module vit à côté, via l'API (100 appels par jour avec Gestion, 1 000 avec Pilotage), sans compter sur OTF pour ces fonctions.
+- OTF dit ne pas prendre de demandes de fonctionnalités et conseille de ne pas l'utiliser si une fonction structurante manque. Le module vit à côté, via l'API (100 appels par jour avec Gestion, 1 000 avec Pilotage), sans compter sur OTF pour ces fonctions. **Mise à jour du 17/12/2026** : le code d'OTF est libre et accepte des contributions retenues par son équipe (D-126) ; les plafonds d'appels publiés ont changé (D-129 : par jour 100 ou 500 avec Gestion, 2 000 ou 5 000 avec Pilotage, selon la source d'OTF).
 - Question à OTF : faut-il compter sur les lots (priorité élevée) pour les prochains mois ? À poser à l'étape 10.
 - **Question de fond pour le bureau** : d'après l'aide, Socleo sait faire saisir les disponibilités par les fournisseurs, ce que Zandoly fait avec les offres. Le manuel producteur le confirme : une ferme avec les droits crée ses produits, indique disponibilité, quantité et saisonnalité, et s'inscrit aux dates de livraison. Ce service est-il activé chez nous ? Pourquoi deux outils aujourd'hui ? La réponse change le cadrage du module.
 - Les économies possibles ne sont pas seulement celles des abonnements : la comptabilité d'OTF peut remplacer des exports et une saisie ailleurs (à chiffrer).

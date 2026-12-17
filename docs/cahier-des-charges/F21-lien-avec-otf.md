@@ -62,7 +62,7 @@ Aucun utilisateur direct : la fonction tourne seule. Administration technique (s
 | F21-R16 | Un changement de l'API (version) est détecté par des appels de contrôle quotidiens peu coûteux ; en cas d'écart, l'échange s'arrête proprement et alerte | [D] documentation en bêta ; [S] |
 | F21-R19 | **Disponibilités de la boutique OTF en direct** : si les clients commandent dans la boutique d'OTF, chaque changement validé de disponibilité doit y être écrit **sans attendre** (F06-R15). Cela suppose l'accord d'OTF pour l'écriture des disponibilités (F21-R02 : accord **oral** d'OTF rapporté par François le 29/11/2026, confirmation écrite à obtenir avant toute écriture réelle) et un budget d'appels suffisant (F21-R06 : 100 par jour avec l'offre Gestion) : les changements proches sont regroupés en un seul appel (lots de 500), et le besoin est chiffré sur la semaine fictive de l'étape 9.3. Tant que la confirmation écrite manque, l'import de fichier par une personne est trop lent pour une vente en cours : ce point pèse dans le choix de la voie (fiche principale § 2.2) | François (29/11/2026) ; D-023, D-024 ; Q-029, Q-051 |
 | F21-R18 | **Copie locale** : le module garde sa propre copie à jour des données d'OTF ; aucun écran n'attend une réponse d'OTF pour s'afficher (PERF-M2) | D-015 |
-| F21-R17 | Un environnement de test (ferme de démonstration d'OTF ou structure de test) est utilisé avant toute mise en service ; jamais d'essai sur les vraies structures | Q-029 ; [S] |
+| F21-R17 | Un environnement de test (ferme de démonstration d'OTF ou structure de test ; depuis le 17/12/2026 : structure de test du bac à sable d'OTF, créée en libre-service, D-129) est utilisé avant toute mise en service ; jamais d'essai sur les vraies structures | Q-029 ; [S] |
 
 ## 5. Données
 *Synchronisation OTF*, table de correspondance ; copies en lecture de *Client*, ventes, factures.
@@ -90,7 +90,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F21-T07 : aucun jeton n'apparaît dans les journaux ni dans les exports (recherche automatique).
 
 ## 9. Questions ouvertes
-Q-029 (questions à OTF : écriture, quotas, OAuth2, environnement de test, structure unique ou par ferme), plus les dix questions de la section 2.5 de la fiche principale. Pour le lot 14 (commandes réparties, coordonnées des clients, colis, accès, quotas) : Q-066 et [../cooperation-otf/questions-lot-14.md](../cooperation-otf/questions-lot-14.md) (D-105).
+Q-029 (questions à OTF : écriture, quotas, OAuth2, environnement de test, structure unique ou par ferme), plus les dix questions de la section 2.5 de la fiche principale. Liste à jour au 17/12/2026 : [../cooperation-otf/code-otf-libre.md](../cooperation-otf/code-otf-libre.md) § 4 (17 questions, D-129). Pour le lot 14 (commandes réparties, coordonnées des clients, colis, accès, quotas) : Q-066 et [../cooperation-otf/questions-lot-14.md](../cooperation-otf/questions-lot-14.md) (D-105).
 
 ## 10. Ce qui est mieux qu'aujourd'hui
 Aujourd'hui, aucun lien entre les outils : recopie à la main. Demain, un lien unique, sûr, économe en appels, qui ne crée jamais de doublon et ne bloque jamais le travail si OTF tombe.
