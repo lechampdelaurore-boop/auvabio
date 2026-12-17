@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 (lot 6.4 : écrans de la planification côté coordination, D-123)
+- logiciel/ : écran /planification/reunion (« Planification collective » : ventes estimées, lots et attribué par mois avec les mois surlignés, saisie des ventes estimées, positionnement ouvert ou fermé, tableau lots × fermes de la réunion plénière avec les demandes en orange, part enregistrée tout de suite et « Annuler ce changement », grand affichage, « Répondre aux demandes », lots modifiés, dupliqués, supprimés et remis, nouveau lot, planification qui en découle, création de la campagne suivante) ; écran /planification/commune (« Planification en cours » : aléas non lus d'abord avec « Pris en compte », planification par produit et par ferme, fermes sans disponibilité grisées et rangées en bas, filtre pour les masquer) ; le bureau lit sans agir ; la coordination et le bureau sont renvoyés vers leurs écrans ; liens et rappel (demandes de lot en attente, aléas non lus) sur l'accueil.
+- logiciel/vite.config.ts : délai de préparation des tests sur base porté à 60 s (dépassé sur la machine de contrôle de GitHub lors de la PR 132).
+- docs/ : F04 (statut) ; premier-chantier-lots.md (lot 6) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).
+- Recette visuelle à 390, 768 et 1280 px sur une base fictive, coordination et bureau (lecture et gestes : changer une part, l'annuler, ajouter un lot, répondre aux demandes, marquer un aléa pris en compte) : aucun défaut relevé par les contrôles automatiques ; captures relues.
+
 ## 2026-12-17 (lot 6.3 : écrans de la planification côté ferme, D-123)
 - logiciel/ : écrans /planification (« Ma planification » : campagne en cours et à venir, lecture seule, mois par mois avec l'équivalent en colis, « Signaler un aléa », aléas envoyés) et /planification/lots (« Planification collective » : mes lots, demandes en attente, refus, lots par produit repliés, « Lot entier », « Demi-lot », « Retirer ») ; lien et rappel du positionnement ouvert sur l'accueil ; src/lib/planification/types.ts ; src/lib/server/web/planification.ts.
 - docs/ : ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).

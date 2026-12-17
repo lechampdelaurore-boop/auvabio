@@ -18,7 +18,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 	// Commandes de stock (lot 8, D-122) : à répondre pour la ferme, réponses à voir pour la coordination.
 	let commandesStock = { aRepondre: 0, aVoir: 0 };
 	// Planification par lots (lot 6, D-123) : positionnement ouvert et réponses pour la ferme.
-	let planification = { positionnementOuvert: '', reponses: 0 };
+	// Demandes de lot en attente et aléas non lus pour la coordination et le bureau.
+	let planification = { positionnementOuvert: '', reponses: 0, demandes: 0, aleas: 0 };
 	if (ferme || commune) {
 		const r = await executerAction(
 			baseDeDonnees(),
@@ -33,6 +34,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 				planification: {
 					positionnement_ouvert?: { libelle: string }[];
 					reponses?: unknown[];
+					demandes_de_lot_en_attente?: number;
+					aleas_non_lus?: unknown[];
 				} | null;
 			};
 			commandesStock = {
@@ -41,7 +44,9 @@ export const load: PageServerLoad = async ({ locals }) => {
 			};
 			planification = {
 				positionnementOuvert: j.planification?.positionnement_ouvert?.[0]?.libelle ?? '',
-				reponses: j.planification?.reponses?.length ?? 0
+				reponses: j.planification?.reponses?.length ?? 0,
+				demandes: j.planification?.demandes_de_lot_en_attente ?? 0,
+				aleas: j.planification?.aleas_non_lus?.length ?? 0
 			};
 		}
 	}

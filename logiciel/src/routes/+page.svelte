@@ -4,6 +4,20 @@
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
+
+	const pluriel = (n: number, un: string, plusieurs: string) =>
+		n === 1 ? un : `${n} ${plusieurs}`;
+	function aVoirPlanification() {
+		const p = data.personne?.planification;
+		if (!p) return '';
+		const morceaux = [
+			p.demandes
+				? pluriel(p.demandes, 'une demande de lot en attente', 'demandes de lot en attente')
+				: '',
+			p.aleas ? pluriel(p.aleas, 'un aléa non lu', 'aléas non lus') : ''
+		].filter(Boolean);
+		return `Planification : ${morceaux.join(', ')}.`;
+	}
 </script>
 
 <svelte:head>
@@ -46,6 +60,13 @@
 				</p>
 			{/if}
 			<p><a class="bouton" href={resolve('/commandes-stock')}>Commandes de stock</a></p>
+			{#if data.personne.planification.demandes > 0 || data.personne.planification.aleas > 0}
+				<p class="presse" role="status">{aVoirPlanification()}</p>
+			{/if}
+			<p>
+				<a class="bouton" href={resolve('/planification/reunion')}>Planification collective</a>
+			</p>
+			<p><a class="bouton" href={resolve('/planification/commune')}>Planification en cours</a></p>
 		{/if}
 		<p><a class="bouton" href={resolve('/calendrier')}>Calendrier des ventes</a></p>
 		<p><a class="bouton" href={resolve('/stock')}>Stock</a></p>

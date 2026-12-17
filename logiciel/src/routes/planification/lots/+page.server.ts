@@ -19,6 +19,10 @@ function fermeChoisie(fermes: string[], demandee: string | null) {
 }
 
 export const load: PageServerLoad = async ({ locals, url }) => {
+	// La coordination et le bureau ont leurs propres écrans (lot 6.4).
+	const roles = locals.session?.droits.roles ?? [];
+	if (!roles.includes('ferme') && roles.some((r) => r === 'coordination' || r === 'bureau'))
+		redirect(303, '/planification/reunion');
 	const appelant = appelantDeLaSession(locals, ['ferme']);
 	const fermeId = fermeChoisie(appelant.droits.fermes, url.searchParams.get('ferme'));
 	const campagnes = await lireCampagnes(appelant);
