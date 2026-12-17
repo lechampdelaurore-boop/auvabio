@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (code d'OTF devenu libre : constat et conséquences, D-126)
+- docs/ : cooperation-otf/code-otf-libre.md (nouveau : ce que disent l'infolettre n° 13 et le dépôt public d'OTF, ce que cela change, recommandations, questions du rendez-vous du 18/12/2026) ; cooperation-otf/README.md (§ 1, § 7, § 8) ; cooperation-otf/projet-accord-collaboration.md (§ 1 bis) ; DECISIONS.md (D-126) ; cahier-des-charges/questions-ouvertes.md (Q-069) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 10).
+- Aucun code, aucune licence changée.
+
 ## 2026-12-17 (lot 9.2 : calendrier des relevés côté serveur, D-125)
 - logiciel/ : src/lib/metier/releve.ts (réglages lus avec leur valeur de départ, prochain jour de relevé, jours depuis, lot désigné par code-barres ou numéro) ; src/lib/server/stock/calendrier-releve.ts ; action `stock.releves.calendrier` ; « ma journée » (relevé à faire pour le bâtiment, zones en retard pour la coordination et le bureau) ; tests S09-01 à S09-10 et `releve.spec.ts`. Aucune migration.
 - docs/ : scenarios/lot-09.md (S09-13 : exemple du numéro ambigu) ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 11).

@@ -1,0 +1,61 @@
+# Le code d'OTF est libre : ce que cela change pour Le Cageot (17/12/2026)
+
+Statut : **constat et recommandations**, rédigés le 17/12/2026 à la demande de François, après l'infolettre n° 13 d'OTF reçue le même jour. Rien n'est changé dans la licence du dépôt, rien n'est envoyé à OTF, aucun code n'est touché. Ce n'est pas un avis juridique. Aucune donnée réelle ; les personnes d'OTF sont désignées par leur fonction (D-025). Décision : D-126.
+
+Marques de source : **[D]** écrit par OTF (infolettre, page web ou fichier de son dépôt), lu le 17/12/2026 ; **[S]** suggestion de notre part.
+
+## 1. Ce que dit OTF
+**L'infolettre n° 13 (17/12/2026)** [D] :
+- OTF est désormais un **logiciel libre**, sous licence **AGPL**. Le code ouvert ne se limite pas à la production : **la vente et la comptabilité** sont ouvertes aussi.
+- Chacun peut l'installer sur son ordinateur (« quelques connaissances techniques »), et y ajouter ses propres améliorations, y compris avec une IA.
+- OTF continue de développer lui-même et va structurer les contributions. Chaque fonctionnalité ajoutée doit : apporter une plus-value à **un grand nombre de producteurs** (« on n'ajoute pas une fonctionnalité pour 3 personnes ») ; garder des écrans simples ; un haut niveau de qualité de code ; les garanties de cybersécurité adéquates.
+- Une **développeuse**, arrivée chez OTF début novembre, fera le lien avec les développeurs extérieurs.
+- Un espace pour les développeurs, **« Construire »**, réunit documentation technique, forum et publication d'applications : https://www.ouvretaferme.org/communaute/construire
+- Parmi les idées citées : connecter OTF à d'autres logiciels ; ouvrir un service concurrent est permis par la licence, mais déconseillé.
+
+**Le dépôt public** https://github.com/ouvretaferme/ouvretaferme-public [D] :
+- Licence : **GNU AGPL version 3 « ou, à votre choix, toute version ultérieure »** (fichier LICENSE et README). Titulaire : « SAS OTF et les contributeurs de Ouvretaferme ». Le cadriciel maison (Lime) est sous la même licence.
+- Dossiers de la production, de la commercialisation et de la comptabilité. Le dépôt est **une copie publiée de temps en temps** (un seul commit au 17/12/2026 ; « une copie, publiée de temps en temps », CONTEXTE-IA.md) : le service en ligne peut être en avance sur lui.
+- Technique : **PHP** (8.6 ou plus), cadriciel propre au projet (**Lime**, ni Laravel ni Symfony), **MySQL 8**, Redis, installation par Docker avec une base de démonstration sans donnée personnelle (INSTALL.md).
+- **Ce que le code public ne contient pas** (page « Ce que le code public ne contient pas », lue le 17/12/2026) : les liens avec les services extérieurs (**paiement par carte, banque, facture électronique, envoi des e-mails, télétransmission aux impôts**), la communauté, les abonnements, le site de présentation, le bac à sable, l'outil des aides agricoles, les outils internes de l'équipe.
+
+**Les règles de contribution** (CONTRIBUTING.md, pages « Contribuer » et « Proposer ») [D] :
+- Parcours obligatoire **avant tout code** : présenter le besoin dans la Discussion de Construire ; décrire la contribution sur une fiche ; attendre que l'équipe la dise **« retenue »** ; puis coder avec des tests ; ouvrir la demande de fusion. Une demande de fusion sans contribution retenue est fermée sans relecture. **L'équipe a le dernier mot** et ne garantit jamais d'intégrer une contribution.
+- Critères : besoin partagé par **beaucoup de producteurs**, pas un besoin individuel ; une fonctionnalité nouvelle s'**active ou se désactive par chaque structure** ; elle n'alourdit pas l'écran ; elle suit le **design system d'OTF** sans inventer d'élément ; elle n'ajoute **aucune dépendance** ; elle garde performance et sécurité ; elle n'est pas déjà dans la feuille de route d'OTF.
+- Licence des contributions : « En proposant une contribution, vous acceptez qu'elle soit publiée sous cette licence » (AGPL-3.0 ou ultérieure). **Aucune cession de droits ni accord de contribution particulier n'est demandé** dans ces textes.
+- Pour un **outil à part** relié par l'API (notre voie 1) : « ce dépôt ne vous sert pas » ; la documentation de l'API fait foi. Une **structure de test** existe sur une adresse d'API à part ; l'API demande l'offre Gestion ou Pilotage.
+- Un **export intégral** des données d'une structure (format SQL) est proposé dans Construire.
+- La Discussion de Construire ouvre le **2 janvier 2027** ; d'ici là, les échanges passent par un salon de discussion d'OTF. La feuille de route n'est pas lisible avant.
+
+## 2. Ce que cela change pour Le Cageot
+1. **D-028 : la première condition de la bascule est remplie.** La licence d'OTF est connue : AGPL-3.0 ou ultérieure. Notre licence cible (AGPL-3.0) va dans le même sens. Restent l'avis d'un juriste et le « vas-y » de François. Pour le dossier `logiciel/`, propriété du GAEC (D-038), seul François décide ; pour les documents « Copyright AUVABIO », l'accord de l'association reste nécessaire.
+2. **Nuance « ou ultérieure ».** OTF accepte les contributions sous « AGPL-3.0 ou ultérieure ». Un code sous « AGPL-3.0 » seule ne pourrait pas entrer tel quel dans OTF. Pour garder la voie 3 ouverte, la licence cible devrait être **« AGPL-3.0 ou ultérieure »** [S] (Q-069).
+3. **Voie 3 (D-032) : il existe désormais un chemin public**, le parcours de Construire. Mais : l'équipe d'OTF décide seule ; la planification et le stock **collectifs** doivent être présentés comme utiles à beaucoup de structures (groupements, associations, coopératives, magasins de producteurs), et non à la seule association ; ils devraient s'activer par structure.
+4. **La technique diffère.** Le Cageot est en TypeScript, SvelteKit et PostgreSQL (D-047) ; OTF est en PHP, Lime et MySQL. En voie 3, le code du Cageot ne se copie pas dans OTF : il se **réécrit**. Ce qui se réutilise, comme D-032 le prévoyait : les règles métier, les scénarios chiffrés, les maquettes et les tests. Les écrans devront suivre le design system d'OTF.
+5. **Voie 2 (copie modifiée d'OTF) : désormais permise par la licence, mais toujours à écarter** [S]. Une copie n'aurait ni la facture électronique, ni le paiement, ni la banque, ni l'envoi des e-mails (non publiés), alors que la facturation est confiée à OTF (D-093) ; il faudrait maintenir seuls tout un logiciel, et publier nos changements (règle de l'AGPL pour un service en ligne). D-032 reste valable.
+6. **Voie 1 (module à part, preuve de concept) : rien ne change.** Le Cageot ne copie aucun code d'OTF ; l'AGPL d'OTF ne lui impose rien. Le lien reste l'API, et les règles de sécurité de D-024 restent valables (lecture seule sans accord écrit, 8 requêtes par seconde, un jeton par ferme).
+7. **Propriété (D-029, D-030).** Le modèle d'OTF (« SAS OTF et les contributeurs », sans cession) va dans le sens de l'option A : chacun reste titulaire de son code, tout est publié sous AGPL. L'option B (rémunération de la contribution) n'apparaît pas dans le parcours public : elle reste à discuter avec OTF.
+8. **Fonctions « côté OTF » (D-088, D-091, D-093).** Certaines améliorations de la vente (facturation du mois en un clic, colis par type de caisse sur le bon de livraison, total de colis par client) pourraient devenir des contributions dans Construire si elles servent beaucoup de producteurs. Ce qui touche à la facture électronique ou aux e-mails reste du ressort d'OTF seul (code non publié).
+9. **Essais.** Une installation locale d'OTF avec sa base de démonstration, ou la structure de test de son API, pourrait servir d'environnement de test pour le lien (étape 4 de la méthode, README § 2). Pour l'API, la documentation d'OTF fait foi, pas son code.
+
+## 3. Recommandations
+1. **Garder la voie 1 pour la preuve de concept, la voie 3 comme suite, la voie 2 écartée** : D-032 inchangée.
+2. **Licence cible « AGPL-3.0 ou ultérieure »** au lieu de « AGPL-3.0 » (Q-069, question à François). Bascule du dossier `logiciel/` **après** le rendez-vous avec le développeur d'OTF, sur « vas-y » exprès de François, par une PR à part. Une version publiée sous AGPL le reste pour toujours : c'est un pas sans retour pour les versions déjà publiées.
+3. **Ne pas installer OTF maintenant** : un seul chantier de code à la fois (règle 8), et le code des lots est en cours. L'installation locale se fera pour les essais du lien API, plus tard.
+4. **Préparer la voie 3 sans coder** : continuer à écrire les règles métier et les scénarios dans les documents, indépendamment de la technique ; noter, écran par écran, ce qui s'appuie sur des éléments que le design system d'OTF n'a peut-être pas.
+5. **À partir du 2 janvier 2027**, si le développeur d'OTF le conseille, présenter le besoin (planification et stock collectifs d'un groupement) dans la Discussion de Construire, comme le demande le parcours. C'est un contact extérieur : François décide.
+
+## 4. Questions pour le rendez-vous du 18/12/2026 avec le développeur d'OTF
+Dans l'ordre ; les cinq premières sont les plus importantes. Chacune avec notre recommandation. Les réponses seront recopiées ici, datées, sans nom ni adresse.
+
+1. **Voie 3 dans le nouveau cadre** : la planification et le stock collectifs d'un groupement de fermes peuvent-ils être retenus comme une contribution (besoin partagé par beaucoup de producteurs, fonctionnalité activable par structure) ? Ou préfère-t-il qu'ils restent un outil à part relié par l'API, publié dans les applications de Construire ? *Recommandation : poser la question franchement, sans rien promettre ; la voie 1 reste le plan B.*
+2. **Feuille de route d'OTF** : OTF prévoit-il lui-même une planification ou un stock collectifs, des tournées, une préparation des commandes à cocher, la facturation du mois en un clic ? *Recommandation : le savoir avant tout, pour ne pas construire en double (une contribution déjà dans la feuille de route est refusée).*
+3. **Interlocuteur et canal** : qui suit notre projet chez OTF désormais (lui, ou la développeuse chargée des contributions) ? Par quel canal écrit ? *Recommandation : un seul canal écrit, et les réponses recopiées dans ce dossier.*
+4. **Écrit pour l'API** : confirmation écrite de l'accord oral du 29/11/2026 pour l'écriture par l'API, de la limite de 8 requêtes par seconde et des quotas par jour selon l'offre (Q-051, D-024). *Recommandation : par courriel, avec le périmètre (disponibilités de la boutique d'abord, D-023).*
+5. **Licence et propriété** : confirme-t-il « AGPL-3.0 ou ultérieure », sans cession de droits, chaque contributeur restant titulaire de son code ? Voit-il un inconvénient à ce que Le Cageot passe sous la même licence ? L'option B (contribution rémunérée, D-030) est-elle envisageable dans ce cadre ? *Recommandation : confirmation par écrit ; l'option B en question ouverte, sans chiffre.*
+6. **Technique** : en voie 3, accepte-t-il une réécriture progressive en PHP et Lime selon ses règles ? Quels documents lui seraient utiles dès maintenant (règles métier, scénarios chiffrés, maquettes) ? *Recommandation : ne pas changer la technique du Cageot pendant la preuve de concept.*
+7. **Dépôt public** : à quel rythme la copie publique est-elle mise à jour, et quel délai entre une contribution fusionnée et sa mise en service ? *Recommandation : le savoir pour planifier.*
+8. **Fonctions de la vente** (fonctions-cote-otf.md) : la facturation du mois en un clic, le nombre de colis par type de caisse sur le bon de livraison et la facture, le total de colis par client : contributions possibles de notre part, ou développement par OTF ? Comment la facture électronique (non publiée) suivrait-elle ? (Q-062, Q-064, D-093) *Recommandation : laisser à OTF ce qui touche la facture électronique.*
+9. **Test** : une structure de test sur l'API de test pour l'association ? Peut-on s'appuyer sur la base de démonstration de l'installation locale pour nos essais ? *Recommandation : oui, avant toute écriture réelle.*
+10. **Offre et prix pour une association** : abonnement unique ou un par ferme, et quelle offre pour l'API (Gestion ou Pilotage) ? *Recommandation : c'est la grande inconnue du budget ; la poser.*
+11. **Exploitation** : en voie 3, qui porte la maintenance, la sécurité et la conformité, et selon quel modèle (projet d'accord § 4 bis) ? *Recommandation : question ouverte, sans chiffre.*

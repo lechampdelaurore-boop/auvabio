@@ -13,7 +13,7 @@ François a déjà mené un projet commun avec un autre développeur (module d'i
 | Ce qui est commun | un moteur de calcul, **écrit ensemble** | **rien au départ** : OTF garde sa plateforme ; nous écrivons notre module ; le lien est **un contrat d'échange** (l'API) |
 | Qui relit quoi | chacun relit le code de l'autre | OTF ne relit pas forcément notre code : il **confirme par écrit** ce qui le concerne (droits, quotas, écriture, objets échangés) |
 | Pouvoir de décision | égal | **inégal** : OTF peut changer son API, ses quotas, son prix. Nous devons rester autonomes (E2.3) |
-| Licence | les deux auteurs, PolyForm Shield | notre dépôt : PolyForm Shield, Copyright AUVABIO [C]. Licence du code d'OTF : **non vérifiée** (question 6) |
+| Licence | les deux auteurs, PolyForm Shield | notre dépôt : PolyForm Shield, Copyright AUVABIO [C]. Code d'OTF : **libre depuis le 17/12/2026, AGPL-3.0 ou ultérieure** [D] ([code-otf-libre.md](code-otf-libre.md), D-126) |
 | Support | dépôt public commun | non décidé (question A, § 7). Canal d'OTF : **non vérifié** |
 
 Inconnues (rien n'est supposé) : si OTF utilise GitHub ; s'il a un agent IA ; s'il relit des demandes de fusion ; s'il tient un journal public des changements de l'API ; s'il veut des contributions. D'après François, OTF est d'accord et encourage le développement indépendant [O] ; accord oral d'OTF pour l'écriture par l'API le 29/11/2026, **confirmation écrite à obtenir** (D-024, Q-051).
@@ -108,7 +108,7 @@ Où ils vivent : **décision de François (30/11/2026, question A, précisée le
 ## 7. Licence et propriété : points à poser (pas un avis juridique)
 Situation connue : notre dépôt est public sous PolyForm Shield 1.0.0, Copyright AUVABIO [C] (D-004). Elle autorise l'usage, l'étude et la modification, mais pas la revente ni l'offre d'un service concurrent.
 Points à poser à OTF :
-1. **Licence du code d'OTF** et droit de le modifier ou de publier des extensions (cahier § 2.5, question 1) : **non vérifié** ; c'est ce qui sépare la voie 1 (module à part) des voies 2 et 3 (dans le code d'OTF), numérotation de D-032.
+1. **Licence du code d'OTF** et droit de le modifier ou de publier des extensions (cahier § 2.5, question 1) : **réglé le 17/12/2026** : AGPL-3.0 ou ultérieure, contributions par le parcours « Construire » d'OTF ([code-otf-libre.md](code-otf-libre.md), D-126) ; c'est ce qui sépare la voie 1 (module à part) des voies 2 et 3 (dans le code d'OTF), numérotation de D-032.
 2. **Conditions d'utilisation de l'API** : usage pour une association, un module qui sert plusieurs fermes, stockage d'une copie locale des données.
 3. **Propriété du code et des contrats** : notre code appartient au GAEC Le Champ de l'Aurore (D-038, dossier `logiciel/`) ; le contrat d'échange est-il un document commun ou le nôtre ? Si OTF écrit un jour une partie, une ligne par auteur dans un fichier NOTICE (modèle du cas d'origine).
 4. **Données** : les données des fermes et des clients restent à leurs propriétaires ; qui est responsable de quoi quand elles passent par l'API (RGPD) ?
@@ -122,7 +122,7 @@ Points à poser à OTF :
 3. **Quotas** : 8 requêtes par seconde confirmées ? combien par minute et par jour selon l'offre ? *Recommandation : demander le chiffre par jour de l'offre Gestion avant tout calcul.*
 4. **Offre** : abonnement unique pour l'association ou un par ferme ? un jeton par ferme toujours exigé ? *Recommandation : une structure pour l'association, une par ferme qui le souhaite.*
 5. **Test** : existe-t-il une structure de démonstration ? *Recommandation : l'exiger avant toute écriture.*
-6. **Licence du code** : droit de modifier, d'héberger, de publier des extensions ? *Recommandation : voie 1 (module à part) tant que la réponse n'est pas claire.*
+6. **Licence du code** : droit de modifier, d'héberger, de publier des extensions ? *Réponse publique du 17/12/2026 : AGPL-3.0 ou ultérieure ; questions qui en découlent dans [code-otf-libre.md](code-otf-libre.md) § 4 (D-126).*
 7. **Changements** : préavis, journal des versions, interlocuteur en cas de panne ? *Recommandation : demander un préavis écrit et une adresse de signalement.*
 8. **OAuth2** : accès d'application pour plusieurs structures possible ? *Recommandation : oui si possible, pour ne plus dépendre d'une clé personnelle.*
 9. **Feuille de route d'OTF** : prévoit-il de développer lui-même une planification ou un stock collectifs ? *Recommandation : poser la question franchement pour ne pas construire en double.*
@@ -136,6 +136,8 @@ Points à poser à OTF :
 17. **Préparer la voie 3** : sont-ils d'accord pour convenir tôt de formats d'échange et de cas de test communs, avec la logique métier séparée de l'interface ? *Recommandation : oui ; le code de la preuve de concept ne sera pas forcément repris tel quel dans OTF, mais les règles métier, les écrans pensés, les cas de test et les données se réutilisent (D-032).*
 18. **Annonce** : peut-on le nommer dans nos documents publics ? *Recommandation : non tant qu'il ne l'a pas dit ; pas de nom de personne dans le dépôt.*
 19. **Répartition côté OTF** (D-077) : la répartition des commandes entre les fermes, les commandes des clients et les bons de commande seront dans la partie d'OTF, jamais dans Le Cageot. Est-il d'accord pour les porter, avec les règles écrites et équitables de l'association (F09, AMB-02) ? Pour répartir, OTF devra lire dans Le Cageot les offres, la planification par lots et le stock, et renvoyer les attributions et sorties de stock validées. *Recommandation : convenir tôt de ce contrat d'échange (F21 § 4.3) et de cas de test communs.*
+
+Code d'OTF devenu libre (17/12/2026) : constat, conséquences et questions du rendez-vous du 18/12/2026 dans [code-otf-libre.md](code-otf-libre.md) (D-126).
 
 Pour le lot 14 (logistique et préparation), questions plus précises, préparées le 11/12/2026 et non envoyées : [questions-lot-14.md](questions-lot-14.md) (D-105).
 
