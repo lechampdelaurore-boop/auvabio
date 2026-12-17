@@ -4,6 +4,8 @@
 > **Décisions de François du 2/12/2026 (D-031)** : la TVA de la prestation est bien de **20 %** ; ce mode de facturation est **déjà validé par l'expert-comptable**. Ces deux points ne sont plus ouverts.
 > Le 2/12/2026, le vrai site a été ouvert en lecture seule avec un compte à droits limités (menu : Commandes, Stock, Tournées, Produits, Activités, Demandes, Membres ; ni Comptabilité ni Paramétrage ; seule action en lot proposée dans Commandes : « Modifier le suivi logistique »). Les écrans de facturation n'y sont pas accessibles : les chemins de menus ci-dessous viennent de la documentation, **pas d'un essai sur auvabio.fr**. Il faut un compte avec droits de comptabilité pour les relever. Aucune capture dans cette version (les captures, qui montrent des données réelles, resteront sur le PC de François, D-008). Dernière vérification sur le vrai site : aucune.
 
+> **Correction du 17/12/2026 (D-138)** : François précise que **la facture du client porte chaque ferme** (vente pour le compte des fermes). Le principe « achat-revente » avec « facture client unique » décrit ci-dessous vient de la vidéo de démonstration et **ne correspond pas à la pratique** ; il reste ici en attendant le relevé des vrais écrans. La prestation à 20 % aux fermes (D-031) reste valable.
+
 ## Objectif
 Facturer chaque mois la prestation de service de l'association aux producteurs (en remplacement d'une commission), tout en gardant une facture client unique, en passant par le mode « achat-revente » de Socleo.
 

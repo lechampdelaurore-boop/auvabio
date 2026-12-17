@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 (facture du client au nom de chaque ferme, D-138)
+- docs/DECISIONS.md (D-138, renvoi dans D-137) ; procedures/facturation-mensuelle-prestations.md (avertissement) ; cahier-des-charges/F20 (§ 3), questions-ouvertes.md (Q-074) ; outils/ecart-otf-vente.md (§ 1, 4, 5) ; ETAT_DU_PROJET.md.
+- Aucun code ; aucune donnée réelle.
+
 ## 2026-12-17 (réponse de François à Q-074, en partie, D-137)
 - docs/DECISIONS.md (D-137) ; cahier-des-charges/questions-ouvertes.md (Q-074) ; outils/ecart-otf-vente.md (§ 1 et § 4) ; ETAT_DU_PROJET.md.
 - Aucun code ; aucune donnée réelle.
