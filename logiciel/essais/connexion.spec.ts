@@ -198,7 +198,7 @@ async function essayerReleveHorsLigne(
 			});
 			await expect(page.getByText('Photo (1)')).toBeVisible();
 		}
-		await page.getByRole('button', { name: 'Enregistrer le relevé' }).click();
+		await page.getByRole('button', { name: /^Envoyer en contrôle/ }).click();
 		await expect(compteur).toContainText(`${i + 1} relevé`);
 	}
 	await expect(compteur).toContainText('3 relevés et 1 photo en attente d’envoi');

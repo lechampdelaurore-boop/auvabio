@@ -18,6 +18,14 @@
 		].filter(Boolean);
 		return `Planification : ${morceaux.join(', ')}.`;
 	}
+	function enRetard() {
+		const r = data.personne?.releves;
+		if (!r) return '';
+		const zones = r.enRetard
+			.map((z) => `${z.zone} (${z.jours_depuis === null ? 'jamais' : `${z.jours_depuis} jours`})`)
+			.join(', ');
+		return `Zones pas relevées depuis plus de ${r.alerteJours} jours : ${zones}.`;
+	}
 	function aVoirEntrees() {
 		const e = data.personne?.entrees;
 		if (!e) return '';
@@ -85,7 +93,15 @@
 		{/if}
 		<p><a class="bouton" href={resolve('/calendrier')}>Calendrier des ventes</a></p>
 		<p><a class="bouton" href={resolve('/stock')}>Stock</a></p>
-		<p><a class="bouton" href={resolve('/batiment')}>Relevé du bâtiment (téléphone)</a></p>
+		{#if data.personne.releves.aRelever.length > 0}
+			<p class="presse" role="status">
+				Relevé du stock aujourd’hui : {data.personne.releves.aRelever.join(', ')}.
+			</p>
+		{/if}
+		{#if data.personne.releves.enRetard.length > 0}
+			<p class="presse" role="status">{enRetard()}</p>
+		{/if}
+		<p><a class="bouton" href={resolve('/batiment')}>Relever le stock (téléphone)</a></p>
 		<p><a class="bouton" href={resolve('/requetes')}>Requêtes</a></p>
 		<p><a class="bouton" href={resolve('/propositions')}>Propositions des assistants</a></p>
 		{#if data.personne.alertes}

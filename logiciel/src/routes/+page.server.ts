@@ -22,7 +22,15 @@ export const load: PageServerLoad = async ({ locals }) => {
 	let planification = { positionnementOuvert: '', reponses: 0, demandes: 0, aleas: 0 };
 	// Entrées en stock (lot 10 bis, D-124) : produits à faire entrer et risques de rupture de la semaine.
 	let entrees = { aFaireEntrer: 0, risques: 0 };
-	if (ferme || commune) {
+	// Relevés du stock (lot 9, D-125) : zones à relever aujourd'hui (bâtiment), zones en retard (coordination, bureau).
+	const batiment = session.droits.roles.includes('batiment');
+	let releves = {
+		aRelever: [] as string[],
+		prochainJour: null as string | null,
+		enRetard: [] as { zone: string; jours_depuis: number | null }[],
+		alerteJours: 0
+	};
+	if (ferme || commune || batiment) {
 		const r = await executerAction(
 			baseDeDonnees(),
 			{ type: 'utilisateur', id: session.utilisateur.id, droits: session.droits },
@@ -40,6 +48,13 @@ export const load: PageServerLoad = async ({ locals }) => {
 					aleas_non_lus?: unknown[];
 				} | null;
 				entrees?: { a_faire_entrer: number; risques: number } | null;
+				releves?: {
+					a_relever?: string[];
+					prochain_jour?: string | null;
+					jour_de_releve?: boolean;
+					zones_en_retard?: { zone: string; jours_depuis: number | null }[];
+					alerte_jours?: number;
+				} | null;
 			};
 			commandesStock = {
 				aRepondre: j.commandes_stock_a_repondre?.length ?? 0,
@@ -55,6 +70,12 @@ export const load: PageServerLoad = async ({ locals }) => {
 				aFaireEntrer: j.entrees?.a_faire_entrer ?? 0,
 				risques: j.entrees?.risques ?? 0
 			};
+			releves = {
+				aRelever: j.releves?.a_relever ?? [],
+				prochainJour: j.releves?.jour_de_releve ? null : (j.releves?.prochain_jour ?? null),
+				enRetard: j.releves?.zones_en_retard ?? [],
+				alerteJours: j.releves?.alerte_jours ?? 0
+			};
 		}
 	}
 	return {
@@ -69,7 +90,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 			offresRecues: commune,
 			commandesStock,
 			planification,
-			entrees
+			entrees,
+			releves
 		}
 	};
 };
