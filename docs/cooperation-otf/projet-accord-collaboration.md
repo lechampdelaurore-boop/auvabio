@@ -21,7 +21,7 @@ Conséquences à écrire dans l'accord ⚖ :
 - **Maintenance, sécurité, conformité** : en voie 3 portées par OTF (c'est l'avantage), à condition que l'accord le dise (§ 4 bis).
 - **Plan B** : si la voie 3 n'aboutit pas, le module séparé continue en voie 1, avec ses données propres (E2.3).
 - **Ce qui se réutilise vraiment au passage en voie 3** : les règles métier, les écrans pensés, les cas de test et les données ; pas forcément le code (OTF a sa propre technique). La preuve de concept sépare donc la logique métier de l'interface et convient tôt de formats et de cas de test communs avec OTF (question 17 du README).
-- **Licence d'OTF** : sa nature (code ouvert ou non) conditionne la voie 3 : question 6 du README, **non vérifiée**.
+- **Licence d'OTF** : sa nature (code ouvert ou non) conditionne la voie 3 : **réglé le 17/12/2026**, AGPL-3.0 ou ultérieure, titulaire « SAS OTF et les contributeurs », contributions publiées sous la même licence sans cession demandée ([code-otf-libre.md](code-otf-libre.md), D-126).
 
 ## 2. Qui fait quoi
 | OTF | Partie AUVABIO |
