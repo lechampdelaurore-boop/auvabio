@@ -17,7 +17,7 @@ Ce fichier est lu au début de chaque conversation. Les instructions du projet (
 - docs/procedures/ : procédures métier avec captures. docs/fiches/ : fiches visuelles à afficher.
 - docs/outils/zandoly.md et docs/outils/socleo.md : cartes de chaque outil (écrans, boutons, à quoi ils servent).
 - docs/outils/otf-vente.md : carte d'OTF pour la vente. docs/outils/couverture.md : ce qui a été lu de chaque outil, et ce qui reste à lire.
-- docs/cahier-des-charges/ : cahier des charges du volet C (fiches F01 à F25 ; questions-ouvertes.md pour les questions Q-xxx).
+- docs/cahier-des-charges/ : cahier des charges du volet C (fiches F01 à F26 ; questions-ouvertes.md pour les questions Q-xxx).
 - docs/cooperation-otf/ : travail avec OTF (méthode ; code-otf-libre.md pour l'état du code libre d'OTF et les questions à son développeur ; installation-locale-otf.md pour l'installation locale d'OTF ; canal-github-otf.md pour le canal de discussion avec OTF (D-143) ; questions-lot-14.md ; projet d'accord).
 - docs/kit-romain/ : kit de l'assistant de Romain (D-049). Toute modification d'une procédure ou d'une carte d'outil met à jour sa version courte dans ce dossier, dans la même PR ; la version complète (avec adresses et heures) se régénère hors dépôt.
 Toute modification de l'état du projet met les registres à jour dans la même PR (ou le même commit tant que le dépôt n'existe pas).

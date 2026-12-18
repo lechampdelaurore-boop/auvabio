@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18 (demandes du conseil d'administration : consigne des caisses plastiques, absences, contraintes et ruptures des fermes, D-145, D-146)
+- docs/cahier-des-charges/F18-caisses-consignees.md (F18-R06, F18-R17 à R22, F18-T10 à T13, § 9, § 10) ; F20 (F20-R06) ; F26-absences-contraintes-ruptures.md (nouvelle) ; F03 (F03-R07), F04 (F04-R16), F05 (F05-R10) ; fonctions-cote-otf.md (L-18) ; questions-ouvertes.md (Q-014 complétée, Q-077 à Q-079) ; README.md (F26) ; AGENTS.md ; ROADMAP.md (étape 9) ; DECISIONS.md (D-145, D-146) ; ETAT_DU_PROJET.md.
+- Aucun code ; aucune donnée réelle (valeur de la consigne hors dépôt ; exemples fictifs).
+
 ## 2026-12-18 (rendez-vous avec le développeur d'OTF : intégration au code source d'OTF, canal privé, licence, D-142 à D-144)
 - docs/DECISIONS.md (D-142, D-143, D-144) ; docs/cooperation-otf/canal-github-otf.md (nouveau) ; cooperation-otf/code-otf-libre.md (§ 9, renvoi au § 4) ; cooperation-otf/README.md ; cahier-des-charges/questions-ouvertes.md (Q-070 réglée, Q-074, Q-062, Q-051 complétées, Q-075 et Q-076 posées) ; ROADMAP.md (§ 2, étapes 9.7, 10, 11, 12, nouvelles étapes 13 et 14, § 3.10, § 3.12 à § 3.15) ; AGENTS.md (sécurité, travailler avec OTF, code) ; ETAT_DU_PROJET.md.
 - Aucun code ; aucune bascule de licence ; aucun nom, aucune adresse, aucun lien vers le dépôt privé d'OTF ; aucune donnée réelle.
