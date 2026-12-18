@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18 (TVA de la consigne d'après les textes, D-148)
+- docs/cahier-des-charges/F18-caisses-consignees.md (F18-R22, F18-R23, F18-R24, F18-T16, § 9) ; modele-des-donnees.md ; questions-ouvertes.md (Q-078) ; DECISIONS.md (D-148) ; ETAT_DU_PROJET.md.
+- Aucun code ; aucune donnée réelle.
+
 ## 2026-12-18 (consigne des caisses en option dans les réglages, Q-077 réglée, D-147)
 - docs/cahier-des-charges/F18-caisses-consignees.md (F18-R21, F18-R23, F18-T13 à T15, § 9) ; modele-des-donnees.md (*Emballage*) ; questions-ouvertes.md (Q-077) ; DECISIONS.md (D-147) ; ETAT_DU_PROJET.md.
 - Aucun code ; aucune donnée réelle.
