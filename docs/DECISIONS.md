@@ -1164,3 +1164,12 @@ Tranché par : conseil d'administration (18/12/2026, principe) ; François (rapp
 - **Rien n'est codé** : la planification et les offres vont dans la preuve de concept intégrée au code d'OTF (D-142) ; le modèle des données sera complété à l'ouverture du lot (F26 § 5).
 Raison : ces informations arrivent aujourd'hui par téléphone et se recopient à la main ; dites une fois par la ferme, elles ne se perdent plus et la coordination n'a plus qu'à traiter ce qui était déjà engagé.
 Tranché par : conseil d'administration (18/12/2026, demande) ; François (rapport) ; rédaction proposée par Claude, à valider.
+
+## D-147 — La consigne des caisses est une option cochable dans les réglages ; solde d'ouverture facturé une fois au départ (18/12/2026) — répond à Q-077
+- **François, 18/12/2026**, en réponse à Q-077 (caisses déjà chez les clients au départ) : « je préfère que ce soit une option parce qu'on n'est pas à l'abri que le conseil d'administration change d'avis. Donc, disons qu'on le prévoit dans l'architecture du code […] avec une option cochable dans les réglages ».
+- **Lecture retenue** : la consigne elle-même (D-145) devient un réglage daté « Facturer la consigne des caisses », avec sa date de départ ; la recommandation de Q-077, non contredite, est retenue : prévenir les clients, pousser la reprise, puis facturer une fois le solde d'ouverture vérifié par le livreur et validé par la coordination ; ce dernier point est une seconde case du même réglage (F18-R21, F18-R23).
+- **Case décochée** : le suivi des caisses continue à l'identique, sans ligne de consigne. **Décochée après avoir servi** [S] : plus de nouvelle consigne facturée, mais les caisses déjà payées restent remboursées à leur retour, jusqu'à un solde consigné nul ; liste des clients concernés pour la coordination.
+- **Inscrit** : F18-R21 (réécrite), F18-R23 (nouvelle), F18-T13 (mise à jour), F18-T14 et T15 ; modèle des données (*Emballage* : réglage `emballages.consigne`) ; Q-077 réglée.
+- **Code** : rien n'est codé ; le réglage sera prévu dès l'architecture de la preuve de concept (D-142).
+Raison : un réglage daté garde la trace de chaque changement d'avis et évite de retoucher le code ; rembourser les consignes déjà payées après l'arrêt évite de garder l'argent des clients.
+Tranché par : François (18/12/2026) ; sortie de la consigne proposée par Claude, à valider.

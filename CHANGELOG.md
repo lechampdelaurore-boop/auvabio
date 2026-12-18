@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18 (consigne des caisses en option dans les réglages, Q-077 réglée, D-147)
+- docs/cahier-des-charges/F18-caisses-consignees.md (F18-R21, F18-R23, F18-T13 à T15, § 9) ; modele-des-donnees.md (*Emballage*) ; questions-ouvertes.md (Q-077) ; DECISIONS.md (D-147) ; ETAT_DU_PROJET.md.
+- Aucun code ; aucune donnée réelle.
+
 ## 2026-12-18 (demandes du conseil d'administration : consigne des caisses plastiques, absences, contraintes et ruptures des fermes, D-145, D-146)
 - docs/cahier-des-charges/F18-caisses-consignees.md (F18-R06, F18-R17 à R22, F18-T10 à T13, § 9, § 10) ; F20 (F20-R06) ; F26-absences-contraintes-ruptures.md (nouvelle) ; F03 (F03-R07), F04 (F04-R16), F05 (F05-R10) ; fonctions-cote-otf.md (L-18) ; questions-ouvertes.md (Q-014 complétée, Q-077 à Q-079) ; README.md (F26) ; AGENTS.md ; ROADMAP.md (étape 9) ; DECISIONS.md (D-145, D-146) ; ETAT_DU_PROJET.md.
 - Aucun code ; aucune donnée réelle (valeur de la consigne hors dépôt ; exemples fictifs).
