@@ -2,6 +2,8 @@
 
 Statut : **brouillon, en construction** (étape 9 de la ROADMAP). Ce fichier contient la section 1 « Fiabilité, sécurité et reprise après panne », demandée par François le 28/11/2026 avec une exigence de « très haut niveau », et la section 2 « Choix de la voie technique ». Le détail des fonctions (sections 3 à 6) est rédigé depuis le 28/11/2026 dans le dossier [cahier-des-charges/](cahier-des-charges/README.md), une fiche par fonction (D-013).
 
+**Mise à jour du 18/12/2026 (D-142, D-149, D-150).** Le Cageot sera intégré au code source d'OTF. La **section 1** (fiabilité, sécurité, reprise après panne, coûts) a été écrite pour un outil que nous aurions hébergé nous-mêmes : ses exigences restent le niveau attendu, mais chacune sera triée à la sous-étape 14.2 de la roadmap (portée par OTF, à demander à OTF, ou restant à l'association) avant d'aller au bureau. La **section 2** (voie technique) est tranchée : voir sa mise à jour du même jour au § 2.2.
+
 Règles qui s'appliquent à tout ce document : le dépôt est public, donc aucune donnée réelle, aucun nom, aucun secret. Les coûts sont des **estimations à vérifier** par devis avant tout engagement. Le module est conçu pour l'association et tous ses adhérents, jamais pour une seule ferme.
 
 ## Sommaire
@@ -192,6 +194,8 @@ Trois voies ont été examinées ; la numérotation est celle de D-032 (alignée
 
 **Mise à jour du 17/12/2026 (D-126, D-127, D-129).** Le code d'OTF est libre (AGPL-3.0 ou ultérieure). La voie 2 reste écartée. La voie 3 passe aujourd'hui par le parcours public « Construire » d'OTF : chaque contribution doit être retenue par son équipe avant tout code, avec une demande de fusion par sujet ; un travail commun plus large est une question posée à son développeur ([cooperation-otf/code-otf-libre.md](cooperation-otf/code-otf-libre.md) § 4, question 17). D-032 reste en vigueur ; François la confirme ou la revoit après le rendez-vous du 18/12/2026 (Q-070). Pour chaque manque du côté de la vente, l'ordre de préférence est : un réglage existant d'OTF, puis Le Cageot par l'API, puis une demande ou une contribution (ROADMAP § 2).
 
+**Mise à jour du 18/12/2026 (D-142, D-149) : tranché.** Le Cageot est intégré au code source d'OTF. La preuve de concept ne se fait plus en voie 1 : elle se fait dans une copie du code d'OTF, en code jetable, puis OTF la relit et une phase d'architecture décide ce qui est repris ; D-032 est remplacée. L'objection faite à la voie 2 (maintenir seuls une copie mise en service) ne vaut pas pour une preuve de concept qui ne sera jamais mise en service. Le tableau ci-dessous et le § 2.4 sont gardés pour mémoire. Suite et méthode : [cooperation-otf/methode-preuve-de-concept.md](cooperation-otf/methode-preuve-de-concept.md), ROADMAP § 2 et § 3.14 à § 3.17.
+
 | | Voie 1 : logiciel à part relié à OTF par l'API | Voies 2 et 3 : dans le code d'OTF |
 |---|---|---|
 | Principe | Notre module est indépendant et échange avec OTF par son API | Le module est ajouté au code d'OTF : par une copie modifiée (voie 2, écartée) ou avec son développeur (voie 3) |
@@ -212,7 +216,7 @@ Ces travaux servent quelle que soit la voie ; ils sont sans risque et sans code 
 Les règles réelles viennent des procédures reconstituées (docs/procedures/), à vérifier avec Romain et le bureau. Aucune donnée réelle dans le dépôt : scénarios et maquettes en données fictives.
 
 ### 2.4 Principe d'architecture
-Le **cœur métier** (calculs et règles) est écrit à part, sans dépendre d'OTF. Tout ce qui touche OTF passe par **un seul « branchement »** : voie 1, il parle à l'API ; voie 3, il greffe le même cœur dans le code d'OTF. Ainsi, une grande partie du travail est conservée quelle que soit la voie, et la section 1 (reprise après panne) est plus facile à tenir.
+Le **cœur métier** (calculs et règles) est écrit à part, sans dépendre d'OTF. Tout ce qui touche OTF passe par **un seul « branchement »** : voie 1, il parle à l'API ; voie 3, il greffe le même cœur dans le code d'OTF. Ainsi, une grande partie du travail est conservée quelle que soit la voie, et la section 1 (reprise après panne) est plus facile à tenir. **18/12/2026 (D-149)** : ce qui est conservé, ce sont les règles, les scénarios chiffrés et les maquettes ; le code est réécrit dans la technique d'OTF, en s'appuyant sur ce qu'OTF a déjà.
 
 ### 2.5 Questions à poser au développeur d'OTF
 1. Sous quelle licence est le code d'OTF ? Avons-nous le droit de le modifier, de l'héberger nous-mêmes, d'en publier des extensions ? **Réponse publique du 17/12/2026 : AGPL-3.0 ou ultérieure (D-126).**
