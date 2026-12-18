@@ -1,7 +1,7 @@
 # Changelog
 
-## 2026-12-18 (pas de consigne facturée aux fermes, Q-079 réglée, D-149)
-- docs/cahier-des-charges/F18-caisses-consignees.md (F18-R25, § 9) ; questions-ouvertes.md (Q-014, Q-079) ; DECISIONS.md (D-149) ; ETAT_DU_PROJET.md.
+## 2026-12-18 (pas de consigne facturée aux fermes, Q-079 réglée, D-153)
+- docs/cahier-des-charges/F18-caisses-consignees.md (F18-R25, § 9) ; questions-ouvertes.md (Q-014, Q-079) ; DECISIONS.md (D-153 ; numéro d'abord donné par erreur : D-149, déjà pris) ; ETAT_DU_PROJET.md.
 - Aucun code ; aucune donnée réelle.
 
 ## 2026-12-18 (soir : une seule bascule, serveur d'essai, instructions du projet à jour, D-151, D-152)
