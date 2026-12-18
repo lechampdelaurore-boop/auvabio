@@ -1106,3 +1106,13 @@ François, 18/12/2026 : le livreur doit pouvoir modifier le nombre de caisses ou
 - **Code** : avec les écrans du lot 14, en attente (D-132) ; rien n'est codé ici.
 Raison : le cas est fréquent ; rouvrir toute la livraison ferait refaire le réceptionnaire et la fin de tournée et ferait repasser le client « à livrer » aux yeux de la coordination ; un ajout daté garde la trace de ce qui a été validé et de ce qui a changé après.
 Tranché par : François (18/12/2026 : demande et limite) ; mécanisme proposé par Claude, accepté avec la limite.
+
+## D-141 — Maquettes cliquables mises à jour avec toutes les décisions prises depuis leur validation (18/12/2026)
+- **Demande de François** (18/12/2026) : faire le récapitulatif de tout ce qui a changé et mettre les maquettes cliquables à jour.
+- **État de départ** (vérifié le 18/12/2026) : maquette principale v25 (13/12/2026) et maquette « préparation et tournée » v17 (18/12/2026, D-140), en ligne sur leurs liens publics ; les décisions D-120 à D-125, D-128, D-130, D-134 et D-137 à D-139, prises pendant le code des écrans, n'étaient pas dans la maquette principale ; T-08, T-09, T-11 et T-16 (D-112) n'étaient dans aucune.
+- **Fait** : maquette principale **v26** et « préparation et tournée » **v18**, sur les mêmes liens publics. Récapitulatif décision par décision : docs/cahier-des-charges/exigences-maquette.md, section « Mise à jour des maquettes du 18/12/2026 ».
+- **Choix pris par Claude, sans changer une règle** : les textes de la maquette suivent les registres (par exemple : campagne de mai à avril, comme en D-123 ; l'aide de la mercuriale ne parle plus de correction de prix) ; dans l'exemple, les chambres froide et chaude sont relevées le jour même et l'entrepôt est en retard ; trois défauts d'affichage au téléphone, déjà en v25, corrigés.
+- **Recette** hors dépôt, à 390, 768 et 1280 px avec captures relues en faisant défiler : v26, 315 contrôles nouveaux et 510 anciens, sans échec ; v18, 36 contrôles nouveaux sans échec, anciens contrôles avec les mêmes écarts qu'en v17 (contrôles dépassés par les versions suivantes, plus le compteur de réserves de démonstration passé de 2 à 3). Non vérifié : vrai téléphone, Safari, Firefox.
+Raison : les maquettes servent aux essais avec l'employé de la coordination, les fermes et le chauffeur-livreur ; elles doivent montrer ce qui sera construit.
+Tranché par : François (18/12/2026 : demande) ; contenu repris des décisions déjà prises.
+

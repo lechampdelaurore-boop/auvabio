@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18 (maquettes cliquables mises à jour : v26 et « préparation et tournée » v18, D-141)
+- docs/cahier-des-charges/exigences-maquette.md (récapitulatif du 18/12/2026 ; suites de T-08, T-09, T-11, T-16) ; DECISIONS.md (D-141) ; ROADMAP.md (sous-étape 9.4) ; ETAT_DU_PROJET.md.
+- Maquettes hors dépôt. Aucun code ; aucune donnée réelle.
+
 ## 2026-12-18 (corriger après coup une livraison validée, D-140)
 - docs/cahier-des-charges/F17-livraison.md (F17-R23, § 7, F17-T15 à T17) ; F18-caisses-consignees.md (F18-R16, F18-T09) ; modele-des-donnees.md (LOG-21, ajouts de D-140 au § 10.9) ; scenarios/lot-14-ecrans.md (S14E-28 à S14E-30) ; DECISIONS.md (D-140) ; ETAT_DU_PROJET.md.
 - Maquette « préparation et tournée » v17, hors dépôt. Aucun code ; aucune donnée réelle (clients et chiffres inventés).
