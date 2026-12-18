@@ -1173,3 +1173,13 @@ Tranché par : conseil d'administration (18/12/2026, demande) ; François (rappo
 - **Code** : rien n'est codé ; le réglage sera prévu dès l'architecture de la preuve de concept (D-142).
 Raison : un réglage daté garde la trace de chaque changement d'avis et évite de retoucher le code ; rembourser les consignes déjà payées après l'arrêt évite de garder l'argent des clients.
 Tranché par : François (18/12/2026) ; sortie de la consigne proposée par Claude, à valider.
+
+## D-148 — TVA de la consigne : ce que disent les textes, en attendant l'expert-comptable (18/12/2026)
+- **François, 18/12/2026**, sur Q-078 : « vérifie toi-même sur ce que tu peux trouver dans la réglementation sur Internet ».
+- **Lu le 18/12/2026** : article 267 du CGI, III (version en vigueur du 31/12/2020 au 31/12/2026, lue sur un site qui reproduit Légifrance) ; BOFiP BOI-TVA-SECT-90-30, § 30 et 40 (version du 23/08/2023, en vigueur), et sa version du 12/09/2012 pour recouper.
+- **Ce qu'ils disent** : la consigne perçue peut être exclue de la base de la TVA si la TVA n'est pas facturée sur elle et si l'emballage est rendu dans le délai en usage dans la profession (une méthode statistique d'estimation des non-restitutions est admise sur un grand nombre d'opérations) ; passé ce délai, l'emballage est réputé vendu au prix de la consigne et taxé selon son propre régime, taux compris, sauf s'il est l'accessoire de son contenu. Une piste donnée de mémoire (« au taux des produits contenus ») est **contredite** par le § 40 du BOFiP : c'est le taux propre de l'emballage, hors cas de l'accessoire.
+- **Inscrit** : F18-R24 (lignes de consigne sans TVA, délai de restitution dans le réglage, liste des caisses non rendues au-delà du délai pour la déclaration), F18-R22 allégée, F18-R23, F18-T16 ; modèle des données ; Q-078 complétée.
+- **Non lu** : l'article du code des impositions sur les biens et services qui reprend le III au 1/1/2027 (ordonnance n° 2025-1247) : Légifrance n'a pas pu être ouvert depuis l'outil de Claude, et les tables de concordance consultées ne le donnent pas.
+- **Reste à l'expert-comptable** (Q-078) : confirmer la lecture pour nos caisses, le délai, le taux, la mention de facture, et le nom sous lequel la consigne est facturée.
+Raison : préparer des lignes sans TVA et suivre le délai dès la conception évite de refaire les factures si la lecture est confirmée.
+Tranché par : lecture des textes par Claude à la demande de François ; confirmation attendue de l'expert-comptable.
