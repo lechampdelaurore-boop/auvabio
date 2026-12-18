@@ -26,7 +26,7 @@ Coordination ou personne chargée de la facturation (prépare) ; bureau (valide)
 | F20-R03 | Le module transmet à OTF les ventes livrées (écriture autorisée) ou prépare un état contrôlable pour la saisie ou l'import dans OTF ; il ne crée jamais deux fois la même vente (clé unique par commande et livraison) | E2.3 ; [S] |
 | F20-R04 | Rythme : par quinzaine (le 15 et le 31), comme aujourd'hui, ou par livraison pour certains clients ; paiement des fermes : à confirmer | Q-031 (réponse du 8/12/2026) |
 | F20-R05 | Avoirs (réclamations, F14) préparés par le module, faits dans OTF | [S] |
-| F20-R06 | Consignes non rendues facturées selon F18-R06 | [S] |
+| F20-R06 | **Consigne des caisses plastiques** facturée à la livraison et remboursée au retour, sur la facture du client, d'après l'état de consigne préparé par Le Cageot (F18-R17 à F18-R22, décision du conseil d'administration du 18/12/2026) ; autres emballages selon F18-R06 | CA (18/12/2026) ; D-145 |
 
 ### 4.2 Fermes
 | N° | Règle | Source |
