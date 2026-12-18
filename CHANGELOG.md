@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 (conclusions du rendez-vous avec OTF, méthode de travail de la preuve de concept, roadmap révisée, D-149, D-150)
+- docs/cooperation-otf/methode-preuve-de-concept.md (nouveau : conclusions, cinq phases, règles PC-01 à PC-15, lots proposés, où va chaque fiche, risques, qui attend quoi, texte proposé pour les instructions du projet) ; docs/ROADMAP.md (§ 1 : étapes 8, 9, 10 bis, 13, 14, nouvelles étapes 15 et 16 ; § 2 : suite en cinq phases ; § 3.9, § 3.10, § 3.12, § 3.14 à § 3.17) ; docs/DECISIONS.md (D-149, D-150, précision sur D-142, complément de D-143) ; docs/ETAT_DU_PROJET.md (où on en est, actions en attente de François remises à jour) ; AGENTS.md (registres, travailler avec OTF, code) ; cooperation-otf/canal-github-otf.md (règles 9 à 12, § 8 et § 9) ; cooperation-otf/code-otf-libre.md (§ 9).
+- Notes datées en tête des documents qui décrivaient l'ancien plan : cooperation-otf/README.md, cooperation-otf/projet-accord-collaboration.md, cahier-des-charges-module-collectif.md (statut, § 2.2, § 2.4), cahier-des-charges/F21-lien-avec-otf.md, F07-commandes-clients.md (F07-R02), fonctions-cote-otf.md, premier-chantier-lots.md, premiere-version.md, plan-reprise-zandoly.md, 00-cadre-commun.md (§ 4.4) ; questions-ouvertes.md (Q-075, Q-076).
+- Aucun code ; `logiciel/` pas touché ; rien envoyé à OTF ; aucune bascule de licence ; aucun nom, aucune adresse, aucun lien vers le dépôt privé d'OTF ; aucune donnée réelle.
+
 ## 2026-12-18 (TVA de la consigne d'après les textes, D-148)
 - docs/cahier-des-charges/F18-caisses-consignees.md (F18-R22, F18-R23, F18-R24, F18-T16, § 9) ; modele-des-donnees.md ; questions-ouvertes.md (Q-078) ; DECISIONS.md (D-148) ; ETAT_DU_PROJET.md.
 - Aucun code ; aucune donnée réelle.
