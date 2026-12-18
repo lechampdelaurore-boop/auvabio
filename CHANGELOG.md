@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18 (corriger après coup une livraison validée, D-140)
+- docs/cahier-des-charges/F17-livraison.md (F17-R23, § 7, F17-T15 à T17) ; F18-caisses-consignees.md (F18-R16, F18-T09) ; modele-des-donnees.md (LOG-21, ajouts de D-140 au § 10.9) ; scenarios/lot-14-ecrans.md (S14E-28 à S14E-30) ; DECISIONS.md (D-140) ; ETAT_DU_PROJET.md.
+- Maquette « préparation et tournée » v17, hors dépôt. Aucun code ; aucune donnée réelle (clients et chiffres inventés).
+
 ## 2026-12-17 (correction : la commission n'est pas « à 20 % », c'est sa TVA ; exemple chiffré pour OTF)
 - docs/DECISIONS.md (D-139 corrigée) ; procedures/facturation-mensuelle-prestations.md ; cahier-des-charges/F20, questions-ouvertes.md (Q-074) ; outils/ecart-otf-vente.md (§ 1, 4, 5 et exemple chiffré inventé) ; ETAT_DU_PROJET.md.
 - Aucun code ; aucune donnée réelle (exemple aux fermes, prix et taux inventés).

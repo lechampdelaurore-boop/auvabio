@@ -35,6 +35,9 @@ Statut : rédigé le 17/12/2026 (Opus 5.5 · Élevé), décision D-131. Tout est
 | S14E-20 | Chez Alpha : « Corriger la position » | une position proposée part en requête ; tant qu'elle n'est pas validée, le GPS garde l'ancienne | LOG-17 |
 | S14E-21 | « Changer l'ordre des clients » : Delta avant Bêta | accepté, tracé avec l'auteur ; la coordination le voit au journal | LOG-14, S14-24 |
 | S14E-22 | Fin de tournée : avant le dernier client, puis compteur +96 km et 1 GH ramenée | « il reste 1 client » ; puis terminée, 96 km, écart d'une GH en requête | LOG-14, S14-39 |
+| S14E-28 | Chez Gamma, livré avec 2 GH reprises : au départ, le client rend 1 GH de plus ; « Corriger après coup », « Emballages », GH reprises + 1 | l'écran montre le solde de Gamma en GH avant et après (− 1) ; envoyé : Gamma reste « livré », repère « RECTIFIÉ » ; réceptionnaire et note inchangés ; un mouvement « rectification » de − 1 GH ; la fin de tournée proposera 3 GH ramenées pour Gamma | LOG-21 |
+| S14E-29 | Chez Bêta, livré (réserve déjà validée) : « Corriger après coup », « Ajouter une réserve », produit manquant, 1 colis | une ligne nouvelle « ajoutée après validation » part à la coordination ; la réserve déjà validée ne bouge pas ; la caisse du colis manquant sort des caisses déposées dans le même rectificatif, montrée avant l'envoi | LOG-21, F17-R16 |
+| S14E-30 | Fin de tournée de T-Sud envoyée ; Bastien fait « Corriger après coup » chez Alpha (1 PH reprise de plus), puis essaie de valider sa demande | rien ne change chez Alpha ; requête « rectification_livraison » à la coordination ; Bastien est refusé (sa propre saisie) ; Claire valide : solde d'Alpha − 1 PH, écart de la fin de tournée recalculé et montré | LOG-21, LOG-18 |
 
 ## 4. Suivi des tournées et soldes (coordination, lot 14.12)
 | N° | Situation | Résultat attendu | Couvre |
