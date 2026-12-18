@@ -1,5 +1,7 @@
 # Le Cageot : code du logiciel
 
+> **Depuis le 18/12/2026 : code gelé (D-142, D-151).** Le Cageot sera intégré au code source d'Ouvre ta ferme (OTF). Ce dossier n'est pas mis en service et ne reçoit plus de nouveau lot. Il reste le **modèle** de la preuve de concept (règles, écrans, scénarios, tests), qui se code dans une copie du code d'OTF, hors de ce dépôt : [ROADMAP](../docs/ROADMAP.md), étape 13 ; [méthode](../docs/cooperation-otf/methode-preuve-de-concept.md). La suite de ce fichier décrit le code tel qu'il est.
+
 Ce dossier reçoit tout le code du logiciel Le Cageot (volet C, premier chantier décidé en D-033). Découpage en lots : [premier-chantier-lots.md](../docs/cahier-des-charges/premier-chantier-lots.md). Choix technique : D-047.
 
 Titulaire : GAEC Le Champ de l'Aurore (D-038). Licence : PolyForm Shield 1.0.0, voir [LICENSE](LICENSE) ; licence cible GNU AGPL-3.0, pas encore en vigueur (D-028).
