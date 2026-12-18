@@ -164,7 +164,7 @@ Avant chaque question, vérifier qu'elle n'a pas déjà sa réponse dans la docu
 ## 10. Qui attend quoi
 - **OTF** : ouvrir le dépôt privé et envoyer la façon de s'y connecter ; faire la facturation au nom des fermes ; dire s'il a un serveur d'essai (§ 5 bis).
 - **François** : si OTF n'a pas de serveur d'essai (question envoyée le 18/12/2026), louer un petit serveur (§ 5 bis) ; à l'arrivée du fichier d'OTF, le lire, ajouter le dépôt au projet et dire où vit la copie (Q-075) ; confirmer l'ordre des lots. Fait le 18/12/2026 au soir : réponse à Q-076 (D-151) ; instructions du projet mises à jour (§ 12).
-- **Claude** : rien à coder avant ces réponses. La table de correspondance (13.0) peut commencer dès que François le demande.
+- **Claude** : rien à coder avant ces réponses. La table de correspondance (13.0) : première version faite le 18/12/2026, à la demande de François ([table-correspondance-otf.md](table-correspondance-otf.md), D-154).
 
 ## 11. Ce qui n'est pas décidé
 - Où vit la copie (Q-075). Q-076 est répondue : le code actuel n'est pas mis en service (D-151).
