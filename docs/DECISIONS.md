@@ -1233,3 +1233,9 @@ Demande de François, le 18/12/2026 au soir : garder la main sur les interfaces 
 - **En attente** : la réponse d'OTF. La question est partie au développeur d'OTF le 18/12/2026, par courriel, sur ordre de François, qui a relu le texte.
 Raison : les interfaces sont ce que la coordination, le chauffeur-livreur et les fermes utiliseront tous les jours ; François veut les juger sur le vrai logiciel, au téléphone et à l'ordinateur, et non sur la seule description d'un lot.
 Tranché par : François (18/12/2026) ; règles de détail proposées par Claude (règle 4 du projet), à revoir par François quand il le veut.
+
+## D-149 — Pas de consigne facturée aux fermes pour l'instant (18/12/2026) — répond à Q-079
+- **François, 18/12/2026** : « non, pas de facturation ferme pour l'instant ».
+- **Inscrit** : F18-R25 ; Q-079 réglée. Les caisses prêtées aux fermes gardent leur solde suivi (F18-R02, F18-R05), sans ligne de consigne ; la consigne (D-145, D-147, D-148) ne vise que les clients.
+Raison : le pense-bête demande déjà aux fermes d'emprunter le minimum et de ramener leurs surplus ; on regardera les soldes avant d'aller plus loin.
+Tranché par : François (18/12/2026).

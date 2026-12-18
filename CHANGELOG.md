@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18 (pas de consigne facturée aux fermes, Q-079 réglée, D-149)
+- docs/cahier-des-charges/F18-caisses-consignees.md (F18-R25, § 9) ; questions-ouvertes.md (Q-014, Q-079) ; DECISIONS.md (D-149) ; ETAT_DU_PROJET.md.
+- Aucun code ; aucune donnée réelle.
+
 ## 2026-12-18 (soir : une seule bascule, serveur d'essai, instructions du projet à jour, D-151, D-152)
 - docs/DECISIONS.md (D-151, D-152, complément de D-149) ; docs/cooperation-otf/methode-preuve-de-concept.md (§ 1, § 2, § 3, règles PC-09, PC-13, nouvelles règles PC-16 et PC-17, nouveau § 5 bis sur le serveur d'essai, risques 11 et 12, § 10 à § 12) ; docs/ROADMAP.md (§ 1 étape 16, § 2 jalons et serveur d'essai, § 3.12, § 3.14 sous-étape 13.0, § 3.17) ; docs/ETAT_DU_PROJET.md (où on en est, actions en attente de François) ; AGENTS.md (code) ; cahier-des-charges/questions-ouvertes.md (Q-076 répondue), premier-chantier-lots.md, plan-reprise-zandoly.md.
 - logiciel/README.md : note en tête, « code gelé » (D-151), par une PR à part ; aucune ligne de code modifiée.
