@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18 (rendez-vous avec le développeur d'OTF : intégration au code source d'OTF, canal privé, licence, D-142 à D-144)
+- docs/DECISIONS.md (D-142, D-143, D-144) ; docs/cooperation-otf/canal-github-otf.md (nouveau) ; cooperation-otf/code-otf-libre.md (§ 9, renvoi au § 4) ; cooperation-otf/README.md ; cahier-des-charges/questions-ouvertes.md (Q-070 réglée, Q-074, Q-062, Q-051 complétées, Q-075 et Q-076 posées) ; ROADMAP.md (§ 2, étapes 9.7, 10, 11, 12, nouvelles étapes 13 et 14, § 3.10, § 3.12 à § 3.15) ; AGENTS.md (sécurité, travailler avec OTF, code) ; ETAT_DU_PROJET.md.
+- Aucun code ; aucune bascule de licence ; aucun nom, aucune adresse, aucun lien vers le dépôt privé d'OTF ; aucune donnée réelle.
+
 ## 2026-12-18 (maquettes cliquables mises à jour : v26 et « préparation et tournée » v18, D-141)
 - docs/cahier-des-charges/exigences-maquette.md (récapitulatif du 18/12/2026 ; suites de T-08, T-09, T-11, T-16) ; DECISIONS.md (D-141) ; ROADMAP.md (sous-étape 9.4) ; ETAT_DU_PROJET.md.
 - Maquettes hors dépôt. Aucun code ; aucune donnée réelle.
