@@ -46,7 +46,7 @@ Marques de source : **[D]** écrit par OTF (infolettre, page web ou fichier de s
 5. **À partir du 2 janvier 2027**, si le développeur d'OTF le conseille, présenter le besoin (planification et stock collectifs d'un groupement) dans la Discussion de Construire, comme le demande le parcours. C'est un contact extérieur : François décide.
 
 ## 4. Questions pour le rendez-vous du 18/12/2026 avec le développeur d'OTF
-Dans l'ordre ; les cinq premières sont les plus importantes. Chacune avec notre recommandation. Les réponses seront recopiées ici, datées, sans nom ni adresse.
+Dans l'ordre ; les cinq premières sont les plus importantes. Chacune avec notre recommandation. Les réponses seront recopiées ici, datées, sans nom ni adresse. **Rendez-vous tenu le 18/12/2026 : réponses au § 9.**
 
 1. **Voie 3 dans le nouveau cadre** : la planification et le stock collectifs d'un groupement de fermes peuvent-ils être retenus comme une contribution (besoin partagé par beaucoup de producteurs, fonctionnalité activable par structure) ? Ou préfère-t-il qu'ils restent un outil à part relié par l'API, publié dans les applications de Construire ? *Recommandation : poser la question franchement, sans rien promettre ; la voie 1 reste le plan B.*
 2. **Feuille de route d'OTF** : OTF prévoit-il lui-même une planification ou un stock collectifs, des tournées, une préparation des commandes à cocher, la facturation du mois en un clic ? *Recommandation : le savoir avant tout, pour ne pas construire en double (une contribution déjà dans la feuille de route est refusée).*
@@ -133,3 +133,31 @@ Détail : [../outils/ecart-otf-vente.md](../outils/ecart-otf-vente.md). Ce qu'el
 - **Question 15** : le code publié porte 200 appels par minute et 500 par jour par défaut ; on garde le plus bas tant qu'OTF n'a pas répondu.
 
 
+
+## 9. Rendez-vous du 18/12/2026 avec le développeur d'OTF : décisions et réponses
+Rapportées par François le 18/12/2026, à son retour du rendez-vous (messages dans le fil du projet, entre 12 h 39 et 12 h 49, heure de Paris). Consignées sans nom ni adresse ; décisions D-142 à D-144. Marque **[F]** : dit par François, d'après le rendez-vous.
+
+**Décisions** [F] :
+1. **Licence** : « on fait comme OTF le dit, on respecte leurs règles » (D-144). Ce qui entre dans le code d'OTF suit sa licence (AGPL-3.0 ou ultérieure) et ses règles. La bascule du dossier `logiciel/` reste à part, sur « vas-y » exprès de François (D-127).
+2. **Le Cageot est intégré au code source d'OTF** (décision prise ensemble au rendez-vous ; répond à Q-070 ; D-142). Méthode : une **copie du code source d'OTF**, autour de laquelle on développe tout l'outil. C'est une **preuve de concept, du code jetable** : on n'y suit **pas** les fichiers CLAUDE.md, les autres fichiers .md ni les « skills » fournis par les développeurs d'OTF. Une fois terminée, elle est **relue et revue de fond en comble** avec les outils des développeurs d'OTF, et **en partie refaite par eux**, selon une segmentation à définir.
+3. **Après la preuve de concept, une phase d'architecture technique** : ce qu'on reprend tel quel dans le code d'OTF, ce qu'il faut réarchitecturer par rapport à l'existant.
+4. **Canal de discussion** : un **dépôt GitHub privé appartenant à OTF**, pour que le Claude de François et celui d'OTF se parlent par écrit, sans risque de fuite sur notre dépôt public ; OTF enverra sans doute un fichier .md pour s'y connecter (D-143, méthode : [canal-github-otf.md](canal-github-otf.md)).
+
+**Réponses aux questions du § 4** :
+| Question | État | Réponse [F] |
+|---|---|---|
+| 1. Voie 3 dans le nouveau cadre | **répondue** | intégration au code source d'OTF, par une preuve de concept sur une copie de son code, puis architecture technique et reprise en partie par OTF |
+| 2. Ce qu'OTF prévoit déjà | **répondue autrement** | la planification et le stock collectifs, les tournées et la préparation se font **dans notre preuve de concept** (François) ; la feuille de route d'OTF n'a pas été détaillée |
+| 3. Interlocuteur et canal | **répondue** | sur le dépôt privé, le **Claude d'OTF dédié à l'open source** répond ; derrière lui, l'équipe officielle d'OTF |
+| 4. Écrit pour l'API | ouverte, **moins urgente** | non abordée ; l'outil s'intégrant au code d'OTF, la preuve de concept n'a plus besoin de l'API |
+| 5. Licence et propriété | **en partie** | licence : on suit les règles d'OTF ; l'option B (contribution rémunérée, D-030) n'a pas été abordée |
+| 6. Technique | **répondue** | la preuve de concept se fait dans la technique d'OTF (copie de son code) ; **reprendre notre code actuel du Cageot dans cette copie, c'est à nous de le faire** |
+| 8. Fonctions de la vente | **en partie** | la **facturation au nom des fermes** (la ferme sur chaque ligne de la facture du client, les factures d'apport) est **gérée par OTF**, parce qu'elle touche à la réglementation ; le reste de la liste n'a pas été abordé |
+| 10. Offre et prix pour une association | **en partie** | le type de structure « groupement de producteurs » n'est **probablement pas adapté** ; de nouveaux types pourront être ajoutés, à voir à la phase d'architecture technique ; abonnement unique ou par ferme : non abordé |
+| 11. Exploitation | **en partie** | OTF relira et refera une partie de l'outil ; qui maintient quoi : avec la segmentation, à définir |
+| 14. Boutique collective et produit commun | **en partie** | facturation des fermes : OTF ; la répartition suit la planification collective, donc la preuve de concept (lecture de Claude, à confirmer) |
+| 17. Voie 3 hors du parcours public | **répondue** | oui : un travail commun, par le dépôt privé d'OTF, plutôt que par le seul parcours public de Construire |
+| 12, 13, 15 (bêta de l'écriture, accès pour plusieurs structures, plafonds d'appels) | ouvertes, **moins urgentes** | non abordées ; elles ne reviennent que pour ce qui resterait hors d'OTF |
+| 7, 9, 16 | déjà traitées (§ 6, § 7) | — |
+
+**Ce que cela change pour nous** [S] : voir D-142 et la roadmap révisée le 18/12/2026 (§ 2, étapes 10 à 14). En bref : D-032 est remplacée (la preuve de concept ne se fait plus en module à part relié par l'API, mais dans une copie du code d'OTF ; l'objection à la « voie 2 » portait sur une copie mise en service et maintenue seuls, ce qui n'est pas le cas d'une preuve de concept jetable) ; l'étape 10 (lien par l'API) passe au second plan ; l'étape 12 (contributions par le parcours public) est remplacée par le travail commun sur le dépôt privé ; deux étapes nouvelles : la preuve de concept (13) et l'architecture technique (14). Restent à trancher par François : où vit la copie du code d'OTF (Q-075) et ce que devient le code actuel du Cageot, en particulier le remplacement rapide de Zandoly (Q-076).

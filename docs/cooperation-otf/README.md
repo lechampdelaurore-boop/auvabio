@@ -83,6 +83,8 @@ Trois modèles dans [modeles/](modeles/) :
 - [modele-contrat.md](modeles/modele-contrat.md) : plan du contrat d'échange avec les trois marques et le journal de versions.
 - [modele-decisions.md](modeles/modele-decisions.md) : page de décisions numérotées `CO-01`, `CO-02`… (CO = coordination OTF), à ne pas mélanger avec nos `D-xxx`.
 
+**Mise à jour du 18/12/2026 (D-142, D-143)** : le Cageot est intégré au code source d'OTF (preuve de concept dans une copie de son code) ; les échanges avec OTF passent par un dépôt GitHub privé d'OTF ([canal-github-otf.md](canal-github-otf.md)) ; ce qui suit sur « notre dépôt actuel » vaut pour nos registres seulement.
+
 Où ils vivent : **décision de François (30/11/2026, question A, précisée le même jour) : tout dans le même dépôt, notre dépôt actuel, pour des échanges les plus fluides et automatisés possible ; aucun second dépôt.** Dossier `docs/cooperation-otf/`. OTF y commente, ouvre des demandes et propose par PR ; un accès en écriture ne lui est donné que sur invitation expresse de François. OTF voit aussi nos registres (déjà publics). Raisons de notre première recommandation, à garder en tête : OTF n'a pas dit utiliser GitHub (question 1 du § 8) ; le dépôt commun devra être public et sous la même règle « aucune donnée réelle ». Ancienne proposition : dossier `docs/cooperation-otf/`, parce que le dépôt est déjà public, relu et sauvegardé ; OTF reçoit les pages par le canal qu'il choisit et répond par écrit ; ses réponses sont recopiées (sans adresse) et datées. Aucun second dépôt n'est créé.
 
 ## 5. Règle de fusion et de surveillance
@@ -162,6 +164,6 @@ Cette page ne tranche pas Q-052.
 **Mise à jour du 17/12/2026.** Q-052 a été tranchée le 4/12/2026 (D-033 : chemin A, un « nouveau Zandoly » indépendant). Depuis D-129, la suite se lit en deux jalons (ROADMAP § 2) : le jalon 1 (remplacer Zandoly) ne dépend pas d'OTF ; les étapes 3 à 9 de cette méthode servent le jalon 2 (la vente passe de Socleo à OTF). Les étapes 4 à 7 peuvent commencer sur la structure de test sans attendre OTF (ROADMAP 10.2 à 10.4, Q-071 et Q-072).
 
 ## 10. Questions pour François (une à la fois)
-- A. **Tranchée le 30/11/2026 : tout dans notre dépôt actuel** (pas de second dépôt).
+- A. **Tranchée le 30/11/2026 : tout dans notre dépôt actuel** (pas de second dépôt). **Remplacée le 18/12/2026 pour les échanges avec OTF (D-143)** : canal sur un dépôt GitHub privé d'OTF, méthode dans [canal-github-otf.md](canal-github-otf.md) ; nos registres restent dans notre dépôt.
 - B. **Tranchée le 30/11/2026 : autorisation pour le dossier `docs/cooperation-otf/`** (voir § 5).
 - C. **Tranchée le 30/11/2026 : points du § 7 acceptés comme base, sans juriste pour l'instant.** Le juriste n'est consulté que si OTF propose un accord qui engage l'association ; le bureau valide tout engagement (§ 7).
