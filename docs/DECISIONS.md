@@ -1197,6 +1197,7 @@ Demande de François (18/12/2026) : « tirer les conclusions et la méthode de t
 - **Rien n'est fait à l'extérieur** : aucun message à OTF, aucun code, aucune bascule de licence.
 Raison : sans méthode écrite, la preuve de concept risquait de refaire ce qu'OTF a déjà, de ne pas se terminer, ou de produire un code que personne ne peut relire ; une suite visible jusqu'à la bascule évite de promettre une date que nous ne maîtrisons pas.
 Tranché par : François pour les décisions du rendez-vous (D-142 à D-144) et pour la demande ; conclusions et choix de méthode proposés par Claude (règle 4 du projet), à revoir par François quand il le veut.
+Complément du 18/12/2026 au soir : François a retenu le texte proposé pour les instructions du projet, dans une forme plus courte (volet C, ajout à la règle 5, ajout à la règle 8) ; elles ont été mises à jour le jour même et relues ensuite. Q-076 est répondue (D-151) ; règles PC-16 et PC-17 ajoutées (D-152).
 
 ## D-150 — Roadmap révisée après les conclusions du rendez-vous : cinq phases, étapes 13 et 14 découpées, étapes 15 et 16 inscrites (18/12/2026)
 Application de D-149 à la roadmap et aux registres (demande de François du 18/12/2026).
@@ -1205,3 +1206,30 @@ Application de D-149 à la roadmap et aux registres (demande de François du 18/
 - **Pas touché** : `logiciel/` et son fichier README, qui dépendent de la réponse à Q-076 ; le budget, qui se revoit à la sous-étape 14.4 ; les fiches F01 à F26, qui restent la référence telles quelles.
 Raison : la roadmap fait foi ; elle doit montrer la suite jusqu'au jour où l'association quitte Zandoly et Socleo, et dire ce qui attend qui.
 Tranché par : Claude (18/12/2026), par application de D-142 à D-144 et de D-149, à la demande de François ; les étapes 15 et 16 et l'ordre des sous-étapes sont des propositions que François peut changer.
+
+## D-151 — Une seule bascule : Zandoly et Socleo restent jusqu'à ce que Le Cageot, version modifiée d'OTF, les remplace tous les deux (18/12/2026) — répond à Q-076, révise les jalons de D-129
+François, le 18/12/2026 au soir, en deux messages (dictés ; noms d'outils corrigés) :
+- « Opérationnellement, on garde Zandoly et Socleo jusqu'à ce que l'outil, Le Cageot, soit utilisable à 100 % » ; il remplacera les fonctions de Zandoly et de Socleo à la fois, et il sera « une version d'OTF modifiée ».
+- « Il n'y aura probablement pas d'étape intermédiaire hybride où Le Cageot remplacera Zandoly. En fait, il remplacera d'un coup Zandoly et Socleo. »
+Conséquences :
+- **Jalon 1 de D-129 (« Le Cageot remplace Zandoly ») abandonné.** Le jalon 2 se fond dans la phase 5 de la roadmap (étape 16), qui devient la seule bascule.
+- **Q-076 répondue** : le code actuel (`logiciel/`) n'est pas mis en service ; il est gelé et sert de modèle à la preuve de concept, comme le recommandait la question. Sont donc sans objet tels quels : la mise en service du lot 13 du premier chantier, l'essai de l'hébergeur prévu par D-047 pour ce code, et le budget d'hébergement écrit pour lui (à revoir à la sous-étape 14.2).
+- Les volets A et B (aide à l'employé de la coordination, procédures, recopie, veille des prix) servent plus longtemps : jusqu'à la bascule.
+- Le mot « probablement » est de François : il peut y revenir.
+À savoir [lecture de Claude] :
+- Quitter deux outils d'un seul coup est plus lourd à préparer qu'une bascule en deux temps. Parades déjà inscrites à l'étape 16 : nouvelle répétition générale vers la cible, marche en parallèle avant l'arrêt des anciens outils ; Q-057 (pilote ou toutes les fermes à la fois) reste à poser au bureau.
+- « Utilisable à 100 % » demande une liste : les fonctions de Zandoly et de Socleo dont l'association se sert. Elle s'écrit à l'étape 14, à partir des cartes des outils (docs/outils/) et du cahier des charges.
+Raison : éviter à la coordination et aux fermes deux changements d'outil de suite, et un outil intermédiaire à héberger et à maintenir.
+Tranché par : François (18/12/2026).
+
+## D-152 — François garde la main sur les interfaces ; un serveur d'essai dès maintenant (18/12/2026)
+Demande de François, le 18/12/2026 au soir : garder la main sur les interfaces de la preuve de concept, avec un hébergement temporaire (il pensait à son compte Cloudflare) où il essaie les écrans et les fait essayer à l'employé de la coordination et au chauffeur-livreur.
+- **État de départ, vérifié** : OTF n'a été installé que dans l'environnement de travail temporaire de Claude (17/12/2026), que personne ne peut ouvrir depuis son navigateur. Cloudflare ne peut pas héberger OTF lui-même (base de données à garder sur disque ; sa documentation dit que le disque de ses conteneurs repart à neuf à chaque arrêt), ce qui rejoint D-047 ; il peut servir d'accès verrouillé devant un serveur placé ailleurs, gratuitement jusqu'à 50 personnes d'après sa page de tarifs.
+- **Trois façons présentées** : maquettes d'abord, puis serveur d'essai aux premiers vrais écrans (recommandée par Claude) ; serveur d'essai tout de suite ; maquettes et captures seulement.
+- **Choix de François : le serveur d'essai tout de suite.** Il demande d'abord au développeur d'OTF s'il a un serveur qui peut servir à cela ; sinon il loue un petit serveur, à ses frais (« quelques euros par mois » ; prix non vérifié). L'accès n'est pas limité à trois personnes : il peut l'ouvrir à quelques producteurs, pour qu'ils essaient leurs propres écrans.
+- **Règles** (méthode, PC-16, PC-17 et § 5 bis) : aucun écran tenu pour acquis sans la validation de François ; données inventées seulement ; accès verrouillé, ouvert par François lui-même à chaque personne, Claude ne voyant ni adresse électronique, ni mot de passe, ni clé ; mise à jour à chaque lot depuis le dépôt de la copie ; les personnes qui essaient peuvent obtenir le code source de la copie (licence d'OTF ; lecture de Claude, pas un avis juridique) ; serveur jetable, supprimé à la fin de la preuve de concept.
+- **Écart avec D-047**, qui prévoyait aucun frais pendant le développement : François accepte une petite location à ses frais ; rien n'est demandé à l'association.
+- **Pas vérifié** : le prix du serveur ; le nom de domaine et ses sous-domaines (sous-étape 13.0).
+- **En attente** : la réponse d'OTF. La question est partie au développeur d'OTF le 18/12/2026, par courriel, sur ordre de François, qui a relu le texte.
+Raison : les interfaces sont ce que la coordination, le chauffeur-livreur et les fermes utiliseront tous les jours ; François veut les juger sur le vrai logiciel, au téléphone et à l'ordinateur, et non sur la seule description d'un lot.
+Tranché par : François (18/12/2026) ; règles de détail proposées par Claude (règle 4 du projet), à revoir par François quand il le veut.
