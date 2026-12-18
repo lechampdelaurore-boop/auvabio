@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18 (soir : table de correspondance entre les objets du Cageot et ceux d'OTF, première version, D-154)
+- docs/cooperation-otf/table-correspondance-otf.md (nouveau) ; docs/DECISIONS.md (D-154) ; docs/ROADMAP.md (étape 13, § 2 phase 1, § 3.14 sous-étape 13.0) ; docs/ETAT_DU_PROJET.md ; docs/cooperation-otf/methode-preuve-de-concept.md (§ 10) ; AGENTS.md (registres).
+- Aucun code ; rien envoyé à OTF ; aucune ligne du code d'OTF recopiée ; aucune donnée réelle.
+
 ## 2026-12-18 (pas de consigne facturée aux fermes, Q-079 réglée, D-153)
 - docs/cahier-des-charges/F18-caisses-consignees.md (F18-R25, § 9) ; questions-ouvertes.md (Q-014, Q-079) ; DECISIONS.md (D-153 ; numéro d'abord donné par erreur : D-149, déjà pris) ; ETAT_DU_PROJET.md.
 - Aucun code ; aucune donnée réelle.

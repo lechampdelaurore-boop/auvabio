@@ -1239,3 +1239,14 @@ Tranché par : François (18/12/2026) ; règles de détail proposées par Claude
 - **Inscrit** : F18-R25 ; Q-079 réglée. Les caisses prêtées aux fermes gardent leur solde suivi (F18-R02, F18-R05), sans ligne de consigne ; la consigne (D-145, D-147, D-148) ne vise que les clients.
 Raison : le pense-bête demande déjà aux fermes d'emprunter le minimum et de ramener leurs surplus ; on regardera les soldes avant d'aller plus loin.
 Tranché par : François (18/12/2026).
+
+## D-154 — Table de correspondance entre les objets du Cageot et ceux d'OTF, première version (18/12/2026)
+Demande de François, le 18/12/2026 : « tu peux commencer la correspondance sans code » (sous-étape 13.0 de la roadmap, D-149, D-150).
+- **Livrable** : docs/cooperation-otf/table-correspondance-otf.md. Pour chaque objet du modèle des données du Cageot, la table d'OTF qui lui répond et une marque : « OTF l'a », « en partie », « à créer », « sans objet » (l'objet n'existait que parce que Le Cageot était à part d'OTF).
+- **Source** : copie publique du code d'OTF, commit du 16/12/2026, la dernière publiée à la lecture ; schémas des tables (`<package>.yml`) et code. Les consignes d'OTF pour les assistants ont été lues comme une documentation, sans être appliquées (PC-03). Rien n'a été vu à l'écran : les lignes « OTF l'a » et « en partie » seront revues sur la copie installée.
+- **Résultat** : 71 lignes ; 3 « OTF l'a », 35 « en partie », 28 « à créer », 4 « sans objet », une hors de la preuve de concept (facturation des fermes, faite par OTF, D-142).
+- **Choix de méthode de Claude** (règle 4 du projet : ni métier, ni budget, ni contact extérieur), à revoir par François quand il le veut : dans la copie, suivre les conventions d'OTF (identifiants, nombres décimaux, toute donnée rangée sous une structure) et garder nos règles là où elles protègent (pas d'effacement, historique, colis entiers) ; lectures provisoires des neuf points d'architecture A-01 à A-09 (§ 4 du document), à convenir avec OTF à l'étape 14.
+- **Rien n'est envoyé à OTF** : les points A-01 à A-09 sont techniques ; ils iront sur le canal (D-143) une fois ouvert, après vérification qu'ils n'ont pas leur réponse dans la documentation ou le code d'OTF.
+- **Reste de la sous-étape 13.0**, inchangé : canal, lieu de la copie (Q-075), copie installée, serveur d'essai (D-152), consignes d'OTF mises de côté, jeu inventé du groupement, ordre des lots ; la lecture du socle et le travail sans réseau sont amorcés (A-02, A-09).
+Raison : la table dit, avant tout code, ce que la preuve de concept reprend d'OTF et ce qu'elle crée (PC-05, PC-06) ; elle fera partie du dossier remis à OTF (méthode, § 8).
+Tranché par : François pour la demande (18/12/2026) ; contenu et lectures provisoires par Claude.
