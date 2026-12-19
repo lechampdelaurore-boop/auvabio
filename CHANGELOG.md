@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 (lot 13.3 de la preuve de concept codé et fusionné, D-166)
+- docs/DECISIONS.md (D-166, avec l'accord permanent de fusion de François) ; docs/ROADMAP.md (étape 13, sous-étape 13.3) ; docs/ETAT_DU_PROJET.md ; docs/cooperation-otf/table-correspondance-otf.md (§ 4, choix du lot 13.3) ; docs/cooperation-otf/jeu-invente-groupement.md (§ 6).
+- Le code est dans le dépôt privé de secours, hors de ce dépôt ; aucun code ici ; aucune donnée réelle ; rien envoyé à OTF.
+
 ## 2026-12-19 (facturation au nom des fermes vérifiée dans le code d'OTF, D-165)
 - docs/DECISIONS.md (D-165) ; outils/ecart-otf-vente.md (§ 1 et § 5) ; cooperation-otf/table-correspondance-otf.md (§ 1, A-06) ; ETAT_DU_PROJET.md.
 - Aucun code ; aucune ligne du code d'OTF recopiée ; aucune donnée réelle.
