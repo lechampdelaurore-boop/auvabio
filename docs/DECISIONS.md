@@ -1250,3 +1250,12 @@ Demande de François, le 18/12/2026 : « tu peux commencer la correspondance san
 - **Reste de la sous-étape 13.0**, inchangé : canal, lieu de la copie (Q-075), copie installée, serveur d'essai (D-152), consignes d'OTF mises de côté, jeu inventé du groupement, ordre des lots ; la lecture du socle et le travail sans réseau sont amorcés (A-02, A-09).
 Raison : la table dit, avant tout code, ce que la preuve de concept reprend d'OTF et ce qu'elle crée (PC-05, PC-06) ; elle fera partie du dossier remis à OTF (méthode, § 8).
 Tranché par : François pour la demande (18/12/2026) ; contenu et lectures provisoires par Claude.
+
+## D-155 — Infographie de la roadmap, tenue à jour à chaque fusion (19/12/2026)
+Demande de François, le 19/12/2026 : une infographie « intimement liée à l'état de la roadmap réelle », facile à retrouver dans ses artefacts, pour savoir exactement où on en est et quelles sont les étapes d'après, avec « un protocole pour qu'elle soit à jour tout le temps ».
+- **Livrable** : un artefact privé du compte de François, « Roadmap du Cageot », épinglé dans sa barre latérale (lien dans la mémoire du projet, pas dans ce dépôt public). Il montre les cinq phases en ligne de métro avec la phase en cours, ce qui attend François, ce qu'on attend des autres, le détail de la phase en cours, les lots de la preuve de concept, les étapes menées en parallèle (volets A et B) et celles mises de côté.
+- **Source** : docs/ROADMAP.md (tableau et § 2), docs/ETAT_DU_PROJET.md (« Où on en est », « Actions en attente de François »), à l'état de main après la PR 178 (D-154). Aucune donnée réelle.
+- **Protocole** (AGENTS.md, section « Infographie de la roadmap ») : un seul bloc de données dans la page ; mise à jour par le fil qui fusionne une PR changeant l'état d'une étape ou une action attendue, juste après la fusion vérifiée ; contrôle à la reprise de chaque fil et à chaque « 333 » ; le dépôt fait foi en cas d'écart.
+- **Choix de Claude** (règle 4 du projet : ni métier, ni budget, ni contact extérieur), à revoir par François quand il le veut : mise à jour portée par les fils plutôt que par une tâche planifiée quotidienne, pour ne pas lancer une session chaque jour sans besoin (règle 13, économie de moyens) ; la page ne lit pas le dépôt en direct, la plateforme des artefacts bloquant tout appel réseau.
+Raison : les registres sont longs ; François veut voir d'un coup d'œil où en est le projet sans relire le dépôt, et la page ne vaut que si elle suit le dépôt.
+Tranché par : François pour la demande (19/12/2026) ; forme et protocole par Claude.
