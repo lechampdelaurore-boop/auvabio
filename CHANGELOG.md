@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 (liste « utilisable à 100 % », D-159)
+- docs/cahier-des-charges/utilisable-a-100.md (nouveau) ; docs/cahier-des-charges/README.md ; docs/DECISIONS.md (D-159) ; docs/ROADMAP.md (étape 14, § 3.15, § 3.17) ; docs/cooperation-otf/methode-preuve-de-concept.md (§ 11) ; docs/ETAT_DU_PROJET.md ; AGENTS.md (registres).
+- Aucun code ; rien envoyé à OTF ; aucune donnée réelle.
+
 ## 2026-12-19 (recopie de la mercuriale : même référence dans les deux outils, import réduit, D-158)
 - docs/outils/recopie-zandoly-socleo.md ; docs/DECISIONS.md (D-158) ; docs/ROADMAP.md (étape 8) ; docs/ETAT_DU_PROJET.md ; docs/outils/socleo.md, couverture.md ; questions-ouvertes.md (Q-053).
 - Aide intégrée de Socleo et liste des produits lues en lecture seule, après connexion de François ; aucun code ; rien saisi ni importé ; aucune donnée réelle.
