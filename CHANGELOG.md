@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 (étude de la recopie de la mercuriale de Zandoly vers Socleo, étape 8, D-156)
+- docs/outils/recopie-zandoly-socleo.md (nouveau) ; docs/DECISIONS.md (D-156) ; docs/ROADMAP.md (étape 8, § 3.8) ; docs/ETAT_DU_PROJET.md ; docs/outils/README.md, zandoly.md, socleo.md, couverture.md ; docs/kit-romain/1-zandoly.md ; docs/cahier-des-charges/questions-ouvertes.md (Q-053).
+- Aucun code ; rien saisi, importé ni demandé dans Zandoly ou Socleo ; table de correspondance des produits hors dépôt ; aucune donnée réelle.
+
 ## 2026-12-19 (infographie de la roadmap et protocole de mise à jour, D-155)
 - AGENTS.md (nouvelle section « Infographie de la roadmap ») ; docs/DECISIONS.md (D-155) ; docs/ETAT_DU_PROJET.md.
 - L'infographie elle-même est un artefact privé du compte de François, hors dépôt. Aucun code ; aucune donnée réelle.

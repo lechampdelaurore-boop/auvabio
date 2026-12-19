@@ -68,12 +68,12 @@ Cinq raccourcis en haut, puis quatre cartes de liens.
 - ≈ 27 familles (ratatouille, légumes feuilles, pommes de terre tendres ou fermes, légumes racines, alliacées, crudités, choux, pommes, courges…).
 
 ## Ce qui n'apparaît pas
-Facturation, tournées, clients (Socleo). Origine des ventes du rapport répartition : inconnue. Export fichier ou API : inconnus.
+Facturation, tournées, clients (Socleo). Origine des ventes du rapport répartition : inconnue. Export fichier : la mercuriale et les autres rapports rattachés aux offres s'exportent en tableur (CSV ou Excel) avec le rôle « coordinateur », pas avec le rôle « producteur » (configuration lue le 19/12/2026 dans la copie de la base ; bouton à voir une fois à l'écran) ; lectures automatiques possibles par l'interface de programmation du logiciel de base (Frappe) depuis une session ouverte. Voir [recopie-zandoly-socleo.md](recopie-zandoly-socleo.md).
 
 ## Tâches probables liées à Zandoly (pour l'étape 1)
 1. Tenir le référentiel et ouvrir la campagne. 2. Relancer les fermes qui n'ont pas soumis leur offre. 3. Valider les offres, corriger les prix. 4. Produire la mercuriale de la date de livraison. 5. Recopier la mercuriale dans Socleo. 6. Suivre planifié / offert / vendu. 7. Gérer les comptes.
 
 ## Questions ouvertes
-Qui valide les offres et quand ? Comment sont fixés les prix ? D'où viennent les ventes du rapport répartition ? Existe-t-il un export ou une API ? Rôle précis du stock longue conservation ? Droits de chaque type de compte ? Sens de « (Conversion) » dans les noms de produits ?
+Qui valide les offres et quand ? Comment sont fixés les prix ? D'où viennent les ventes du rapport répartition ? Rôle précis du stock longue conservation ? Droits de chaque type de compte ? Sens de « (Conversion) » dans les noms de produits ?
 
 Dernière vérification sur le vrai outil : 14/11/2026 (lecture seule, partielle).

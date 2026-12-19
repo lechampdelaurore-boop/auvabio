@@ -16,7 +16,7 @@ Recherche en haut : « Rechercher (Ctrl + G) ». Sur une fiche, le bouton **Enre
 
 ## Les écrans utiles
 - **Consultation des offres** : qui propose quoi pour une date de livraison. Filtres : date de livraison, famille, produit, ferme, débouché. Attention : le filtre « Débouché » ne propose pas « Maraîchers », alors qu'une offre peut porter ce débouché [vu le 30/11] : ces offres peuvent passer inaperçues. Bouton « Mercuriale » pour basculer. [vu]
-- **Mercuriale** : la même chose avec le prix. C'est la sortie la plus proche de ce qu'on recopie dans Socleo. [vu] **Piège** : la colonne « Total » est en kilos ou en unités (colis × contenance), pas en euros, et la ligne de total du bas additionne des prix unitaires : elle n'a aucun sens. Recopier ligne par ligne, jamais à partir des totaux. [vu le 30/11]
+- **Mercuriale** : la même chose avec le prix. C'est la sortie la plus proche de ce qu'on recopie dans Socleo. [vu] **Piège** : la colonne « Total » est en kilos ou en unités (colis × contenance), pas en euros, et la ligne de total du bas additionne des prix unitaires : elle n'a aucun sens. Recopier ligne par ligne, jamais à partir des totaux. [vu le 30/11] Avec un compte de coordination, le menu du rapport doit proposer **Exporter** (fichier CSV ou Excel) [doc : configuration de Zandoly, à vérifier à l'écran].
 - **Rapport répartition** : par période et débouché, compare planifié, offert et vendu par ferme et par produit, avec le rapport ventes / planification. [vu]
 - **Rapport planification** : quantités prévues, par mois ou par semaine. Lent (jusqu'à environ 10 secondes). [vu]
 - **Liste des offres** : une ligne par offre, identifiant `AAAAMMJJ-FERME`, statut **Brouillon** ou **Soumis**. Filtres : date de livraison, débouché, producteur. [vu]
@@ -40,4 +40,4 @@ Recherche en haut : « Rechercher (Ctrl + G) ». Sur une fiche, le bouton **Enre
 - **Offres reçues par le formulaire de secours** : elles ne sont pas dans Zandoly. Avant de recopier ou de répartir, les rapprocher de celles de Zandoly : le 30/11, il y avait des lignes présentes d'un seul côté, des quantités différentes et des doublons possibles. En cas d'écart, demander à la ferme laquelle fait foi.
 
 ## Ce qu'on ne sait pas encore
-Qui valide les offres et quand ; comment les prix sont fixés ; s'il existe un export ou une API ; le rôle précis du stock longue conservation ; les droits de chaque type de compte ; le sens de « (Conversion) ».
+Qui valide les offres et quand ; comment les prix sont fixés ; le rôle précis du stock longue conservation ; les droits de chaque type de compte ; le sens de « (Conversion) ».

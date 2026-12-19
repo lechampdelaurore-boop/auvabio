@@ -42,6 +42,8 @@ Règle suivie : une chose lisible est lue. Seuls restent « non vus » les élé
 | Notes des autres prestataires de paiement, manuel de nom de domaine | | non reçus ; peu utiles au cadrage |
 | Guide de facturation électronique | | article de l'aide, déjà lu (rubrique Facturation électronique) |
 
+Complément du 19/12/2026 (étape 8) : l'aide complète n'est plus publique (elle est dans l'interface, après connexion) ; lus sur le site public de Socleo : « Exporter les quantités disponibles des fournisseurs », « Calcul de la quantité disponible des produits », « Import des références externes », « Nouvelles actions de masse sur les produits » ; relu le manuel technique Circuit ouvert 2.4.0 (action SET_PRODUITS). À relire après connexion : le chapitre « Exporter et importer les produits » (colonnes exactes), dont nos notes n'ont pas gardé le détail.
+
 Limite : l'aide décrit l'offre complète de Socleo. Certaines fonctions sont « sur demande » ou réservées à certaines offres ; sans compte administrateur, on ne sait pas lesquelles sont activées chez nous.
 
 ## 2. Documentation d'Ouvre ta ferme : 49 pages, toutes lues en entier

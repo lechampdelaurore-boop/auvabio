@@ -18,6 +18,7 @@ Ces fiches décrivent à quoi sert chaque outil, ses menus, ses écrans, ses bou
 | [socleo.md](socleo.md) | Socleo (site de l'association) | commandes, stock, tournées, facturation, membres |
 | [otf-vente.md](otf-vente.md) | Ouvre ta ferme (OTF), partie vente | outil cible, boutiques, clients, produits, facturation, API |
 | [ecart-otf-vente.md](ecart-otf-vente.md) | OTF (code publié et installation locale) | étude d'écart du 17/12/2026 : ce qu'OTF fait déjà, autrement ou pas pour notre vente |
+| [recopie-zandoly-socleo.md](recopie-zandoly-socleo.md) | Zandoly → Socleo | étude du 19/12/2026 : recopier la mercuriale par export, classeur et import (étape 8) |
 | [comparatif.md](comparatif.md) | Zandoly + Socleo face à OTF | ce que chacun fait ou non, défauts, besoins du module |
 | [couverture.md](couverture.md) | Les trois outils | liste de tout ce qui a été lu et parcouru, et de ce qui reste non vu |
 

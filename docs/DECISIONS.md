@@ -1259,3 +1259,14 @@ Demande de François, le 19/12/2026 : une infographie « intimement liée à l'�
 - **Choix de Claude** (règle 4 du projet : ni métier, ni budget, ni contact extérieur), à revoir par François quand il le veut : mise à jour portée par les fils plutôt que par une tâche planifiée quotidienne, pour ne pas lancer une session chaque jour sans besoin (règle 13, économie de moyens) ; la page ne lit pas le dépôt en direct, la plateforme des artefacts bloquant tout appel réseau.
 Raison : les registres sont longs ; François veut voir d'un coup d'œil où en est le projet sans relire le dépôt, et la page ne vaut que si elle suit le dépôt.
 Tranché par : François pour la demande (19/12/2026) ; forme et protocole par Claude.
+
+## D-156 — Recopie de la mercuriale de Zandoly vers Socleo : classeur d'abord, import de Socleo après essai, API écartée (19/12/2026)
+Étape 8 de la roadmap, lancée sur l'accord de François (19/12/2026 : « Vas-y, fais tout »), réglage Opus 5.5 · Élevé vérifié. Étude : docs/outils/recopie-zandoly-socleo.md.
+- **Ce qui est recopié** : la mercuriale (quantité à publier = offres des fermes + stock du bâtiment, et tarif fournisseur), produit par produit, trois fois par semaine. Pas de commandes : l'import de commandes de Socleo est hors sujet.
+- **Établi** : la mercuriale de Zandoly est un rapport exportable en tableur par le rôle « coordinateur » (configuration de Zandoly, copie du 5/12/2026) ; Socleo exporte les niveaux de stock et les disponibilités par fournisseur, met à jour ses produits par fichier avec un test sans effet, et son API sait mettre à jour quantité et tarif fournisseur (manuel 2.4.0).
+- **Retenu** (recommandation de Claude, règle 4 du projet : ni métier, ni budget, ni contact extérieur) : 1) un classeur hors dépôt qui fait la somme et la correspondance des produits et ne montre que les lignes à changer (niveau 1, sans rien relier) ; 2) le fichier d'import de produits de Socleo, seulement après un essai à blanc d'une ligne (« Tester le fichier », aucune option cochée), fait par une personne connectée elle-même (niveau 2).
+- **Écarté** : l'API de Socleo (D-092, D-093 : aucun temps passé à se relier à Socleo ; contact avec Socleo, clé, programme à héberger) et la saisie directe des fermes dans Socleo (réponse de François à Q-021). François peut rouvrir l'une ou l'autre.
+- **Table de correspondance** produits Zandoly → références Socleo : commencée hors dépôt ; l'« ancien code » de Zandoly semble être la référence de Socleo, à confirmer dans Socleo.
+- Le pré-remplissage par l'assistant (D-114) n'est pas modifié ; le classeur fait le même calcul sans consommer le forfait de l'assistant.
+Raison : supprimer la lecture croisée et la somme à la main tout de suite, sans toucher aux outils ni dépendre de personne, pour une durée inconnue (D-151) ; ne supprimer la saisie que lorsque l'import est prouvé sans danger.
+Tranché par : Claude (19/12/2026), option recommandée ; modifiable par François.
