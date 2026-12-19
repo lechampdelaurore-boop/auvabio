@@ -101,7 +101,7 @@ Chaque ligne dit aussi le **lot** de la preuve de concept où l'objet se traite 
 | Ventes estimées | `crop/plant/plant.yml` : `Forecast` (prévisionnel d'une structure : saison, espèce, unité, quantité, part et prix professionnels) | en partie | pas de quantité par mois |
 | Lot de planification, part de lot, demande de lot | rien. Voisin : un groupe peut lire les plans de culture des fermes qui l'acceptent (`Affiliation.shareProduction`) et les mises en culture d'une ferme portent leurs récoltes attendues par mois ou par semaine (`crop/series/series.yml`, `Cultivation.harvestMonthsExpected`) | à créer | à convenir : nos parts de lot lisent-elles un jour les plans de culture des fermes dans OTF ? (A-03) |
 | Aléa de planification | rien | à créer | |
-| Ventes de la semaine (lot 10 bis, saisies à la main faute de lire Socleo) | les ventes d'OTF elles-mêmes (`selling.yml`, `Sale`, `Item`) | sans objet | dans la copie, on lit les ventes ; la saisie à la main n'a plus de raison d'être (à confirmer en 13.4) |
+| Ventes de la semaine (lot 10 bis, saisies à la main faute de lire Socleo) | les ventes d'OTF elles-mêmes (`selling.yml`, `Sale`, `Item`) | sans objet | dans la copie, on lit les ventes ; la saisie à la main n'a plus de raison d'être (retenu au lot 13.4, D-167, à confirmer avec OTF) |
 | Rapport « planifié, offert, vendu » | analyses de ventes d'OTF (`commercialisation/selling/lib/Analyze.l.php`) | en partie | le rapprochement avec la planification et les offres est à nous |
 
 ### 3.7 Stock collectif (lot 13.5)
@@ -175,6 +175,8 @@ Questions techniques nées de la table. Elles ne sont **pas envoyées** : elles 
 **Ce que le lot 13.2 a retenu (19/12/2026, D-164)** : des dates de vente à nous, sans lien encore avec les dates de boutique d'OTF (`shop\Date`), à rapprocher avec les commandes des clients ; un journal du groupement à nous plutôt que les historiques d'OTF (A-07) ; nos tables toujours dans la base commune (A-10).
 
 **Ce que le lot 13.3 a retenu (19/12/2026, D-166)** : un débouché se relie à une boutique pro d'OTF (`shop\Shop`) ; à la publication, une date de vente prend une livraison de cette boutique (`shop\Date`) et y écrit, produit par produit, une offre (`catalog\Offer`) avec son conditionnement, son prix et son disponible ; le stock se lit dans le stock des produits d'OTF (`Product.stock`) en attendant notre stock (lot 13.5) ; nos prix communs restent une table à nous, datée et jamais modifiée.
+
+**Ce que le lot 13.4 a retenu (20/12/2026, D-167)** : campagnes, ventes estimées, lots, parts, demandes et aléas sont des tables à nous, à côté de la saison et du prévisionnel d'OTF, sans lien encore avec ses plans de culture (A-03) ; un produit planifiable désigne un produit vendu de référence pour l'équivalent en colis ; le **vendu** du rapport se lit sur les ventes livrées dans OTF (`selling\Item`, converties par le conditionnement), ce qui remplace la saisie des ventes de la semaine mais ne dit pas quelle ferme a vendu ; l'offert se lit sur nos offres des dates de vente ouvertes.
 
 ## 4 bis. Relecture à l'écran (19/12/2026)
 Sur une installation locale d'OTF refaite le 19/12/2026 (même version `152b3aa`, base de démonstration, structure de démonstration, connexion par lien à usage unique, sans mot de passe ; [installation-locale-otf.md](installation-locale-otf.md)). Écrans vus : Fonctionnalités, Équipe et Rôles, Produits, Stocks, Catalogues, Clients, Ventes aux professionnels, Étiquettes de colisage, réglages de la Commercialisation.
