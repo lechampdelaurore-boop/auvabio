@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 (serveur d'essai commandé, lot 13.1 en attente d'OTF, D-159)
+- docs/DECISIONS.md (D-159) ; docs/ETAT_DU_PROJET.md (« Où on en est », actions en attente) ; docs/ROADMAP.md (§ 2, phase 1).
+- Aucun code ; ni nom de domaine, ni compte, ni numéro de commande, ni donnée réelle.
+
 ## 2026-12-19 (recopie de la mercuriale : même référence dans les deux outils, import réduit, D-158)
 - docs/outils/recopie-zandoly-socleo.md ; docs/DECISIONS.md (D-158) ; docs/ROADMAP.md (étape 8) ; docs/ETAT_DU_PROJET.md ; docs/outils/socleo.md, couverture.md ; questions-ouvertes.md (Q-053).
 - Aide intégrée de Socleo et liste des produits lues en lecture seule, après connexion de François ; aucun code ; rien saisi ni importé ; aucune donnée réelle.

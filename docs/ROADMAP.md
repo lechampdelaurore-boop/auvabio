@@ -46,7 +46,7 @@ Révision du 17/12/2026 (D-129), après l'ouverture du code d'OTF (D-126). La su
 
 | Phase | Étapes | Qui | Attend |
 |---|---|---|---|
-| 1. Préparer | 13.0 | OTF ouvre le canal ; François décide ; Claude prépare | le dépôt privé d'OTF et la façon de s'y connecter (D-143) ; le serveur d'essai (D-152) ; Q-075 réglée le 19/12/2026 (dépôt privé de secours, D-157) ; la table de correspondance : première version faite le 18/12/2026 (D-154) |
+| 1. Préparer | 13.0 | OTF ouvre le canal ; François décide ; Claude prépare | le dépôt privé d'OTF et la façon de s'y connecter (D-143) ; le serveur d'essai (D-152 ; commandé par François le 19/12/2026, pas encore livré, D-159) ; la réponse du développeur d'OTF, relancé le 19/12/2026, avant le lot 13.1 (D-159) ; Q-075 réglée le 19/12/2026 (dépôt privé de secours, D-157) ; la table de correspondance : première version faite le 18/12/2026 (D-154) |
 | 2. Prouver | 13.1 à 13.8 | nous | la phase 1 |
 | 3. Relire et dessiner | 14 | OTF et nous | que François juge la preuve suffisante pour la relecture |
 | 4. Intégrer | 15 | OTF et nous, selon le partage convenu | un plan d'intégration accepté par OTF et par François |
