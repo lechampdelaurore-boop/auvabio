@@ -1350,3 +1350,13 @@ François, 19/12/2026 à 20 h 35 UTC, après avoir envoyé au développeur d'OTF
 - **Reste** : la validation des écrans par François sur le serveur d'essai (PC-16).
 Raison : François demande d'enchaîner ; le lot suit l'ordre de la méthode (13.2 après 13.1) et ne dépend pas d'OTF.
 Tranché par : François pour le lancement (19/12/2026) ; choix provisoires et contenu par Claude.
+
+## D-165 — Facturation au nom des fermes : vérifié dans le code d'OTF (19/12/2026)
+François, 19/12/2026 : « il faudra que tu vérifies toi-même sur le code » (la question de D-139 sur la ferme par ligne et les factures d'apport). Vérifié par Claude dans la copie publique d'OTF (commit `152b3aa`, la dernière publiée ce jour), **dans le code seulement**, rien essayé à l'écran ; détail et chemins : docs/outils/ecart-otf-vente.md § 5.
+- **Ferme sur chaque ligne : en partie.** Une ligne de vente a un champ « Origine » en texte libre, repris du produit, modifiable ligne par ligne (écran et API). Ce n'est pas un lien vers une ferme.
+- **Ferme sur la facture du client : oui** : « Origine … » est toujours imprimé sur la ligne des documents. Avec une facture qui regroupe les ventes de la quinzaine ou du mois, la facture du client de l'exemple chiffré se fait déjà.
+- **Factures d'apport : non.** Rien ne regroupe ni ne facture par origine ; les « achats » d'OTF ne suivent que la marge ; pas d'autofacturation.
+- **Facture de la commission** à une ferme : possible comme une vente ordinaire (prestation, TVA à 20 %), montant calculé à la main.
+- **Corrige** : l'étude d'écart (§ 1), la table de correspondance (§ 1 point 6, A-06) et D-139 disaient qu'une ligne n'avait aucun champ pour la ferme ; elle a ce champ texte. Ce qui reste à construire, côté OTF (D-142) : le lien entre la ligne et une ferme, puis les factures d'apport avec la commission. Pour notre preuve de concept (13.6), la répartition peut déjà remplir ce champ avec le nom de la ferme.
+Raison : vérification à la source demandée par François.
+Tranché par : Claude (19/12/2026), pour le constat ; rien de métier n'est tranché.
