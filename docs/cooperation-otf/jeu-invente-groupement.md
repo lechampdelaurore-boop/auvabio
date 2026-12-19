@@ -11,7 +11,7 @@ Statut : **première version, 19/12/2026**, demande de François (« fais tout �
 - Par un script à nous, rangé dans nos dossiers de la copie (PC-05), qui passe par les fonctions de création d'OTF (les classes `Lib` de chaque module), jamais par du SQL écrit à la main : c'est la règle d'OTF pour toute écriture (CONTEXTE-IA.md § 5, « Façon de faire », lu comme une documentation, PC-03).
 - **Pas dans le « décor des tests » d'OTF** (`base/structure/lib/Fixture.l.php`) : ce décor sert aux tests d'OTF, existe aussi en production et demande de libérer des identifiants en production (base/structure/CLAUDE.md) ; il n'est pas fait pour un jeu de démonstration à nous.
 - Relançable sans doublon, comme la reprise de Zandoly (REP-11) : il n'écrit que ce qui manque.
-- Écrit avec le lot 13.1 (socle) : ce document en fixe le contenu à l'avance ; le lot 13.1 attend l'ouverture du canal avec OTF ou un « vas-y » de François.
+- Écrit avec le lot 13.1 (socle), le 19/12/2026 (D-163) : une commande de la copie le charge, relançable sans doublon ; le script du serveur d'essai la relance à chaque mise à jour. Le jeu y porte aussi les caisses, les sites et zones, les débouchés et les produits planifiables.
 
 ## 3. Le groupement
 | Objet | Valeur inventée | Chez OTF (lecture provisoire, point A-01 de la [table de correspondance](table-correspondance-otf.md)) |
