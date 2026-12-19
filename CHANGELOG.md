@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 (kit : recopie de la mercuriale par fichier, D-162)
+- docs/kit-romain/6-recopie-mercuriale.md (nouveau, « à vérifier ») ; docs/kit-romain/README.md ; docs/kit-romain/instructions.md ; docs/DECISIONS.md (D-162) ; docs/ROADMAP.md (§ 3.8, 8.4) ; docs/ETAT_DU_PROJET.md.
+- Aucun code ; rien saisi ni importé dans Socleo ; aucune donnée réelle.
+
 ## 2026-12-19 (liste « utilisable à 100 % », D-161)
 - docs/cahier-des-charges/utilisable-a-100.md (nouveau) ; docs/cahier-des-charges/README.md ; docs/DECISIONS.md (D-161) ; docs/ROADMAP.md (étape 14, § 3.15, § 3.17) ; docs/cooperation-otf/methode-preuve-de-concept.md (§ 11) ; docs/ETAT_DU_PROJET.md ; AGENTS.md (registres).
 - Aucun code ; rien envoyé à OTF ; aucune donnée réelle.

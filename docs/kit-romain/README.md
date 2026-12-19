@@ -1,6 +1,6 @@
 # Kit de l'assistant de Romain (volet A, étape 5)
 
-Version du 5/12/2026, complétée le 13/12/2026 (D-113 : aide à écrire et à calculer, modèles de messages), puis le 14/12/2026 (D-114 : essai de pré-remplissage dans le navigateur intégré). Ce dossier contient la partie publique du kit : un assistant Claude, dans le compte de Romain (abonnement à 20 €), qui l'aide à se servir de Zandoly et de Socleo, **en lecture seule** : il explique, Romain agit.
+Version du 5/12/2026, complétée le 13/12/2026 (D-113 : aide à écrire et à calculer, modèles de messages), puis le 14/12/2026 (D-114 : essai de pré-remplissage dans le navigateur intégré), puis le 19/12/2026 (D-162 : recopie de la mercuriale par fichier, à vérifier). Ce dossier contient la partie publique du kit : un assistant Claude, dans le compte de Romain (abonnement à 20 €), qui l'aide à se servir de Zandoly et de Socleo, **en lecture seule** : il explique, Romain agit.
 
 ## Contenu
 | Fichier | Rôle | Où le mettre dans Claude |
@@ -11,6 +11,7 @@ Version du 5/12/2026, complétée le 13/12/2026 (D-113 : aide à écrire et à c
 | `2-socleo.md` | Aide-mémoire de Socleo | Fichiers du projet |
 | `3-procedures.md` | Versions courtes des cinq procédures, toutes « à vérifier » | Fichiers du projet |
 | `4-modeles-messages.md` | Modèles de messages (mercuriale, fermes, clients, prospection) et liste des tâches du tableau des heures | Fichiers du projet |
+| `6-recopie-mercuriale.md` | Recopie de la mercuriale de Zandoly vers Socleo par fichier d'import : essai à blanc d'abord, tout « à vérifier » (D-162) | Fichiers du projet |
 | `5-pre-remplissage.md` | Règles de l'essai de pré-remplissage (D-114) | Instructions d'un **second** projet, dans l'application de bureau (voir plus bas), pas dans « Assistant AUVABIO » |
 
 Le kit prêt à charger (ces fichiers + la version remplie de `0-reperes-auvabio.md`) est tenu hors dépôt, dans l'espace privé du projet (`prive/kit-romain/`), parce qu'il contient des adresses, des heures et des noms. Les captures d'écran (D-008) le rejoindront quand elles existeront.
@@ -19,14 +20,14 @@ Taille totale visée : moins de 40 Ko, pour que chaque question de Romain coûte
 
 ## Ce que le kit n'est pas
 - **Aucune procédure n'est validée.** Les cinq procédures viennent des vidéos des anciens cadres et de la documentation des éditeurs ; aucune n'a été faite en entier sur nos vrais outils. Le kit le dit à chaque réponse ([vu], [doc], [à vérifier]).
-- Pas de recopie automatique Zandoly → Socleo (étape 8, à faire), pas de veille des prix (étape 7) : son protocole sera défini plus tard par Romain lui-même (D-115), puis ajouté au kit.
+- Pas de recopie automatique Zandoly → Socleo : `6-recopie-mercuriale.md` aide à **préparer** le fichier d'import, Romain le teste et l'importe lui-même, et seulement après l'essai à blanc (étape 8, D-156, D-158, D-162). Pas de veille des prix (étape 7) : son protocole sera défini plus tard par Romain lui-même (D-115), puis ajouté au kit.
 - Pas de pilotage du navigateur dans le projet « Assistant AUVABIO » : l'assistant n'y touche à aucun outil. Le seul pilotage permis est l'essai de pré-remplissage ci-dessous, dans un projet à part, où Romain valide toujours lui-même.
 
 ## Installation (par François ou par Romain, connecté à son propre compte)
 Claude ne voit et ne saisit aucun mot de passe : la personne se connecte elle-même.
 1. Sur claude.ai, dans le compte de Romain : **Projets** › créer un projet nommé « Assistant AUVABIO ».
 2. Dans les **instructions du projet** : coller le texte de `instructions.md` (sous la ligne).
-3. Dans les **fichiers du projet** (connaissances) : ajouter `0-reperes-auvabio.md` (version privée), `1-zandoly.md`, `2-socleo.md`, `3-procedures.md`, `4-modeles-messages.md`.
+3. Dans les **fichiers du projet** (connaissances) : ajouter `0-reperes-auvabio.md` (version privée), `1-zandoly.md`, `2-socleo.md`, `3-procedures.md`, `4-modeles-messages.md`, `6-recopie-mercuriale.md`.
 4. Essai : ouvrir une conversation dans le projet et poser les quatre questions d'essai ci-dessous. Vérifier que les réponses citent les fichiers, marquent [à vérifier] et ne proposent jamais d'agir à la place de Romain.
 Les intitulés exacts de claude.ai peuvent changer légèrement ; le principe reste : un projet, des instructions, des fichiers.
 
