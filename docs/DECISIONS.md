@@ -1299,3 +1299,11 @@ Tranché par : constat de Claude (lecture du 19/12/2026) ; aucune décision nouv
 - **Risque, dit à François** : sans avis de l'expert-comptable, une erreur éventuelle se découvrirait au premier contrôle ; les montants en jeu sont faibles (la TVA ne porte que sur les caisses non rendues).
 Raison : François préfère s'en tenir aux textes ; la règle retenue est la plus prudente quand ils se taisent.
 Tranché par : François (19/12/2026, se fier à la recherche) ; règle tirée des textes et choix prudents par Claude.
+
+## D-160 — Serveur d'essai commandé ; le lot 13.1 attend la réponse d'OTF (19/12/2026) — complète D-152 et D-157
+François, 19/12/2026 : sans réponse du développeur d'OTF sur un serveur d'essai, il a loué lui-même un petit serveur et un nom de domaine ; puis, à propos du lot 13.1 : « On attend Vincent, je viens de le relancer » (le développeur d'OTF).
+- **Serveur d'essai** : un petit serveur privé virtuel en France et un nom de domaine, commandés et payés par François, à ses frais (compte, paiement et secrets saisis par lui). Le domaine est actif et relié à son compte Cloudflare (offre gratuite), qui servira d'accès verrouillé (D-152). Le serveur n'est pas encore livré. Le nom du domaine, les comptes et les numéros de commande restent hors dépôt.
+- **Installation** : à la livraison, depuis le dépôt privé de secours (branche `main`, D-157), avec les scripts relus ; François ouvre lui-même l'accès au serveur ; Claude ne voit ni mot de passe ni clé privée.
+- **Lot 13.1** : pas de « vas-y » anticipé ; il attend la réponse du développeur d'OTF, relancé le 19/12/2026. La question posée à François dans D-157 est donc répondue.
+Raison : le lot 13.1 touche au type de structure du groupement (A-01), à convenir avec OTF ; le serveur, lui, ne dépend pas d'OTF.
+Tranché par : François (19/12/2026).
