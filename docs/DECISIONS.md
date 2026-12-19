@@ -1281,3 +1281,12 @@ François, 19/12/2026, en attendant la réponse d'OTF et la livraison du serveur
 - **Serveur d'essai** : il suit la branche `main` du dépôt privé ; mise à jour par Claude après chaque lot fusionné, ou par François sur demande ; les noms du domaine d'essai ne sont adaptés que sur le serveur, jamais committés dans les fichiers d'OTF.
 Raison : avancer la préparation pendant l'attente, sans rien engager avec OTF ; rien à défaire si OTF propose son propre dépôt.
 Tranché par : François (19/12/2026) ; méthode par Claude.
+
+## D-158 — Recopie de la mercuriale : même référence dans Zandoly et Socleo ; fichier d'import réduit possible (19/12/2026) — complète D-156
+François s'est connecté lui-même à Socleo dans le navigateur intégré (19/12/2026), avec un compte de l'association qui n'est pas celui de la coordination ; Claude a lu en lecture seule l'aide intégrée et la liste des produits (seul geste : un filtre d'affichage).
+- **Correspondance des produits** : tous les produits actifs de Zandoly existent dans Socleo sous **la même référence** que leur code dans Zandoly, variantes comprises ; le champ « ancien code » de Zandoly, d'abord soupçonné (D-156), n'est pas la clé. Plus de table de correspondance à construire : le classeur relie les deux outils par le code. Comptes et listes hors dépôt.
+- **Import de produits** (aide intégrée) : pour des références existantes, seule la colonne « Référence » est obligatoire ; « Quantité disponible » (entier) et « Tarif fournisseur » (hors taxe, tarif de la fiche) sont des colonnes facultatives ; un import en échec n'importe rien. Le compte utilisé n'a pas le bouton « Importer » : l'essai à blanc se fera avec le compte de la coordination.
+- **Q-053, en partie répondue** : la quantité disponible de Socleo est un plafond de commandes sur une période (semaine, ou entre deux livraisons du fournisseur), pas un stock qui baisse à chaque vente ; le mode utilisé chez nous reste à voir sur une fiche produit.
+Raison : la correspondance était le principal travail préalable du niveau 1 ; elle n'existe pas, ce qui rend le classeur simple.
+Tranché par : constat de Claude (lecture du 19/12/2026) ; aucune décision nouvelle de François.
+
