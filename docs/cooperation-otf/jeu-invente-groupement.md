@@ -56,6 +56,7 @@ Mêmes personnes fictives que le jeu de base. **Adresses en `@example.org`**, do
 
 ## 7. Calendrier, stock, commandes
 - **Tournées types** T-LUN, T-MER, T-JEU, avec leurs heures limites fictives (jeu de base, § 1.4) ; le secteur Sud livre la veille (E-22). Chargées avec le lot 13.2 (19/12/2026, D-164), avec leurs règles, les dates de vente des quatre semaines, une absence du Bouleau et quelques offres passées des Alouettes et du Dolmen, qui donnent les moyennes habituelles.
+- **Planification** (lot 13.4, D-167) : les conditionnements de référence (carotte, poireau, pomme de terre, laitue) ; la campagne en cours, positionnement fermé, avec ses ventes estimées et trois lots répartis (carotte 2 480 kg par mois : Alouettes ½, Bouleau ¼, Combe ¼ ; poireau 1 550 kg à Combe ; pomme de terre 2 170 kg aux Écureuils) ; la campagne à venir, positionnement ouvert, avec les lots 1 à 4 du scénario du lot 6 et une demande des Alouettes ; un aléa des Alouettes non lu. Pour le vendu du rapport, un client professionnel inventé, « Magasin d'exemple », et trois ventes livrées dans OTF.
 - **Stock de départ** : lots L-26-00001 à L-26-00007 du jeu de base, § 1.5.
 - **Commandes** : les 8 commandes et 13 lignes du lot 14 (scénario S14-13), dont deux lignes en transit.
 - **Volume pour la vitesse** : le jeu de performance de cinq campagnes (README des scénarios, § 2) se charge à part, sur demande seulement : il est trop lourd pour le serveur d'essai.
