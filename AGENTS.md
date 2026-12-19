@@ -22,6 +22,14 @@ Ce fichier est lu au début de chaque conversation. Les instructions du projet (
 - docs/kit-romain/ : kit de l'assistant de Romain (D-049). Toute modification d'une procédure ou d'une carte d'outil met à jour sa version courte dans ce dossier, dans la même PR ; la version complète (avec adresses et heures) se régénère hors dépôt.
 Toute modification de l'état du projet met les registres à jour dans la même PR (ou le même commit tant que le dépôt n'existe pas).
 
+## Infographie de la roadmap (19/12/2026, D-155)
+François suit l'avancement sur une infographie : un artefact privé de son compte Claude, « Roadmap du Cageot », épinglé dans sa barre latérale ; son lien est dans la mémoire du projet (document « infographie-roadmap »), pas dans ce dépôt. Elle recopie le tableau et le § 2 de docs/ROADMAP.md, la section « Où on en est » et la liste « Actions en attente de François » de docs/ETAT_DU_PROJET.md. Elle ne fait jamais foi : en cas d'écart, le dépôt a raison.
+1. Toutes les données de la page sont dans un seul bloc `const R = {...}` en tête de son script ; une mise à jour ne change que ce bloc (outil d'édition des artefacts), jamais la mise en page.
+2. Quand un fil fusionne une PR qui change l'état d'une étape, une phase, ou une action attendue de François ou d'un tiers, il met l'infographie à jour juste après avoir vérifié la fusion sur main : date, numéro de la dernière PR (`derniere_pr`), dernière décision, et chaque ligne touchée. Il le dit en une ligne à François. Pas de PR pour cela.
+3. À la reprise (après la lecture d'« Où on en est ») et à chaque commande « 333 », comparer `derniere_pr` de l'infographie à la dernière PR fusionnée sur main ; si l'infographie est en retard, la mettre à jour d'abord.
+4. Comme le dépôt : aucune donnée réelle (nom, client, prix, volume) ; un fait qui n'est pas encore consigné au dépôt n'y entre pas.
+5. Avant chaque mise à jour : relire la page en cours (sa version), et après : vérifier l'affichage à 390, 768 et 1280 px.
+
 ## Sécurité (absolue)
 - Jamais de mot de passe, clé, jeton, code ou e-mail vu, saisi ou écrit par Claude.
 - Zandoly, Socleo, OTF : lecture seule. Toute écriture exige la validation humaine écrite, action par action.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 (infographie de la roadmap et protocole de mise à jour, D-155)
+- AGENTS.md (nouvelle section « Infographie de la roadmap ») ; docs/DECISIONS.md (D-155) ; docs/ETAT_DU_PROJET.md.
+- L'infographie elle-même est un artefact privé du compte de François, hors dépôt. Aucun code ; aucune donnée réelle.
+
 ## 2026-12-18 (soir : table de correspondance entre les objets du Cageot et ceux d'OTF, première version, D-154)
 - docs/cooperation-otf/table-correspondance-otf.md (nouveau) ; docs/DECISIONS.md (D-154) ; docs/ROADMAP.md (étape 13, § 2 phase 1, § 3.14 sous-étape 13.0) ; docs/ETAT_DU_PROJET.md ; docs/cooperation-otf/methode-preuve-de-concept.md (§ 10) ; AGENTS.md (registres).
 - Aucun code ; rien envoyé à OTF ; aucune ligne du code d'OTF recopiée ; aucune donnée réelle.
