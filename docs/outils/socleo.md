@@ -71,6 +71,7 @@ Filtrer (258, 62) ; Tous (407, 62) ; Clients (454, 62) ; Fournisseurs (531, 62) 
 - **Produits** : exporter, modifier, réimporter (.ods conseillé). « Tester le fichier » donne un bilan sans rien modifier. **Danger** : l'option « Supprimer définitivement les produits absents du fichier ».
 - Option « Forcer la mise à jour du tarif client » : écrase le prix catalogue de la ligne.
 - API « Circuit ouvert » : gratuite sur demande au support Socleo ; produits, commandes, stocks, dans les deux sens ; la clé de sécurité n'est jamais vue ni écrite par Claude. Maintenance seulement.
+- Import de produits : une colonne absente ne change rien, une colonne présente mais vide efface la valeur (règle écrite pour « Références externes », aide publique lue le 19/12/2026). Pour la recopie de la mercuriale par fichier : [recopie-zandoly-socleo.md](recopie-zandoly-socleo.md).
 
 ## 5. Risques à mettre dans les procédures
 1. Import de commandes en double.
