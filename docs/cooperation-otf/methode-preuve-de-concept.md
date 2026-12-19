@@ -167,7 +167,7 @@ Avant chaque question, vérifier qu'elle n'a pas déjà sa réponse dans la docu
 - **Claude** : rien à coder avant ces réponses. La table de correspondance (13.0) : première version faite le 18/12/2026, à la demande de François ([table-correspondance-otf.md](table-correspondance-otf.md), D-154).
 
 ## 11. Ce qui n'est pas décidé
-- Où vit la copie (Q-075). Q-076 est répondue : le code actuel n'est pas mis en service (D-151).
+- Où vit la copie (Q-075) : **réglé le 19/12/2026** (D-157), dépôt privé de secours de François, transféré chez OTF s'il ouvre le sien. Q-076 est répondue : le code actuel n'est pas mis en service (D-151).
 - Qui fournit le serveur d'essai, OTF ou une location ; son prix ; son nom de domaine (§ 5 bis).
 - Ce que veut dire « utilisable à 100 % » (D-151) : la liste des fonctions de Zandoly et de Socleo que Le Cageot doit couvrir avant la bascule ; à écrire à l'étape 14 [C].
 - Le partage du travail avec OTF, qui maintient quoi, la propriété et une éventuelle rémunération (D-029, D-030) : étape 14.

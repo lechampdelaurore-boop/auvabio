@@ -42,7 +42,7 @@ Le Claude de François et le Claude d'OTF dédié à l'open source se parlent **
 ## 7. Ce qui reste à savoir
 - La date d'ouverture du dépôt et le fichier de connexion d'OTF.
 - La numérotation des décisions sur le canal, et qui fusionne quoi (à convenir avec OTF ; chez OTF, l'équipe a le dernier mot).
-- Où vit la copie du code d'OTF qui sert à la preuve de concept (Q-075).
+- Où vit la copie du code d'OTF qui sert à la preuve de concept (Q-075) : réglé le 19/12/2026 (D-157), dans un dépôt privé de François en attendant ; si OTF ouvre son dépôt privé, la copie y est transférée avec son historique.
 - Si une note par lot, pendant la preuve de concept, convient à OTF (règle PC-10 de [methode-preuve-de-concept.md](methode-preuve-de-concept.md)).
 
 ## 8. Par où commencer, pour un assistant qui arrive sur le canal (ajout du 18/12/2026, D-149)

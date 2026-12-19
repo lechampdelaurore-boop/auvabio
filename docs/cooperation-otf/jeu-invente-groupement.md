@@ -1,0 +1,65 @@
+# Jeu de données inventé du groupement, pour la copie d'OTF (sous-étape 13.0)
+
+Statut : **première version, 19/12/2026**, demande de François (« fais tout », 19/12/2026), décision D-157. Tout est **inventé** (PC-08) : aucune ferme, aucune personne, aucun client, aucun prix ni volume de l'association. Il reprend le [jeu de base](../cahier-des-charges/scenarios/README.md#1-jeu-de-données-de-base) du cahier des charges et les clients fictifs du [lot 14](../cahier-des-charges/scenarios/lot-14.md), pour que les scénarios chiffrés déjà écrits se rejouent tels quels dans la copie d'OTF (PC-09).
+
+## 1. À quoi il sert
+- Montrer la preuve de concept, sur l'installation locale et sur le serveur d'essai (D-152), avec un groupement complet : fermes, personnes, produits, clients, calendrier, stock.
+- Rejouer les scénarios chiffrés des lots, qui citent ces noms et ces nombres.
+- Il s'ajoute à la **base de démonstration d'OTF**, qu'il ne modifie pas : les structures de démonstration d'OTF restent lisibles à côté, pour comparer.
+
+## 2. Comment il se charge (choix de méthode [C], à revoir à l'étape 14)
+- Par un script à nous, rangé dans nos dossiers de la copie (PC-05), qui passe par les fonctions de création d'OTF (les classes `Lib` de chaque module), jamais par du SQL écrit à la main : c'est la règle d'OTF pour toute écriture (CONTEXTE-IA.md § 5, « Façon de faire », lu comme une documentation, PC-03).
+- **Pas dans le « décor des tests » d'OTF** (`base/structure/lib/Fixture.l.php`) : ce décor sert aux tests d'OTF, existe aussi en production et demande de libérer des identifiants en production (base/structure/CLAUDE.md) ; il n'est pas fait pour un jeu de démonstration à nous.
+- Relançable sans doublon, comme la reprise de Zandoly (REP-11) : il n'écrit que ce qui manque.
+- Écrit avec le lot 13.1 (socle) : ce document en fixe le contenu à l'avance ; le lot 13.1 attend l'ouverture du canal avec OTF ou un « vas-y » de François.
+
+## 3. Le groupement
+| Objet | Valeur inventée | Chez OTF (lecture provisoire, point A-01 de la [table de correspondance](table-correspondance-otf.md)) |
+|---|---|---|
+| Groupement | « Groupement d'exemple » | une seule structure, qui vend ; son type se convient avec OTF (A-01) ; provisoirement le type ferme, le seul qui ait ventes, factures et stock sans boutique commune |
+| Site | plateforme principale | à créer |
+| Zones | chambre froide (ordre de relevé 1), chambre chaude (2), entrepôt (3) | à créer |
+| Fonctions allumées | planification collective, stock collectif, logistique | une case par ensemble dans `Feature` (A-02) |
+
+## 4. Les fermes
+Les huit fermes du jeu de base. Trois ont en plus leur propre structure OTF inventée, pour essayer les deux cas de A-01 (fiche tenue par le groupement, **reliée ou non** au compte OTF de la ferme).
+
+| Ferme | Nom court | État | Secteur | Structure OTF à elle |
+|---|---|---|---|---|
+| Ferme des Alouettes | Alouettes | active | Nord | oui |
+| Ferme du Bouleau | Bouleau | active | Nord | non |
+| Ferme de la Combe | Combe | active | Sud | oui |
+| Ferme du Dolmen | Dolmen | active | Sud | non |
+| Ferme des Écureuils | Écureuils | active | Est | oui |
+| Ferme du Genêt | Genêt | active | Est | non |
+| Ferme du Houx | Houx | suspendue | Nord | non |
+| Ferme des Iris | Iris | sortie | Sud | non |
+
+## 5. Les personnes
+Mêmes personnes fictives que le jeu de base. **Adresses en `@example.org`**, domaine réservé aux exemples et convention d'OTF pour ses comptes de test ; aucun mot de passe écrit nulle part : la connexion se fait par lien à usage unique ([installation-locale-otf.md](installation-locale-otf.md) § 1).
+
+| Personne (fictive) | Rôle chez nous | Chez OTF (lecture provisoire) |
+|---|---|---|
+| Anne Alouettes, Bruno Bouleau, Chloé Combe, Denis Dolmen, Émile Écureuils, Gaëlle Genêt | ferme (chacun la sienne) | membre du groupement avec un rôle « ferme » à créer, limité à sa ferme (table, § 3.1) |
+| Paul Alouettes | ferme, deuxième utilisateur d'Alouettes (F02-R05) | idem |
+| Claire Coordination, Ugo Coordination | coordination | rôle réglable d'OTF : administration, planification, vente |
+| Bastien Bâtiment | bâtiment (chauffeur-livreur) | rôle à créer, limité au relevé, à la préparation et à la tournée |
+| Béatrice Bureau | bureau, en lecture | rôle « analyses » d'OTF, en lecture, à compléter |
+| Adam Admin | administration | administrateur de la structure |
+
+## 6. Produits, débouchés, clients
+- **Familles** : Racines, Poireaux et alliacées, Courges, Salades.
+- **Produits** : P1 à P6 du jeu de base (carotte en colis de 10 et 5 kg, poireau, butternut, pomme de terre en sac de 25 kg, laitue par 12 pièces), avec leur caisse (PB, PH, GB, GH ou sans caisse) et leur zone par défaut. Chez OTF : `Product`, unité kilo ou pièce ; colis, caisse et produit planifiable à compléter (table, § 3.2).
+- **Débouchés** : magasin, restauration collective, transformation. Chez OTF : un groupe de clients par débouché (A-05).
+- **Clients** : Alpha à Thêta, du lot 14, aux adresses `rue de l'Exemple, 00000 Fictiville` et téléphones `00 00 00 00 0x`. Chez OTF : `Customer`, professionnel ; Êta sans adresse (cas « mention manquante »), Thêta dans aucune tournée type.
+
+## 7. Calendrier, stock, commandes
+- **Tournées types** T-LUN, T-MER, T-JEU, avec leurs heures limites fictives (jeu de base, § 1.4) ; le secteur Sud livre la veille (E-22).
+- **Stock de départ** : lots L-26-00001 à L-26-00007 du jeu de base, § 1.5.
+- **Commandes** : les 8 commandes et 13 lignes du lot 14 (scénario S14-13), dont deux lignes en transit.
+- **Volume pour la vitesse** : le jeu de performance de cinq campagnes (README des scénarios, § 2) se charge à part, sur demande seulement : il est trop lourd pour le serveur d'essai.
+
+## 8. Garde-fous
+- Aucun nom de ce jeu ne doit se trouver dans la liste de noms réels tenue hors dépôt (F25-T11) : le contrôle se relance avant chaque chargement sur le serveur d'essai.
+- Le jeu ne part jamais dans le décor ni dans la base de démonstration d'OTF ; il ne sort pas de la copie.
+- Une donnée réelle ne s'y ajoute jamais, même « pour voir », même sur le serveur d'essai verrouillé (PC-08, § 5 bis de la [méthode](methode-preuve-de-concept.md)).

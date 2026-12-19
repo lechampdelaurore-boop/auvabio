@@ -168,6 +168,17 @@ Questions techniques nées de la table. Elles ne sont **pas envoyées** : elles 
 | A-07 | Historique et numéro de version sur nos tables | pas de règle commune chez OTF | une table d'historique à nous, sur le modèle de `selling\History` |
 | A-08 | Double authentification pour tous (F02-R04) | seulement pour les administrateurs d'OTF | à relire à l'étape 14, avec les exigences de sécurité |
 | A-09 | Travail sans réseau du relevé et de la tournée | la caisse de marché le fait déjà | reprendre sa façon (file, clé d'appareil, numéro de suite) pour nos saisies au téléphone |
+| A-10 | Dans quelle base vont nos tables (ajouté le 19/12/2026) | OTF a une base commune (structures, produits, clients, ventes, catalogues ; chaque ligne porte sa structure) et une base par structure (production, comptabilité), choisie par `StructureSetting::getPackages()` | la base commune, chaque ligne rattachée à la structure du groupement, comme les ventes, puisque nos tables touchent produits, clients et ventes |
+
+## 4 bis. Relecture à l'écran (19/12/2026)
+Sur une installation locale d'OTF refaite le 19/12/2026 (même version `152b3aa`, base de démonstration, structure de démonstration, connexion par lien à usage unique, sans mot de passe ; [installation-locale-otf.md](installation-locale-otf.md)). Écrans vus : Fonctionnalités, Équipe et Rôles, Produits, Stocks, Catalogues, Clients, Ventes aux professionnels, Étiquettes de colisage, réglages de la Commercialisation.
+- **Confirmé à l'écran** : familles de produits (catégories) ; commandes et factures des clients (bon de livraison et facture sur chaque vente) ; stock = un nombre par produit, avec sa dernière mise à jour, son auteur, la variation et le vendu du jour et de la veille, sans lot ni zone ; fonctions allumées par structure (écran « Fonctionnalités », Oui ou Non) (A-02) ; rôles réglables par domaine (production, commercialisation, gestion), avec des niveaux « Non », « Restreint », « Intégral » ou « Oui », sans portée par ferme (le rôle « ferme » reste à créer) ; clients séparés en particuliers, professionnels et points de vente.
+- **Vu en plus du code** :
+  - le **catalogue** porte un colisage (« colis de 5 kg ») et son propre stock, « illimité » ou chiffré, à côté du stock du produit, et le même catalogue sert plusieurs boutiques : c'est bien là que nos disponibilités doivent arriver (13.3) ;
+  - les **étiquettes de colisage** des ventes aux professionnels portent **un seul producteur** (la structure), le produit, la masse et la mention bio : pour un groupement, la ferme d'origine de chaque colis doit venir de l'attribution (A-06) ; à rapprocher de Q-046 (mentions bio, logo) ;
+  - certains produits portent la marque « achat-revente ».
+- **Pas vu** : la préparation commande par commande et la synthèse par produit d'un jour (aucune vente confirmée ou préparée dans la base de démonstration à cette date) ; les écrans d'un groupe (`COMMUNITY`) et d'un groupement de producteurs (`SHOP`).
+- **Aucune marque de la table ne change** : les lignes « OTF l'a » et « en partie » relues ici restent justes.
 
 ## 5. Ce que la table change pour les lots
 - **13.1** part de `Structure`, `Member`, `Role`, `Section`, `Category`, `Plant` et `Product` ; il ajoute la ferme du groupement, le rôle « ferme », l'emballage, le site, la zone et le secteur.
@@ -178,7 +189,7 @@ Questions techniques nées de la table. Elles ne sont **pas envoyées** : elles 
 - **13.7** laisse tomber les tables de lecture du lot 14 et part des ventes, de la préparation et des points de livraison d'OTF.
 
 ## 6. Ce qui n'est pas fait, et la suite
-- **Pas vu à l'écran** : toute la table est lue dans le code. Les lignes « OTF l'a » et « en partie » seront revues sur la copie installée (sous-étape 13.0), puis au début de chaque lot (PC-09, étape 1).
+- **Vu à l'écran le 19/12/2026** (§ 4 bis) : l'essentiel des lignes « OTF l'a » et « en partie » ; le reste se revoit au début de chaque lot (PC-09, étape 1).
 - **Pas vérifié** : la création des dates de vente à l'avance, la ligne de consigne sans TVA, la journalisation des exports à l'écran.
-- **Reste de la sous-étape 13.0**, qui attend OTF ou François : canal, lieu de la copie (Q-075), copie installée, serveur d'essai (D-152), consignes d'OTF mises de côté, lecture du socle (amorcée ici : A-02), étude du travail sans réseau (amorcée ici : A-09), jeu inventé du groupement, ordre des lots.
+- **Reste de la sous-étape 13.0** (au 19/12/2026, D-157) : canal avec OTF ; serveur d'essai en ligne ; étude du travail sans réseau (amorcée : A-09) ; ordre des lots. Faits le 19/12/2026 : lieu de la copie (dépôt privé de secours, Q-075), copie installée et version notée, consignes d'OTF mises de côté, lecture du socle (A-02, A-10), jeu inventé du groupement ([jeu-invente-groupement.md](jeu-invente-groupement.md)).
 - **Mise à jour** : à chaque remise à niveau de la copie (PC-01) et à la fin de chaque lot ; version finale remise à OTF avec la preuve de concept (méthode, § 8, point 4).
