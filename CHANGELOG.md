@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 (facturation au nom des fermes vérifiée dans le code d'OTF, D-165)
+- docs/DECISIONS.md (D-165) ; outils/ecart-otf-vente.md (§ 1 et § 5) ; cooperation-otf/table-correspondance-otf.md (§ 1, A-06) ; ETAT_DU_PROJET.md.
+- Aucun code ; aucune ligne du code d'OTF recopiée ; aucune donnée réelle.
+
 ## 2026-12-19 (lot 13.2 fusionné dans le dépôt privé)
 - docs/ETAT_DU_PROJET.md ; docs/DECISIONS.md (D-164, fusion faite sur l'accord de François).
 - Aucune donnée réelle ; aucun code ici.
