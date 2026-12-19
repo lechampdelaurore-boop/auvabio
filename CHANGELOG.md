@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 (préparation de la preuve de concept sans attendre OTF, dépôt privé de secours, D-157)
+- docs/cooperation-otf/jeu-invente-groupement.md (nouveau) ; table-correspondance-otf.md (§ 4 point A-10, § 4 bis relecture à l'écran, § 6) ; installation-locale-otf.md ; methode-preuve-de-concept.md (§ 11) ; canal-github-otf.md ; docs/cahier-des-charges/questions-ouvertes.md (Q-075) ; docs/ROADMAP.md (étape 13, § 2 phase 1, § 3.14) ; docs/DECISIONS.md (D-157) ; docs/ETAT_DU_PROJET.md ; AGENTS.md (registres).
+- La copie du code d'OTF est dans un dépôt privé de François, hors de ce dépôt. Aucun code ; aucune donnée réelle ; rien envoyé à OTF.
+
 ## 2026-12-19 (étude de la recopie de la mercuriale de Zandoly vers Socleo, étape 8, D-156)
 - docs/outils/recopie-zandoly-socleo.md (nouveau) ; docs/DECISIONS.md (D-156) ; docs/ROADMAP.md (étape 8, § 3.8) ; docs/ETAT_DU_PROJET.md ; docs/outils/README.md, zandoly.md, socleo.md, couverture.md ; docs/kit-romain/1-zandoly.md ; docs/cahier-des-charges/questions-ouvertes.md (Q-053).
 - Aucun code ; rien saisi, importé ni demandé dans Zandoly ou Socleo ; table de correspondance des produits hors dépôt ; aucune donnée réelle.
