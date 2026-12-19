@@ -92,7 +92,7 @@ nom (unique), ordre d'affichage.
 | référence Zandoly | texte | reprise |
 
 ### Emballage (type de caisse)
-code (unique : PB, PH, GB, GH, et autres si besoin, dont les planches ou dessous de pile, les palettes EUR consignées et les palettes non consignées, F18-R15), nom (« petite basse »…), contenance, valeur de consigne (centimes, peut rester vide). F01-R13, E-05. Consigne facturée ou non : réglage daté `emballages.consigne` (case « facturer la consigne des caisses », date de départ, case « facturer le solde d'ouverture », délai de restitution en jours, F18-R24), lu par toute règle de consigne (F18-R23, D-147, D-148) ; objets de la consigne (état de consigne, solde consigné, solde d'ouverture) à figer à l'ouverture du lot.
+code (unique : PB, PH, GB, GH, et autres si besoin, dont les planches ou dessous de pile, les palettes EUR consignées et les palettes non consignées, F18-R15), nom (« petite basse »…), contenance, valeur de consigne (centimes, peut rester vide). F01-R13, E-05. Consigne facturée ou non : réglage daté `emballages.consigne` (case « facturer la consigne des caisses », date de départ, case « facturer le solde d'ouverture », délai de restitution en jours, 90 au départ, F18-R24), lu par toute règle de consigne (F18-R23, D-147, D-148) ; objets de la consigne (état de consigne, solde consigné, solde d'ouverture) à figer à l'ouverture du lot.
 
 ### Conditionnement
 | Champ | Type | Contraintes |

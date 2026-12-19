@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 (TVA de la consigne retenue d'après les textes, Q-078 réglée, D-159)
+- docs/cahier-des-charges/F18-caisses-consignees.md (F18-R24, F18-T16, F18-T17, § 9) ; modele-des-donnees.md ; questions-ouvertes.md (Q-078) ; DECISIONS.md (D-159) ; ETAT_DU_PROJET.md.
+- Aucun code ; aucune donnée réelle (exemples à 1,00 par caisse, fictifs).
+
 ## 2026-12-19 (recopie de la mercuriale : même référence dans les deux outils, import réduit, D-158)
 - docs/outils/recopie-zandoly-socleo.md ; docs/DECISIONS.md (D-158) ; docs/ROADMAP.md (étape 8) ; docs/ETAT_DU_PROJET.md ; docs/outils/socleo.md, couverture.md ; questions-ouvertes.md (Q-053).
 - Aide intégrée de Socleo et liste des produits lues en lecture seule, après connexion de François ; aucun code ; rien saisi ni importé ; aucune donnée réelle.
