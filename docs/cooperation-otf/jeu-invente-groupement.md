@@ -54,7 +54,7 @@ Mêmes personnes fictives que le jeu de base. **Adresses en `@example.org`**, do
 - **Clients** : Alpha à Thêta, du lot 14, aux adresses `rue de l'Exemple, 00000 Fictiville` et téléphones `00 00 00 00 0x`. Chez OTF : `Customer`, professionnel ; Êta sans adresse (cas « mention manquante »), Thêta dans aucune tournée type.
 
 ## 7. Calendrier, stock, commandes
-- **Tournées types** T-LUN, T-MER, T-JEU, avec leurs heures limites fictives (jeu de base, § 1.4) ; le secteur Sud livre la veille (E-22).
+- **Tournées types** T-LUN, T-MER, T-JEU, avec leurs heures limites fictives (jeu de base, § 1.4) ; le secteur Sud livre la veille (E-22). Chargées avec le lot 13.2 (19/12/2026, D-164), avec leurs règles, les dates de vente des quatre semaines, une absence du Bouleau et quelques offres passées des Alouettes et du Dolmen, qui donnent les moyennes habituelles.
 - **Stock de départ** : lots L-26-00001 à L-26-00007 du jeu de base, § 1.5.
 - **Commandes** : les 8 commandes et 13 lignes du lot 14 (scénario S14-13), dont deux lignes en transit.
 - **Volume pour la vitesse** : le jeu de performance de cinq campagnes (README des scénarios, § 2) se charge à part, sur demande seulement : il est trop lourd pour le serveur d'essai.
