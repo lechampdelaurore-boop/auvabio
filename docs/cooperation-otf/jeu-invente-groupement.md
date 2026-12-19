@@ -50,7 +50,8 @@ Mêmes personnes fictives que le jeu de base. **Adresses en `@example.org`**, do
 ## 6. Produits, débouchés, clients
 - **Familles** : Racines, Poireaux et alliacées, Courges, Salades.
 - **Produits** : P1 à P6 du jeu de base (carotte en colis de 10 et 5 kg, poireau, butternut, pomme de terre en sac de 25 kg, laitue par 12 pièces), avec leur caisse (PB, PH, GB, GH ou sans caisse) et leur zone par défaut. Chez OTF : `Product`, unité kilo ou pièce ; colis, caisse et produit planifiable à compléter (table, § 3.2).
-- **Débouchés** : magasin, restauration collective, transformation. Chez OTF : un groupe de clients par débouché (A-05).
+- **Débouchés** : magasin, restauration collective, transformation. Chez OTF : un groupe de clients par débouché (A-05). Le magasin est relié à une boutique pro d'OTF inventée, « Le Cageot, magasins » (lot 13.3, D-166).
+- **Prix communs** (lot 13.3, D-166) : les prix inventés du scénario du lot 7, dont un prix particulier de la carotte en colis de 5 kg pour la restauration collective ; la laitue se vend à la pièce (12 pièces par colis). Un stock d'OTF inventé pour P1, P3, P4 et P5.
 - **Clients** : Alpha à Thêta, du lot 14, aux adresses `rue de l'Exemple, 00000 Fictiville` et téléphones `00 00 00 00 0x`. Chez OTF : `Customer`, professionnel ; Êta sans adresse (cas « mention manquante »), Thêta dans aucune tournée type.
 
 ## 7. Calendrier, stock, commandes
