@@ -1318,3 +1318,12 @@ Demande de François, le 19/12/2026 : « Lance la liste utilisable à 100 % », 
 - **Rien n'est envoyé à OTF** ; la liste pourra être citée sur le canal (D-143) une fois ouvert. La version qui sert de critère à la bascule se fixe avec OTF à la sous-étape 14.2.
 Raison : donner à la preuve de concept une ligne d'arrivée et à l'architecture avec OTF une base de discussion, sans attendre l'étape 14.
 Tranché par : François pour la demande (19/12/2026) ; contenu et méthode par Claude.
+
+## D-162 — Kit de l'employé de la coordination : recopie de la mercuriale par fichier, à vérifier (19/12/2026) — complète D-156 et D-158
+Demande de François, le 19/12/2026 : donner au Claude de l'employé de la coordination les informations pour faire la recopie de Zandoly vers Socleo. Réglage : Opus 5.5 · Élevé (étape 8), vérifié sur la session.
+- **Livrable** : docs/kit-romain/6-recopie-mercuriale.md (moins de 5 Ko, kit court pour l'abonnement à 20 €), ajouté aux fichiers du projet « Assistant AUVABIO ». Il dit ce qu'il faut savoir (code de Zandoly = référence de Socleo, import réduit, options à ne jamais cocher), l'essai à blanc d'une ligne (« Tester le fichier » seul, aucune case cochée, quantité inchangée), puis la recopie (tableau validé par l'employé, fichier de deux colonnes avec les seules lignes à changer, test puis enregistrement par lui-même).
+- **Tout le fichier est « à vérifier »** tant que l'essai à blanc n'a pas été fait et consigné ; il sera corrigé d'après la ligne « ESSAI IMPORT » qu'il renvoie, puis la procédure de la mercuriale (8.4).
+- **Garde-fous** : l'assistant ne clique jamais et ne dit jamais « c'est publié » ; aucun import réel sans la décision de l'employé lui-même ; pas de prix ni de tarif fournisseur dans le fichier sans décision écrite de François ; aucune donnée réelle au dépôt.
+- L'essai de pré-remplissage dans le navigateur (D-114) reste une autre voie, non remplacée.
+Raison : l'essai à blanc ne demande que le compte de la coordination ; un guide prêt évite un aller-retour et garde la validation humaine action par action.
+Tranché par : François pour la demande (19/12/2026) ; contenu par Claude.

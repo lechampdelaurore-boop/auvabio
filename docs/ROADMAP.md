@@ -133,7 +133,7 @@ Pour chaque étape : objectif, livrable, critère de fin, dépendances, points o
   - 8.1 Correspondance des produits : **faite le 19/12/2026 (D-158)** : la référence de Socleo est le code de Zandoly pour tous les produits actifs ; aucune table à tenir. Aide intégrée de Socleo sur l'import lue le même jour.
   - 8.2 Classeur « tableau prêt à saisir » (niveau 1), hors dépôt, à partir des exports réels de la mercuriale de Zandoly et des niveaux de stock de Socleo, une fois leurs colonnes vues à l'écran.
   - 8.3 Essai à blanc de l'import de produits de Socleo (« Tester le fichier », une ligne), par l'employé de la coordination ou François ; puis, s'il est propre, niveau 2.
-  - 8.4 Procédure de la mercuriale et kit de l'employé de la coordination mis à jour d'après l'essai.
+  - 8.4 Procédure de la mercuriale et kit de l'employé de la coordination mis à jour d'après l'essai. **Kit complété d'avance le 19/12/2026 (D-162)** : docs/kit-romain/6-recopie-mercuriale.md guide l'essai à blanc puis la recopie, tout « à vérifier » ; à corriger d'après le bilan de l'essai, puis la procédure de la mercuriale.
 - Réglage : Opus 5.5 · Élevé.
 
 ### 3.9 Étape 9 — Cahier des charges du module (sous-étapes)
