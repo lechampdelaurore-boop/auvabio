@@ -77,7 +77,7 @@ Fonctions écartées ou reportées : voir le cadre commun, § 4.3.
 
 **Fonctions à ajouter côté OTF** (liste dictée par François le 10/12/2026, à préciser avec lui, D-088) : [fonctions-cote-otf.md](fonctions-cote-otf.md) : fiches de tournée, jauge des camions, préparation des commandes à cocher avec anomalies groupées, facturation mensuelle des fermes en un clic.
 
-**Liste « utilisable à 100 % »** (19/12/2026, D-159) : [utilisable-a-100.md](utilisable-a-100.md) : les 66 fonctions de Zandoly et de Socleo que Le Cageot doit couvrir avant la bascule unique (D-151), avec ce qu'OTF fait déjà et le lot qui couvre chacune.
+**Liste « utilisable à 100 % »** (19/12/2026, D-161) : [utilisable-a-100.md](utilisable-a-100.md) : les 66 fonctions de Zandoly et de Socleo que Le Cageot doit couvrir avant la bascule unique (D-151), avec ce qu'OTF fait déjà et le lot qui couvre chacune.
 
 ## 3. Ce qui reste à faire pour que le cahier soit complet
 Voir la ROADMAP, étape 9 et ses sous-étapes 9.1 à 9.9. En bref : faire répondre les questions (9.2), écrire les scénarios de test fictifs complets, dont le jeu de test de performance de cinq campagnes (9.3), faire les maquettes cliquables (9.4), figer le modèle des données (9.5), trancher la voie technique après les réponses d'OTF (9.7), puis relire et figer la version 1 (9.9).

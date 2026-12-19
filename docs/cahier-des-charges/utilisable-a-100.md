@@ -1,6 +1,6 @@
 # Liste « utilisable à 100 % » : ce que Le Cageot doit couvrir avant la bascule
 
-Statut : **première version, 19/12/2026**, écrite à la demande de François (« Lance la liste utilisable à 100 % »), en avance sur l'étape 14 où D-151 la plaçait. Réglage : Opus 5.5 · Élevé (modèle lu sur la session, effort réglé sur Élevé au début du fil, avant tout travail). Décision D-159. Sans code, rien envoyé à OTF, aucune donnée réelle.
+Statut : **première version, 19/12/2026**, écrite à la demande de François (« Lance la liste utilisable à 100 % »), en avance sur l'étape 14 où D-151 la plaçait. Réglage : Opus 5.5 · Élevé (modèle lu sur la session, effort réglé sur Élevé au début du fil, avant tout travail). Décision D-161. Sans code, rien envoyé à OTF, aucune donnée réelle.
 
 **À quoi sert cette liste.** François l'a posé le 18/12/2026 (D-151) : Zandoly et Socleo restent en service jusqu'à ce que Le Cageot, version modifiée d'OTF, soit « utilisable à 100 % » ; il les remplace alors tous les deux d'un coup. Cette liste dit ce que « 100 % » veut dire : **chaque fonction de Zandoly et de Socleo dont l'association se sert aujourd'hui**, avec ce qu'OTF fait déjà et le lot qui la couvre. Elle donne une ligne d'arrivée à la preuve de concept (étape 13) et une base de discussion pour l'architecture avec OTF (étape 14).
 
