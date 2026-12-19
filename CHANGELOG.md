@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 (lot 13.2 fusionné dans le dépôt privé)
+- docs/ETAT_DU_PROJET.md ; docs/DECISIONS.md (D-164, fusion faite sur l'accord de François).
+- Aucune donnée réelle ; aucun code ici.
+
 ## 2026-12-19 (lot 13.2 de la preuve de concept codé, D-164)
 - docs/DECISIONS.md (D-164) ; docs/ROADMAP.md (étape 13, sous-étape 13.2) ; docs/ETAT_DU_PROJET.md ; docs/cooperation-otf/table-correspondance-otf.md (§ 4, choix du lot 13.2) ; docs/cooperation-otf/jeu-invente-groupement.md (§ 7).
 - Le code est dans le dépôt privé de secours, hors de ce dépôt ; aucun code ici ; aucune donnée réelle ; rien envoyé à OTF.
