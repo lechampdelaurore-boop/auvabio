@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 (preuve de concept : qui donne les accès, D-196 fait)
+- docs/DECISIONS.md (D-196 complétée) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 37).
+
 ## 2026-12-20 (preuve de concept : le rôle « Livraison », D-195 fait)
 - docs/DECISIONS.md (D-195 complétée) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 36).
 
