@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 (volet B : procédure de saisie des commandes, D-175)
+- docs/procedures/saisie-des-commandes.md (nouvelle, « à vérifier ») ; docs/kit-romain/3-procedures.md (version courte J) et README.md ; docs/inventaire-des-taches/tableau-des-taches.md (T-14) ; docs/DECISIONS.md (D-175) ; docs/ROADMAP.md (étape 4) ; docs/ETAT_DU_PROJET.md.
+- Aucun outil ouvert ni modifié ; aucune donnée réelle.
+
 ## 2026-12-20 (volet B : procédure de facturation des clients, D-174)
 - docs/procedures/facturation-des-clients.md (nouvelle, « à vérifier ») ; docs/kit-romain/3-procedures.md (version courte I) et README.md ; docs/inventaire-des-taches/tableau-des-taches.md (T-29, T-30) ; docs/DECISIONS.md (D-174) ; docs/ROADMAP.md (étape 4) ; docs/ETAT_DU_PROJET.md.
 - Aucun outil ouvert ni modifié ; aucune donnée réelle.

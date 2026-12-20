@@ -1,10 +1,10 @@
 # 3. Procédures (versions courtes)
 
-Version du 5/12/2026, mise à jour le 9/12/2026 (réponses de Romain au questionnaire), puis le 20/12/2026 (F et G : préparation et chargement, tournée et livraison, D-172 ; H : réception et agréage, D-173 ; I : facturation des clients, D-174). Versions courtes des procédures de docs/procedures/ ; en cas de doute, la version complète fait foi.
+Version du 5/12/2026, mise à jour le 9/12/2026 (réponses de Romain au questionnaire), puis le 20/12/2026 (F et G : préparation et chargement, tournée et livraison, D-172 ; H : réception et agréage, D-173 ; I : facturation des clients, D-174 ; J : saisie des commandes, D-175). Versions courtes des procédures de docs/procedures/ ; en cas de doute, la version complète fait foi.
 
-**Aucune de ces procédures n'est validée.** Elles ont été reconstituées d'après les vidéos des anciens cadres (septembre et octobre 2026 ; pour la mercuriale, les seules images d'une vidéo sans son) et, pour la facturation, d'après une démonstration de l'éditeur de Socleo sur un site de démonstration (2025), puis recoupées avec la documentation de Socleo et de Zandoly. F à I viennent des réponses de Romain, du pense-bête des fermes, de ce que François a décrit sur des captures de nos écrans et de l'aide de Socleo, sans vidéo. Aucune n'a encore été faite en entier sur nos vrais outils. Noms de boutons et étapes : **à vérifier** à l'écran. Les règles de répartition sont la pratique des anciens cadres, pas des règles validées par le bureau.
+**Aucune de ces procédures n'est validée.** Elles ont été reconstituées d'après les vidéos des anciens cadres (septembre et octobre 2026 ; pour la mercuriale, les seules images d'une vidéo sans son) et, pour la facturation, d'après une démonstration de l'éditeur de Socleo sur un site de démonstration (2025), puis recoupées avec la documentation de Socleo et de Zandoly. F à J viennent des réponses de Romain, du pense-bête des fermes, de ce que François a décrit sur des captures de nos écrans et de l'aide de Socleo, sans vidéo. Aucune n'a encore été faite en entier sur nos vrais outils. Noms de boutons et étapes : **à vérifier** à l'écran. Les règles de répartition sont la pratique des anciens cadres, pas des règles validées par le bureau.
 
-Pas encore écrites : vente du jeudi, site internet, commandes de stock aux fermes, recopie par fichier.
+Pas encore écrites : vente du jeudi, site internet (boutique en ligne), commandes de stock aux fermes, recopie par fichier.
 
 ---
 
@@ -112,3 +112,11 @@ Romain, avec les droits de comptabilité. **Jamais avant l'inventaire** : « Cl�
 6. Règlements : « Saisir un versement » (jamais pour un paiement en ligne, déjà saisi tout seul).
 7. Impayés : 15 jours après l'échéance, à la quinzaine suivante, même envoi avec la case « Relance ».
 8. Erreur après coup : un avoir [façon utilisée chez nous : à vérifier].
+
+## J. Saisir une commande reçue par courriel ou par téléphone
+Romain, au fil de l'eau. Fermeture des commandes : Allier mardi 13 h, Puy-de-Dôme 2 mercredi 17 h, Puy-de-Dôme 1 samedi 20 h.
+1. Bonne **date de livraison** d'abord (piège : commande du vendredi passée le mercredi sur les disponibilités de l'Allier).
+2. Après la fermeture : seulement sur les produits qui ont encore des disponibilités.
+3. Commandes › **« Nouvelle commande »** : client, date, filtres, pastilles (vert, orange, rouge), plus et moins, « Détail » ; « Commande type » si le client en a une ; ligne « Transport » si le client n'en est pas dispensé ; **« Valider »**.
+4. Saisie après la répartition du soir : attribuer les lignes et envoyer le complément du bon de commande à la ferme (« transmettre uniquement les nouveautés » coché) [à vérifier].
+5. Modifier : crayon au bout de la ligne (jamais une commande facturée). Commande qui revient : « Dupliquer la commande » en récurrence.

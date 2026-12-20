@@ -1469,3 +1469,14 @@ Suite de D-172 et D-173, dans l'ordre proposé (option recommandée, règle 4 de
 Raison : tâche faite deux fois par mois, qui verrouille les commandes et dont une erreur demande un avoir ; aucune procédure écrite.
 Tranché par : Claude, option recommandée (D-172), modifiable par François.
 
+## D-175 — Procédure de saisie des commandes reçues par courriel ou par téléphone (20/12/2026)
+Suite de D-172 à D-174, dernière de l'ordre proposé (option recommandée, règle 4 des instructions du projet). Réglage : Opus 5.5 · Élevé (étape 4), conforme à la session.
+- **Livré** : docs/procedures/saisie-des-commandes.md (tâche T-14), « à vérifier », au format des autres ; version courte J dans docs/kit-romain/3-procedures.md ; tableau des tâches (T-14).
+- **Sources** : questionnaire de l'employé de la coordination (D-080 : canaux, heures de fermeture, commande tardive, piège de la date du vendredi, ligne de transport, commande préparée d'avance) ; aide de Socleo, rubrique Commandes ; manuel de la passerelle des bons de commande ; procédure de répartition du soir.
+- **Non établi**, écrit comme tel : le blocage de la date de livraison dans Socleo, ce qu'on fait d'une commande saisie après la répartition du soir (seule la règle « transmettre uniquement les nouveautés » en parle), les clients à commande type, l'usage de l'import par fichier et de la passerelle, la confirmation au client.
+- **Fin de l'ordre proposé** : restent à l'étape 4 la vente du jeudi (entretien de l'étape 1), le site (boutique en ligne, T-15 : aucune source sur ce qui s'y fait chez nous) et les captures (prises par François ou en données de test, D-008). Les dix procédures attendent toutes leur vérification sur le vrai outil.
+- **Taille du kit de Romain** : avec les versions courtes F à J, ses fichiers dépassent la taille visée de 40 Ko (D-049) : 61 898 octets mesurés le 20/12/2026 sur docs/kit-romain/ par `du -cb *.md` (avant ce jour : 54 241). À revoir quand une procédure sera vérifiée et pourra être raccourcie.
+- Aucun outil ouvert, rien saisi ; aucune donnée réelle.
+Raison : tâche faite au fil de l'eau, où une erreur de date ou de produit se retrouve à la préparation et à la facture.
+Tranché par : Claude, option recommandée (D-172), modifiable par François.
+
