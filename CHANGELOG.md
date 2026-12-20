@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 (preuve de concept : prix cachés au bâtiment, D-188)
+- docs/DECISIONS.md (D-188) ; docs/ETAT_DU_PROJET.md (« Où on en est ») ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 28).
+- Aucun prix réel, aucun secret ; aucune donnée réelle.
+
 ## 2026-12-20 (preuve de concept : page d'essai pour entrer comme une personne inventée, D-187)
 - docs/DECISIONS.md (D-187) ; docs/ETAT_DU_PROJET.md (« Où on en est », actions en attente) ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 27).
 - Aucune adresse de serveur, aucun nom de domaine, aucun secret ; aucune donnée réelle.
