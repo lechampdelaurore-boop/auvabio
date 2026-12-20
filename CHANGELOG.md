@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 (preuve de concept : connexion d'un assistant IA, D-176)
+- docs/DECISIONS.md (D-176) ; docs/ETAT_DU_PROJET.md. Code dans le dépôt privé de secours (PR 17 : test de garde, correction d'une ligne, note et question 13 du dossier de relecture).
+- Aucun outil réel ouvert ; aucune donnée réelle.
+
 ## 2026-12-20 (volet B : procédure de saisie des commandes, D-175)
 - docs/procedures/saisie-des-commandes.md (nouvelle, « à vérifier ») ; docs/kit-romain/3-procedures.md (version courte J) et README.md ; docs/inventaire-des-taches/tableau-des-taches.md (T-14) ; docs/DECISIONS.md (D-175) ; docs/ROADMAP.md (étape 4) ; docs/ETAT_DU_PROJET.md.
 - Aucun outil ouvert ni modifié ; aucune donnée réelle.
