@@ -48,10 +48,10 @@ Sources : **V** = vidéos des anciens cadres (septembre et octobre 2026), d'où 
 ## 4. Logistique
 | N° | Tâche | Quand | Outil | Durée connue | Qui aujourd'hui | Procédure écrite | Source | Ancien poste (à l'entretien) |
 |---|---|---|---|---|---|---|---|---|
-| T-24 | Préparer les commandes | chaque jour de livraison | bon de préparation de Socleo | ≈ 8 % du temps mesuré de la coordination (H) | chauffeur-livreur ; l'employé de la coordination aussi, en décembre 2026 (H) : durable ou manque de bras ? | non | F 10/12 (D-095, D-096), H | |
-| T-25 | Construire les tournées | la veille de la livraison, l'après-midi | plans de tournée de Socleo | moins d'1 h par semaine | chauffeur-livreur | non | R (Q-015, Q-040) | |
-| T-26 | Livrer les clients et suivre les livraisons (réserves, emballages, signature) | jours de tournée | écran mobile de Socleo | ? | chauffeur-livreur ; un adhérent ou un prestataire pendant ses congés | non | R (Q-015), F 10/12 (Q-017) | |
-| T-27 | Collecte et transit (point de rendez-vous de l'Allier, transit 03 vers 63 et 63 vers 03) | jours de tournée | ? | ? | chauffeur-livreur | non | PB, F 10/12 (D-092) | |
+| T-24 | Préparer les commandes | chaque jour de livraison | bon de préparation de Socleo | ≈ 8 % du temps mesuré de la coordination (H) | chauffeur-livreur ; l'employé de la coordination aussi, en décembre 2026 (H) : durable ou manque de bras ? | oui, à vérifier ([preparation-des-commandes.md](../procedures/preparation-des-commandes.md), 20/12/2026) | F 10/12 (D-095, D-096), H | |
+| T-25 | Construire les tournées | la veille de la livraison, l'après-midi | plans de tournée de Socleo | moins d'1 h par semaine | chauffeur-livreur | oui, à vérifier ([tournee-et-livraison.md](../procedures/tournee-et-livraison.md), 20/12/2026) | R (Q-015, Q-040) | |
+| T-26 | Livrer les clients et suivre les livraisons (réserves, emballages, signature) | jours de tournée | écran mobile de Socleo | ? | chauffeur-livreur ; un adhérent ou un prestataire pendant ses congés | oui, à vérifier ([tournee-et-livraison.md](../procedures/tournee-et-livraison.md), 20/12/2026) | R (Q-015), F 10/12 (Q-017) | |
+| T-27 | Collecte et transit (point de rendez-vous de l'Allier, transit 03 vers 63 et 63 vers 03) | jours de tournée | ? | ? | chauffeur-livreur | en partie, à vérifier ([tournee-et-livraison.md](../procedures/tournee-et-livraison.md), 20/12/2026) | PB, F 10/12 (D-092) | |
 | T-28 | Caisses consignées : prêts aux fermes, dépôts et reprises chez les clients | ? | Socleo (emballages réemployables) ? | ? | ? | non | R (Q-014), F 10/12 (D-098) | |
 
 ## 5. Facturation, paiements, administration, outils
@@ -67,7 +67,7 @@ Sources : **V** = vidéos des anciens cadres (septembre et octobre 2026), d'où 
 ## 6. Tâches ajoutées (mesure du temps, puis entretien)
 | N° | Tâche | Quand | Outil | Durée connue | Qui aujourd'hui | Procédure écrite | Source | Ancien poste |
 |---|---|---|---|---|---|---|---|---|
-| T-35 | Afficher la zone de préparation, imprimer les documents de préparation et de tournée, charger le camion, faire la synthèse transporteur (contenu exact de l'affichage à préciser) | chaque jour de préparation | Socleo, imprimante | ≈ 7 % du temps mesuré (H) | employé de la coordination | non | H (D-111) | |
+| T-35 | Afficher la zone de préparation, imprimer les documents de préparation et de tournée, charger le camion, faire la synthèse transporteur (contenu exact de l'affichage à préciser) | chaque jour de préparation | Socleo, imprimante | ≈ 7 % du temps mesuré (H) | employé de la coordination | oui, à vérifier ([preparation-des-commandes.md](../procedures/preparation-des-commandes.md), 20/12/2026), sauf l'affichage | H (D-111) | |
 | T-36 | Traiter les litiges clients (colis manquant, pas au poids, produit refusé) et corriger les bons de livraison | à chaque cas | téléphone, Socleo | ≈ 3 % du temps mesuré (H) | employé de la coordination | non | H (D-111) ; F14 | |
 | T-37 | Faire face aux pannes des outils (imprimante, Zandoly, site de vente) | à chaque panne | — | ≈ 3 % du temps mesuré ; près d'un dixième du temps est touché par des bugs de Zandoly ou des manques de saisie (H) | employé de la coordination | « Le logiciel ne répond plus » (fiche) | H (D-111) | |
 | T-38 | Trier les courriels, répondre aux messages et aux appels (hors fermes) | chaque jour | courriel, téléphone | ≈ 7 % du temps mesuré (H) | employé de la coordination | non | H (D-111) | |

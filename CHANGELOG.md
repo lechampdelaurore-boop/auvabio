@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 (volet B : procédures de préparation et de tournée, D-172)
+- docs/procedures/preparation-des-commandes.md et docs/procedures/tournee-et-livraison.md (nouvelles, « à vérifier ») ; docs/kit-romain/3-procedures.md (versions courtes F et G) et README.md ; docs/inventaire-des-taches/tableau-des-taches.md (T-24 à T-27, T-35) ; docs/DECISIONS.md (D-172) ; docs/ROADMAP.md (étape 4) ; docs/ETAT_DU_PROJET.md.
+- Aucun outil ouvert ni modifié ; aucune donnée réelle.
+
 ## 2026-12-20 (lot 13.8 de la preuve de concept : bilan et dossier de relecture, D-171)
 - docs/DECISIONS.md (D-171) ; docs/ROADMAP.md (étape 13, sous-étape 13.8) ; docs/ETAT_DU_PROJET.md.
 - Le dossier est dans le dépôt privé de secours, hors de ce dépôt ; aucun code ici ; aucune donnée réelle ; rien envoyé à OTF.
