@@ -1586,3 +1586,16 @@ Suite des messages de François du 19/12/2026 (« fais tout le nécessaire pour 
 - Aucune adresse de serveur, aucun nom de domaine, aucun numéro de commande ni aucun secret dans ce dépôt public ; détail dans le dépôt privé et la mémoire du projet.
 Raison : D-152 (François garde la main sur les interfaces et les fait essayer aux personnes qu'il choisit) ; PC-16.
 Tranché par : François (19 et 20/12/2026), mise en œuvre par Claude.
+
+## D-186 — Les photos et la signature à la livraison, codées dans la preuve de concept (20/12/2026) — F17-R01, F17-R19
+Suite de la demande de François du 20/12/2026 (« Vas-y, fais tout. Enchaîne. »), quatrième chantier de code après le lot 13.8. Réglage : Opus 5.5 · Élevé, conforme à la session.
+- **Fait**, dans le dépôt privé de secours (PR 26), en données inventées.
+- **La signature** (F17-R01) : l'écran de l'arrêt montre un cadre où le réceptionnaire signe au doigt, avec « Effacer ». La livraison à quelqu'un demande une signature.
+- **Le client absent** (F17-R19, F17-T11) : cocher « Client absent » remplace le nom et la signature par « Prendre la photo », qui ouvre l'appareil photo du téléphone. La livraison d'un client absent demande une photo du dépôt. Le téléphone réduit la photo avant l'envoi.
+- **La réserve** : une réserve peut porter une photo, facultative ; la coordination la voit dans la liste des réserves et au moment de décider.
+- **Sans réseau** : une livraison gardée sur le téléphone garde sa signature ou sa photo et l'envoie au retour du réseau (suite de D-184).
+- **Qui voit les preuves** : le livreur du bâtiment, la coordination et le bureau ; ni une ferme ni une personne non connectée. Le stockage ne les montre jamais par leur adresse.
+- **Contrôles** (installation locale) : tous nos tests, 0 échec (3 542 assertions, mesuré) ; essai réel à trois largeurs d'écran ; droits vérifiés rôle par rôle ; contrôles automatiques d'OTF : les seuls rouges restants le sont aussi sur la version d'avant. Fusion sous l'accord permanent de D-166.
+- **Reste** : le bon de livraison papier signé (F17-R09) ; la façon d'envoyer les preuves (avec le formulaire, et non par l'envoi de fichiers d'OTF), à revoir avec OTF.
+Raison : fiche F17 ; liste « utilisable à 100 % ».
+Tranché par : François (20/12/2026), mise en œuvre par Claude.

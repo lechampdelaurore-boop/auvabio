@@ -229,6 +229,7 @@ Réglage : Opus 5.5 · Élevé (à confirmer avant le lancement).
 - **20/12/2026 (D-182)** : l'assistant IA modifie aussi le Cageot, chaque action confirmée par une personne à l'écran « Assistant » (dépôt privé, PR 22).
 - **20/12/2026 (D-183)** : la consigne des caisses facturée et remboursée (D-145) est codée : réglage, compte par client, état arrêté pour l'outil de vente, caisses non rendues avec leur TVA (dépôt privé, PR 23) ; la facture elle-même reste à OTF (L-18).
 - **20/12/2026 (D-184)** : le travail sans réseau du livreur et du bâtiment (A-09) est codé : tournée, arrêts et relevé gardés sur le téléphone, saisies envoyées une seule fois au retour du réseau, à l'heure de la saisie (dépôt privé, PR 24) ; réserves, corrections et fin de tournée demandent encore le réseau.
+- **20/12/2026 (D-186)** : les photos et la signature à la livraison sont codées : signature du réceptionnaire, photo du dépôt d'un client absent, photo d'une réserve, gardées aussi sans réseau (dépôt privé, PR 26) ; le bon papier signé (F17-R09) reste à faire.
 - Découpage **proposé** le 18/12/2026 (D-149), à confirmer par François au lancement. Ordre : le socle d'abord ; ensuite ce qui supprime la recopie trois fois par semaine ; les tournées en dernier, comme dans l'ordre de D-119.
 
 | Sous-étape | Contenu | Fiches | État |
