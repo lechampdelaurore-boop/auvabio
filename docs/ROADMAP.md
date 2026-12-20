@@ -253,6 +253,7 @@ Réglage : Opus 5.5 · Élevé (à confirmer avant le lancement).
 - **20/12/2026 (D-199, chantier 9)** : écarts de la saisie d'une offre, de « Ma journée » et du stock corrigés (dépôt privé, PR 48). À coder ensuite : les autres écarts, puis D-198.
 - **21/12/2026 (D-199, chantier 10)** : planification de la ferme par campagne et débouché, grand affichage de la plénière (dépôt privé, PR 49) ; import des entrées sans objet. À coder ensuite : le jeu inventé qui suit la date, puis D-198.
 - **21/12/2026 (D-199)** : le jeu inventé suit la date (dépôt privé, PR 50), tous les tests passent. À coder ensuite : D-198.
+- **21/12/2026 (D-198)** : stock en chambre, prévisions par date de vente, mercuriale reliée au disponible, heure limite des commandes de stock (dépôt privé, PR 51).
 - Découpage **proposé** le 18/12/2026 (D-149), à confirmer par François au lancement. Ordre : le socle d'abord ; ensuite ce qui supprime la recopie trois fois par semaine ; les tournées en dernier, comme dans l'ordre de D-119.
 
 | Sous-étape | Contenu | Fiches | État |

@@ -1722,12 +1722,15 @@ Raison : retour d'essai.
 Tranché par : François (20/12/2026).
 
 ## D-198 — Réponses de la coordination : heure limite des commandes de stock, stock réel et stock théorique (20/12/2026) — répond à Q-059 et Q-080
-- **À coder** dans le dépôt privé de secours, en données inventées, après D-197.
+- **Codé** le 21/12/2026 dans le dépôt privé de secours, en données inventées (PR 51) : voir le complément ci-dessous.
 - **Q-059** : la réponse d'une ferme à une commande de stock est obligatoire pour valider la commande. Elle a au moins 24 h pour répondre. Les commandes partent le lundi et le jeudi en début d'après-midi : l'heure limite est donc le mardi à 12 h et le vendredi à 12 h, par défaut et réglable. La liste des motifs d'une baisse n'a pas encore été abordée.
 - **Q-080** : le stock baisse quand la commande est validée et ne se modifie plus, c'est-à-dire à la clôture des commandes.
 - **Deux stocks à l'écran** : le stock réel, ce qui est dans la chambre froide, et le stock théorique à la date de livraison, c'est-à-dire le réel moins les commandes validées.
 - **Le stock théorique compte les entrées prévues** le lundi et le jeudi, dès que la ferme valide la commande de stock. Si elle ne livre qu'une partie, la ligne baisse (par exemple de 10 à 5 colis) et le stock théorique suit. Ce qui arrive le lundi et le jeudi est disponible pour les livraisons du mardi et du vendredi, donc sur la mercuriale.
 - **But** : ne jamais mettre en disponibilité ce qui ne le sera pas.
+- **Complément, fait** le 21/12/2026 (dépôt privé, PR 51). Heure limite par défaut : le lendemain de l'envoi à 12 h, avec deux réglages, le délai en jours et l'heure. Le stock en chambre baisse au chargement, et l'onglet « Lots » montre les colis vendus à charger. Un onglet « Prévisions » donne, pour chaque date de vente à venir et par produit : en chambre, vendus à charger, après commandes, entrées promises et disponible ce jour-là. La mercuriale prend ce disponible.
+- **Lectures retenues par Claude, à revoir avec la coordination** : « au moins 24 h » et « mardi 12 h » ne vont pas ensemble pour une commande envoyée le lundi en début d'après-midi (environ 22 h) ; les heures écrites sont gardées, comme réglage par défaut. Une entrée livrée un jour compte pour les livraisons des clients des jours suivants. Les colis bloqués par leur DLC ne comptent pas dans le disponible. Une commande de stock sans réponse de la ferme ne compte pas.
+- **Écart avec la maquette** : pas de colonnes « Seuil » et « Risque » dans les prévisions, faute de seuil réglé par produit.
 Raison : réponses de la coordination, transmises par François.
 Tranché par : la coordination (20/12/2026).
 
