@@ -124,8 +124,9 @@ Chaque ligne dit aussi le **lot** de la preuve de concept où l'objet se traite 
 | Client | `selling.yml` : `Customer` (professionnel ou particulier, groupes, adresses de facturation et de livraison) | en partie | priorité, solde de caisses, position (latitude, longitude, F17-R18), observations de livraison |
 | Commande | `selling.yml` : `Sale` (client, date de livraison, état de préparation, boutique d'origine) | **OTF l'a** | numéro de bon du client : commentaire seulement (étude d'écart, F07-R01) |
 | Ligne de commande | `selling.yml` : `Item` | en partie | une seule quantité : ni « commandé » ni « attribué » à part |
-| **Attribution** (part d'une ligne servie par une ferme ou par un lot) | rien : aucune ferme sur une ligne de vente | à créer | **point de rencontre avec la facturation d'OTF** (PC-07) : A-06 |
-| Bon de commande ferme | rien | à créer | |
+| **Attribution** (part d'une ligne servie par une ferme ou par un lot) | rien : aucune ferme sur une ligne de vente | à créer | **point de rencontre avec la facturation d'OTF** (PC-07) : A-06 ; au lot 13.6, une table à nous, et le nom des fermes dans `Item.origin` (D-169) |
+| Message de manque au client | rien | à créer | fait au lot 13.6, préparé puis noté transmis, sans envoi (D-169) |
+| Bon de commande ferme | rien | à créer | fait au lot 13.6, avec ses versions et l'accusé de lecture (D-169) |
 | Commande récurrente (F08) | rien pour les professionnels | à créer | étude d'écart : demande à OTF |
 | Relevé de ferme, paiement (F20) | hors preuve de concept : facturation au nom des fermes faite par OTF (D-142) | — | |
 | Facture du client | `selling.yml` : `Invoice` ; facture du mois d'un geste ; avoirs ; facture électronique | **OTF l'a** | |
@@ -179,6 +180,8 @@ Questions techniques nées de la table. Elles ne sont **pas envoyées** : elles 
 **Ce que le lot 13.4 a retenu (20/12/2026, D-167)** : campagnes, ventes estimées, lots, parts, demandes et aléas sont des tables à nous, à côté de la saison et du prévisionnel d'OTF, sans lien encore avec ses plans de culture (A-03) ; un produit planifiable désigne un produit vendu de référence pour l'équivalent en colis ; le **vendu** du rapport se lit sur les ventes livrées dans OTF (`selling\Item`, converties par le conditionnement), ce qui remplace la saisie des ventes de la semaine mais ne dit pas quelle ferme a vendu ; l'offert se lit sur nos offres des dates de vente ouvertes.
 
 **Ce que le lot 13.5 a retenu (20/12/2026, D-168)** : lots, mouvements, charges des pertes, relevés et leurs lignes, réglage du contrôle et étiquettes sont des tables à nous ; nos lots ne touchent pas au stock des produits d'OTF (`Product.stock`), dont ils restent à part en attendant de convenir du lien (A-04) ; les commandes de stock aux fermes et leurs réponses sont à nous, à part des commandes des clients d'OTF ; les ventes de l'aide aux entrées se lisent, comme le vendu du lot 13.4, sur les ventes livrées dans OTF ; l'étiquette de lot porte un Code 128 tracé par nous, à côté des étiquettes de colisage d'OTF.
+
+**Ce que le lot 13.6 a retenu (20/12/2026, D-169)** : attributions, écarts à la règle, bons de commande et messages de manque sont des tables à nous ; à l'acceptation d'une carte, la colonne `origin` de la ligne de vente d'OTF (`selling\Item`) reçoit le nom des fermes qui la servent, séparés par des virgules, sans couper la ligne, et retrouve sa valeur d'avant à la réouverture (A-06, à convenir tôt) ; une ferme masquée aux clients n'y est pas nommée ; rien ne part par courriel ni par SMS, l'envoi par OTF reste à voir.
 
 ## 4 bis. Relecture à l'écran (19/12/2026)
 Sur une installation locale d'OTF refaite le 19/12/2026 (même version `152b3aa`, base de démonstration, structure de démonstration, connexion par lien à usage unique, sans mot de passe ; [installation-locale-otf.md](installation-locale-otf.md)). Écrans vus : Fonctionnalités, Équipe et Rôles, Produits, Stocks, Catalogues, Clients, Ventes aux professionnels, Étiquettes de colisage, réglages de la Commercialisation.

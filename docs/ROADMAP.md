@@ -234,7 +234,7 @@ Réglage : Opus 5.5 · Élevé (à confirmer avant le lancement).
 | 13.3 | Prix communs et mercuriale ; les disponibilités arrivent dans la vente d'OTF sans recopie | F06, F19 (prix communs) | **codé le 19/12/2026** dans le dépôt privé de secours (D-166) ; reste la validation des écrans par François sur le serveur d'essai (PC-16) |
 | 13.4 | Planification collective par lots ; rapport « planifié, offert, vendu » lu sur les ventes d'OTF | F04, F22 (rapports) | **codé le 20/12/2026** dans le dépôt privé de secours (D-167) ; reste la validation des écrans par François sur le serveur d'essai (PC-16) |
 | 13.5 | Stock collectif par lot, zone et date limite ; commandes de stock ; aide aux entrées ; relevé du bâtiment ; étiquettes | F11 à F14 | **codé le 20/12/2026** dans le dépôt privé de secours (D-168) ; reste la validation des écrans par François sur le serveur d'essai (PC-16) |
-| 13.6 | Répartition entre les fermes et bons de commande aux fermes ; la ferme d'origine sur chaque ligne de vente | F09, F10 | pas lancée |
+| 13.6 | Répartition entre les fermes et bons de commande aux fermes ; la ferme d'origine sur chaque ligne de vente | F09, F10 | **codé le 20/12/2026** dans le dépôt privé de secours (D-169) ; reste la validation des écrans par François sur le serveur d'essai (PC-16) |
 | 13.7 | Tournées et jauge des camions ; préparation ; livraison ; caisses, consigne en option, corrections après coup | F15 à F18 | pas lancée |
 | 13.8 | Bilan et dossier de relecture pour OTF | — | pas lancée |
 - Hors de la preuve de concept : F07 et F08 (ce qu'OTF fait déjà pour la vente), F20 (facturation des fermes : OTF), F21 (lien par l'API : sans objet ici), F23 (reprise : étape 16), F24 et F25 (ce qu'OTF a déjà, écarts tranchés à l'étape 14).
