@@ -1699,7 +1699,9 @@ Raison : demande de François.
 Tranché par : François (20/12/2026).
 
 ## D-196 — Qui donne les accès dans le Cageot (20/12/2026)
-- **À coder** dans le dépôt privé de secours, en données inventées.
+- **Fait** le 20/12/2026, dans le dépôt privé de secours (PR 37), en données inventées. L'écran « Donner un accès » ne propose que les rôles que la personne peut donner, et « Retirer » n'apparaît que sur ces accès.
+- **Choix de Claude, à revoir avec OTF** : la coordination entre dans l'équipe OTF de la structure au rôle « Salarié », qui donne le droit de vente sans administrer ; ce rôle vaut coordination dans le Cageot.
+- **Conséquence, à revoir avec OTF** : une clé d'API d'OTF ne sert qu'à un administrateur de la structure. La coordination ne relie donc plus l'IA avec sa propre clé : c'est l'administration qui la relie. La confirmation des propositions de l'IA à l'écran reste à la coordination.
 - **L'administrateur** donne et retire tous les accès, et crée autant de comptes qu'il faut pour chaque rôle : coordination, ferme, agréage, livraison, trésorier.
 - **La coordination** donne et retire seulement les accès des fermes et des livreurs, par exemple quand un livreur arrive ou part.
 - **La coordination garde ses droits de travail** sans être administratrice de la structure OTF : dans le jeu d'essai, les comptes de coordination ne seront plus administrateurs.
