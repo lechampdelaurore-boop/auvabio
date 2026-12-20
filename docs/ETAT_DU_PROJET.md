@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 20/12/2026 : **défauts de la recette du serveur d'essai corrigés** (D-189) : export du rapport, lien vers les caisses, photo d'une réserve, heures, titre de l'état de consigne ; avertissement, sans blocage, avant d'arrêter l'état d'une période pas finie. Dépôt privé, PR 30 fusionnée.
 - 20/12/2026 : **les prix cachés au bâtiment** (D-188). Le bâtiment lit toujours les offres des fermes, sans leurs prix, et n'ouvre plus la mercuriale. La coordination et le bureau voient tous les prix ; une ferme voit ceux de sa propre offre. Données inventées. Dépôt privé, PR 28 fusionnée.
 - 20/12/2026 : **une page pour entrer sans mot de passe comme une personne inventée** (D-187). Vos testeurs passent la porte d'accès du serveur d'essai avec le code reçu par e-mail, puis choisissent leur rôle sur la page « Essayer le Cageot » : coordination, ferme, bâtiment ou bureau. Cette page n'existe que sur le serveur d'essai et sur votre copie, jamais en production. Dépôt privé, PR 27 fusionnée.
 - 20/12/2026 : **photos et signature à la livraison, codées dans la preuve de concept** (D-186). Le réceptionnaire signe au doigt sur l'écran de l'arrêt ; pour un client absent, le livreur photographie le dépôt ; une réserve peut porter une photo. Le livreur, la coordination et le bureau voient ces preuves, une ferme non. Données inventées. Dépôt privé, PR 26 fusionnée. Chantier de code suivant : cacher les prix des offres au bâtiment.

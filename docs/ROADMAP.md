@@ -232,6 +232,7 @@ Réglage : Opus 5.5 · Élevé (à confirmer avant le lancement).
 - **20/12/2026 (D-186)** : les photos et la signature à la livraison sont codées : signature du réceptionnaire, photo du dépôt d'un client absent, photo d'une réserve, gardées aussi sans réseau (dépôt privé, PR 26) ; le bon papier signé (F17-R09) reste à faire.
 - **20/12/2026 (D-187)** : sur le serveur d'essai et la copie locale seulement, la page « Essayer le Cageot » connecte sans mot de passe à une personne inventée de chaque rôle, pour les personnes que François fait passer par la porte d'accès (dépôt privé, PR 27).
 - **20/12/2026 (D-188)** : le bâtiment ne voit plus aucun prix (mercuriale, prix communs, prix des offres, API) ; la coordination et le bureau les voient, une ferme voit ceux de sa propre offre (dépôt privé, PR 28).
+- **20/12/2026 (D-189)** : défauts trouvés par la recette du serveur d'essai, corrigés (dépôt privé, PR 30).
 - Découpage **proposé** le 18/12/2026 (D-149), à confirmer par François au lancement. Ordre : le socle d'abord ; ensuite ce qui supprime la recopie trois fois par semaine ; les tournées en dernier, comme dans l'ordre de D-119.
 
 | Sous-étape | Contenu | Fiches | État |
