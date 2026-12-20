@@ -1710,7 +1710,8 @@ Tranché par : François (20/12/2026).
 
 ## D-197 — Retours d'essai de l'agréage : clients à relancer, caisses vides, arrêts de reprise (20/12/2026)
 Premiers retours d'un testeur, l'agréage, transmis et précisés par François.
-- **À coder** dans le dépôt privé de secours, en données inventées, après le rôle « Livraison » et les accès (D-195, D-196).
+- **Les deux listes et le rappel : faits** le 20/12/2026, dans le dépôt privé de secours (PR 38), en données inventées. Onglet « Suivi des clients » des tournées ; délai des relances de 14 jours par défaut, réglé par la coordination ; rappel en tête des tournées du jour ; le livreur ouvre la liste des caisses depuis son espace. Le trésorier lit les deux listes.
+- **Les arrêts de reprise : à coder** ensuite, dans le dépôt privé de secours, en données inventées.
 - **Clients à relancer**, dans l'espace de la coordination : les clients sans commande depuis plus de N jours, N réglable.
 - **Clients chez qui récupérer des caisses vides**, dans l'espace de la coordination, à partir du compte des caisses de la consigne. L'agréage et les livreurs la lisent aussi ; elle sert à préparer une tournée.
 - **Le rappel se fait à l'écran** (compteur ou bandeau) : le Cageot n'envoie ni message ni courriel.
