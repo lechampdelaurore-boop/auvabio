@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 (preuve de concept : photos et signature à la livraison, D-186)
+- docs/DECISIONS.md (D-186) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 26).
+- Images de test fabriquées ; aucun outil réel ouvert ; aucune donnée réelle.
+
 ## 2026-12-20 (serveur d'essai en ligne derrière un accès verrouillé, D-185)
 - docs/DECISIONS.md (D-185) ; docs/ETAT_DU_PROJET.md (« Où on en est », actions en attente) ; docs/ROADMAP.md (étape 13.0).
 - Aucune adresse de serveur, aucun nom de domaine, aucun secret ; aucune donnée réelle.
