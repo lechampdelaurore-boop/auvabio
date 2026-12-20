@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 (infographie de la roadmap en deux onglets, D-178)
+- AGENTS.md (§ « Infographie de la roadmap ») ; docs/DECISIONS.md (D-178).
+- L'infographie elle-même est un artefact privé de François, hors dépôt. Aucun code ; aucune donnée réelle.
+
 ## 2026-12-20 (preuve de concept : copie locale, recette et corrections, D-177)
 - docs/DECISIONS.md (D-177) ; docs/ETAT_DU_PROJET.md (« Où on en est », actions en attente) ; docs/ROADMAP.md (étape 13 : essai des écrans possible sur la copie locale). Code dans le dépôt privé de secours (PR 13 à 16, 18 à 20).
 - Aucun outil réel ouvert ; aucune donnée réelle.

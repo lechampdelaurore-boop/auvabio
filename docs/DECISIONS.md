@@ -1502,3 +1502,12 @@ Faits du 20/12/2026, consignés à la demande de François. Tous en données inv
 - **Chantier de code suivant**, lancé le 20/12/2026 dans le dépôt privé sous l'accord permanent de François (D-166) : ouvrir les données du Cageot à l'assistant IA (suite de D-176), puis la consigne des caisses, le travail sans réseau, les photos et la signature.
 Raison : les registres font foi ; ces faits changent ce qui attend François (l'essai des écrans n'attend plus le serveur).
 Tranché par : François pour l'installation, la recette et l'envoi à OTF ; Claude pour les corrections, sous D-166.
+
+## D-178 — Infographie de la roadmap en deux onglets, détails dépliables (20/12/2026) — complète D-155
+François, 20/12/2026 : l'infographie était confuse ; il demande de séparer le développement du Cageot du travail interne de l'association (procédures, compte Claude de l'employé de la coordination, etc.), d'être plus clair et concis, avec une vue simple par défaut et des détails à cliquer ; puis : « tu me fais carrément 2 onglets ».
+- **Deux onglets** : « Le Cageot » (phases 1 à 5, ce qui vous attend, ce qu'on attend d'OTF et de l'hébergeur, préparation 13.0, lots 13.1 à 13.8, étapes d'appui et mises de côté) et « Travail de fond AUVABIO » (étapes 1 à 8 et 10 bis, actions de François, veille des prix).
+- **Vue simple** : une phrase d'état, les phases, une ligne courte par tâche avec son état ; chaque ligne se déplie d'un clic pour le détail et ses décisions ; un bouton « Tout déplier » par onglet.
+- **Contenu** : le même qu'avant, raccourci, d'après le dépôt à la PR 202 ; la liste complète des actions reste dans ETAT_DU_PROJET.md, en lien.
+- **Protocole** (AGENTS.md, D-155) : inchangé sur le fond ; le bloc de données a maintenant deux parties et des lignes « titre court + détail » ; la recette se fait dans les deux onglets.
+Raison : demande de François.
+Tranché par : François (20/12/2026) ; mise en page par Claude.
