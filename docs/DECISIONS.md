@@ -1565,3 +1565,14 @@ Suite de la demande de François du 20/12/2026 (« Vas-y, fais tout. Enchaîne. 
 - **Reste** : à OTF, porter l'état arrêté sur la facture du client (lignes à part, net déduit ou avoir) et le bon de livraison (demande L-18) ; la relance des clients et l'annonce du départ (Q-043) ; les palox, planches et palettes (Q-014, Q-068).
 Raison : décision du conseil d'administration du 18/12/2026 (D-145) et réglages de François (F18-R21, R23, R24, R25).
 Tranché par : François et le conseil d'administration (18 et 19/12/2026), mise en œuvre par Claude sous D-166.
+
+## D-184 — Le travail sans réseau du livreur et du bâtiment, codé dans la preuve de concept (20/12/2026) — point A-09
+Suite de la demande de François du 20/12/2026 (« Vas-y, fais tout. Enchaîne. »), troisième chantier de code après le lot 13.8. Réglage : Opus 5.5 · Élevé, conforme à la session.
+- **Fait**, dans le dépôt privé de secours (PR 24), en données inventées, sur le modèle de la caisse de marché d'OTF (A-09).
+- **Les écrans gardés sur le téléphone** (F17-R05, E-30) : le bouton « Préparer la tournée sans réseau » garde la tournée, chaque arrêt et son « Non livré » au départ ; l'arrêt et le relevé du stock se gardent à leur ouverture. En ligne, l'écran vient toujours du serveur ; la copie ne sert que si le serveur ne répond pas.
+- **Les saisies gardées sans réseau** : la livraison, le « non livré », l'enregistrement et l'envoi du relevé. Le téléphone garde la saisie, le livreur revient à sa tournée, l'arrêt se montre « envoi en attente » et ne se relivre pas. Chercher un lot ou en ajouter un demandent le réseau.
+- **Envoyées une seule fois, dans l'ordre, au retour du réseau** (CTRL-08, CTRL-T06, F17-T03), chacune datée de l'heure de la saisie (F13-T06) : un relevé compté à 7 h et envoyé à 9 h se compare au stock de 7 h. Un refus s'affiche avec son motif ; un compteur montre les saisies gardées, en rouge après 24 heures.
+- **Contrôles** (installation locale) : tous nos tests, 0 échec (3 505 assertions, mesuré) ; essai réel serveur coupé à trois largeurs d'écran, tournée et relevé ; contrôles automatiques d'OTF : les seuls rouges restants le sont aussi sur la version d'avant. La liste des fonctions qu'OTF accepte des contributeurs refuse trois lignes, propres à tout service worker et déjà employées par la caisse d'OTF : **fusion sur l'accord exprès de François du 20/12/2026** (carte de décision), en plus de D-166 ; les trois lignes vont au dossier de relecture pour OTF.
+- **Reste** : les réserves, les corrections de caisses et la fin de tournée demandent encore le réseau ; la file vit dans le navigateur (la caisse d'OTF garde la sienne dans une base du navigateur plus solide) ; les copies ne s'effacent pas à la déconnexion. À revoir avec OTF.
+Raison : point A-09 de la table de correspondance ; fiches F13, F17 et exigence E-30.
+Tranché par : François (20/12/2026), mise en œuvre par Claude.
