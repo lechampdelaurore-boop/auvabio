@@ -1641,3 +1641,14 @@ Suite de la réponse de François à la recette (D-180, point 4) : un avertissem
 - **Contrôles** (installation locale) : tous les tests du Cageot, 0 échec ; essai complet d'OTF vert ; essai réel aux trois largeurs d'écran, la capacité du camion baissée le temps de l'essai puis remise. Fusion sous l'accord permanent de D-166.
 Raison : D-180.
 Tranché par : François (20/12/2026), mise en œuvre par Claude.
+
+## D-191 — Le bureau voit tous les écrans du Cageot, codé dans la preuve de concept (20/12/2026) — suite de D-180
+Suite de la réponse de François à la recette (D-180, point 3) : le bureau voit absolument tout, avec un bouton vers chaque écran.
+- **Fait**, dans le dépôt privé de secours (PR 32), en données inventées. Ce premier temps ouvre la **lecture** ; ce que le bureau modifie vient ensuite, dans un chantier à part.
+- **Ce que le bureau voit** : le groupement (fermes, secteurs, accès), le calendrier, les offres, la mercuriale, la planification, le stock, la répartition, les tournées, l'assistant et les référentiels. Son espace porte un bouton vers chacun.
+- **Ce qui reste à la coordination** : valider les offres, confirmer ou refuser une proposition de l'assistant IA, donner ou retirer un accès.
+- Au passage, la préparation d'une tournée pas encore ouverte s'affichait à un lecteur avec un message technique ; corrigé.
+- **Contrôles** (installation locale) : tests du Cageot, 0 échec après mise à jour d'un test qui suivait l'ancienne règle, et un test neuf pour le bureau ; essai complet d'OTF sans rouge propre à ce changement (un test d'OTF sur les produits est rouge à l'identique sur la version d'avant, par l'état de la base d'essai) ; essai réel aux trois largeurs d'écran. Fusion sous l'accord permanent de D-166.
+- **Maquette « préparation et tournée »** : plus à essayer. Les vrais écrans de la préparation et de la tournée la remplacent, sur le serveur d'essai ; les quatre points qui ne se jugent qu'en main (appui après un nombre tapé, taille des boutons, clavier, lisibilité au soleil) passent dans l'essai des écrans sur le serveur.
+Raison : D-180.
+Tranché par : François (20/12/2026), mise en œuvre par Claude.
