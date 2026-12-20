@@ -1632,3 +1632,12 @@ La recette du serveur d'essai, en données inventées, a relevé des défauts da
 - Contrôles (installation locale) : tous les tests du Cageot, 0 échec ; essai complet d'OTF vert ; recette aux trois largeurs d'écran. Fusion sous l'accord permanent de D-166.
 Raison : défauts de la preuve, trouvés avant l'essai des écrans par François.
 Tranché par : Claude, sous D-166 (avertissement sans blocage pour la consigne, modifiable par François).
+
+## D-190 — Les garde-fous du camion et de la tournée, codés dans la preuve de concept (20/12/2026) — suite de D-180
+Suite de la réponse de François à la recette (D-180, point 4) : un avertissement, sans blocage.
+- **Fait**, dans le dépôt privé de secours (PR 31), en données inventées.
+- **Camion trop chargé** : quand la jauge dépasse 100 % de la capacité du véhicule, en volume ou en poids, l'écran l'écrit sous la jauge (tournées du jour, fiche de la tournée, écran « Charger »). « Valider les tournées » et « Tout est chargé » demandent alors une confirmation ; rien n'est bloqué.
+- **Tournée livrée avant sa date** : « Valider la livraison », « Non livré » et « Envoyer la fin de tournée » demandent une confirmation quand le téléphone est avant la date de la tournée. Le téléphone compare sa propre date au moment d'envoyer, parce que sans réseau la page peut venir de la copie gardée la veille. La page rappelle aussi la date prévue.
+- **Contrôles** (installation locale) : tous les tests du Cageot, 0 échec ; essai complet d'OTF vert ; essai réel aux trois largeurs d'écran, la capacité du camion baissée le temps de l'essai puis remise. Fusion sous l'accord permanent de D-166.
+Raison : D-180.
+Tranché par : François (20/12/2026), mise en œuvre par Claude.
