@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 20/12/2026 : **parts d'un lot au-delà de 100 %** (D-190, complément) : l'écran « Assistant » avertit et demande une confirmation, sans bloquer. Dépôt privé, PR 39 fusionnée. **Le trésorier ne modifie pas** les six écrans qu'il lit (réponse de François, D-192) : plus d'action attendue. Prochain chantier : les arrêts de reprise (D-197), puis D-198.
 - 20/12/2026 : **clients à relancer et caisses à reprendre** (D-197, première partie) : un onglet « Suivi des clients » dans les tournées et un rappel à l'écran, sans message envoyé. Dépôt privé, PR 38 fusionnée. Prochains chantiers : l'avertissement sur les parts d'un lot au-delà de 100 % (D-190), puis les arrêts de reprise (D-197), puis D-198.
 - 20/12/2026 : **qui donne les accès** (D-196) : l'administration donne et retire tous les accès, la coordination ceux des fermes et des livreurs ; la coordination n'administre plus la structure dans OTF. Dépôt privé, PR 37 fusionnée. Une clé d'API d'OTF demande d'administrer la structure : c'est l'administration qui relie l'IA. Prochain chantier : les retours d'essai de l'agréage (D-197).
 - 20/12/2026 : **un rôle « Livraison »** (D-195) : le livreur livre sa tournée, arrêt par arrêt, aussi sans réseau, et voit le chargement sans le cocher ; il n'a ni stock, ni préparation, ni répartition, ni offres, ni prix. Dépôt privé, PR 36 fusionnée, qui corrige aussi le jeu inventé du stock. Prochain chantier : les accès (D-196).

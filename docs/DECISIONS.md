@@ -1639,6 +1639,7 @@ Suite de la réponse de François à la recette (D-180, point 4) : un avertissem
 - **Camion trop chargé** : quand la jauge dépasse 100 % de la capacité du véhicule, en volume ou en poids, l'écran l'écrit sous la jauge (tournées du jour, fiche de la tournée, écran « Charger »). « Valider les tournées » et « Tout est chargé » demandent alors une confirmation ; rien n'est bloqué.
 - **Tournée livrée avant sa date** : « Valider la livraison », « Non livré » et « Envoyer la fin de tournée » demandent une confirmation quand le téléphone est avant la date de la tournée. Le téléphone compare sa propre date au moment d'envoyer, parce que sans réseau la page peut venir de la copie gardée la veille. La page rappelle aussi la date prévue.
 - **Contrôles** (installation locale) : tous les tests du Cageot, 0 échec ; essai complet d'OTF vert ; essai réel aux trois largeurs d'écran, la capacité du camion baissée le temps de l'essai puis remise. Fusion sous l'accord permanent de D-166.
+- **Complément du 20/12/2026, parts d'un lot** (constat de la recette du serveur d'essai) : à l'écran « Assistant », une proposition qui porte la somme des parts d'un lot de la planification au-dessus de 100 % s'annonce dans un encadré, et « Confirmer » demande une confirmation ; rien n'est bloqué. Dépôt privé, PR 39, en données inventées.
 Raison : D-180.
 Tranché par : François (20/12/2026), mise en œuvre par Claude.
 
@@ -1658,11 +1659,11 @@ Suite de la réponse de François à la recette (D-180, point 3) : le bureau mod
 - **Fait**, dans le dépôt privé de secours (PR 33), en données inventées.
 - **Le bureau modifie** ce qui est commun au groupement : les fiches des fermes, les secteurs, les référentiels (caisses et emballages, sites et zones, débouchés, produits planifiables, produits vendus) et la consigne des caisses (réglage, soldes d'ouverture, remboursements, arrêt des états pour l'outil de vente), qui touche à la facturation.
 - **Reste à la coordination**, le travail courant : offres, répartition, bons de commande, messages de manque, stock, tournées, préparation, livraison, confirmation de l'assistant IA.
-- **À revoir avec François** (lecture seule pour le bureau en attendant, comme il l'a demandé pour un écran douteux) : le calendrier des ventes, les prix communs et la mercuriale (groupe prix et délégation de la coordination), la planification collective, les véhicules, les accès des personnes, les réglages du groupement.
+- **Lecture seule pour le bureau, confirmé** : le calendrier des ventes, les prix communs et la mercuriale (groupe prix et délégation de la coordination), la planification collective, les véhicules, les accès des personnes, les réglages du groupement. François a répondu « non » le 20/12/2026 à la question de les faire modifier par le trésorier (le nom du rôle depuis D-193) : ces six écrans restent en lecture seule.
 - **À signaler à OTF** : pour faire les factures d'apport dans OTF, le membre du bureau aura besoin d'un rôle dans la structure de l'association chez OTF.
 - **Contrôles** (installation locale) : tests du Cageot, 0 échec ; essai complet d'OTF vert ; essai réel aux trois largeurs d'écran, dont deux modifications faites comme le bureau, puis remises. Fusion sous l'accord permanent de D-166.
 Raison : D-180.
-Tranché par : François (20/12/2026) pour la règle ; Claude, sous D-166, pour le classement des écrans, à revoir avec François.
+Tranché par : François (20/12/2026) pour la règle et pour les six écrans en lecture seule ; Claude, sous D-166, pour le reste du classement.
 
 
 ## D-193 — Les comptes du jeu d'essai nommés par leur fonction, l'administration à part, le trésorier (20/12/2026)
