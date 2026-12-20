@@ -1610,3 +1610,12 @@ Suite du message de François du 20/12/2026 : il veut faire essayer le serveur d
 - **Contrôles** (installation locale) : banc d'attaque et tests du paquet, 0 échec ; essai complet d'OTF vert ; essai réel aux trois largeurs d'écran ; le lien en ligne de commande connecte une fois, puis il est refusé. Fusion sous l'accord permanent de D-166.
 Raison : D-152 (François fait essayer les écrans aux personnes qu'il choisit) ; D-185.
 Tranché par : François (20/12/2026), mise en œuvre par Claude.
+
+## D-188 — Les prix cachés au bâtiment, codés dans la preuve de concept (20/12/2026) — suite de D-180
+Suite de la réponse de François à la recette (D-180, point 2) : le bâtiment n'a pas besoin des prix pour son travail.
+- **Fait**, dans le dépôt privé de secours (PR 28), en données inventées.
+- **Le bâtiment** ne voit plus aucun prix : ni la mercuriale, ni les prix communs et leur historique, ni les prix posés sur les offres des fermes, ni les prix par l'API. Il lit toujours les offres des fermes, sans leurs prix, pour préparer son travail.
+- **La coordination et le bureau** voient tous les prix. **Une ferme** voit les prix de sa propre offre, comme avant, et pas la mercuriale.
+- **Contrôles** (installation locale) : tous les tests du Cageot, 0 échec ; essai complet d'OTF vert ; essai réel aux trois largeurs d'écran pour le bâtiment, le bureau et une ferme. Fusion sous l'accord permanent de D-166.
+Raison : D-180.
+Tranché par : François (20/12/2026), mise en œuvre par Claude.
