@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 (preuve de concept : arrêts de reprise, D-197 complétée)
+- docs/DECISIONS.md (D-197 complétée) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 40).
+
 ## 2026-12-20 (preuve de concept : parts au-delà de 100 % à l'écran « Assistant », D-190 complétée ; six écrans du trésorier, D-192)
 - docs/DECISIONS.md (D-190 et D-192 complétées) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 39).
 

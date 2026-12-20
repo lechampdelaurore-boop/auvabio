@@ -242,6 +242,7 @@ Réglage : Opus 5.5 · Élevé (à confirmer avant le lancement).
 - **20/12/2026 (D-196)** : l'administration donne tous les accès, la coordination ceux des fermes et des livreurs, sans administrer la structure dans OTF (dépôt privé, PR 37). À coder ensuite : D-197, puis D-198.
 - **20/12/2026 (D-197, première partie)** : clients à relancer, caisses vides à reprendre et rappel à l'écran (dépôt privé, PR 38). À coder ensuite : avertissement sur les parts au-delà de 100 %, arrêts de reprise, puis D-198.
 - **20/12/2026 (D-190, complément)** : l'écran « Assistant » avertit avant de confirmer des parts d'un lot au-delà de 100 % (dépôt privé, PR 39). Le trésorier garde six écrans en lecture seule (D-192, réponse de François). À coder ensuite : arrêts de reprise (D-197), puis D-198.
+- **20/12/2026 (D-197, fin)** : arrêts de reprise des caisses vides et des planches, ajoutés par la coordination ou l'agréage avant le départ (dépôt privé, PR 40). À coder ensuite : D-198.
 - Découpage **proposé** le 18/12/2026 (D-149), à confirmer par François au lancement. Ordre : le socle d'abord ; ensuite ce qui supprime la recopie trois fois par semaine ; les tournées en dernier, comme dans l'ordre de D-119.
 
 | Sous-étape | Contenu | Fiches | État |
