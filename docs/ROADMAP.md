@@ -250,6 +250,7 @@ Réglage : Opus 5.5 · Élevé (à confirmer avant le lancement).
 - **20/12/2026 (D-199, chantier 6)** : accueil de la ferme et barre de ses écrans (dépôt privé, PR 45). À coder ensuite : les écrans de l'agréage et du livreur, puis D-198.
 - **20/12/2026 (D-199, chantier 7)** : accueil de l'agréage et barre de ses tâches (dépôt privé, PR 46). À coder ensuite : le livreur, la correction des écarts, puis D-198.
 - **20/12/2026 (D-199, chantier 8)** : écrans du livreur et barre des tâches du terrain (dépôt privé, PR 47). À coder ensuite : la correction des écarts, puis D-198.
+- **20/12/2026 (D-199, chantier 9)** : écarts de la saisie d'une offre, de « Ma journée » et du stock corrigés (dépôt privé, PR 48). À coder ensuite : les autres écarts, puis D-198.
 - Découpage **proposé** le 18/12/2026 (D-149), à confirmer par François au lancement. Ordre : le socle d'abord ; ensuite ce qui supprime la recopie trois fois par semaine ; les tournées en dernier, comme dans l'ordre de D-119.
 
 | Sous-étape | Contenu | Fiches | État |
