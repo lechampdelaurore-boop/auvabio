@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 (lot 13.6 de la preuve de concept codé et fusionné, D-169)
+- docs/DECISIONS.md (D-169) ; docs/ROADMAP.md (étape 13, sous-étape 13.6) ; docs/ETAT_DU_PROJET.md ; docs/cooperation-otf/table-correspondance-otf.md (§ 3.8 et § 4, choix du lot 13.6) ; docs/cooperation-otf/jeu-invente-groupement.md (§ 7).
+- Le code est dans le dépôt privé de secours, hors de ce dépôt ; aucun code ici ; aucune donnée réelle ; rien envoyé à OTF.
+
 ## 2026-12-20 (lot 13.5 de la preuve de concept codé et fusionné, D-168)
 - docs/DECISIONS.md (D-168) ; docs/ROADMAP.md (étape 13, sous-étape 13.5) ; docs/ETAT_DU_PROJET.md ; docs/cooperation-otf/table-correspondance-otf.md (§ 3.7 et § 4, choix du lot 13.5) ; docs/cooperation-otf/jeu-invente-groupement.md (§ 7).
 - Le code est dans le dépôt privé de secours, hors de ce dépôt ; aucun code ici ; aucune donnée réelle ; rien envoyé à OTF.
