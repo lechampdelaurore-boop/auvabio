@@ -244,6 +244,7 @@ Réglage : Opus 5.5 · Élevé (à confirmer avant le lancement).
 - **20/12/2026 (D-190, complément)** : l'écran « Assistant » avertit avant de confirmer des parts d'un lot au-delà de 100 % (dépôt privé, PR 39). Le trésorier garde six écrans en lecture seule (D-192, réponse de François). À coder ensuite : arrêts de reprise (D-197), puis D-198.
 - **20/12/2026 (D-197, fin)** : arrêts de reprise des caisses vides et des planches, ajoutés par la coordination ou l'agréage avant le départ (dépôt privé, PR 40). À coder ensuite : D-198.
 - **20/12/2026 (D-199)** : écrans rapprochés des maquettes validées, avec l'apparence d'OTF, pour tous les rôles ; chantier 1, le menu de la coordination, fait (dépôt privé, PR 41). À coder ensuite : « Ma journée », « À contrôler », tableaux, mode débutant, puis la ferme, l'agréage et le livreur, puis D-198.
+- **20/12/2026 (D-199, chantiers 2 et 3)** : « Ma journée » et « À contrôler » codés comme dans la maquette (dépôt privé, PR 42). À coder ensuite : les tableaux, le mode débutant et l'aide, puis la ferme, l'agréage et le livreur, puis D-198.
 - Découpage **proposé** le 18/12/2026 (D-149), à confirmer par François au lancement. Ordre : le socle d'abord ; ensuite ce qui supprime la recopie trois fois par semaine ; les tournées en dernier, comme dans l'ordre de D-119.
 
 | Sous-étape | Contenu | Fiches | État |
