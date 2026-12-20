@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 (infographie de la roadmap publique : règle de contenu, D-181)
+- AGENTS.md (§ « Infographie de la roadmap », point 4 bis) ; docs/DECISIONS.md (D-181).
+- L'infographie, hors dépôt, a été nettoyée selon la règle. Aucun code ; aucune donnée réelle.
+
 ## 2026-12-20 (preuve de concept : données du Cageot lues par l'assistant IA, D-179 ; réponses de la recette, D-180)
 - docs/DECISIONS.md (D-179, D-180) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13) ; docs/cahier-des-charges/questions-ouvertes.md (Q-080). Code dans le dépôt privé de secours (PR 21).
 - Aucun outil réel ouvert ; aucune donnée réelle.

@@ -1532,3 +1532,11 @@ Réponses de François du 20/12/2026, données au coordinateur, aux quatre quest
 - Les points 2 à 4 sont des chantiers de code de la preuve de concept, à faire un à la fois sous D-166, après ceux de D-177.
 Raison : ce sont des choix de fonctionnement que le logiciel ne peut pas faire seul.
 Tranché par : François (points 2 à 4) ; point 1 renvoyé à l'employé de la coordination.
+
+## D-181 — L'infographie de la roadmap est publique : règle de contenu (20/12/2026) — complète D-155 et D-178
+François, 20/12/2026 : il veut partager le lien de l'infographie avec le conseil d'administration, donc le rendre public, sans diffuser de détails compromettants ; il retient la règle proposée (« ajoute cette règle, puis fais nettoyer la version actuelle »).
+- **Règle** : AGENTS.md, § « Infographie de la roadmap », point 4 bis ; aussi dans les instructions du projet (point 5).
+- **Nettoyage du 20/12/2026** (version en cours à la PR 204) : prénom de l'employé de la coordination remplacé par sa fonction partout (onglet, actions, chantiers) ; frais engagés par François retirés (« serveur et domaine commandés par vous ») ; nom de l'hébergeur et sa demande d'assistance sans réponse retirés ; « défauts de son code » d'OTF reformulé en « signalements techniques » ; mention « à votre nom » du dépôt privé retirée ; question de la licence du dossier logiciel/ retirée (propriété du code) ; « Zandoly et Socleo remplacés d'un coup » reformulé en passage de l'association à OTF ; détails de connexion (mot de passe, jeton) retirés. Aucun secret, adresse électronique, prix, client ni volume n'y figurait.
+- **Laissés, à juger par François** : la page mentionne qu'un dépôt privé existe (sans lien) et renvoie au dépôt public, qui détaille tout le projet, bascule comprise.
+Raison : demande de François.
+Tranché par : François (20/12/2026).
