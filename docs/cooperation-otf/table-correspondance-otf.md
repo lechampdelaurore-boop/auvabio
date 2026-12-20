@@ -107,7 +107,7 @@ Chaque ligne dit aussi le **lot** de la preuve de concept où l'objet se traite 
 ### 3.7 Stock collectif (lot 13.5)
 | Objet du Cageot | Chez OTF | Marque | Ce qui manque, remarques |
 |---|---|---|---|
-| Lot | rien | à créer | A-04 : lien avec le stock par produit d'OTF |
+| Lot | rien | à créer | A-04 : lien avec le stock par produit d'OTF ; au lot 13.5, nos lots restent à part (D-168) |
 | Mouvement de stock | `product.yml` : `Stock` (journal par produit : nouveau niveau ou variation, commentaire, auteur) ; vente qui a fait bouger le stock (`selling.yml`, `StockSale`) ; récoltes qui l'augmentent (`StockBookmark`) | en partie | pas de lot, de zone, de type de mouvement ni de motif obligatoire |
 | Charge d'une perte, justificatif de perte | rien | à créer | |
 | Requête, ligne de requête, réglage du contrôle (relevé, lot non prévu, comptage…) | rien. Voisin : les absences d'OTF ont un état « en attente, validée, refusée » | à créer | le circuit « saisir puis envoyer en contrôle » (D-020) est à nous |
@@ -115,7 +115,7 @@ Chaque ligne dit aussi le **lot** de la preuve de concept où l'objet se traite 
 | Inventaire, relevé du bâtiment | rien (le stock d'un produit se règle directement) | à créer | |
 | Réception et agréage (F11) | rien | à créer | |
 | Non-conformité (F14) | rien | à créer | |
-| Commande de stock, ligne, réponse | rien | à créer | |
+| Commande de stock, ligne, réponse | rien | à créer | faites au lot 13.5, à part des commandes des clients (D-168) |
 | Étiquette de lot | étiquettes par commande (`commercialisation/selling/ui/Pdf.u.php`) | en partie | l'étiquette de lot avec son code-barres est à nous |
 
 ### 3.8 Ventes, répartition, bons de commande (lot 13.6, et ce qu'OTF fait déjà)
@@ -177,6 +177,8 @@ Questions techniques nées de la table. Elles ne sont **pas envoyées** : elles 
 **Ce que le lot 13.3 a retenu (19/12/2026, D-166)** : un débouché se relie à une boutique pro d'OTF (`shop\Shop`) ; à la publication, une date de vente prend une livraison de cette boutique (`shop\Date`) et y écrit, produit par produit, une offre (`catalog\Offer`) avec son conditionnement, son prix et son disponible ; le stock se lit dans le stock des produits d'OTF (`Product.stock`) en attendant notre stock (lot 13.5) ; nos prix communs restent une table à nous, datée et jamais modifiée.
 
 **Ce que le lot 13.4 a retenu (20/12/2026, D-167)** : campagnes, ventes estimées, lots, parts, demandes et aléas sont des tables à nous, à côté de la saison et du prévisionnel d'OTF, sans lien encore avec ses plans de culture (A-03) ; un produit planifiable désigne un produit vendu de référence pour l'équivalent en colis ; le **vendu** du rapport se lit sur les ventes livrées dans OTF (`selling\Item`, converties par le conditionnement), ce qui remplace la saisie des ventes de la semaine mais ne dit pas quelle ferme a vendu ; l'offert se lit sur nos offres des dates de vente ouvertes.
+
+**Ce que le lot 13.5 a retenu (20/12/2026, D-168)** : lots, mouvements, charges des pertes, relevés et leurs lignes, réglage du contrôle et étiquettes sont des tables à nous ; nos lots ne touchent pas au stock des produits d'OTF (`Product.stock`), dont ils restent à part en attendant de convenir du lien (A-04) ; les commandes de stock aux fermes et leurs réponses sont à nous, à part des commandes des clients d'OTF ; les ventes de l'aide aux entrées se lisent, comme le vendu du lot 13.4, sur les ventes livrées dans OTF ; l'étiquette de lot porte un Code 128 tracé par nous, à côté des étiquettes de colisage d'OTF.
 
 ## 4 bis. Relecture à l'écran (19/12/2026)
 Sur une installation locale d'OTF refaite le 19/12/2026 (même version `152b3aa`, base de démonstration, structure de démonstration, connexion par lien à usage unique, sans mot de passe ; [installation-locale-otf.md](installation-locale-otf.md)). Écrans vus : Fonctionnalités, Équipe et Rôles, Produits, Stocks, Catalogues, Clients, Ventes aux professionnels, Étiquettes de colisage, réglages de la Commercialisation.

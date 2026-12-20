@@ -233,7 +233,7 @@ Réglage : Opus 5.5 · Élevé (à confirmer avant le lancement).
 | 13.2 | Calendrier des ventes ; offres des fermes ; changement de disponibilité ; absences, jours sans livraison et ruptures | F03, F05, F26 | **codé le 19/12/2026** dans le dépôt privé de secours (D-164) ; reste la validation des écrans par François sur le serveur d'essai (PC-16) |
 | 13.3 | Prix communs et mercuriale ; les disponibilités arrivent dans la vente d'OTF sans recopie | F06, F19 (prix communs) | **codé le 19/12/2026** dans le dépôt privé de secours (D-166) ; reste la validation des écrans par François sur le serveur d'essai (PC-16) |
 | 13.4 | Planification collective par lots ; rapport « planifié, offert, vendu » lu sur les ventes d'OTF | F04, F22 (rapports) | **codé le 20/12/2026** dans le dépôt privé de secours (D-167) ; reste la validation des écrans par François sur le serveur d'essai (PC-16) |
-| 13.5 | Stock collectif par lot, zone et date limite ; commandes de stock ; aide aux entrées ; relevé du bâtiment ; étiquettes | F11 à F14 | pas lancée |
+| 13.5 | Stock collectif par lot, zone et date limite ; commandes de stock ; aide aux entrées ; relevé du bâtiment ; étiquettes | F11 à F14 | **codé le 20/12/2026** dans le dépôt privé de secours (D-168) ; reste la validation des écrans par François sur le serveur d'essai (PC-16) |
 | 13.6 | Répartition entre les fermes et bons de commande aux fermes ; la ferme d'origine sur chaque ligne de vente | F09, F10 | pas lancée |
 | 13.7 | Tournées et jauge des camions ; préparation ; livraison ; caisses, consigne en option, corrections après coup | F15 à F18 | pas lancée |
 | 13.8 | Bilan et dossier de relecture pour OTF | — | pas lancée |
