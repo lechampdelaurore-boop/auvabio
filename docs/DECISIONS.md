@@ -1619,3 +1619,16 @@ Suite de la réponse de François à la recette (D-180, point 2) : le bâtiment 
 - **Contrôles** (installation locale) : tous les tests du Cageot, 0 échec ; essai complet d'OTF vert ; essai réel aux trois largeurs d'écran pour le bâtiment, le bureau et une ferme. Fusion sous l'accord permanent de D-166.
 Raison : D-180.
 Tranché par : François (20/12/2026), mise en œuvre par Claude.
+
+## D-189 — Défauts trouvés par la recette sur le serveur d'essai, corrigés (20/12/2026)
+La recette du serveur d'essai, en données inventées, a relevé des défauts dans le code de la preuve de concept. Corrigés dans le dépôt privé de secours (PR 30) :
+- l'export du rapport « planifié, offert, vendu » échouait sur toutes les périodes ; il marche ;
+- le lien de la consigne vers les caisses menait à une page introuvable ; il mène à l'onglet des caisses (en lecture pour le bureau) ;
+- la photo d'une réserve prise sur la page d'un arrêt pas encore livré partait dans le mauvais bloc : la réserve serait partie sans photo ; elle va maintenant dans le panneau de la réserve ;
+- les heures s'affichaient avec les secondes ; elles s'affichent en heures et minutes ;
+- le nom d'un client avec une apostrophe s'affichait mal dans le titre de l'état de consigne ; la phrase de la page d'essai finissait par deux points après une initiale ;
+- arrêter l'état de consigne d'une période pas encore finie ne disait rien : l'écran avertit maintenant, sans bloquer, que les caisses livrées ou rendues d'ici la fin passeront sur la période suivante. C'est le même principe que les garde-fous de D-180 ; à revoir si François préfère bloquer.
+- Une page d'offre ouverte sans ferme répondait déjà « page introuvable » : le texte technique affiché vient du mode d'essai d'OTF, rien à changer.
+- Contrôles (installation locale) : tous les tests du Cageot, 0 échec ; essai complet d'OTF vert ; recette aux trois largeurs d'écran. Fusion sous l'accord permanent de D-166.
+Raison : défauts de la preuve, trouvés avant l'essai des écrans par François.
+Tranché par : Claude, sous D-166 (avertissement sans blocage pour la consigne, modifiable par François).
