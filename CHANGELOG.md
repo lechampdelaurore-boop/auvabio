@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 (preuve de concept : travail sans réseau du livreur et du bâtiment, D-184)
+- docs/DECISIONS.md (D-184) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 24).
+- Aucun outil réel ouvert ; aucune donnée réelle.
+
 ## 2026-12-20 (preuve de concept : consigne des caisses facturée et remboursée, D-183)
 - docs/DECISIONS.md (D-183) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 23).
 - Valeur de consigne fictive ; aucun outil réel ouvert ; aucune donnée réelle.
