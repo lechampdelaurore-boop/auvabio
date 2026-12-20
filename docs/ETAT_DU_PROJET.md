@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 21/12/2026 : **écarts avec les maquettes corrigés** (D-199, chantier 10) : planification de la ferme par campagne et débouché, grand affichage de la plénière (dépôt privé, PR 49 fusionnée). L'import des entrées est sans objet (ventes lues dans OTF). Suivent le jeu inventé qui suit la date (sept tests en échec depuis minuit, aussi sur main), puis D-198.
 - 20/12/2026 : **écarts avec les maquettes, première série corrigée** (D-199, chantier 9) : la saisie d'une offre (choix du jour et du débouché, bon de commande), « Ma journée » (icônes, livraison des fermes) et le stock (zones en onglets, recherche, export CSV). Dépôt privé, PR 48 fusionnée. Suivent la planification de la ferme, le grand affichage de la plénière et l'import des entrées, puis D-198.
 - 20/12/2026 : **écrans du livreur comme dans les maquettes** (D-199, chantier 8) : il arrive sur sa tournée, avec une barre de ses tâches et un bouton « Appeler » ; la barre de l'agréage s'ajoute à la préparation et au chargement. Dépôt privé, PR 47 fusionnée. Tous les rôles ont leurs écrans ; suit la correction des écarts restants, puis D-198.
 - 20/12/2026 : **écrans de l'agréage comme dans les maquettes** (D-199, chantier 7) : un accueil avec le relevé du jour et les relevés envoyés, une barre de ses tâches, les zones en onglets au comptage. Dépôt privé, PR 46 fusionnée. Suivent le livreur, puis la correction des écarts restants, puis D-198, sur la demande de François d'avancer seul cette nuit.
