@@ -1511,3 +1511,24 @@ François, 20/12/2026 : l'infographie était confuse ; il demande de séparer le
 - **Protocole** (AGENTS.md, D-155) : inchangé sur le fond ; le bloc de données a maintenant deux parties et des lignes « titre court + détail » ; la recette se fait dans les deux onglets.
 Raison : demande de François.
 Tranché par : François (20/12/2026) ; mise en page par Claude.
+
+## D-179 — Données du Cageot ouvertes à l'assistant IA, en lecture seule (20/12/2026) — suite de D-176
+Demande de François (20/12/2026, « Vas-y, fais tout ») : que l'assistant IA relié à OTF lise aussi les données propres au Cageot, avec les mêmes droits que les écrans. Réglage : Opus 5.5 · Élevé, conforme à la session.
+- **Fait**, dans le dépôt privé de secours (PR 21, fusionnée sous l'accord permanent D-166, seul le contrôle GitHub habituel en rouge) : 22 ressources de l'API d'OTF, **en lecture seule** (D-017) : fermes, référentiels, dates de vente et ruptures, offres et leurs lignes et demandes de changement, prix communs, campagnes et lots de planification avec la part de chaque ferme, lots du stock avec leur niveau et leurs mouvements, répartitions, attributions et bons de commande, tournées du jour, arrêts, livraisons, réserves des clients, caisses consignées et solde de chaque client.
+- **Droits** : OTF ne donne une connexion qu'à qui administre la structure, donc à la coordination ; chaque route vérifie en plus le droit de l'écran qui montre la même chose. Une autre structure ne lit rien du groupement ; les rôles du Cageot restent refusés ; aucune route n'écrit.
+- **Consentement** : un droit à part, « Groupement du Cageot », en lecture seule, avec sa phrase sur l'écran où l'on autorise une application ; une phrase de plus dans celle des ventes, qui l'ouvre aussi. Routes hors de la documentation publique d'OTF.
+- **Contrôles** (installation locale) : test de la connexion, 59 assertions, 0 échec ; tous nos tests, 0 échec ; contrôles automatiques d'OTF : les seuls rouges restants le sont aussi sur la version d'avant.
+- **Reste à OTF** : relire ces routes et ce droit ; écrire les outils de son serveur IA qui les lisent (ce serveur n'est pas dans la copie publiée) ; sans eux, l'assistant ne voit pas encore ces données. Question 13 du dossier de relecture mise à jour, dossier non envoyé.
+- Six fichiers d'OTF de plus sont modifiés (déclarations de ses contrôles automatiques, liste des droits, phrases de consentement), notés dans le dépôt privé. Aucune donnée réelle, aucun outil réel ouvert.
+Raison : l'assistant ne servira l'association que s'il lit ce que le Cageot ajoute ; la lecture seule et les droits des écrans gardent le cloisonnement entre fermes.
+Tranché par : Claude, sous l'accord permanent de François sur la preuve de concept (D-166).
+
+## D-180 — Réponses de François aux questions de métier de la recette (20/12/2026) — suite de D-177
+Réponses de François du 20/12/2026, données au coordinateur, aux quatre questions de D-177 :
+1. **Date de sortie du stock** (à la répartition acceptée ou au chargement) : à trancher par l'employé de la coordination (Q-080). Rien ne change dans la preuve en attendant.
+2. **Prix des offres** : cachés au bâtiment, qui n'en a pas besoin pour son travail.
+3. **Accès du bureau** : le bureau voit absolument tout et peut modifier, sauf ce qui est propre à la coordination, qui reste à la coordination. Usage typique : un membre du bureau fait les factures d'apport des fermes. Si le bureau assure un intérim, son membre reçoit le rôle de la coordination. Chaque écran a son bouton pour le bureau. Un écran qui n'est clairement ni à la coordination ni partagé reste en lecture seule pour le bureau, et se note comme point à revoir avec François.
+4. **Garde-fous** : un avertissement, sans blocage, pour un camion chargé à plus de 100 % et pour une tournée livrée avant sa date.
+- Les points 2 à 4 sont des chantiers de code de la preuve de concept, à faire un à la fois sous D-166, après ceux de D-177.
+Raison : ce sont des choix de fonctionnement que le logiciel ne peut pas faire seul.
+Tranché par : François (points 2 à 4) ; point 1 renvoyé à l'employé de la coordination.
