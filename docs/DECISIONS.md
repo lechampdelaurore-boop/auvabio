@@ -1540,3 +1540,15 @@ François, 20/12/2026 : il veut partager le lien de l'infographie avec le consei
 - **Laissés, à juger par François** : la page mentionne qu'un dépôt privé existe (sans lien) et renvoie au dépôt public, qui détaille tout le projet, bascule comprise.
 Raison : demande de François.
 Tranché par : François (20/12/2026).
+
+## D-182 — L'assistant IA modifie le Cageot, sur confirmation d'une personne à chaque action (20/12/2026) — suite de D-179, applique D-017 et F25
+Demande de François (20/12/2026) : « Pourquoi l'IA ne peut rien modifier ? » puis « Oui, vas-y. Justement, tout l'intérêt, c'est que l'IA puisse modifier. » Réglage : Opus 5.5 · Élevé, conforme à la session.
+- **Fait**, dans le dépôt privé de secours (PR 22, fusionnée sous l'accord permanent D-166, seul le contrôle GitHub habituel en rouge) : par l'API, l'assistant simule ou propose une action, avec l'état avant et après ; une personne de la coordination la confirme ou la refuse, action par action, sur un nouvel écran « Assistant ». Aucune route d'API ne confirme (F25-R12, R16). Le refus demande un motif, que l'assistant lit.
+- **Catalogue de départ** : publier la mercuriale, valider les offres sans alerte, changer la part d'une ferme dans un lot de la planification, valider un relevé du stock sans écart, accepter une répartition. Chaque action garde les droits et les refus de son écran ; la personne qui a compté un relevé ne le valide pas, même par une proposition.
+- **Garde-fous** : la simulation n'écrit rien ; à la confirmation, le Cageot la rejoue avec les droits de la personne et ne fait rien si les données ont changé depuis la proposition ; une proposition expire au bout de 24 heures ; chaque décision va au journal.
+- **Consentement** : un droit à part, « Groupement du Cageot » en écriture, avec sa phrase sur l'écran où l'on autorise une application.
+- **Contrôles** (installation locale) : tous nos tests, 0 échec (3 359 assertions, mesuré) ; contrôles automatiques d'OTF : les seuls rouges restants le sont aussi sur la version d'avant, plus un contrôle de compression des PDF faute d'un logiciel sur la machine d'essai ; recette de l'écran à trois largeurs, trois défauts d'affichage corrigés.
+- **Reste** : à OTF, relire ce droit et écrire les outils de son serveur IA ; plus tard, d'autres actions au catalogue et l'accès du bureau. Une IA qui agit sans confirmation reste exclue sans décision du bureau (D-017).
+Raison : demande de François ; la confirmation action par action est la règle de F25 et garde la trace de qui décide.
+Tranché par : François (20/12/2026), mise en œuvre par Claude sous D-166.
+
