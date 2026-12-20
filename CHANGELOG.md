@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 (preuve de concept : l'agréage, D-194 fait ; retours d'essai et réponses de la coordination, D-197 et D-198)
+- docs/DECISIONS.md (D-194 complétée, D-197, D-198) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13) ; docs/cahier-des-charges/questions-ouvertes.md (Q-059, Q-080 répondues). Code dans le dépôt privé de secours (PR 35).
+
 ## 2026-12-20 (preuve de concept : comptes nommés par leur fonction, D-193 ; agréage, livraison et accès décidés, D-194 à D-196)
 - docs/DECISIONS.md (D-193 à D-196) ; docs/ETAT_DU_PROJET.md (« Où on en est ») ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 34).
 
