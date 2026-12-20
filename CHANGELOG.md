@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-21 (preuve de concept : stock en chambre et disponible à la date de livraison, D-198)
+- docs/DECISIONS.md (D-198 complétée) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 51).
+
 ## 2026-12-21 (preuve de concept : le jeu inventé suit la date)
 - docs/DECISIONS.md (D-199 complétée) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 50).
 
