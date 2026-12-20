@@ -1,8 +1,8 @@
 # 3. Procédures (versions courtes)
 
-Version du 5/12/2026, mise à jour le 9/12/2026 (réponses de Romain au questionnaire), puis le 20/12/2026 (F et G : préparation et chargement, tournée et livraison, D-172 ; H : réception et agréage, D-173). Versions courtes des procédures de docs/procedures/ ; en cas de doute, la version complète fait foi.
+Version du 5/12/2026, mise à jour le 9/12/2026 (réponses de Romain au questionnaire), puis le 20/12/2026 (F et G : préparation et chargement, tournée et livraison, D-172 ; H : réception et agréage, D-173 ; I : facturation des clients, D-174). Versions courtes des procédures de docs/procedures/ ; en cas de doute, la version complète fait foi.
 
-**Aucune de ces procédures n'est validée.** Elles ont été reconstituées d'après les vidéos des anciens cadres (septembre et octobre 2026 ; pour la mercuriale, les seules images d'une vidéo sans son) et, pour la facturation, d'après une démonstration de l'éditeur de Socleo sur un site de démonstration (2025), puis recoupées avec la documentation de Socleo et de Zandoly. F, G et H viennent des réponses de Romain, du pense-bête des fermes, de ce que François a décrit sur des captures de nos écrans et de l'aide de Socleo, sans vidéo. Aucune n'a encore été faite en entier sur nos vrais outils. Noms de boutons et étapes : **à vérifier** à l'écran. Les règles de répartition sont la pratique des anciens cadres, pas des règles validées par le bureau.
+**Aucune de ces procédures n'est validée.** Elles ont été reconstituées d'après les vidéos des anciens cadres (septembre et octobre 2026 ; pour la mercuriale, les seules images d'une vidéo sans son) et, pour la facturation, d'après une démonstration de l'éditeur de Socleo sur un site de démonstration (2025), puis recoupées avec la documentation de Socleo et de Zandoly. F à I viennent des réponses de Romain, du pense-bête des fermes, de ce que François a décrit sur des captures de nos écrans et de l'aide de Socleo, sans vidéo. Aucune n'a encore été faite en entier sur nos vrais outils. Noms de boutons et étapes : **à vérifier** à l'écran. Les règles de répartition sont la pratique des anciens cadres, pas des règles validées par le bureau.
 
 Pas encore écrites : vente du jeudi, site internet, commandes de stock aux fermes, recopie par fichier.
 
@@ -101,3 +101,14 @@ Le chauffeur-livreur ou Romain, à chaque livraison de ferme (souvent hors crén
 6. Livré autre chose que prévu : corriger la commande de réapprovisionnement (quantité, poids, lot, DLC) [après validation : à vérifier]. Jamais d'entrée déclarée par un inventaire.
 7. Règle des 15 jours : avant 15 jours à la charge de la ferme (7 jours pour récupérer), ensuite de l'association : la date d'entrée doit être juste.
 Pièges : entrée non corrigée (« 8 au lieu de 7 ») ; lots mal rangés ; portes des chambres laissées ouvertes.
+
+## I. Facturation des clients à la quinzaine (le 15 et le 31)
+Romain, avec les droits de comptabilité. **Jamais avant l'inventaire** : « Clôturer » ne se défait pas. Écrans de comptabilité jamais vus chez nous : tout vient du manuel de Socleo [à vérifier].
+1. Commandes : livraison client, période Libre sur la quinzaine, commandes non facturées [filtre à vérifier].
+2. Saisir les quantités et poids livrés ; supprimer les lignes à 0 des manques (« aléa »).
+3. Vérifier les lignes à la main : « Transport » (pas pour les enlèvements sur place ni le gros client concerné), frais d'emballage du grossiste, remises « bons plans ».
+4. Cocher, « Sélectionnez une action » › **« Générer les factures clients »** ; fenêtre « Clôturer les commandes » : mode (facture globale : une par client et par quinzaine, D-139 [réglage à vérifier]), date (jamais avant la facture précédente), échéance ; **ne pas cocher « Générer le versement »** si le client n'a pas payé ; **« Clôturer »**.
+5. Comptabilité › Factures : cocher, **« Envoyer les factures par mail »**. Clients publics : Chorus Pro [à vérifier].
+6. Règlements : « Saisir un versement » (jamais pour un paiement en ligne, déjà saisi tout seul).
+7. Impayés : 15 jours après l'échéance, à la quinzaine suivante, même envoi avec la case « Relance ».
+8. Erreur après coup : un avoir [façon utilisée chez nous : à vérifier].

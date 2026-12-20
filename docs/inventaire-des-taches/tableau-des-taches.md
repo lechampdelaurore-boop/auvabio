@@ -57,8 +57,8 @@ Sources : **V** = vidéos des anciens cadres (septembre et octobre 2026), d'où 
 ## 5. Facturation, paiements, administration, outils
 | N° | Tâche | Quand | Outil | Durée connue | Qui aujourd'hui | Procédure écrite | Source | Ancien poste (à l'entretien) |
 |---|---|---|---|---|---|---|---|---|
-| T-29 | Facturer les clients | deux fois par mois, le 15 et le 31 | Socleo | 1 à 3 h par semaine (R) ; ≈ 1 % du temps mesuré, une quinzaine facturée (H) | employé de la coordination | non | R (Q-031), H | |
-| T-30 | Relancer les impayés | 15 jours après l'échéance, à la facturation suivante | Socleo, courriel | ? | employé de la coordination | non | R (Q-032) | |
+| T-29 | Facturer les clients | deux fois par mois, le 15 et le 31 | Socleo | 1 à 3 h par semaine (R) ; ≈ 1 % du temps mesuré, une quinzaine facturée (H) | employé de la coordination | oui, à vérifier ([facturation-des-clients.md](../procedures/facturation-des-clients.md), 20/12/2026) | R (Q-031), H | |
+| T-30 | Relancer les impayés | 15 jours après l'échéance, à la facturation suivante | Socleo, courriel | ? | employé de la coordination | oui, à vérifier (dans [facturation-des-clients.md](../procedures/facturation-des-clients.md), étape 12) | R (Q-032) | |
 | T-31 | Facturation mensuelle des prestations aux fermes, puis paiement des fermes par virement | fin de mois, après l'inventaire | Socleo (comptabilité), banque | environ 1 h 20 par mois | la personne chargée de la facturation (?) | oui ([facturation-mensuelle-prestations.md](../procedures/facturation-mensuelle-prestations.md)) | démonstration de l'éditeur de Socleo, F 2/12 | |
 | T-32 | Lien avec l'expert-comptable et la banque | ? | ? | ? | ? | non | D-031 | |
 | T-33 | Comptes des personnes et paramétrage des outils (Zandoly, Socleo) : accès, fiches produits et variantes, compte administrateur | ? | Zandoly, Socleo | ? | ? | non | ROADMAP étapes 2 et 3, R (Q-005) | |
