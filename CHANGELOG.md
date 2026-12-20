@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 (volet B : procédure de réception et d'agréage, D-173)
+- docs/procedures/reception-et-agreage.md (nouvelle, « à vérifier ») ; docs/kit-romain/3-procedures.md (version courte H) et README.md ; docs/inventaire-des-taches/tableau-des-taches.md (T-06) ; docs/DECISIONS.md (D-173) ; docs/ROADMAP.md (étape 4) ; docs/ETAT_DU_PROJET.md.
+- Aucun outil ouvert ni modifié ; aucune donnée réelle.
+
 ## 2026-12-20 (volet B : procédures de préparation et de tournée, D-172)
 - docs/procedures/preparation-des-commandes.md et docs/procedures/tournee-et-livraison.md (nouvelles, « à vérifier ») ; docs/kit-romain/3-procedures.md (versions courtes F et G) et README.md ; docs/inventaire-des-taches/tableau-des-taches.md (T-24 à T-27, T-35) ; docs/DECISIONS.md (D-172) ; docs/ROADMAP.md (étape 4) ; docs/ETAT_DU_PROJET.md.
 - Aucun outil ouvert ni modifié ; aucune donnée réelle.

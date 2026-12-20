@@ -1,8 +1,8 @@
 # 3. Procédures (versions courtes)
 
-Version du 5/12/2026, mise à jour le 9/12/2026 (réponses de Romain au questionnaire), puis le 20/12/2026 (F et G : préparation et chargement, tournée et livraison, D-172). Versions courtes des procédures de docs/procedures/ ; en cas de doute, la version complète fait foi.
+Version du 5/12/2026, mise à jour le 9/12/2026 (réponses de Romain au questionnaire), puis le 20/12/2026 (F et G : préparation et chargement, tournée et livraison, D-172 ; H : réception et agréage, D-173). Versions courtes des procédures de docs/procedures/ ; en cas de doute, la version complète fait foi.
 
-**Aucune de ces procédures n'est validée.** Elles ont été reconstituées d'après les vidéos des anciens cadres (septembre et octobre 2026 ; pour la mercuriale, les seules images d'une vidéo sans son) et, pour la facturation, d'après une démonstration de l'éditeur de Socleo sur un site de démonstration (2025), puis recoupées avec la documentation de Socleo et de Zandoly. F et G viennent des réponses de Romain, de ce que François a décrit sur des captures de nos écrans et de l'aide de Socleo, sans vidéo. Aucune n'a encore été faite en entier sur nos vrais outils. Noms de boutons et étapes : **à vérifier** à l'écran. Les règles de répartition sont la pratique des anciens cadres, pas des règles validées par le bureau.
+**Aucune de ces procédures n'est validée.** Elles ont été reconstituées d'après les vidéos des anciens cadres (septembre et octobre 2026 ; pour la mercuriale, les seules images d'une vidéo sans son) et, pour la facturation, d'après une démonstration de l'éditeur de Socleo sur un site de démonstration (2025), puis recoupées avec la documentation de Socleo et de Zandoly. F, G et H viennent des réponses de Romain, du pense-bête des fermes, de ce que François a décrit sur des captures de nos écrans et de l'aide de Socleo, sans vidéo. Aucune n'a encore été faite en entier sur nos vrais outils. Noms de boutons et étapes : **à vérifier** à l'écran. Les règles de répartition sont la pratique des anciens cadres, pas des règles validées par le bureau.
 
 Pas encore écrites : vente du jeudi, site internet, commandes de stock aux fermes, recopie par fichier.
 
@@ -90,3 +90,14 @@ Le chauffeur-livreur ; construction la veille l'après-midi, moins d'1 h par sem
 6. Ne pas quitter l'écran ni mettre en pause avant « Valider » : saisie perdue.
 7. Fin : tournée « Terminée » dans Socleo › Tournées ; dire à la coordination ce qui revient au bâtiment.
 [à vérifier] : client commandé après la construction de la tournée ; où arrivent les réserves ; suite d'un client non livré ; nombre de véhicules.
+
+## H. Réception et agréage des livraisons des fermes
+Le chauffeur-livreur ou Romain, à chaque livraison de ferme (souvent hors créneau). Deux cas : apport pour la livraison du lendemain (va à la préparation) ; entrée en stock (commande de réapprovisionnement au compte des entrées « z#stock », visible dans Commandes à sa date).
+1. Avant : Socleo › Commandes, date « livraison fournisseur », Vue fournisseur [à vérifier] : qui doit livrer quoi.
+2. À l'arrivée : une pile = un produit ; comparer au bon de commande (produit, colis, type de caisse) ; étiquetage **exactement** comme le bon ; le colisage du bon prévaut sur la fiche.
+3. Agréer avec la fiche d'agréage du produit ; en cas de doute, regarder les photos ou l'appel de la ferme avant de refuser.
+4. Non conforme : de côté, prévenir la ferme ; pour une entrée en stock, supprimer la ligne d'entrée du compte z#stock. Pour un apport du lendemain : [à vérifier].
+5. Noter dans le cahier des entrées ; lot = lettre du mois + jour ; ranger dans la bonne zone, **anciens devant**, étiquette de lot.
+6. Livré autre chose que prévu : corriger la commande de réapprovisionnement (quantité, poids, lot, DLC) [après validation : à vérifier]. Jamais d'entrée déclarée par un inventaire.
+7. Règle des 15 jours : avant 15 jours à la charge de la ferme (7 jours pour récupérer), ensuite de l'association : la date d'entrée doit être juste.
+Pièges : entrée non corrigée (« 8 au lieu de 7 ») ; lots mal rangés ; portes des chambres laissées ouvertes.
