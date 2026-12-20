@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 (preuve de concept : écrans du livreur comme dans les maquettes, D-199 chantier 8)
+- docs/DECISIONS.md (D-199 complétée) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 47).
+
 ## 2026-12-20 (preuve de concept : écrans de l'agréage comme dans les maquettes, D-199 chantier 7)
 - docs/DECISIONS.md (D-199 complétée, écarts à corriger et ordre) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 46).
 
