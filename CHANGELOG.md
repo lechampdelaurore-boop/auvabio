@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 (preuve de concept : mode débutant de la coordination, D-199 chantier 5)
+- docs/DECISIONS.md (D-199 complétée) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 44).
+
 ## 2026-12-20 (preuve de concept : tableaux de la coordination comme dans les maquettes, D-199 chantier 4)
 - docs/DECISIONS.md (D-199 complétée) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 43).
 
