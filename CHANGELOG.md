@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 (lot 13.8 de la preuve de concept : bilan et dossier de relecture, D-171)
+- docs/DECISIONS.md (D-171) ; docs/ROADMAP.md (étape 13, sous-étape 13.8) ; docs/ETAT_DU_PROJET.md.
+- Le dossier est dans le dépôt privé de secours, hors de ce dépôt ; aucun code ici ; aucune donnée réelle ; rien envoyé à OTF.
+
 ## 2026-12-20 (lot 13.7 de la preuve de concept codé et fusionné, D-170)
 - docs/DECISIONS.md (D-170) ; docs/ROADMAP.md (étape 13, sous-étape 13.7) ; docs/ETAT_DU_PROJET.md ; docs/cooperation-otf/table-correspondance-otf.md (§ 3.9 et § 4, choix du lot 13.7) ; docs/cooperation-otf/jeu-invente-groupement.md (§ 7).
 - Le code est dans le dépôt privé de secours, hors de ce dépôt ; aucun code ici ; aucune donnée réelle ; rien envoyé à OTF.

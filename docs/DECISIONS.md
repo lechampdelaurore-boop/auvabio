@@ -1425,3 +1425,14 @@ Lot enchaîné sous l'accord permanent de François du 19/12/2026 à 22 h 04 UTC
 - **Reste** : la validation des écrans par François sur le serveur d'essai (PC-16).
 Raison : le lot suit l'ordre de la méthode et ne dépend pas d'OTF.
 Tranché par : François pour l'enchaînement et l'accord de fusion (D-166) ; choix provisoires et contenu par Claude.
+
+## D-171 — Lot 13.8 fait : bilan de la preuve de concept et dossier de relecture pour OTF, non envoyé (20/12/2026)
+Lot enchaîné sous l'accord permanent de François du 19/12/2026 à 22 h 04 UTC (D-166), dernier de l'étape 13. Réglage : Opus 5.5 · Élevé (étape 13), conforme à la session, annoncé à François avant le travail.
+- **Où** : dans le dépôt privé de secours (D-157), fichier `cageot/dossier-relecture.md`, PR 12 ; jamais dans ce dépôt.
+- **Contenu**, dans l'ordre de la méthode (§ 8) : la version de la copie (départ `152b3aa`, aucune remise à niveau) et nos neuf packages ; l'état des fiches F01 à F26 (19 traitées en partie dans les lots 13.1 à 13.7, 7 hors de la preuve) ; les sept fichiers d'OTF modifiés, et les seules écritures dans ses tables (livraison et offres de la boutique pro au lot 13.3, nom des fermes sur la ligne de vente au lot 13.6) ; les scénarios et les essais ; les écarts communs (aucun envoi, pas de travail sans réseau, rôles incomplets, pas de consigne facturée) ; douze questions pour l'étape 14 ; le renvoi au cahier des charges et aux maquettes.
+- **Défaut trouvé par le bilan** : rejoués ensemble, les tests des offres et des ruptures du lot 13.2 échouaient (6 assertions) sur des offres que le jeu inventé du lot 13.6 pose le même jour ; corrigé dans la même PR. Tous nos tests rejoués ensuite sur le dépôt privé : 13 classes métier (933 assertions) et 9 bancs d'attaque d'OTF (2 189 assertions), 0 échec.
+- **Fusion** : PR 12 du dépôt privé, fusionnée par Claude le 20/12/2026 sous l'accord permanent (rouge habituel de GitHub, rejoué en local sans refus).
+- **Rien n'est envoyé à OTF** : le canal n'est pas ouvert (D-143), et tout envoi attend l'accord écrit de François.
+- **Reste pour finir l'étape 13** : la validation des écrans par François sur le serveur d'essai (PC-16), puis son jugement que la preuve suffit pour la relecture par OTF (critère de fin de l'étape).
+Raison : le lot suit l'ordre de la méthode et ne dépend pas d'OTF.
+Tranché par : François pour l'enchaînement et l'accord de fusion (D-166) ; contenu par Claude.
