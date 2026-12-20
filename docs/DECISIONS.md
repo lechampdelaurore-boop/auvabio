@@ -1480,3 +1480,13 @@ Suite de D-172 à D-174, dernière de l'ordre proposé (option recommandée, rè
 Raison : tâche faite au fil de l'eau, où une erreur de date ou de produit se retrouve à la préparation et à la facture.
 Tranché par : Claude, option recommandée (D-172), modifiable par François.
 
+## D-176 — Connexion d'un assistant IA (connecteur MCP d'OTF) avec la preuve de concept (20/12/2026)
+Demande de François : s'assurer que la connexion à une IA prévue dans OTF fonctionne toujours avec la version modifiée pour le groupement, et que tout fonctionne après nos modifications. Réglage : Opus 5.5 · Élevé, conforme à la session.
+- **Réponse : en partie.** Lu dans la copie d'OTF du dépôt privé de secours, puis essayé sur une installation locale en données inventées.
+- **Vérifié** : le serveur MCP d'OTF lit et écrit par l'API d'OTF, sous le droit d'un administrateur de la structure. Nos ajouts ne touchent aucune de ces portes. Sur le groupement inventé, la lecture et l'écriture passent comme sur une autre structure, et la ferme d'origine de chaque ligne de vente se lit. Une personne qui n'a qu'un rôle du Cageot (ferme, bâtiment, bureau) ne peut pas relier l'assistant au groupement ; chaque ferme peut le relier à sa propre structure.
+- **Limite** : l'assistant ne voit aucune donnée propre au Cageot (offres, planification collective, stock, répartition, tournées, caisses), faute de routes d'API pour elles. Question 13 ajoutée au dossier de relecture pour OTF, non envoyé.
+- **Non vérifié** : le serveur MCP lui-même, absent de la copie publiée d'OTF ; notre copie et le serveur d'essai n'ont donc pas de connexion IA.
+- **Tests d'OTF** rejoués avant et après nos ajouts sur neuf paquets : un seul écart dû à nous (une sentinelle d'OTF sur le calcul des semaines), corrigé. Un test de garde de la connexion sur le groupement est ajouté. PR 17 du dépôt privé, fusionnée.
+- Aucune donnée réelle, aucun outil réel ouvert.
+Raison : la connexion à une IA sera particulièrement utile à l'association ; il faut savoir ce qu'elle verra avant d'y compter.
+Tranché par : Claude, sous l'accord permanent de François sur la preuve de concept (D-166).
