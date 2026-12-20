@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 (preuve de concept : écrans de la ferme comme dans les maquettes, D-199 chantier 6)
+- docs/DECISIONS.md (D-199 complétée, écarts du mode débutant acceptés) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 45).
+
 ## 2026-12-20 (preuve de concept : mode débutant de la coordination, D-199 chantier 5)
 - docs/DECISIONS.md (D-199 complétée) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 44).
 
