@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 (preuve de concept : le rôle « Livraison », D-195 fait)
+- docs/DECISIONS.md (D-195 complétée) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 36).
+
 ## 2026-12-20 (preuve de concept : l'agréage, D-194 fait ; retours d'essai et réponses de la coordination, D-197 et D-198)
 - docs/DECISIONS.md (D-194 complétée, D-197, D-198) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13) ; docs/cahier-des-charges/questions-ouvertes.md (Q-059, Q-080 répondues). Code dans le dépôt privé de secours (PR 35).
 

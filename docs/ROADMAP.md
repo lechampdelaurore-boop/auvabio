@@ -238,6 +238,7 @@ Réglage : Opus 5.5 · Élevé (à confirmer avant le lancement).
 - **20/12/2026 (D-192)** : le bureau modifie les fiches des fermes, les secteurs, les référentiels et la consigne des caisses ; le travail courant reste à la coordination ; six écrans à revoir avec François (dépôt privé, PR 33).
 - **20/12/2026 (D-193)** : comptes du jeu d'essai nommés par leur fonction, administrateur à part, une seule coordination, rôle « Trésorier » (dépôt privé, PR 34). À coder ensuite : agréage (D-194), livraison (D-195), accès (D-196).
 - **20/12/2026 (D-194)** : le bâtiment devient l'agréage ; il imprime les documents des livraisons et voit les prix (dépôt privé, PR 35). Décidés, à coder : retours d'essai de l'agréage (D-197), réponses de la coordination sur les commandes et le stock (D-198).
+- **20/12/2026 (D-195)** : un rôle « Livraison » livre sa tournée et voit le chargement sans le cocher, sans stock ni prix (dépôt privé, PR 36). À coder ensuite : accès (D-196), puis D-197 et D-198.
 - Découpage **proposé** le 18/12/2026 (D-149), à confirmer par François au lancement. Ordre : le socle d'abord ; ensuite ce qui supprime la recopie trois fois par semaine ; les tournées en dernier, comme dans l'ordre de D-119.
 
 | Sous-étape | Contenu | Fiches | État |
