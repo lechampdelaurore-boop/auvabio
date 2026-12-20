@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 (preuve de concept : tableaux de la coordination comme dans les maquettes, D-199 chantier 4)
+- docs/DECISIONS.md (D-199 complétée) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 43).
+
 ## 2026-12-20 (preuve de concept : « Ma journée » et « À contrôler » comme dans les maquettes, D-199 chantiers 2 et 3)
 - docs/DECISIONS.md (D-199 complétée) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 42).
 
