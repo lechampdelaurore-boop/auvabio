@@ -1599,3 +1599,14 @@ Suite de la demande de François du 20/12/2026 (« Vas-y, fais tout. Enchaîne. 
 - **Reste** : le bon de livraison papier signé (F17-R09) ; la façon d'envoyer les preuves (avec le formulaire, et non par l'envoi de fichiers d'OTF), à revoir avec OTF.
 Raison : fiche F17 ; liste « utilisable à 100 % ».
 Tranché par : François (20/12/2026), mise en œuvre par Claude.
+
+## D-187 — Une page d'essai pour entrer comme une personne inventée, sans mot de passe (20/12/2026) — suite de D-185
+Suite du message de François du 20/12/2026 : il veut faire essayer le serveur d'essai à d'autres personnes, et un raccourci sur son ordinateur ne leur sert à rien.
+- **Fait**, dans le dépôt privé de secours (PR 27), en données inventées.
+- **La page « Essayer le Cageot »** montre les douze personnes inventées par rôle : coordination, ferme, bâtiment, bureau. Le bouton d'une personne connecte à son compte, sans mot de passe. Une personne déjà connectée se déconnecte d'abord par le bouton de la page.
+- **La même entrée en ligne de commande**, pour la copie de l'ordinateur de François : elle écrit un lien de connexion qui sert une seule fois, dans les dix minutes.
+- **Limites** : la page et la commande n'existent que sur la copie locale et sur le serveur d'essai, jamais en production ; elles refusent toute adresse hors des personnes inventées. Sur le serveur d'essai, la porte d'accès couvre tout le site : seules les adresses inscrites par François l'ouvrent, avec un code reçu par e-mail.
+- **Pour faire essayer quelqu'un** : François inscrit son adresse à la porte d'accès ; la personne ouvre la page, passe la porte, puis choisit son rôle.
+- **Contrôles** (installation locale) : banc d'attaque et tests du paquet, 0 échec ; essai complet d'OTF vert ; essai réel aux trois largeurs d'écran ; le lien en ligne de commande connecte une fois, puis il est refusé. Fusion sous l'accord permanent de D-166.
+Raison : D-152 (François fait essayer les écrans aux personnes qu'il choisit) ; D-185.
+Tranché par : François (20/12/2026), mise en œuvre par Claude.
