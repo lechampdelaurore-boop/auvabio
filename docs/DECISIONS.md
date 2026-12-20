@@ -1611,7 +1611,7 @@ Suite du message de François du 20/12/2026 : il veut faire essayer le serveur d
 Raison : D-152 (François fait essayer les écrans aux personnes qu'il choisit) ; D-185.
 Tranché par : François (20/12/2026), mise en œuvre par Claude.
 
-## D-188 — Les prix cachés au bâtiment, codés dans la preuve de concept (20/12/2026) — suite de D-180
+## D-188 — Les prix cachés au bâtiment, codés dans la preuve de concept (20/12/2026) — suite de D-180 — remplacée par D-194
 Suite de la réponse de François à la recette (D-180, point 2) : le bâtiment n'a pas besoin des prix pour son travail.
 - **Fait**, dans le dépôt privé de secours (PR 28), en données inventées.
 - **Le bâtiment** ne voit plus aucun prix : ni la mercuriale, ni les prix communs et leur historique, ni les prix posés sur les offres des fermes, ni les prix par l'API. Il lit toujours les offres des fermes, sans leurs prix, pour préparer son travail.
@@ -1664,3 +1664,42 @@ Suite de la réponse de François à la recette (D-180, point 3) : le bureau mod
 Raison : D-180.
 Tranché par : François (20/12/2026) pour la règle ; Claude, sous D-166, pour le classement des écrans, à revoir avec François.
 
+
+## D-193 — Les comptes du jeu d'essai nommés par leur fonction, l'administration à part, le trésorier (20/12/2026)
+François ne veut pas de prénoms inventés : la fonction suffit, et elle est plus claire pour les personnes qui essaient le Cageot.
+- **Fait**, dans le dépôt privé de secours (PR 34), en données inventées.
+- **Chaque compte du jeu d'essai porte le nom de sa fonction** : « Administrateur », « Coordination », « Ferme des Alouettes 1 », « Bâtiment et livraison », « Trésorier »… Les comptes déjà créés sont renommés sans perdre leurs données.
+- **L'administration est à part** sur la page « Essayer le Cageot » : c'est le compte qui administre la structure du groupement dans OTF (l'équipe, les droits, les clés d'API).
+- **Un seul compte de coordination** sur la page d'essai. Un second compte sert seulement aux tests automatiques.
+- **Le rôle « Bureau » s'appelle « Trésorier »**, à l'écran et dans les textes. Ses droits ne changent pas (D-191, D-192).
+- **Dans le vrai OTF**, l'administration de la structure du groupement ira à deux personnes seulement : l'administrateur technique et un membre du bureau, comme pour les deux clés de sécurité physiques.
+- **Contrôles** (installation locale) : tous les tests du Cageot, 0 échec ; essai complet d'OTF sans autre rouge que ceux de la machine ; page d'essai essayée aux trois largeurs d'écran. Fusion sous l'accord permanent de D-166.
+Raison : demande de François.
+Tranché par : François (20/12/2026), mise en œuvre par Claude.
+
+## D-194 — Le bâtiment devient l'agréage, imprime les documents des livraisons et voit de nouveau les prix (20/12/2026) — remplace D-188
+Le compte de l'agréage sert aujourd'hui à imprimer les documents nécessaires aux livraisons. Le rôle « Bâtiment » du Cageot devient donc « Agréage ».
+- **À coder** dans le dépôt privé de secours, en données inventées.
+- **Ce qu'il fait ne change pas** : stock, relevé, préparation, chargement, livraison.
+- **Il lit et imprime en plus**, sans rien y modifier : les étiquettes des lots de stock, la synthèse du transporteur, les bons de commande aux fermes.
+- **Il voit de nouveau les prix**, à l'écran et sur les documents imprimés. D-188 est remplacée.
+- **À voir avec OTF** : les bons de livraison et les factures sont des documents d'OTF ; pour les imprimer, l'agréage aura besoin d'un rôle dans la structure OTF.
+Raison : la façon de travailler actuelle de l'association.
+Tranché par : François (20/12/2026).
+
+## D-195 — Un rôle « Livraison » pour les livreurs qui ne touchent pas au stock (20/12/2026)
+L'association aura des livreurs qui ne touchent pas au stock. Le rôle « Agréage » reste tel quel, et un rôle « Livraison » s'y ajoute.
+- **À coder** dans le dépôt privé de secours, en données inventées, avec un compte « Livraison » sur la page « Essayer le Cageot ».
+- **Le livreur voit et saisit** : sa tournée du jour, ses arrêts dans l'ordre, la livraison chez chaque client, les réserves, les caisses rendues, la photo et la signature, la fin de tournée. Tout cela marche aussi sans réseau.
+- **Il voit le chargement sans le cocher** : il sait ce qui doit être dans son camion, l'agréage le coche.
+- **Il ne voit pas** le stock, le relevé, la préparation, la répartition, les offres ni les prix.
+Raison : demande de François.
+Tranché par : François (20/12/2026).
+
+## D-196 — Qui donne les accès dans le Cageot (20/12/2026)
+- **À coder** dans le dépôt privé de secours, en données inventées.
+- **L'administrateur** donne et retire tous les accès, et crée autant de comptes qu'il faut pour chaque rôle : coordination, ferme, agréage, livraison, trésorier.
+- **La coordination** donne et retire seulement les accès des fermes et des livreurs, par exemple quand un livreur arrive ou part.
+- **La coordination garde ses droits de travail** sans être administratrice de la structure OTF : dans le jeu d'essai, les comptes de coordination ne seront plus administrateurs.
+Raison : les accès sont ce qu'il y a de plus sensible, et l'administration reste entre deux mains (D-193).
+Tranché par : François (20/12/2026).

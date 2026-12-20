@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 (preuve de concept : comptes nommés par leur fonction, D-193 ; agréage, livraison et accès décidés, D-194 à D-196)
+- docs/DECISIONS.md (D-193 à D-196) ; docs/ETAT_DU_PROJET.md (« Où on en est ») ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 34).
+
 ## 2026-12-20 (preuve de concept : ce que le bureau modifie, D-192)
 - docs/DECISIONS.md (D-192) ; docs/ETAT_DU_PROJET.md (« Où on en est ») ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 33).
 - Aucune donnée réelle, aucun secret, aucune adresse de serveur.
