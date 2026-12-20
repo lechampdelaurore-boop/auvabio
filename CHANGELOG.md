@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 (preuve de concept : clients à relancer et caisses à reprendre, D-197 en partie)
+- docs/DECISIONS.md (D-197 complétée) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 38).
+
 ## 2026-12-20 (preuve de concept : qui donne les accès, D-196 fait)
 - docs/DECISIONS.md (D-196 complétée) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 37).
 
