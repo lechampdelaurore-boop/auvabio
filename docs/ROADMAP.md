@@ -227,6 +227,7 @@ Réglage : Opus 5.5 · Élevé (à confirmer avant le lancement).
 - **20/12/2026 (D-177)** : la copie modifiée tourne aussi sur l'ordinateur de François, en données inventées ; une recette à la main y a été faite et ses défauts corrigés. Partout où une ligne ci-dessous dit « validation des écrans sur le serveur d'essai », elle peut se faire dès maintenant sur cette copie locale ; le serveur d'essai n'est pas encore livré.
 - **20/12/2026 (D-179, D-180)** : les données du Cageot se lisent par l'API d'OTF, en lecture seule, pour l'assistant IA (dépôt privé, PR 21) ; restent à OTF les outils de son serveur IA. Chantiers de code suivants de la preuve, un à la fois : consigne des caisses, travail sans réseau, photos et signature, puis prix cachés au bâtiment, avertissements du camion et de la tournée, accès du bureau (D-180).
 - **20/12/2026 (D-182)** : l'assistant IA modifie aussi le Cageot, chaque action confirmée par une personne à l'écran « Assistant » (dépôt privé, PR 22).
+- **20/12/2026 (D-183)** : la consigne des caisses facturée et remboursée (D-145) est codée : réglage, compte par client, état arrêté pour l'outil de vente, caisses non rendues avec leur TVA (dépôt privé, PR 23) ; la facture elle-même reste à OTF (L-18).
 - Découpage **proposé** le 18/12/2026 (D-149), à confirmer par François au lancement. Ordre : le socle d'abord ; ensuite ce qui supprime la recopie trois fois par semaine ; les tournées en dernier, comme dans l'ordre de D-119.
 
 | Sous-étape | Contenu | Fiches | État |

@@ -1552,3 +1552,16 @@ Demande de François (20/12/2026) : « Pourquoi l'IA ne peut rien modifier ? » 
 Raison : demande de François ; la confirmation action par action est la règle de F25 et garde la trace de qui décide.
 Tranché par : François (20/12/2026), mise en œuvre par Claude sous D-166.
 
+## D-183 — La consigne des caisses, facturée et remboursée, codée dans la preuve de concept (20/12/2026) — met en œuvre D-145
+Suite de la demande de François du 20/12/2026 (« Vas-y, fais tout. Enchaîne. »), deuxième chantier de code après le lot 13.8. Réglage : Opus 5.5 · Élevé, conforme à la session.
+- **Fait**, dans le dépôt privé de secours (PR 23, fusionnée sous l'accord permanent D-166, seul le contrôle GitHub habituel en rouge) : un onglet « Consigne des caisses » dans les tournées, en données inventées, avec une valeur fictive de 1,00 par caisse (la vraie valeur n'entre dans aucun dépôt).
+- **Réglage daté** (F18-R23) : facturer ou non, date de départ, facturer ou non le solde d'ouverture, délai de restitution. Chaque changement va au journal ; un arrêt se date d'aujourd'hui ou plus tard.
+- **Le compte de chaque client** se calcule à partir des seules caisses que le livreur saisit, corrections comprises (F18-R18) : facturées au dépôt, remboursées au retour, les plus anciennes payées d'abord. Les caisses rendues en trop se comptent sans remboursement ; la coordination peut en rembourser avec un motif, jamais plus qu'il n'en reste (F18-R20).
+- **Solde d'ouverture** (F18-R21) : proposé d'après les saisies du livreur, corrigé et validé une seule fois par la coordination.
+- **État de consigne** par client et par période (F18-R19) : facturées, remboursées, rendues en trop, net. La coordination l'arrête pour l'outil de vente ; une correction écrite ensuite passe sur la période suivante (F18-R22).
+- **Caisses non rendues après le délai** (F18-R24) : listées avec la TVA à déclarer, 20 % en plus ; un retour plus tard reste remboursé. Consigne décochée : plus rien ne se facture, les caisses payées restent remboursées (F18-T14, T15). Rien pour les fermes (F18-R25).
+- **Droits** : la coordination écrit, le bureau lit (son accès complet viendra avec le chantier de l'accès du bureau, D-180), le bâtiment et les fermes ne voient pas l'onglet.
+- **Contrôles** (installation locale) : tous nos tests, 0 échec (3 482 assertions, mesuré), dont F18-T10 à T17 ; contrôles automatiques d'OTF : les seuls rouges restants le sont aussi sur la version d'avant, plus la compression des PDF faute d'un logiciel sur la machine d'essai ; recette des écrans à trois largeurs, quatre défauts corrigés.
+- **Reste** : à OTF, porter l'état arrêté sur la facture du client (lignes à part, net déduit ou avoir) et le bon de livraison (demande L-18) ; la relance des clients et l'annonce du départ (Q-043) ; les palox, planches et palettes (Q-014, Q-068).
+Raison : décision du conseil d'administration du 18/12/2026 (D-145) et réglages de François (F18-R21, R23, R24, R25).
+Tranché par : François et le conseil d'administration (18 et 19/12/2026), mise en œuvre par Claude sous D-166.
