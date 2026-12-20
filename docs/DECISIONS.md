@@ -1679,8 +1679,9 @@ Tranché par : François (20/12/2026), mise en œuvre par Claude.
 
 ## D-194 — Le bâtiment devient l'agréage, imprime les documents des livraisons et voit de nouveau les prix (20/12/2026) — remplace D-188
 Le compte de l'agréage sert aujourd'hui à imprimer les documents nécessaires aux livraisons. Le rôle « Bâtiment » du Cageot devient donc « Agréage ».
-- **À coder** dans le dépôt privé de secours, en données inventées.
+- **Fait** le 20/12/2026, dans le dépôt privé de secours (PR 35), en données inventées. L'agréage a un bouton vers chacun de ces écrans dans son espace.
 - **Ce qu'il fait ne change pas** : stock, relevé, préparation, chargement, livraison.
+- **Les étiquettes se choisissent sur une liste des lots sans leurs quantités**, pour que le relevé du stock reste fait à l'aveugle (INV-08). L'écran du stock et la répartition restent fermés à l'agréage.
 - **Il lit et imprime en plus**, sans rien y modifier : les étiquettes des lots de stock, la synthèse du transporteur, les bons de commande aux fermes.
 - **Il voit de nouveau les prix**, à l'écran et sur les documents imprimés. D-188 est remplacée.
 - **À voir avec OTF** : les bons de livraison et les factures sont des documents d'OTF ; pour les imprimer, l'agréage aura besoin d'un rôle dans la structure OTF.
@@ -1703,3 +1704,23 @@ Tranché par : François (20/12/2026).
 - **La coordination garde ses droits de travail** sans être administratrice de la structure OTF : dans le jeu d'essai, les comptes de coordination ne seront plus administrateurs.
 Raison : les accès sont ce qu'il y a de plus sensible, et l'administration reste entre deux mains (D-193).
 Tranché par : François (20/12/2026).
+
+## D-197 — Retours d'essai de l'agréage : clients à relancer, caisses vides, arrêts de reprise (20/12/2026)
+Premiers retours d'un testeur, l'agréage, transmis et précisés par François.
+- **À coder** dans le dépôt privé de secours, en données inventées, après le rôle « Livraison » et les accès (D-195, D-196).
+- **Clients à relancer**, dans l'espace de la coordination : les clients sans commande depuis plus de N jours, N réglable.
+- **Clients chez qui récupérer des caisses vides**, dans l'espace de la coordination, à partir du compte des caisses de la consigne. L'agréage et les livreurs la lisent aussi ; elle sert à préparer une tournée.
+- **Le rappel se fait à l'écran** (compteur ou bandeau) : le Cageot n'envoie ni message ni courriel.
+- **Arrêts de reprise** : la coordination et l'agréage ajoutent à une tournée, avant le départ, des clients qui n'ont pas commandé, proches de la tournée, pour récupérer des caisses vides et des planches (les mini-palettes de 60 × 40 cm). Le Cageot propose les clients qui ont des caisses chez eux, dans les secteurs de la tournée. Le livreur n'ajoute aucun arrêt : il saisit ce qu'il récupère, comme les caisses rendues.
+Raison : retour d'essai.
+Tranché par : François (20/12/2026).
+
+## D-198 — Réponses de la coordination : heure limite des commandes de stock, stock réel et stock théorique (20/12/2026) — répond à Q-059 et Q-080
+- **À coder** dans le dépôt privé de secours, en données inventées, après D-197.
+- **Q-059** : la réponse d'une ferme à une commande de stock est obligatoire pour valider la commande. Elle a au moins 24 h pour répondre. Les commandes partent le lundi et le jeudi en début d'après-midi : l'heure limite est donc le mardi à 12 h et le vendredi à 12 h, par défaut et réglable. La liste des motifs d'une baisse n'a pas encore été abordée.
+- **Q-080** : le stock baisse quand la commande est validée et ne se modifie plus, c'est-à-dire à la clôture des commandes.
+- **Deux stocks à l'écran** : le stock réel, ce qui est dans la chambre froide, et le stock théorique à la date de livraison, c'est-à-dire le réel moins les commandes validées.
+- **Le stock théorique compte les entrées prévues** le lundi et le jeudi, dès que la ferme valide la commande de stock. Si elle ne livre qu'une partie, la ligne baisse (par exemple de 10 à 5 colis) et le stock théorique suit. Ce qui arrive le lundi et le jeudi est disponible pour les livraisons du mardi et du vendredi, donc sur la mercuriale.
+- **But** : ne jamais mettre en disponibilité ce qui ne le sera pas.
+Raison : réponses de la coordination, transmises par François.
+Tranché par : la coordination (20/12/2026).
