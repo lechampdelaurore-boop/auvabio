@@ -1448,3 +1448,13 @@ François a demandé le 20/12/2026 d'avancer la documentation (volet B, « vas-y
 Raison : Zandoly et Socleo restent en service pour une durée inconnue (D-151) ; la préparation et la tournée se font chaque jour de livraison et n'étaient écrites nulle part.
 Tranché par : François pour le lancement ; choix et contenu par Claude, option recommandée, modifiable.
 
+## D-173 — Procédure de réception et d'agréage des livraisons des fermes (20/12/2026)
+Suite de D-172, dans l'ordre proposé (option recommandée, règle 4 des instructions du projet : choix de documentation, ni métier ni budget ni contact extérieur ; tranché sans attendre de réponse). Réglage : Opus 5.5 · Élevé (étape 4), conforme à la session.
+- **Livré** : docs/procedures/reception-et-agreage.md (tâche T-06, environ 12 % du temps mesuré de la coordination, D-111), « à vérifier », au format des autres ; version courte H dans docs/kit-romain/3-procedures.md ; tableau des tâches (T-06).
+- **Sources** : pense-bête des fermes (« Les 8 étapes d'une livraison réussie », repris sans nom ni adresse) ; fiches d'agréage du 18/05/2026 (referentiels/agreage-caisses.md) ; questionnaire de l'employé de la coordination (D-080, parties 1 et 5) ; procédure d'inventaire ; manuel « vente aux professionnels » de Socleo (§ 8.1, 8.4, 8.5) et aide en ligne.
+- **Ce que la procédure établit** : deux sortes de livraison, l'apport pour le lendemain (vers la préparation) et l'entrée en stock (commande de réapprovisionnement passée à l'avance au compte technique des entrées, ajustée à la réception) ; contrôle au bon de commande puis à la fiche d'agréage ; suppression de la ligne d'entrée pour un colis non conforme du stock ; lot lettre du mois et jour ; anciens devant ; date d'entrée juste à cause de la règle des 15 jours (D-081).
+- **Non établi**, écrit comme tel : la vue de Socleo qui sert à préparer la réception, les colonnes du cahier des entrées, la suite d'un apport non conforme, le produit apporté sans commande, la correction d'une entrée déjà validée, les livraisons hors créneau, le suivi des caisses prêtées aux fermes, les critères d'aspect et de calibre des fiches.
+- Aucun outil ouvert, rien saisi ; aucune donnée réelle (les lieux, noms et contacts du pense-bête restent hors dépôt).
+Raison : la plus grosse part du temps mesuré de la coordination qui n'avait pas de procédure.
+Tranché par : Claude, option recommandée (D-172), modifiable par François.
+

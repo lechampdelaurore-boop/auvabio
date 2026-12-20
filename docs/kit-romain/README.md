@@ -1,6 +1,6 @@
 # Kit de l'assistant de Romain (volet A, étape 5)
 
-Version du 5/12/2026, complétée le 13/12/2026 (D-113 : aide à écrire et à calculer, modèles de messages), puis le 14/12/2026 (D-114 : essai de pré-remplissage dans le navigateur intégré), puis le 19/12/2026 (D-162 : recopie de la mercuriale par fichier, à vérifier), puis le 20/12/2026 (D-172 : préparation et chargement, tournée et livraison, à vérifier). Ce dossier contient la partie publique du kit : un assistant Claude, dans le compte de Romain (abonnement à 20 €), qui l'aide à se servir de Zandoly et de Socleo, **en lecture seule** : il explique, Romain agit.
+Version du 5/12/2026, complétée le 13/12/2026 (D-113 : aide à écrire et à calculer, modèles de messages), puis le 14/12/2026 (D-114 : essai de pré-remplissage dans le navigateur intégré), puis le 19/12/2026 (D-162 : recopie de la mercuriale par fichier, à vérifier), puis le 20/12/2026 (D-172 : préparation et chargement, tournée et livraison ; D-173 : réception et agréage ; à vérifier). Ce dossier contient la partie publique du kit : un assistant Claude, dans le compte de Romain (abonnement à 20 €), qui l'aide à se servir de Zandoly et de Socleo, **en lecture seule** : il explique, Romain agit.
 
 ## Contenu
 | Fichier | Rôle | Où le mettre dans Claude |
@@ -9,7 +9,7 @@ Version du 5/12/2026, complétée le 13/12/2026 (D-113 : aide à écrire et à c
 | `0-reperes-auvabio.md` | Semaine type, adresses, qui fait quoi, en cas de panne | Fichiers du projet. **Version privée seulement** : ici, seul le modèle (`0-reperes-auvabio-modele.md`) |
 | `1-zandoly.md` | Aide-mémoire de Zandoly | Fichiers du projet |
 | `2-socleo.md` | Aide-mémoire de Socleo | Fichiers du projet |
-| `3-procedures.md` | Versions courtes des sept procédures, toutes « à vérifier » | Fichiers du projet |
+| `3-procedures.md` | Versions courtes des huit procédures, toutes « à vérifier » | Fichiers du projet |
 | `4-modeles-messages.md` | Modèles de messages (mercuriale, fermes, clients, prospection) et liste des tâches du tableau des heures | Fichiers du projet |
 | `6-recopie-mercuriale.md` | Recopie de la mercuriale de Zandoly vers Socleo par fichier d'import : essai à blanc d'abord, tout « à vérifier » (D-162) | Fichiers du projet |
 | `5-pre-remplissage.md` | Règles de l'essai de pré-remplissage (D-114) | Instructions d'un **second** projet, dans l'application de bureau (voir plus bas), pas dans « Assistant AUVABIO » |
@@ -19,7 +19,7 @@ Le kit prêt à charger (ces fichiers + la version remplie de `0-reperes-auvabio
 Taille totale visée : moins de 40 Ko, pour que chaque question de Romain coûte peu sur un abonnement à 20 €. Les cartes complètes (docs/outils/) et les procédures complètes (docs/procedures/) restent la référence ; le kit en donne des versions courtes.
 
 ## Ce que le kit n'est pas
-- **Aucune procédure n'est validée.** Les sept procédures viennent des vidéos des anciens cadres, de ce que François a décrit sur des captures de nos écrans, des réponses de Romain et de la documentation des éditeurs ; aucune n'a été faite en entier sur nos vrais outils. Le kit le dit à chaque réponse ([vu], [doc], [à vérifier]).
+- **Aucune procédure n'est validée.** Les huit procédures viennent des vidéos des anciens cadres, du pense-bête des fermes, de ce que François a décrit sur des captures de nos écrans, des réponses de Romain et de la documentation des éditeurs ; aucune n'a été faite en entier sur nos vrais outils. Le kit le dit à chaque réponse ([vu], [doc], [à vérifier]).
 - Pas de recopie automatique Zandoly → Socleo : `6-recopie-mercuriale.md` aide à **préparer** le fichier d'import, Romain le teste et l'importe lui-même, et seulement après l'essai à blanc (étape 8, D-156, D-158, D-162). Pas de veille des prix (étape 7) : son protocole sera défini plus tard par Romain lui-même (D-115), puis ajouté au kit.
 - Pas de pilotage du navigateur dans le projet « Assistant AUVABIO » : l'assistant n'y touche à aucun outil. Le seul pilotage permis est l'essai de pré-remplissage ci-dessous, dans un projet à part, où Romain valide toujours lui-même.
 
