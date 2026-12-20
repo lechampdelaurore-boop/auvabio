@@ -138,14 +138,14 @@ Chaque ligne dit aussi le **lot** de la preuve de concept où l'objet se traite 
 | Compteur d'appels à l'outil de vente | | sans objet | plus d'appel à l'API d'OTF pour lire ses propres ventes |
 | Complément de client (position) | rien sur le client ; un point de livraison a une adresse (`shop.yml`, `Point`) | à créer | |
 | Tournée type de livraison, arrêt type | `shop.yml` : `Point` en mode « tournée » (un nom et une liste de villes ou de zones) | en partie | ordre de passage, véhicule, collectes |
-| Tournée du jour, arrêt du jour, sortie, validation | rien | à créer | |
-| Véhicule, capacité, réserve, caisse pour la jauge, encombrement, chargement en plus | rien | à créer | |
+| Tournée du jour, arrêt du jour, sortie, validation | rien | à créer | fait au lot 13.7, dans nos tables (D-170) |
+| Véhicule, capacité, réserve, caisse pour la jauge, encombrement, chargement en plus | rien | à créer | fait au lot 13.7 ; encombrement d'un produit sans caisse dans une colonne des articles des référentiels (D-170) |
 | Liste de préparation, préparation, état d'une ligne | préparation commande par commande (`commercialisation/selling/lib/Preparation.l.php`), case « préparé » sur la ligne (`Item.prepared`), synthèse par produit d'un jour | en partie | préparation par tournée, tris, prise par lot, bon papier |
-| Prise d'un lot, anomalie de préparation, transit | rien | à créer | |
+| Prise d'un lot, anomalie de préparation, transit | rien | à créer | anomalies et transit faits au lot 13.7 ; prise par lot pas faite (D-170) |
 | Livraison d'un arrêt | état « livrée » de la vente (`Sale.preparationStatus`) | en partie | réceptionnaire, client absent avec photo, signature, note libre |
-| Réserve à la livraison, fin de tournée, correction après coup | rien | à créer | |
+| Réserve à la livraison, fin de tournée, correction après coup | rien | à créer | fait au lot 13.7, dans nos tables (D-170) |
 | Vente à la sauvette | l'ajout d'une ligne à une vente existe | en partie | la requête qui la porte jusqu'à la coordination est à nous |
-| Caisses d'une livraison, mouvement d'emballage, consigne (F18) | rien ; une ligne de vente porte son propre code de TVA, dont « hors champ » (`Item.vatCode`) | à créer | à vérifier : une ligne de consigne sans TVA (F18-R24) peut-elle porter ce code ? |
+| Caisses d'une livraison, mouvement d'emballage, consigne (F18) | rien ; une ligne de vente porte son propre code de TVA, dont « hors champ » (`Item.vatCode`) | à créer | à vérifier : une ligne de consigne sans TVA (F18-R24) peut-elle porter ce code ? Au lot 13.7 : mouvements de caisses et soldes faits, consigne pas faite (D-170) |
 
 ### 3.10 Ce qui reste (hors lots 13.1 à 13.7)
 | Objet du Cageot | Chez OTF | Marque | Ce qui manque, remarques |
@@ -182,6 +182,8 @@ Questions techniques nées de la table. Elles ne sont **pas envoyées** : elles 
 **Ce que le lot 13.5 a retenu (20/12/2026, D-168)** : lots, mouvements, charges des pertes, relevés et leurs lignes, réglage du contrôle et étiquettes sont des tables à nous ; nos lots ne touchent pas au stock des produits d'OTF (`Product.stock`), dont ils restent à part en attendant de convenir du lien (A-04) ; les commandes de stock aux fermes et leurs réponses sont à nous, à part des commandes des clients d'OTF ; les ventes de l'aide aux entrées se lisent, comme le vendu du lot 13.4, sur les ventes livrées dans OTF ; l'étiquette de lot porte un Code 128 tracé par nous, à côté des étiquettes de colisage d'OTF.
 
 **Ce que le lot 13.6 a retenu (20/12/2026, D-169)** : attributions, écarts à la règle, bons de commande et messages de manque sont des tables à nous ; à l'acceptation d'une carte, la colonne `origin` de la ligne de vente d'OTF (`selling\Item`) reçoit le nom des fermes qui la servent, séparés par des virgules, sans couper la ligne, et retrouve sa valeur d'avant à la réouverture (A-06, à convenir tôt) ; une ferme masquée aux clients n'y est pas nommée ; rien ne part par courriel ni par SMS, l'envoi par OTF reste à voir.
+
+**Ce que le lot 13.7 a retenu (20/12/2026, D-170)** : tournées du jour, clients du jour, véhicules, réserves, chargements en plus, préparations, coches, anomalies, pointages, livraisons, réserves du client, mouvements de caisses et fins de tournée sont des tables à nous ; la vente d'OTF ne porte pas de tournée, et une livraison ne change ni son état « livrée » (`Sale.preparationStatus`) ni ses quantités, à convenir à l'étape 14 ; les colis d'une ligne de vente se déduisent du poids ou des pièces d'un colis de l'article des référentiels ; la case « préparé » d'OTF (`Item.prepared`) n'est pas utilisée ; le compte de caisses d'un client se calcule sur ses mouvements.
 
 ## 4 bis. Relecture à l'écran (19/12/2026)
 Sur une installation locale d'OTF refaite le 19/12/2026 (même version `152b3aa`, base de démonstration, structure de démonstration, connexion par lien à usage unique, sans mot de passe ; [installation-locale-otf.md](installation-locale-otf.md)). Écrans vus : Fonctionnalités, Équipe et Rôles, Produits, Stocks, Catalogues, Clients, Ventes aux professionnels, Étiquettes de colisage, réglages de la Commercialisation.
