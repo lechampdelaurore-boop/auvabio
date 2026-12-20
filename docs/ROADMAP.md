@@ -247,6 +247,7 @@ Réglage : Opus 5.5 · Élevé (à confirmer avant le lancement).
 - **20/12/2026 (D-199, chantiers 2 et 3)** : « Ma journée » et « À contrôler » codés comme dans la maquette (dépôt privé, PR 42). À coder ensuite : les tableaux, le mode débutant et l'aide, puis la ferme, l'agréage et le livreur, puis D-198.
 - **20/12/2026 (D-199, chantier 4)** : tableaux de la coordination codés comme dans la maquette : planification collective mois par mois, entrées en stock, offres reçues (dépôt privé, PR 43). À coder ensuite : le mode débutant et l'aide, puis les écrans de la ferme, de l'agréage et du livreur.
 - **20/12/2026 (D-199, chantier 5)** : mode débutant sur les douze écrans de la coordination (dépôt privé, PR 44). Écrans de la coordination terminés. À coder ensuite : les écrans de la ferme, de l'agréage et du livreur, puis D-198.
+- **20/12/2026 (D-199, chantier 6)** : accueil de la ferme et barre de ses écrans (dépôt privé, PR 45). À coder ensuite : les écrans de l'agréage et du livreur, puis D-198.
 - Découpage **proposé** le 18/12/2026 (D-149), à confirmer par François au lancement. Ordre : le socle d'abord ; ensuite ce qui supprime la recopie trois fois par semaine ; les tournées en dernier, comme dans l'ordre de D-119.
 
 | Sous-étape | Contenu | Fiches | État |
