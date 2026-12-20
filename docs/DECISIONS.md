@@ -1458,3 +1458,14 @@ Suite de D-172, dans l'ordre proposé (option recommandée, règle 4 des instruc
 Raison : la plus grosse part du temps mesuré de la coordination qui n'avait pas de procédure.
 Tranché par : Claude, option recommandée (D-172), modifiable par François.
 
+## D-174 — Procédure de facturation des clients à la quinzaine (20/12/2026)
+Suite de D-172 et D-173, dans l'ordre proposé (option recommandée, règle 4 des instructions du projet). Réglage : Opus 5.5 · Élevé (étape 4), conforme à la session.
+- **Livré** : docs/procedures/facturation-des-clients.md (tâches T-29 et T-30), « à vérifier », au format des autres ; version courte I dans docs/kit-romain/3-procedures.md ; tableau des tâches (T-29, T-30).
+- **Sources** : questionnaire de l'employé de la coordination (D-080, partie 7 : le 15 et le 31, relance 15 jours après l'échéance, lignes ajoutées à la main) ; manuel « vente aux professionnels » de Socleo (§ 6.3 à 6.5) et aide, rubrique Comptabilité ; procédures de répartition et d'inventaire ; D-139 (une facture par client et par quinzaine, ferme d'origine sur chaque ligne).
+- **Limite dite en tête de la procédure** : les écrans de comptabilité de Socleo n'ont jamais été vus chez nous ; tous les noms de boutons viennent du manuel et de l'aide. Non établis : le mode de facturation réglé, le filtre de la quinzaine, la façon de faire un avoir, Chorus Pro, la facture électronique, qui valide.
+- **Distincte** de la facturation mensuelle des prestations aux fermes (procédure existante, D-031).
+- La procédure vaut tant que la vente reste dans Socleo ; la facturation se fera dans OTF (D-093, D-139).
+- Aucun outil ouvert, rien saisi ; aucune donnée réelle (le montant de la ligne de transport et les clients concernés restent hors dépôt).
+Raison : tâche faite deux fois par mois, qui verrouille les commandes et dont une erreur demande un avoir ; aucune procédure écrite.
+Tranché par : Claude, option recommandée (D-172), modifiable par François.
+
