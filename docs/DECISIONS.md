@@ -1730,3 +1730,12 @@ Tranché par : François (20/12/2026).
 - **But** : ne jamais mettre en disponibilité ce qui ne le sera pas.
 Raison : réponses de la coordination, transmises par François.
 Tranché par : la coordination (20/12/2026).
+
+## D-199 — Rapprocher les écrans du Cageot des maquettes validées, avec l'apparence d'OTF (20/12/2026)
+François a constaté sur le serveur d'essai que les écrans de la coordination ne ressemblaient pas aux maquettes cliquables validées (D-119). Constat vérifié écran par écran : les règles et le contenu étaient repris, mais pas l'organisation (menu des douze écrans et ses nombres, « Ma journée », « À contrôler » en une liste, tableaux de la planification collective et des entrées en stock, mode débutant). La règle PC-16 (un écran validé se code tel quel et tout changement se montre à François) n'avait pas été respectée, et les écarts n'avaient pas été signalés.
+- **Choix** : l'organisation et le contenu des maquettes, avec les composants et l'apparence d'OTF, avant D-198.
+- **Pour tous les rôles** : la coordination d'abord (cinq chantiers : menu, « Ma journée », « À contrôler », tableaux, mode débutant et aide), puis la ferme, l'agréage (d'après la maquette du bâtiment) et le livreur (d'après la maquette « préparation et tournée »).
+- **Méthode** : chaque chantier se termine par une comparaison côte à côte avec la maquette, à 390, 768 et 1280 px, et chaque écart qui reste est signalé à François.
+- **Chantier 1, le menu : fait** le 20/12/2026, dans le dépôt privé de secours (PR 41), en données inventées. Les douze écrans de la maquette dans son ordre, puis Répartition, Tournées, Assistant, Groupement, Référentiels et Calendrier ; chaque écran a son entrée, son titre et ses seuls onglets ; les nombres de ce qui attend la coordination suivent le libellé. Le groupement n'a plus les écrans de production d'OTF. Écarts qui restent : « Ma journée » et « À contrôler » sont encore les anciens onglets des offres (chantiers 2 et 3) ; « Rapports » mène au seul rapport planifié, offert, vendu ; les nombres sont gris, comme les marqueurs d'OTF ; sur tablette et téléphone, le menu s'ouvre par l'icône « Vente », comme tout menu d'OTF.
+Raison : les écrans validés sont ceux que les utilisateurs ont essayés et approuvés.
+Tranché par : François (20/12/2026).
