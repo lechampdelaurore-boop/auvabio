@@ -1,10 +1,10 @@
 # 3. Procédures (versions courtes)
 
-Version du 5/12/2026, mise à jour le 9/12/2026 (réponses de Romain au questionnaire). Versions courtes des procédures de docs/procedures/ ; en cas de doute, la version complète fait foi.
+Version du 5/12/2026, mise à jour le 9/12/2026 (réponses de Romain au questionnaire), puis le 20/12/2026 (F et G : préparation et chargement, tournée et livraison, D-172). Versions courtes des procédures de docs/procedures/ ; en cas de doute, la version complète fait foi.
 
-**Aucune de ces procédures n'est validée.** Elles ont été reconstituées d'après les vidéos des anciens cadres (septembre et octobre 2026 ; pour la mercuriale, les seules images d'une vidéo sans son) et, pour la facturation, d'après une démonstration de l'éditeur de Socleo sur un site de démonstration (2025), puis recoupées avec la documentation de Socleo et de Zandoly. Aucune n'a encore été faite en entier sur nos vrais outils. Noms de boutons et étapes : **à vérifier** à l'écran. Les règles de répartition sont la pratique des anciens cadres, pas des règles validées par le bureau.
+**Aucune de ces procédures n'est validée.** Elles ont été reconstituées d'après les vidéos des anciens cadres (septembre et octobre 2026 ; pour la mercuriale, les seules images d'une vidéo sans son) et, pour la facturation, d'après une démonstration de l'éditeur de Socleo sur un site de démonstration (2025), puis recoupées avec la documentation de Socleo et de Zandoly. F et G viennent des réponses de Romain, de ce que François a décrit sur des captures de nos écrans et de l'aide de Socleo, sans vidéo. Aucune n'a encore été faite en entier sur nos vrais outils. Noms de boutons et étapes : **à vérifier** à l'écran. Les règles de répartition sont la pratique des anciens cadres, pas des règles validées par le bureau.
 
-Pas encore écrites : vente du jeudi, construction des tournées, site internet, commandes de stock aux fermes, recopie par fichier.
+Pas encore écrites : vente du jeudi, site internet, commandes de stock aux fermes, recopie par fichier.
 
 ---
 
@@ -68,3 +68,25 @@ Mode de facturation validé par l'expert-comptable d'après François (trace éc
 5. Pour chaque ferme : saisir en versement le montant de la prestation, mode « Autre mode de versement ».
 6. Générer le règlement par virement : seul le reste dû doit sortir ; contrôler avant d'envoyer le fichier à la banque.
 Pièges : factures fournisseurs avec commission ; versement oublié (ferme payée en trop) ; mauvaise date.
+
+## F. Préparation des commandes et chargement (chaque jour de livraison)
+Prépare : le chauffeur-livreur (Romain aussi en décembre 2026). Imprime : la coordination. Après la répartition du soir et la tournée construite.
+1. Socleo › Commandes, date du jour, **Éditer** [à vérifier] : bon de préparation en **colis**, présentation **par produit**, avec la zone ; bons de livraison client et **synthèse transporteur**, avec « Ordonner et filtrer avec la tournée » sur la tournée du jour.
+2. Synthèse : nom, adresse, nombre de colis et poids de chaque client toujours présents (obligation légale), plus téléphone et observations.
+3. Bon de préparation : « O » = sort du **stock** ; sans marque = apport d'une ferme. Code court des lignes du stock : sens [à vérifier].
+4. Stock d'abord, avant l'arrivée des fermes, **bon lot** (le plus ancien devant). Prendre le total du produit, puis répartir sur les piles des clients (ordre alphabétique) en cochant le papier.
+5. Colis non conforme : de côté, la coordination le retire par une commande au **compte de régulation**. Manque : le noter, la coordination prévient le client (modèle « aléa »).
+6. Compter chaque pile contre le bon de livraison du client [total par client sur le bon : à vérifier].
+7. Charger, avec ce qui voyage en plus (transit, caisses vides, matériel). Ordre de chargement et écran « Chargement » : [à vérifier]. Repères : environ 900 kg ; plusieurs chargements au-delà de 2 tonnes.
+Pièges : lots inversés ; colis abîmé non noté ; poids à 0 g d'un produit à l'unité.
+
+## G. Construire la tournée et livrer
+Le chauffeur-livreur ; construction la veille l'après-midi, moins d'1 h par semaine.
+1. Socleo › Commandes, date du lendemain, **Vue client**, icône **« Écran dédié »** : partir du plan du secteur.
+2. Clients à gauche = livrés, à droite = exclus : **un client laissé à droite disparaît des documents sans alerte**. Vérifier que chaque client qui a commandé est à gauche.
+3. Ordonner par glisser-déposer ; « Enregistrer la tournée existante » (ou « comme une nouvelle tournée » pour un remplacement) ; ne pas garder de plans d'un seul jour. « Supprimer la tournée » est définitif.
+4. Charge : jusqu'à 12 clients pour un chauffeur ; prévenir le chauffeur dès 16 h si c'est trop lourd.
+5. Le jour : téléphone, « Suivi des livraisons », date, tournée, **« Démarrer »**. Pour chaque client : produits (colis), emballages déposés et récupérés par type (GH, GB, PH, PB, palox), réserve si refus, réceptionnaire, signature, **« Valider »** (la commande passe à « Livré »).
+6. Ne pas quitter l'écran ni mettre en pause avant « Valider » : saisie perdue.
+7. Fin : tournée « Terminée » dans Socleo › Tournées ; dire à la coordination ce qui revient au bâtiment.
+[à vérifier] : client commandé après la construction de la tournée ; où arrivent les réserves ; suite d'un client non livré ; nombre de véhicules.
