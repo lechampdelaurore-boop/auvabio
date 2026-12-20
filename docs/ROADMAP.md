@@ -224,6 +224,7 @@ Réglage : Opus 5.5 · Élevé (à confirmer avant le lancement).
 - Livrable : la copie d'OTF avec l'outil, qui tourne en local ; le dossier de relecture pour OTF (ce qui est fait, ce qui ne l'est pas, fichiers d'OTF modifiés, table de correspondance, résultat des scénarios, écarts avec les règles).
 - Critère de fin : François juge la preuve suffisante pour la relecture par OTF.
 - Dépend de : canal ouvert par OTF ; lieu de la copie (Q-075) ; serveur d'essai (D-152) ; la réponse à Q-076 est donnée (D-151). Seule exception : la table de correspondance de la sous-étape 13.0, qui se fait sur le code public d'OTF et l'installation locale.
+- **20/12/2026 (D-177)** : la copie modifiée tourne aussi sur l'ordinateur de François, en données inventées ; une recette à la main y a été faite et ses défauts corrigés. Partout où une ligne ci-dessous dit « validation des écrans sur le serveur d'essai », elle peut se faire dès maintenant sur cette copie locale ; le serveur d'essai n'est pas encore livré.
 - Découpage **proposé** le 18/12/2026 (D-149), à confirmer par François au lancement. Ordre : le socle d'abord ; ensuite ce qui supprime la recopie trois fois par semaine ; les tournées en dernier, comme dans l'ordre de D-119.
 
 | Sous-étape | Contenu | Fiches | État |
