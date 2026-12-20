@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 (preuve de concept : l'assistant IA modifie le Cageot sur confirmation, D-182)
+- docs/DECISIONS.md (D-182) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 22).
+- Aucun outil réel ouvert ; aucune donnée réelle.
+
 ## 2026-12-20 (infographie de la roadmap publique : règle de contenu, D-181)
 - AGENTS.md (§ « Infographie de la roadmap », point 4 bis) ; docs/DECISIONS.md (D-181).
 - L'infographie, hors dépôt, a été nettoyée selon la règle. Aucun code ; aucune donnée réelle.
