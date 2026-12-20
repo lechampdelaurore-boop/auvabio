@@ -235,6 +235,7 @@ Réglage : Opus 5.5 · Élevé (à confirmer avant le lancement).
 - **20/12/2026 (D-189)** : défauts trouvés par la recette du serveur d'essai, corrigés (dépôt privé, PR 30).
 - **20/12/2026 (D-190)** : un camion chargé au-delà de sa capacité et une livraison saisie avant la date de la tournée demandent une confirmation, sans bloquer (dépôt privé, PR 31).
 - **20/12/2026 (D-191)** : le bureau voit tous les écrans, avec un bouton vers chacun ; ce qui revient à la coordination lui reste fermé (dépôt privé, PR 32). La maquette « préparation et tournée » n'est plus à essayer : les vrais écrans la remplacent.
+- **20/12/2026 (D-192)** : le bureau modifie les fiches des fermes, les secteurs, les référentiels et la consigne des caisses ; le travail courant reste à la coordination ; six écrans à revoir avec François (dépôt privé, PR 33).
 - Découpage **proposé** le 18/12/2026 (D-149), à confirmer par François au lancement. Ordre : le socle d'abord ; ensuite ce qui supprime la recopie trois fois par semaine ; les tournées en dernier, comme dans l'ordre de D-119.
 
 | Sous-étape | Contenu | Fiches | État |

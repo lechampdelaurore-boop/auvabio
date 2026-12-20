@@ -1652,3 +1652,15 @@ Suite de la réponse de François à la recette (D-180, point 3) : le bureau voi
 - **Maquette « préparation et tournée »** : plus à essayer. Les vrais écrans de la préparation et de la tournée la remplacent, sur le serveur d'essai ; les quatre points qui ne se jugent qu'en main (appui après un nombre tapé, taille des boutons, clavier, lisibilité au soleil) passent dans l'essai des écrans sur le serveur.
 Raison : D-180.
 Tranché par : François (20/12/2026), mise en œuvre par Claude.
+
+## D-192 — Ce que le bureau modifie dans le Cageot, codé dans la preuve de concept (20/12/2026) — suite de D-180 et D-191
+Suite de la réponse de François à la recette (D-180, point 3) : le bureau modifie tout, sauf ce qui revient vraiment à la coordination. Usage typique : un membre du bureau fait les factures d'apport des fermes, dans OTF. Pour un intérim, le membre du bureau reçoit le rôle de coordination ; aucun compte partagé.
+- **Fait**, dans le dépôt privé de secours (PR 33), en données inventées.
+- **Le bureau modifie** ce qui est commun au groupement : les fiches des fermes, les secteurs, les référentiels (caisses et emballages, sites et zones, débouchés, produits planifiables, produits vendus) et la consigne des caisses (réglage, soldes d'ouverture, remboursements, arrêt des états pour l'outil de vente), qui touche à la facturation.
+- **Reste à la coordination**, le travail courant : offres, répartition, bons de commande, messages de manque, stock, tournées, préparation, livraison, confirmation de l'assistant IA.
+- **À revoir avec François** (lecture seule pour le bureau en attendant, comme il l'a demandé pour un écran douteux) : le calendrier des ventes, les prix communs et la mercuriale (groupe prix et délégation de la coordination), la planification collective, les véhicules, les accès des personnes, les réglages du groupement.
+- **À signaler à OTF** : pour faire les factures d'apport dans OTF, le membre du bureau aura besoin d'un rôle dans la structure de l'association chez OTF.
+- **Contrôles** (installation locale) : tests du Cageot, 0 échec ; essai complet d'OTF vert ; essai réel aux trois largeurs d'écran, dont deux modifications faites comme le bureau, puis remises. Fusion sous l'accord permanent de D-166.
+Raison : D-180.
+Tranché par : François (20/12/2026) pour la règle ; Claude, sous D-166, pour le classement des écrans, à revoir avec François.
+

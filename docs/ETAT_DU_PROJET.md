@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 20/12/2026 : **ce que le bureau modifie dans le Cageot** (D-192). Le bureau modifie les fiches des fermes, les secteurs, les référentiels et la consigne des caisses ; le travail courant reste à la coordination. Données inventées. Dépôt privé, PR 33 fusionnée. **À revoir avec vous, sans urgence** : le calendrier, les prix et la mercuriale, la planification, les véhicules, les accès et les réglages du groupement, que le bureau ne fait que lire pour l'instant.
 - 20/12/2026 : **le bureau voit tous les écrans du Cageot** (D-191). Son espace porte un bouton vers chaque écran : groupement, calendrier, offres, mercuriale, planification, stock, répartition, tournées, assistant, référentiels. Il lit tout ; valider les offres, confirmer l'assistant et donner un accès restent à la coordination. Ce qu'il modifie vient ensuite. Données inventées. Dépôt privé, PR 32 fusionnée.
 - 20/12/2026 : **garde-fous du camion et de la tournée** (D-190). Un camion chargé au-delà de sa capacité, ou une livraison saisie avant la date de la tournée, demande une confirmation, sans bloquer. Données inventées. Dépôt privé, PR 31 fusionnée.
 - 20/12/2026 : **défauts de la recette du serveur d'essai corrigés** (D-189) : export du rapport, lien vers les caisses, photo d'une réserve, heures, titre de l'état de consigne ; avertissement, sans blocage, avant d'arrêter l'état d'une période pas finie. Dépôt privé, PR 30 fusionnée.

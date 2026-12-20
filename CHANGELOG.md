@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 (preuve de concept : ce que le bureau modifie, D-192)
+- docs/DECISIONS.md (D-192) ; docs/ETAT_DU_PROJET.md (« Où on en est ») ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 33).
+- Aucune donnée réelle, aucun secret, aucune adresse de serveur.
+
 ## 2026-12-20 (preuve de concept : le bureau voit tous les écrans, D-191)
 - docs/DECISIONS.md (D-191) ; docs/ETAT_DU_PROJET.md (« Où on en est », maquette « préparation et tournée » plus à essayer, première entrée sur le serveur faite) ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 32).
 - Aucune donnée réelle, aucun secret, aucune adresse de serveur.
