@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 20/12/2026 : **un rôle « Livraison »** (D-195) : le livreur livre sa tournée, arrêt par arrêt, aussi sans réseau, et voit le chargement sans le cocher ; il n'a ni stock, ni préparation, ni répartition, ni offres, ni prix. Dépôt privé, PR 36 fusionnée, qui corrige aussi le jeu inventé du stock. Prochain chantier : les accès (D-196).
 - 20/12/2026 : **le bâtiment devient l'agréage** (D-194, remplace D-188) : il imprime les étiquettes des lots (sans voir les quantités), la synthèse du transporteur et les bons de commande, et voit les prix. Dépôt privé, PR 35 fusionnée.
 - 20/12/2026 : **retours d'essai de l'agréage, à coder** (D-197) : clients à relancer et caisses vides à récupérer dans l'espace de la coordination, arrêts de reprise ajoutés par la coordination et l'agréage. **Réponses de la coordination, à coder** (D-198) : heure limite des commandes de stock, stock réel et stock théorique.
 - 20/12/2026 : **les comptes du jeu d'essai portent le nom de leur fonction** (D-193) : administrateur à part, une seule coordination sur la page d'essai, et le rôle « Bureau » s'appelle « Trésorier ». Dépôt privé, PR 34 fusionnée. Dans le vrai OTF, l'administration de la structure du groupement ira à l'administrateur technique et à un membre du bureau.

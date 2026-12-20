@@ -1690,7 +1690,8 @@ Tranché par : François (20/12/2026).
 
 ## D-195 — Un rôle « Livraison » pour les livreurs qui ne touchent pas au stock (20/12/2026)
 L'association aura des livreurs qui ne touchent pas au stock. Le rôle « Agréage » reste tel quel, et un rôle « Livraison » s'y ajoute.
-- **À coder** dans le dépôt privé de secours, en données inventées, avec un compte « Livraison » sur la page « Essayer le Cageot ».
+- **Fait** le 20/12/2026, dans le dépôt privé de secours (PR 36), en données inventées, avec un compte « Livraison » sur la page « Essayer le Cageot ». Son espace a trois boutons : « Livrer », « Les caisses des clients », « Les référentiels ».
+- **Correction faite dans la même PR** : le jeu inventé du stock cherchait encore l'ancien compte du bâtiment, renommé par la PR 35. Il s'arrêtait sur une installation neuve.
 - **Le livreur voit et saisit** : sa tournée du jour, ses arrêts dans l'ordre, la livraison chez chaque client, les réserves, les caisses rendues, la photo et la signature, la fin de tournée. Tout cela marche aussi sans réseau.
 - **Il voit le chargement sans le cocher** : il sait ce qui doit être dans son camion, l'agréage le coche.
 - **Il ne voit pas** le stock, le relevé, la préparation, la répartition, les offres ni les prix.
