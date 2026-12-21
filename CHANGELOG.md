@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-21 (deux écarts au cadre d'OTF corrigés, D-200 complétée)
+- docs/DECISIONS.md (D-200 complétée) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 53).
+
 ## 2026-12-21 (réponse d'OTF : partage confirmé, design system, D-200)
 - docs/DECISIONS.md (D-200) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Dossier de relecture du dépôt privé de secours (PR 52).
 
