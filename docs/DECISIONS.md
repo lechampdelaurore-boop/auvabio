@@ -1753,3 +1753,15 @@ François a constaté sur le serveur d'essai que les écrans de la coordination 
 - **Le jeu inventé suit la date** le 21/12/2026 (dépôt privé, PR 50). Relancé, le jeu pose les commandes des clients et les offres des fermes de la prochaine livraison quand elles manquent ; les tests qui jugent l'historique se placent au jour du jeu. Tous les tests du Cageot passent de nouveau (3 905 assertions mesurées). Sur le serveur d'essai, le jeu se relance après chaque livraison passée.
 Raison : les écrans validés sont ceux que les utilisateurs ont essayés et approuvés.
 Tranché par : François (20/12/2026).
+
+## D-200 — Réponse d'OTF : partage confirmé, design system d'OTF dans la version finale, écarts permis dans la preuve de concept (21/12/2026) — complète D-142, D-152 et D-199
+Réponse écrite du développeur d'OTF à François, le 21/12/2026, au message qui reprenait le partage du 18/12 et demandait jusqu'où adapter l'interface d'OTF (capture gardée par François, hors dépôt).
+- **Partage confirmé**, point par point : la preuve de concept reste une copie jetable ; OTF fait la facturation au nom des fermes ; planification, stock, tournées et préparation sont au Cageot ; les fichiers d'OTF modifiés restent au minimum et sont listés.
+- **Design system d'OTF** : la version finale ne le contourne pas, sinon la maintenance deviendrait impossible, d'autant qu'OTF pourrait la reprendre d'ici un ou deux ans. Le cadre existant peut s'adapter et s'enrichir pour un besoin qu'il ne couvre pas encore, à voir après la preuve de concept.
+- **Dans la preuve de concept**, les écarts sont permis ; OTF les valide ou non pour la version finale. Ils sont classés au § 8 du dossier de relecture du dépôt privé (PR 52), à la demande de François, après relecture du code : 21 écarts, dont 7 conformes au cadre, 11 à faire valider par OTF (le menu et les écrans de synthèse, les fichiers d'OTF modifiés, les déclarations dans ses contrôles) et 3 contraires au cadre, à reprendre pour la version finale sauf accord d'OTF (des couleurs écrites en dur, la signature et les photos envoyées hors de la route d'envoi d'OTF, trois lignes du travail sans réseau que sa liste blanche refuse).
+- **Conséquence pour D-152 et D-199** : François garde la main sur l'organisation et le contenu des écrans ; leur forme suit les composants d'OTF, ce que D-199 avait déjà choisi (« avec l'apparence d'OTF »).
+- **Signalement du message rouge** (D-177) : le correctif passe par une pull request sur le dépôt public d'OTF, qu'OTF fera relire par son agent. Rien n'est envoyé sans l'accord écrit de François (règle 5 du projet).
+- **Disponibilité** : le développeur d'OTF est absent jusqu'au dimanche 27/12/2026 et répond pour la suite en début de semaine suivante.
+Raison : réponse d'OTF, transmise par François.
+Tranché par : OTF (21/12/2026), consigné à la demande de François.
+
