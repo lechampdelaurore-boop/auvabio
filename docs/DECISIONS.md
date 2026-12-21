@@ -1765,3 +1765,5 @@ Réponse écrite du développeur d'OTF à François, le 21/12/2026, au message q
 Raison : réponse d'OTF, transmise par François.
 Tranché par : OTF (21/12/2026), consigné à la demande de François.
 
+**Complément (21/12/2026, « ok » de François)** : deux des trois écarts contraires au cadre sont repris tout de suite (dépôt privé, PR 53 fusionnée). Les couleurs des caisses à la livraison viennent des variables d'OTF. La signature et les photos partent par la route d'envoi d'OTF, qui rend un hash, comme la photo d'un entretien dans OTF ; sans réseau, l'image attend avec la saisie gardée et part juste avant elle. Bilan du dossier de relecture : 9 conformes, 11 à faire valider, 1 contraire au cadre. Le dernier, trois lignes du travail sans réseau que la liste blanche d'OTF refuse, reste à discuter avec OTF, puisque sa caisse de marché fait la même chose.
+
