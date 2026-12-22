@@ -1767,6 +1767,8 @@ Tranché par : OTF (21/12/2026), consigné à la demande de François.
 
 **Complément (21/12/2026, « ok » de François)** : deux des trois écarts contraires au cadre sont repris tout de suite (dépôt privé, PR 53 fusionnée). Les couleurs des caisses à la livraison viennent des variables d'OTF. La signature et les photos partent par la route d'envoi d'OTF, qui rend un hash, comme la photo d'un entretien dans OTF ; sans réseau, l'image attend avec la saisie gardée et part juste avant elle. Bilan du dossier de relecture : 9 conformes, 11 à faire valider, 1 contraire au cadre. Le dernier, trois lignes du travail sans réseau que la liste blanche d'OTF refuse, reste à discuter avec OTF, puisque sa caisse de marché fait la même chose.
 
+**Complément (22/12/2026)** : François a ouvert le 21/12 la pull request du correctif du message rouge sur le dépôt public d'OTF (n° 2). Elle attend la relecture d'OTF.
+
 ## D-201 — Opus 5.6 remplace Opus 5.5 dans les réglages en vigueur (22/12/2026) — complète D-037 et D-039
 Tout réglage « Opus 5.5 · Élevé » de la roadmap devient « Opus 5.6 · Élevé » : la colonne « Modèle · effort » du tableau, le partage des rôles (§ 3) et la ligne « Réglage » de chaque étape. AGENTS.md (point 3 bis) et la règle PC-14 de la méthode de la preuve de concept suivent.
 - **Ne change pas** : l'effort (Élevé), le partage des rôles entre Opus et Sonnet, et les étapes réglées sur Sonnet 5.5 · Moyen (2, 3, 6 et 7), dont la demande ne parle pas.
@@ -1775,3 +1777,15 @@ Tout réglage « Opus 5.5 · Élevé » de la roadmap devient « Opus 5.6 · Él
 
 Raison : demande de François.
 Tranché par : François (22/12/2026, « passer de opus 5.5 à 5.6 »).
+
+## D-202 — Recette du 22/12 : les huit premiers défauts corrigés, et trois choix de fonctionnement (23/12/2026) — complète D-140, D-190 et D-199
+La recette du 22/12 sur le serveur d'essai, en données inventées, a trouvé 22 défauts. François a demandé de corriger les huit premiers, puis a accepté trois recommandations. Code dans le dépôt privé (PR 54 fusionnée), sans migration.
+- **Les huit défauts corrigés** : un relevé qui trouve moins de colis que promis se valide, et le stock montre ce qui manque ; le livreur et l'agréage voient la tournée du jour sans attendre la coordination ; la liste des secteurs montre les noms ; l'export du stock télécharge le fichier ; sans réseau, une réserve affiche un message en français ; les anomalies de préparation et les réserves des clients arrivent dans « À contrôler », « Ma journée » et le nombre du menu ; les offres et la mercuriale ouvrent la vente à traiter d'abord ; l'état du camion sans réponse est refusé.
+- **Arrivée de la coordination** : « Ma journée », depuis la page « Essayer le Cageot ». La page d'arrivée après la connexion habituelle d'OTF reste à voir avec OTF.
+- **Préparation « en cours »** : à la première saisie, plus à l'ouverture de l'écran.
+- **Caisses après la fin de tournée** : seule la coordination les corrige, ce que D-140 prévoyait. Le livreur et l'agréage peuvent encore ajouter une réserve, que la coordination tranche.
+- **Choix de détail, par l'option recommandée** : entre l'heure limite des offres et le bon de commande, la vente reste proposée, car la coordination valide encore ses offres et publie sa mercuriale. Les réserves ne se gardent toujours pas sans réseau : seul le message change.
+- **Reste ouvert** : les défauts 9 à 22 de la recette ; et, lu dans le code sans être reproduit, un écart de relevé peut être faux si la répartition est acceptée entre un comptage gardé sans réseau et son envoi.
+
+Raison : ces défauts gênaient une semaine de travail, avant de faire essayer le Cageot à d'autres personnes.
+Tranché par : François (22/12/2026, « Oui corige » et « Oui »).

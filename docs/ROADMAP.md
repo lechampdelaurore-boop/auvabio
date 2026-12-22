@@ -256,6 +256,7 @@ Réglage : Opus 5.6 · Élevé (à confirmer avant le lancement).
 - **21/12/2026 (D-198)** : stock en chambre, prévisions par date de vente, mercuriale reliée au disponible, heure limite des commandes de stock (dépôt privé, PR 51).
 - **21/12/2026 (D-200)** : réponse d'OTF : design system d'OTF dans la version finale, écarts de la preuve listés au dossier de relecture (dépôt privé, PR 52) pour qu'OTF les tranche.
 - **21/12/2026 (D-200 complétée)** : deux écarts contraires au cadre corrigés, couleurs des caisses et envoi des preuves par la route d'OTF (dépôt privé, PR 53) ; il en reste un, le travail sans réseau.
+- **23/12/2026 (D-202)** : huit défauts de la recette du 22/12 corrigés et trois choix de fonctionnement appliqués (dépôt privé, PR 54) ; restent les défauts 9 à 22.
 - Découpage **proposé** le 18/12/2026 (D-149), à confirmer par François au lancement. Ordre : le socle d'abord ; ensuite ce qui supprime la recopie trois fois par semaine ; les tournées en dernier, comme dans l'ordre de D-119.
 
 | Sous-étape | Contenu | Fiches | État |
