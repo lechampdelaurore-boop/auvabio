@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-22 (réglages : Opus 5.6 remplace Opus 5.5, D-201)
+- docs/DECISIONS.md (D-201, renvoi en D-037) ; docs/ROADMAP.md (colonne « Modèle · effort », § 3 et réglage de chaque étape) ; AGENTS.md (point 3 bis) ; docs/cooperation-otf/methode-preuve-de-concept.md (PC-14) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
+
 ## 2026-12-22 (reprise de Zandoly : renvois vers la première répétition, D-135)
 - docs/cahier-des-charges/plan-reprise-zandoly.md (§ 4, § 6) ; docs/ROADMAP.md (étape 16) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
 
