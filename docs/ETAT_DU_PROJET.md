@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 22/12/2026 : **reprise de Zandoly, renvois complétés** (demande de François) : le plan de reprise (§ 4 et § 6) et l'étape 16 de la roadmap citent la première répétition du 17/12/2026 (D-135), la liste des cas à trancher tenue dans l'espace privé, et la répétition à refaire vers la base d'OTF. Aucun code, aucune nouvelle décision.
 - 21/12/2026 : **deux écarts au cadre d'OTF corrigés** (D-200 complétée, dépôt privé, PR 53 fusionnée) : couleurs des caisses par les variables d'OTF ; signature et photos par la route d'envoi d'OTF, sans réseau compris. Reste un écart contraire au cadre (trois lignes du travail sans réseau), à discuter avec OTF.
 - 21/12/2026 : **réponse d'OTF** (D-200) : partage confirmé ; pas de contournement de son design system dans la version finale, écarts permis dans la preuve de concept, listés au dossier de relecture (dépôt privé, PR 52) ; correctif du message rouge par une pull request sur le dépôt public d'OTF, sur votre accord écrit. OTF répond pour la suite après le 27/12.
 - 21/12/2026 : **stock en chambre et stock disponible à la date de livraison, heure limite des commandes de stock** (D-198, dépôt privé, PR 51 fusionnée) : onglet « Prévisions » du stock, mercuriale reliée au disponible, heure limite par défaut le lendemain de l'envoi à 12 h. Tous les chantiers de code demandés sont faits ; à vous : essayer les écrans sur le serveur d'essai.

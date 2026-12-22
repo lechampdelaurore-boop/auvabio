@@ -54,6 +54,8 @@ Ordre de reprise : de haut en bas (chaque objet dépend des précédents). La co
 Les clients ne sont pas dans Zandoly (la copie le confirme : aucune fiche client ; ils sont dans Socleo) ; Le Cageot n'en a pas besoin pour les lots 0 à 4 (D-033 : pas de lien avec Socleo).
 
 ## 4. Cas à trancher avant la reprise (listes tenues hors dépôt)
+**État au 22/12/2026** : première répétition générale faite le 17/12/2026 vers le code gelé depuis (D-133 à D-135) : aucun écart sur ce qui est repris. La liste des cas, avec une proposition pour chacun ou la mention « à voir », est prête dans l'espace privé. Sur choix de François (D-135), ces cas se tranchent **à la bascule** ; la répétition est à refaire vers la base d'OTF (étape 16 de la roadmap).
+
 | Cas | Qui tranche | Remarque |
 |---|---|---|
 | Produits rattachés à plusieurs produits planifiables | coordination | le Cageot rattache un produit à un seul produit planifiable (F01-R02) |
@@ -61,7 +63,8 @@ Les clients ne sont pas dans Zandoly (la copie le confirme : aucune fiche client
 | Fournisseurs qui ne sont pas des fermes (groupe, comptes « autres ») | coordination | ferme, compte technique ou rien |
 | Offres sans débouché | coordination | débouché « magasin » proposé par défaut, à confirmer |
 | Lignes d'offre dont le débouché diffère de celui de l'offre (environ 1 ligne sur 6, constaté le 9/12/2026) | réglé (D-082) | le débouché de l'**en-tête** de l'offre fait foi ; celui de la ligne vient de la fiche produit |
-| Sens des suffixes des produits (RHD, TRANSFO, HL, PALOX, EAN, « Conversion ») | Romain (Q-005, F01-R04) | décide des débouchés réservés |
+| Stocks de longue conservation dont la quantité restante ne correspond pas à la quantité initiale moins les sorties | coordination | constaté à la répétition (D-135) ; le stock de départ reste l'inventaire du jour de bascule |
+| Sens des suffixes des produits (RHD, TRANSFO, HL, PALOX, EAN, « Conversion ») | réglé (Q-005, D-134) | variantes gardées comme produits distincts ; débouché réservé proposé d'après RHD et TRANSFO, à relire par la coordination |
 | Nom court de chaque ferme | coordination, avec chaque ferme | obligatoire (E-29) |
 | Rôle actuel des « commandes » de Zandoly | Romain | décide si une partie est reprise ligne à ligne |
 | Champs ajoutés, rapports et droits particuliers de Zandoly sans équivalent dans Le Cageot (ligne 16) | coordination, avec Romain | ajouté le 7/12/2026 (D-075) ; garder, remplacer ou abandonner, par écrit |
@@ -75,7 +78,7 @@ Les clients ne sont pas dans Zandoly (la copie le confirme : aucune fiche client
 - Règles de code, liste fermée des tables et colonnes, objets et commandes : [modèle des données](modele-des-donnees.md) § 19 (D-133, 17/12/2026) ; scénarios fictifs : [scenarios/lot-13.md](scenarios/lot-13.md).
 
 ## 6. Répétition générale et bascule
-1. **Répétition générale** dans un Cageot de test, à partir de la copie complète (§ 2.1) : reprise complète, comparaison des totaux avec ceux de l'espace privé ; écart nul ou expliqué (F23-R07). Recommencée jusqu'à un résultat propre. Elle peut commencer dès que le programme de reprise existe, sans attendre la bascule.
+1. **Répétition générale** dans un Cageot de test, à partir de la copie complète (§ 2.1) : reprise complète, comparaison des totaux avec ceux de l'espace privé ; écart nul ou expliqué (F23-R07). Recommencée jusqu'à un résultat propre. Elle peut commencer dès que le programme de reprise existe, sans attendre la bascule. Première faite le 17/12/2026 (D-135) ; à refaire vers la base d'OTF.
 2. **Date de bascule** choisie par le bureau, un jour sans tournée, hors pleine saison si possible (F23-R08).
 3. Veille de la bascule : dernière extraction de Zandoly en lecture seule ; ses totaux sont comparés à ceux de la copie (les écarts doivent correspondre à des saisies postérieures) ; reprise finale ; inventaire complet le jour même, qui fixe le stock de départ.
 4. **Travail en parallèle** pendant 2 à 4 semaines (durée à décider par le bureau) avec retour en arrière possible (F23-R09).
