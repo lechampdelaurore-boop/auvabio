@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-22 (reprise de Zandoly : renvois vers la première répétition, D-135)
+- docs/cahier-des-charges/plan-reprise-zandoly.md (§ 4, § 6) ; docs/ROADMAP.md (étape 16) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
+
 ## 2026-12-21 (deux écarts au cadre d'OTF corrigés, D-200 complétée)
 - docs/DECISIONS.md (D-200 complétée) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 53).
 
