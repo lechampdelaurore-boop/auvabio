@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 23/12/2026 : **huit défauts de la recette du 22/12 corrigés, et trois choix de fonctionnement appliqués** (D-202, dépôt privé, PR 54 fusionnée) : relevé d'un lot promis, tournée du jour visible par tous, anomalies et réserves dans « À contrôler », caisses corrigées par la seule coordination après la fin de tournée. Restent les défauts 9 à 22. La pull request du message rouge est ouverte chez OTF et attend sa relecture.
 - 22/12/2026 : **Opus 5.6 remplace Opus 5.5** dans les réglages en vigueur (D-201, demande de François) : tableau et détail de la roadmap, AGENTS.md, méthode de la preuve de concept. L'effort et les étapes en Sonnet 5.5 ne changent pas ; l'historique non plus. Aucun code.
 - 22/12/2026 : **reprise de Zandoly, renvois complétés** (demande de François) : le plan de reprise (§ 4 et § 6) et l'étape 16 de la roadmap citent la première répétition du 17/12/2026 (D-135), la liste des cas à trancher tenue dans l'espace privé, et la répétition à refaire vers la base d'OTF. Aucun code, aucune nouvelle décision.
 - 21/12/2026 : **deux écarts au cadre d'OTF corrigés** (D-200 complétée, dépôt privé, PR 53 fusionnée) : couleurs des caisses par les variables d'OTF ; signature et photos par la route d'envoi d'OTF, sans réseau compris. Reste un écart contraire au cadre (trois lignes du travail sans réseau), à discuter avec OTF.
