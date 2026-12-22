@@ -188,7 +188,7 @@ En essayant la maquette du nouveau Zandoly, François a donné vingt exigences, 
 Raison : paroles de François en essayant la maquette (journal du 4/12/2026).
 Tranché par : François (4/12/2026).
 
-## D-037 — Partage des rôles entre Sonnet et Opus (5/12/2026)
+## D-037 — Partage des rôles entre Sonnet et Opus (5/12/2026) — modèle Opus mis à jour par D-201
 Toute réflexion, analyse, comparaison, recommandation, décision ou conclusion se fait en Opus 5.5 · Élevé. Sonnet 5.5 · Moyen sert seulement à rassembler des documents, mettre à jour des registres ou manipuler du texte sans jugement. Quand un travail mêle les deux, Sonnet rassemble sans résumer (chemins des fichiers et extraits exacts), puis Opus fait l'analyse et relit lui-même les sources pour tout point important. Pour un travail court, Opus fait tout seul. Un réglage différent de la roadmap se discute avec François avant le lancement du fil. Inscrit dans ROADMAP § 3 (intro), AGENTS.md et la règle 10 des instructions du projet.
 Raison : rassembler, c'est déjà choisir ce qui compte ; un résumé de Sonnet peut omettre un détail utile à l'analyse, et les erreurs d'analyse coûtent cher. Sonnet reste utile là où il y a peu de jugement et un coût de forfait moindre.
 Tranché par : François (5/12/2026, « je veux que tu inscrives cette règle »).
@@ -1767,3 +1767,11 @@ Tranché par : OTF (21/12/2026), consigné à la demande de François.
 
 **Complément (21/12/2026, « ok » de François)** : deux des trois écarts contraires au cadre sont repris tout de suite (dépôt privé, PR 53 fusionnée). Les couleurs des caisses à la livraison viennent des variables d'OTF. La signature et les photos partent par la route d'envoi d'OTF, qui rend un hash, comme la photo d'un entretien dans OTF ; sans réseau, l'image attend avec la saisie gardée et part juste avant elle. Bilan du dossier de relecture : 9 conformes, 11 à faire valider, 1 contraire au cadre. Le dernier, trois lignes du travail sans réseau que la liste blanche d'OTF refuse, reste à discuter avec OTF, puisque sa caisse de marché fait la même chose.
 
+## D-201 — Opus 5.6 remplace Opus 5.5 dans les réglages en vigueur (22/12/2026) — complète D-037 et D-039
+Tout réglage « Opus 5.5 · Élevé » de la roadmap devient « Opus 5.6 · Élevé » : la colonne « Modèle · effort » du tableau, le partage des rôles (§ 3) et la ligne « Réglage » de chaque étape. AGENTS.md (point 3 bis) et la règle PC-14 de la méthode de la preuve de concept suivent.
+- **Ne change pas** : l'effort (Élevé), le partage des rôles entre Opus et Sonnet, et les étapes réglées sur Sonnet 5.5 · Moyen (2, 3, 6 et 7), dont la demande ne parle pas.
+- **L'historique reste tel quel** : les décisions, le journal et l'en-tête des documents qui disent « fait en Opus 5.5 » décrivent un travail passé.
+- La règle 10 des instructions du projet, tenue hors du dépôt, est à aligner à part.
+
+Raison : demande de François.
+Tranché par : François (22/12/2026, « passer de opus 5.5 à 5.6 »).
