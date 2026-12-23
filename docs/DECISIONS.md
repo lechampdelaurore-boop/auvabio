@@ -1811,3 +1811,15 @@ Tout réglage « Sonnet 5.5 · Moyen » en vigueur devient « Sonnet 5.6 · Moye
 
 Raison : demande de François.
 Tranché par : François (23/12/2026, « quand tu as besoin de Sonnet, utilise le dernier modèle »).
+
+## D-205 — Extraction de Socleo : l'employé de la coordination fait les exports, sans les factures (23/12/2026) — complète D-005 et D-150
+L'employé de la coordination sort lui-même les données de Socleo avec son compte, d'après une fiche détaillée (docs/fiches/export-socleo.html). Claude n'a besoin d'aucun accès et contrôle ensuite les fichiers, hors dépôt.
+- **But** : une sauvegarde, et un essai de reprise des données vers le futur outil (étape 16, F23).
+- **Quatre exports d'abord** : produits (tous), membres (tous), niveaux de stock, commandes d'un seul mois, novembre 2026. Les autres mois ne se font qu'après le contrôle de ce premier envoi. Novembre se recoupe avec les ventes de la copie de Zandoly.
+- **Pas de Comptabilité** : « Archiver » est irréversible et fige la période ; et, d'après l'aide publique de Socleo, une facture téléchargée, envoyée ou exportée ne peut plus être modifiée, seulement rééditée avec un avoir. Les factures et les versements viendront des archives comptables, après la dernière facture (F23-R08).
+- **Reste à extraire plus tard** : offres et remises, modes et lieux de livraison, caisses chez les clients, factures et versements.
+- **Remise des fichiers** : par WhatsApp, en conversation privée, à la demande de François ; jamais dans un groupe, jamais au dépôt.
+- **Non vérifié** : la fiche n'a pas été essayée sur Socleo ; le nom exact du bouton d'export des membres et les droits du compte ne sont pas connus.
+
+Raison : l'employé a déjà son accès, et personne n'a de mot de passe à transmettre.
+Tranché par : François (23/12/2026) pour qui exporte, le but et la remise ; Claude, par l'option recommandée, pour l'ordre des exports et l'absence des factures.
