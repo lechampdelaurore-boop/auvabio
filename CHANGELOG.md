@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 (jeu d'essai : livraisons du mercredi et du jeudi, D-203 complétée)
+- docs/DECISIONS.md (D-203 complétée) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 56).
+
 ## 2026-12-23 (recette du 22/12 : défauts 9 à 22 corrigés, D-203)
 - docs/DECISIONS.md (D-203) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 55).
 
