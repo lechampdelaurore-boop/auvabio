@@ -1803,6 +1803,8 @@ Tranché par : François (23/12/2026, « tu peux régler les problèmes suivants
 
 **Complément (23/12/2026)** : le jeu d'essai a aussi de quoi livrer le mercredi et le jeudi (dépôt privé, PR 56). Quatre clients inventés, deux par tournée, ont une commande à chaque date des deux semaines à venir ; relancer le jeu prolonge ces dates. Avant, une personne qui essayait le compte « Livraison » n'avait rien à livrer en dehors du lundi. Pris par l'option recommandée, sans décision de François ; données inventées, faciles à retirer.
 
+**Complément (23/12/2026, défauts 23 et 24)** : le contrôle des corrections sur le serveur d'essai a confirmé les 22 corrections et trouvé deux petits défauts, corrigés (dépôt privé, PR 58 fusionnée). Le menu « Bureau » d'OTF proposait au livreur, à l'agréage et au trésorier deux pages qui leur sont refusées : il ne paraît plus pour eux. Un fichier d'OTF déjà dans la liste des seize reçoit pour cela une condition de plus. Les heures de fin de tournée et des tournées types s'écrivent « 12 h 45 ». Aucune migration. Correction lancée par le coordinateur du projet, dans la suite de la demande de François sur la recette.
+
 ## D-204 — Sonnet 5.6 remplace Sonnet 5.5 : toujours le dernier modèle de Sonnet (23/12/2026) — complète D-037 et D-201
 Tout réglage « Sonnet 5.5 · Moyen » en vigueur devient « Sonnet 5.6 · Moyen » : les étapes 2, 3, 6 et 7 de la roadmap (tableau et détail), le partage des rôles (§ 3) et AGENTS.md (point 3 bis).
 - **Règle** : quand un travail demande Sonnet, il se fait avec le dernier modèle de Sonnet. Quand un nouveau sort, la roadmap et AGENTS.md sont mis à jour.
