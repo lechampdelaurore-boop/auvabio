@@ -137,6 +137,8 @@ Voir [couverture.md](couverture.md). Tout ce qui suit vient de l'aide en ligne (
 11. Option « Supprimer du site distant les produits non sélectionnés » (copie entre sites) : non pertinente chez nous, à connaître.
 12. Produits à stock nul sans mouvement : supprimés le 1er du mois.
 13. Archivage comptable : irréversible ; fige la période.
+14. Facture téléchargée, envoyée ou exportée : plus modifiable, seulement rééditée avec un avoir et un nouveau numéro (aide publique de Socleo, lue le 23/12/2026).
+15. Membres : la liste d'actions en lot permet d'envoyer un message à tous les membres cochés.
 
 ## 8. Non relevé
 Comptabilité, Caisse, Paramétrage, droits et rôles, Contrats, Offres, Fabrication (absents du menu consulté), boutons au bout des lignes de données, écrans de saisie (nouvelle commande, fiche produit, fiche membre : non ouverts pour ne rien enregistrer), Chargement et Livraisons en détail, manuels téléchargeables.

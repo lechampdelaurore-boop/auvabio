@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 (extraction de Socleo : fiche pour l'employé de la coordination, D-205)
+- docs/fiches/export-socleo.html et .pdf (nouvelle fiche détaillée) ; docs/fiches/README.md ; docs/DECISIONS.md (D-205) ; docs/ROADMAP.md (étape 10 bis) ; docs/ETAT_DU_PROJET.md ; docs/cahier-des-charges/F23-reprise-des-donnees.md ; docs/outils/socleo.md (§ 7.3). Aucun code, aucune donnée réelle.
+
 ## 2026-12-23 (réglages : Sonnet 5.6 remplace Sonnet 5.5, D-204)
 - docs/DECISIONS.md (D-204, renvois en D-037 et D-201) ; docs/ROADMAP.md (étapes 2, 3, 6 et 7, § 3) ; AGENTS.md (point 3 bis) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
 
