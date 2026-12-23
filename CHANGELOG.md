@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 (kit de l'employé de la coordination raccourci sous 40 Ko, D-206)
+- docs/kit-romain/ (instructions, 0 modèle, 1 à 4, 6, README) ; docs/procedures/repartition-du-soir.md (point ouvert sur l'heure de départ) ; docs/DECISIONS.md (D-206) ; docs/ROADMAP.md (étape 5) ; docs/ETAT_DU_PROJET.md. Version privée du kit régénérée hors dépôt. Aucun code, aucune donnée réelle.
+
 ## 2026-12-23 (extraction de Socleo : fiche pour l'employé de la coordination, D-205)
 - docs/fiches/export-socleo.html et .pdf (nouvelle fiche détaillée) ; docs/fiches/README.md ; docs/DECISIONS.md (D-205) ; docs/ROADMAP.md (étape 10 bis) ; docs/ETAT_DU_PROJET.md ; docs/cahier-des-charges/F23-reprise-des-donnees.md ; docs/outils/socleo.md (§ 7.3). Aucun code, aucune donnée réelle.
 

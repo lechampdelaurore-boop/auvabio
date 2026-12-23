@@ -1,6 +1,6 @@
 # 4. Modèles de messages et liste des tâches
 
-Modèles courts à adapter : remplacer chaque [case]. L'assistant rédige, Romain relit et envoie lui-même. Le tutoiement ou le vouvoiement suit l'habitude avec chaque personne. Aucun nom réel ici.
+Remplacer chaque [case]. Tutoiement ou vouvoiement : l'habitude avec chaque personne.
 
 ## 1. Envoi de la mercuriale
 Objet : Mercuriale [débouché] — livraison du [jour date]
@@ -9,7 +9,6 @@ Voici nos disponibilités pour la livraison du [jour date] ([débouché]). Comma
 [Produits à mettre en avant, s'il y en a.]
 Belle journée,
 [signature]
-Avant d'envoyer : produit à zéro, prix manquant, doublon, bonne date, bon débouché.
 
 ## 2. Rappel aux fermes avant l'heure limite (Zandoly)
 Bonjour à tous, petit rappel : les offres pour la livraison du [jour] sont à saisir dans Zandoly avant [jour, heure]. Sans offre saisie, nous ne pouvons pas vendre vos produits. Merci !
@@ -18,7 +17,7 @@ Bonjour à tous, petit rappel : les offres pour la livraison du [jour] sont à s
 Bonjour [prénom], pour le stock de la semaine prochaine, nous aurions besoin de : [produit — quantité — conditionnement], livré à [plateforme] le [jour, créneau]. Peux-tu me confirmer avant [jour, heure] ? Merci.
 
 ## 4. Déclassement à l'agréage
-Bonjour [prénom], à la réception du [date], [nombre] colis de [produit] n'étaient pas conformes : [motif précis : calibre, aspect, poids, étiquetage]. Ils sont [déclassés / refusés / à récupérer avant le [date], règle des 15 jours / 7 jours]. [Photo jointe.] Je reste disponible pour en parler.
+Bonjour [prénom], à la réception du [date], [nombre] colis de [produit] n'étaient pas conformes : [motif précis : calibre, aspect, poids, étiquetage]. Ils sont [déclassés / refusés / à récupérer avant le [date], règle des 15 jours / 7 jours]. [Photo jointe.]
 
 ## 5. Aléa : produit manquant (au client)
 Bonjour, un aléa nous empêche de livrer [produit] le [date]. [Nous le remplaçons par … / La ligne sera retirée de votre facture.] Toutes nos excuses.

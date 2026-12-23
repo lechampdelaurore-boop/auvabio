@@ -1823,3 +1823,13 @@ L'employé de la coordination sort lui-même les données de Socleo avec son com
 
 Raison : l'employé a déjà son accès, et personne n'a de mot de passe à transmettre.
 Tranché par : François (23/12/2026) pour qui exporte, le but et la remise ; Claude, par l'option recommandée, pour l'ordre des exports et l'absence des factures.
+
+## D-206 — Kit de l'employé de la coordination ramené sous 40 Ko (23/12/2026) — complète D-049, D-113 et D-162
+Le kit chargé dans son compte Claude passait la taille visée depuis le 20/12/2026 : 50 406 octets pour 40 000. Il en fait maintenant 39 851 (mesuré par `wc -c` sur ce que le projet « Assistant AUVABIO » charge : instructions à coller, repères privés, fichiers 1 à 4 et 6).
+- **Méthode** : une information n'est écrite qu'à un seul endroit, les autres fichiers y renvoient ; l'historique des versions et les sources détaillées restent au dépôt. Les dix procédures, les interdits, les pièges et les marques [vu], [doc], [à vérifier] sont gardés.
+- **Corrigé au passage** : la répartition du soir disait « pas avant 17 h » pour toutes les tournées ; le kit dit « pas avant la fermeture des commandes », dont l'heure change d'une tournée à l'autre. La procédure complète et sa fiche gardent 17 h, avec un point ouvert à confirmer. Les dates passées du formulaire de secours sont signalées comme telles.
+- **Non essayé** : le kit raccourci n'a pas été chargé dans un vrai projet Claude ; les quatre questions d'essai du README servent à cela.
+- **Ensuite** : tout ajout au kit se mesure ; la partie « essai à blanc » de `6-recopie-mercuriale.md` se retire une fois l'essai réussi.
+
+Raison : chaque question relit tout le kit, et l'abonnement à 20 € est limité.
+Tranché par : François pour le chantier (23/12/2026, « Vas-y, lance les deux. ») ; Claude, par l'option recommandée, pour ce qui est raccourci.

@@ -53,6 +53,7 @@ Une fois les commandes des clients closes, répartir entre les producteurs tout 
 - Oublier de décompter l'entrée de stock quand on passe en transit.
 
 ## Points ouverts
+- **Heure de départ** : la vidéo dit 17 h pour toutes les tournées ; depuis, l'employé de la coordination a donné une heure de fermeture des commandes par tournée (voir « Saisie des commandes »), dont une à 13 h. La répartition se ferait donc après la fermeture de la tournée concernée : à confirmer avec lui (23/12/2026, D-206).
 - Qui décide, le soir, de l'aide à la livraison ?
 - Règles écrites de répartition (planification, écarts autorisés) : à valider par le bureau.
 - Produit « planifiable » : l'outil ne permet pas de le filtrer directement (demande d'amélioration à noter pour le futur module).

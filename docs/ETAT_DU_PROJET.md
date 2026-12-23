@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 23/12/2026 : **kit de l'employé de la coordination ramené sous 40 Ko** (D-206, étape 5) : 39 851 octets au lieu de 50 406, sans retirer de procédure ni d'interdit. Version à charger régénérée hors dépôt. Pas encore essayé dans un vrai projet Claude. À confirmer avec lui : la répartition du soir commence à la fermeture de chaque tournée, pas toujours à 17 h. Aucun code.
 - 23/12/2026 : **fiche prête pour l'extraction de Socleo** (D-205, étape 10 bis) : l'employé de la coordination sort lui-même produits, membres, stock et commandes de novembre 2026, d'après docs/fiches/export-socleo.html ; les autres mois après contrôle ; les factures à la bascule. Fiche pas encore essayée sur Socleo. Aucun code.
 - 23/12/2026 : **Sonnet 5.6 remplace Sonnet 5.5** dans les réglages en vigueur (D-204, demande de François) : étapes 2, 3, 6 et 7 de la roadmap, partage des rôles, AGENTS.md. Règle : toujours le dernier modèle de Sonnet. L'effort (Moyen) et l'historique ne changent pas. Aucun code.
 - 23/12/2026 : **jeu d'essai : des clients inventés le mercredi et le jeudi** (D-203 complétée, dépôt privé, PR 56 fusionnée), pour essayer la livraison hors du lundi.
