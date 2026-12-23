@@ -7,10 +7,9 @@
 - Socleo : [adresse, version privée]
 
 ## Semaine type (source : pense-bête des fermes, version de février 2025, à confirmer)
-Pour chaque tournée : jour et heure limite des offres des fermes dans Zandoly ; envoi des bons de commande aux fermes ; jour, heure et lieu de livraison des fermes à la plateforme.
-| Tournée | Offres des fermes (Zandoly) | Bons de commande aux fermes | Livraison des fermes à la plateforme |
-|---|---|---|---|
-| [tournée] | [jour, heure limite] | [jour, heure] | [jour, heure, plateforme] |
+| Tournée | Offres des fermes (Zandoly) | Fermeture des commandes clients | Bons de commande aux fermes | Livraison des fermes à la plateforme | Livraison des clients |
+|---|---|---|---|---|---|
+| [tournée] | [jour, heure limite] | [jour, heure] | [jour, heure] | [jour, heure, plateforme] | [jour] |
 
 ## Bâtiment
 Zones de stockage : chambre chaude, chambre froide, entrepôt (quels produits où : version privée).
@@ -22,4 +21,4 @@ Coordination et répartition ; chauffeur-livreur et préparateur ; responsable c
 Qui prévenir, contact de l'éditeur (passer par la personne qui le détient), formulaire de secours : version privée.
 
 ## Dates de mise à jour
-Version du 5/12/2026.
+Version du 23/12/2026 (D-206).
