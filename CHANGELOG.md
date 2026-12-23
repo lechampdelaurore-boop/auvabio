@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 (bouton « Mon espace » pour le trésorier, D-203 complétée)
+- docs/DECISIONS.md (complément de D-203) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Le code est dans le dépôt privé (PR 59). Aucune donnée réelle.
+
 ## 2026-12-23 (deux petits défauts de la recette du 23/12 corrigés, D-203 complétée)
 - docs/DECISIONS.md (complément de D-203) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Le code est dans le dépôt privé (PR 58). Aucune donnée réelle.
 

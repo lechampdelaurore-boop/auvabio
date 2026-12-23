@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 23/12/2026 : **bouton « Mon espace » pour le trésorier** (D-203 complétée, dépôt privé, PR 59 fusionnée). À installer sur le serveur d'essai avec les PR 57 et 58, sans migration.
 - 23/12/2026 : **deux petits défauts de la recette du 23/12 corrigés** (D-203 complétée, dépôt privé, PR 58 fusionnée) : menu « Bureau » retiré aux rôles à qui il est refusé, heures écrites « 12 h 45 ». Le contrôle sur le serveur d'essai a confirmé les 22 corrections précédentes. Reste à installer sur le serveur, avec la PR 57, sans migration.
 - 23/12/2026 : **dossier de relecture pour OTF relu contre le code** (D-207, dépôt privé, PR 57 fusionnée) : chiffres, fiches, fichiers modifiés, 18 questions et 24 écarts classés à jour. Rien n'est envoyé : l'envoi attend l'accord écrit de François, au retour du développeur d'OTF après le 27/12. Un petit écart corrigé sur l'écran des sites, sans migration.
 - 23/12/2026 : **kit de l'employé de la coordination ramené sous 40 Ko** (D-206, étape 5) : 39 851 octets au lieu de 50 406, sans retirer de procédure ni d'interdit. Version à charger régénérée hors dépôt. Pas encore essayé dans un vrai projet Claude. À confirmer avec lui : la répartition du soir commence à la fermeture de chaque tournée, pas toujours à 17 h. Aucun code.
