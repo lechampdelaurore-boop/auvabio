@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 (dossier de relecture pour OTF relu contre le code, D-207)
+- docs/DECISIONS.md (D-207) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13) ; docs/cooperation-otf/table-correspondance-otf.md (§ 4, ajouts du 20 au 23/12). Le dossier est dans le dépôt privé (PR 57). Aucune donnée réelle.
+
 ## 2026-12-23 (kit de l'employé de la coordination raccourci sous 40 Ko, D-206)
 - docs/kit-romain/ (instructions, 0 modèle, 1 à 4, 6, README) ; docs/procedures/repartition-du-soir.md (point ouvert sur l'heure de départ) ; docs/DECISIONS.md (D-206) ; docs/ROADMAP.md (étape 5) ; docs/ETAT_DU_PROJET.md. Version privée du kit régénérée hors dépôt. Aucun code, aucune donnée réelle.
 

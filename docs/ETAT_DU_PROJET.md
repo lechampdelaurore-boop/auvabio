@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 23/12/2026 : **dossier de relecture pour OTF relu contre le code** (D-207, dépôt privé, PR 57 fusionnée) : chiffres, fiches, fichiers modifiés, 18 questions et 24 écarts classés à jour. Rien n'est envoyé : l'envoi attend l'accord écrit de François, au retour du développeur d'OTF après le 27/12. Un petit écart corrigé sur l'écran des sites, sans migration.
 - 23/12/2026 : **kit de l'employé de la coordination ramené sous 40 Ko** (D-206, étape 5) : 39 851 octets au lieu de 50 406, sans retirer de procédure ni d'interdit. Version à charger régénérée hors dépôt. Pas encore essayé dans un vrai projet Claude. À confirmer avec lui : la répartition du soir commence à la fermeture de chaque tournée, pas toujours à 17 h. Aucun code.
 - 23/12/2026 : **fiche prête pour l'extraction de Socleo** (D-205, étape 10 bis) : l'employé de la coordination sort lui-même produits, membres, stock et commandes de novembre 2026, d'après docs/fiches/export-socleo.html ; les autres mois après contrôle ; les factures à la bascule. Fiche pas encore essayée sur Socleo. Aucun code.
 - 23/12/2026 : **Sonnet 5.6 remplace Sonnet 5.5** dans les réglages en vigueur (D-204, demande de François) : étapes 2, 3, 6 et 7 de la roadmap, partage des rôles, AGENTS.md. Règle : toujours le dernier modèle de Sonnet. L'effort (Moyen) et l'historique ne changent pas. Aucun code.

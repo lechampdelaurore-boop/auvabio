@@ -1833,3 +1833,16 @@ Le kit chargé dans son compte Claude passait la taille visée depuis le 20/12/2
 
 Raison : chaque question relit tout le kit, et l'abonnement à 20 € est limité.
 Tranché par : François pour le chantier (23/12/2026, « Vas-y, lance les deux. ») ; Claude, par l'option recommandée, pour ce qui est raccourci.
+
+## D-207 — Dossier de relecture pour OTF, relu contre le code (23/12/2026) — complète D-171 et D-200
+François a demandé de vérifier que le dossier destiné à OTF tient compte de tout ce qui a été fusionné, avant le retour du développeur d'OTF. Fait dans le dépôt privé (PR 57 fusionnée). Rien n'est envoyé à OTF : l'envoi attend l'accord écrit de François.
+- **Remis à jour** : les chiffres (565 fichiers, 84 912 lignes, 68 tables, 23 ressources d'API, mesurés), les étapes pour lancer la copie, neuf fiches dont l'état avait changé, la liste unique des seize fichiers d'OTF modifiés, les essais et la recette du 22/12.
+- **Écarts des notes de lot levés depuis** : un tableau dit lesquels et par quelle PR. Le seul scénario marqué « échoué », F02-T04, est levé.
+- **Jamais dit jusque-là** : deux de nos migrations touchent une table d'OTF (`media`, `apiScope`).
+- **Questions pour OTF** : cinq de plus, 18 en tout (droits de la coordination, rôles du trésorier et de l'agréage dans la structure OTF, page d'arrivée, travail sans réseau, images de la livraison).
+- **Écarts au cadre d'OTF** : 24 au lieu de 21, dont 9 conformes, 14 à faire valider et 1 contraire (le travail sans réseau). Les trois nouveaux : un petit script d'onglets qui refait en partie celui d'OTF, les exports CSV pour un tableur français, les heures écrites « 16 h ».
+- **Défaut trouvé et corrigé** : l'essai d'OTF, rejoué sur tout notre code et non sur le seul dernier lot, a montré une rangée de boutons écrite à la main sur l'écran des sites. Elle passe par le composant d'OTF, sans changement à l'écran.
+- **Limite** : les scénarios « en partie » et « non rejoué » des notes de lot n'ont pas été rejoués un à un.
+
+Raison : le dossier s'arrêtait pour l'essentiel au 21/12, et plusieurs lignes décrivaient encore l'état du 20/12.
+Tranché par : François pour le chantier (23/12/2026, « Vas-y, lance les deux. ») ; Claude pour le classement des trois écarts, à trancher par OTF.
