@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 23/12/2026 : **jeu d'essai : des clients inventés le mercredi et le jeudi** (D-203 complétée, dépôt privé, PR 56 fusionnée), pour essayer la livraison hors du lundi.
 - 23/12/2026 : **défauts 9 à 22 de la recette du 22/12 corrigés** (D-203, dépôt privé, PR 55 fusionnée), et l'écart d'un relevé compté sans réseau. Les 22 défauts de cette recette sont corrigés dans le code ; le serveur d'essai reçoit cette version ensuite. Non vérifié : un vrai téléphone et l'impression sur papier.
 - 23/12/2026 : **huit défauts de la recette du 22/12 corrigés, et trois choix de fonctionnement appliqués** (D-202, dépôt privé, PR 54 fusionnée) : relevé d'un lot promis, tournée du jour visible par tous, anomalies et réserves dans « À contrôler », caisses corrigées par la seule coordination après la fin de tournée. Restent les défauts 9 à 22. La pull request du message rouge est ouverte chez OTF et attend sa relecture.
 - 22/12/2026 : **Opus 5.6 remplace Opus 5.5** dans les réglages en vigueur (D-201, demande de François) : tableau et détail de la roadmap, AGENTS.md, méthode de la preuve de concept. L'effort et les étapes en Sonnet 5.5 ne changent pas ; l'historique non plus. Aucun code.

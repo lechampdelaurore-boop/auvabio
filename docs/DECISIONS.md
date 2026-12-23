@@ -1800,3 +1800,5 @@ François a demandé la suite de la recette. Code dans le dépôt privé (PR 55 
 
 Raison : ces défauts se voient, avant de faire essayer le Cageot à d'autres personnes.
 Tranché par : François (23/12/2026, « tu peux régler les problèmes suivants »).
+
+**Complément (23/12/2026)** : le jeu d'essai a aussi de quoi livrer le mercredi et le jeudi (dépôt privé, PR 56). Quatre clients inventés, deux par tournée, ont une commande à chaque date des deux semaines à venir ; relancer le jeu prolonge ces dates. Avant, une personne qui essayait le compte « Livraison » n'avait rien à livrer en dehors du lundi. Pris par l'option recommandée, sans décision de François ; données inventées, faciles à retirer.
