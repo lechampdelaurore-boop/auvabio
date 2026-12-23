@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 (réglages : Sonnet 5.6 remplace Sonnet 5.5, D-204)
+- docs/DECISIONS.md (D-204, renvois en D-037 et D-201) ; docs/ROADMAP.md (étapes 2, 3, 6 et 7, § 3) ; AGENTS.md (point 3 bis) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
+
 ## 2026-12-23 (jeu d'essai : livraisons du mercredi et du jeudi, D-203 complétée)
 - docs/DECISIONS.md (D-203 complétée) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Code dans le dépôt privé de secours (PR 56).
 
