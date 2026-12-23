@@ -1789,3 +1789,14 @@ La recette du 22/12 sur le serveur d'essai, en données inventées, a trouvé 22
 
 Raison : ces défauts gênaient une semaine de travail, avant de faire essayer le Cageot à d'autres personnes.
 Tranché par : François (22/12/2026, « Oui corige » et « Oui »).
+
+## D-203 — Recette du 22/12 : les défauts 9 à 22 corrigés, et l'écart du relevé sans réseau (23/12/2026) — complète D-184 et D-202
+François a demandé la suite de la recette. Code dans le dépôt privé (PR 55 fusionnée), avec une migration.
+- **Liens et retours** : plus de lien vers une page introuvable pour l'agréage et le livreur ; leurs boutons et ceux des fermes restent sur les écrans qui n'en avaient pas ; « Mon espace » mène la coordination à « Ma journée » et l'administration au groupement.
+- **Exports des offres et du stock** : un tableur français les ouvre en colonnes, avec les états, les dates et la virgule.
+- **Écrans** : « Ma journée » sépare les lots à la DLC passée de ceux qui en approchent ; « Aucun » n'est plus proposé sur un choix obligatoire ; la mercuriale sans changement le dit ; une seule écriture des heures ; une marge à l'écran sur les pages à imprimer ; l'onglet ouvert vient en vue ; les messages du groupement et des référentiels à la voix active.
+- **Relevé gardé sans réseau** : l'écart compte les colis promis à l'heure du comptage, pas à celle de l'envoi. Une répartition acceptée ou rouverte entre les deux ne le fausse plus.
+- **Choix de détail, par l'option recommandée** : une ligne de relevé déjà traitée, rouverte dans un onglet séparé, ramène au relevé sans message vert.
+
+Raison : ces défauts se voient, avant de faire essayer le Cageot à d'autres personnes.
+Tranché par : François (23/12/2026, « tu peux régler les problèmes suivants »).
