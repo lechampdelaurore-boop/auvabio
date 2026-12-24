@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-24 (ergonomie mesurée, deux défauts corrigés, D-208)
+- docs/DECISIONS.md (D-208) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13) ; docs/cahier-des-charges/F05-offres-des-fermes.md (F05-R23), F09-repartition-entre-fermes.md (F09-R30), F13-inventaire.md (F13-R18). Le code est dans le dépôt privé (PR 60). Aucune donnée réelle.
+
 ## 2026-12-24 (premier envoi des exports de Socleo contrôlé, D-205 complétée)
 - docs/fiches/export-socleo.html et .pdf (corrigés d'après l'essai réel) ; docs/fiches/README.md ; docs/outils/socleo.md (§ 7.3, points 16 et 17) ; docs/DECISIONS.md (complément de D-205) ; docs/ROADMAP.md (étape 10 bis) ; docs/ETAT_DU_PROJET.md. Aucune donnée réelle.
 

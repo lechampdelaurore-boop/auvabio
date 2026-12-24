@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 24/12/2026 : **ergonomie du Cageot mesurée sur trois tâches, deux défauts corrigés** (D-208, dépôt privé, PR 60 fusionnée) : avertissement avant de perdre une saisie (relevé, offre), produit commandé sans conditionnement de référence signalé dans la répartition. À installer sur le serveur d'essai, sans migration. Ensuite : la répartition allégée, en maquette, au choix de François avant tout code.
 - 24/12/2026 : **premier envoi des exports de Socleo reçu et contrôlé** (D-205 complétée, étape 10 bis). Produits, membres et commandes de novembre 2026 : complets, nombres et total identiques à l'écran, commandes recoupées ligne par ligne avec la copie de Zandoly. Stock : partiel (Socleo refuse « Stock net » tant que des lots n'ont pas de numéro), suffisant pour l'essai de reprise. Fiche corrigée d'après l'essai réel. Données et rapport de contrôle hors dépôt. Aucun code.
 - 23/12/2026 : **bouton « Mon espace » pour le trésorier** (D-203 complétée, dépôt privé, PR 59 fusionnée). À installer sur le serveur d'essai avec les PR 57 et 58, sans migration.
 - 23/12/2026 : **deux petits défauts de la recette du 23/12 corrigés** (D-203 complétée, dépôt privé, PR 58 fusionnée) : menu « Bureau » retiré aux rôles à qui il est refusé, heures écrites « 12 h 45 ». Le contrôle sur le serveur d'essai a confirmé les 22 corrections précédentes. Reste à installer sur le serveur, avec la PR 57, sans migration.

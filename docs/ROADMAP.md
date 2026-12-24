@@ -260,6 +260,7 @@ Réglage : Opus 5.6 · Élevé (à confirmer avant le lancement).
 - **23/12/2026 (D-203)** : défauts 9 à 22 de la recette du 22/12 et écart du relevé sans réseau corrigés (dépôt privé, PR 55). Le jeu d'essai a aussi des livraisons le mercredi et le jeudi (PR 56).
 - **23/12/2026 (D-207)** : dossier de relecture pour OTF relu contre le code (dépôt privé, PR 57), prêt à être remis sur accord écrit de François.
 - **23/12/2026 (D-203 complétée)** : défauts 23 et 24, trouvés en contrôlant les corrections sur le serveur d'essai, corrigés (dépôt privé, PR 58). Le trésorier a un bouton « Mon espace » (PR 59).
+- **24/12/2026 (D-208)** : gestes mesurés sur trois tâches, deux défauts corrigés (dépôt privé, PR 60). Ensuite : la répartition allégée en maquette, codée après le choix de François.
 - Découpage **proposé** le 18/12/2026 (D-149), à confirmer par François au lancement. Ordre : le socle d'abord ; ensuite ce qui supprime la recopie trois fois par semaine ; les tournées en dernier, comme dans l'ordre de D-119.
 
 | Sous-étape | Contenu | Fiches | État |
