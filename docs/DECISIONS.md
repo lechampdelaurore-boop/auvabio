@@ -1856,3 +1856,15 @@ François a demandé de vérifier que le dossier destiné à OTF tient compte de
 
 Raison : le dossier s'arrêtait pour l'essentiel au 21/12, et plusieurs lignes décrivaient encore l'état du 20/12.
 Tranché par : François pour le chantier (23/12/2026, « Vas-y, lance les deux. ») ; Claude pour le classement des trois écarts, à trancher par OTF.
+
+## D-208 — Ergonomie et vitesse de travail des utilisateurs du Cageot (24/12/2026)
+François a demandé un protocole pour gagner en ergonomie et en vitesse, pour les personnes qui se servent du Cageot et non pour notre façon de développer.
+- **Méthode** : une tâche à la fois. Mesurer les gestes sur une semaine chargée inventée, observer une personne, corriger l'écran en maquette, coder, remesurer. Un clic, un toucher, un nombre tapé et un défilement comptent chacun pour un geste.
+- **Premier tour, une tâche par métier** (choix de François) : l'offre d'une ferme, la répartition du soir, le relevé d'une zone de stock. Tour suivant : mercuriale, commande de stock, livraison d'un arrêt.
+- **Mesure de départ** (copie locale, 18 produits et 10 clients inventés) : offre reprise de 20 lignes dont 5 changées, 17 gestes ; offre sans reprise, 46 ; relevé de 15 lots, 36 ; répartition avec un manque, 82, dont 77 pour accepter les cartes une par une.
+- **Deux défauts trouvés et corrigés** (dépôt privé, PR 60, sans migration) : changer de zone dans un relevé, ou de jour dans une offre, perdait la saisie sans avertir ; un produit commandé sans conditionnement de référence n'apparaissait pas dans la répartition. L'écran demande maintenant une confirmation, et la répartition nomme le produit et ne se dit plus prête.
+- **Ensuite** : la répartition allégée se dessine en maquette et se code seulement après le choix de François (PC-16).
+- **Limites** : le bouton de retour du téléphone n'est pas couvert par l'avertissement ; aucun vrai téléphone ni vraie personne n'a encore servi à la mesure.
+
+Raison : un défaut qui fait perdre une saisie passe avant la vitesse, et la répartition offre le plus gros gain des trois tâches.
+Tranché par : François (24/12/2026, carte « Une tâche par métier », puis « Ok vas y bosse » pour corriger puis dessiner) ; Claude pour la façon de compter.

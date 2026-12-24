@@ -37,6 +37,7 @@ Préparation et livraison (compte, sur téléphone ou tablette) ; coordination (
 | F13-R16 | Comptage par **lecture du code-barres** de l'étiquette de lot avec l'appareil photo, puis saisie du nombre (VITE-M8) | D-016 |
 | F13-R15 | À la fin : liste pour le préparateur (lots inversés, mal rangés) et produits à recommander | [C] étape 11 |
 | F13-R17 | Le comptage peut être fait par une personne et **envoyé en contrôle** à la coordination, qui rapproche et valide (circuit des requêtes, cadre commun § 12) ; la personne qui compte ne valide jamais son propre comptage | D-020 ; F13-R11 |
+| F13-R18 | Changer de zone ou d'écran avec un comptage non enregistré demande **confirmation** ; aucun nombre tapé ne se perd sans avertissement | D-208 |
 
 ## 5. Données
 Crée : *Inventaire*, *Mouvement de stock* (corrections), *Non-conformité*. Lit : *Lot*, *Réception*, *Attribution*, *Commande*.
