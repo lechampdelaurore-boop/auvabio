@@ -39,9 +39,9 @@ td.v { width: 32mm; }
 <section class="bloc"><h2>Avant de commencer</h2><ol>
 <li>Choisir un moment calme, sans inventaire ni saisie de commandes en cours : le stock et les commandes doivent rester les mêmes pendant les exports.</li>
 <li>Créer sur l’ordinateur un dossier nommé <code>Export Socleo</code>, suivi de la date du jour.</li>
-<li>Avant chaque export, faire une <b>capture d’écran</b> de la page (touches Windows + Maj + S), avec les filtres, le nombre de lignes et les totaux visibles. L’enregistrer dans le dossier : elle permettra de vérifier que le fichier est complet.</li>
+<li>Avant chaque export, faire une <b>capture d’écran</b> de la page (touches Windows + Maj + S), avec les filtres, le nombre de lignes et les totaux visibles. L’enregistrer dans le dossier : elle permettra de vérifier que le fichier est complet. La <b>renommer sans apostrophe</b>, par exemple <code>capture-produits</code> : Windows refuse de compresser le nom « Capture d’écran… » qu’il donne lui-même.</li>
 <li>Quand Socleo propose un choix : format <b>Socleo</b>, fichier <b>.ods</b> (il s’ouvre avec Excel ou LibreOffice).</li>
-<li>Déplacer chaque fichier du dossier Téléchargements vers <code>Export Socleo</code> et lui donner le nom indiqué.</li>
+<li>Déplacer chaque fichier du dossier Téléchargements vers <code>Export Socleo</code> et lui donner le nom indiqué, <b>sans taper « .ods »</b> : Windows l’ajoute tout seul.</li>
 </ol></section>
 
 <section class="bloc"><h2>Export 1 : les produits</h2><ol>
@@ -50,7 +50,7 @@ td.v { width: 32mm; }
 <li>Vérifier qu’aucun filtre n’est actif, que la recherche est vide et qu’aucun produit n’est coché.</li>
 <li>Faire la capture d’écran.</li>
 <li>En haut, à droite de « Filtrer », cliquer sur <b>Exporter</b>, puis choisir le format Socleo et .ods.</li>
-<li>Nommer le fichier <code>1-produits.ods</code>.</li>
+<li>Nommer le fichier <code>1-produits</code>.</li>
 </ol>
 <div class="voir"><b>On doit y trouver :</b> une ligne par produit, avec sa référence, son nom, sa ferme, son conditionnement, son tarif fournisseur et son prix de vente. Il doit y avoir <b>nettement plus de lignes</b> que de produits en vente cette semaine. Sinon, la pastille grise n’était pas active : recommencer.</div></section>
 
@@ -58,23 +58,23 @@ td.v { width: 32mm; }
 <li>Dans le menu de gauche, cliquer sur <b>Membres</b>.</li>
 <li>En haut, à droite de « Filtrer », cliquer sur <b>Tous</b> (et non « Clients » ou « Fournisseurs ») : un seul fichier contiendra tout le monde.</li>
 <li>Rester sur l’onglet <b>Général</b>, recherche vide, aucun filtre. Faire la capture d’écran.</li>
-<li>Chercher le bouton <b>« Exporter »</b> ou <b>« Extraire »</b> en haut de la page. S’il n’y est pas, regarder dans la liste « Sélectionnez une action » : il faut alors cocher d’abord tous les membres, sur toutes les pages.</li>
-<li>Nommer le fichier <code>2-membres.ods</code>.</li>
+<li>Cliquer sur le bouton <b>Export membres</b>, puis choisir .ods. Il n’y a aucun membre à cocher.</li>
+<li>Nommer le fichier <code>2-membres</code>.</li>
 </ol>
-<div class="piege"><b>Attention :</b> la même liste d’actions contient « Envoyer un message » et « Envoyer le message de bienvenue ». Avec tous les membres cochés, un courriel pourrait partir à tout le monde. En cas de doute, ne pas cliquer, tout décocher et faire une capture d’écran.</div>
+<div class="piege"><b>Attention :</b> ne pas utiliser la liste « Sélectionnez une action ». Elle contient « Envoyer un message » et « Envoyer le message de bienvenue » : avec tous les membres cochés, un courriel pourrait partir à tout le monde.</div>
 <div class="voir"><b>On doit y trouver :</b> une ligne par membre, clients et fermes mélangés, avec le nom, la référence, l’adresse, le SIRET et le groupe. Le nombre de lignes, sans la ligne de titre, doit être celui affiché à l’écran.</div></section>
 
 <section class="bloc"><h2>Export 3 : le stock</h2><ol>
 <li>Dans le menu de gauche, cliquer sur <b>Stock</b>, puis <b>État de stock</b> (et non « Approvisionnement »).</li>
 <li>Ouvrir les filtres avec <b>Afficher</b> et cocher <b>« Afficher les produits en rupture »</b> : Socleo les cache d’habitude.</li>
 <li>Ne choisir ni zone, ni ferme, ni famille. Ne cocher aucun produit. Faire la capture d’écran.</li>
-<li>Cliquer sur <b>Export niveaux</b>. Dans « Niveaux exportés », choisir <b>un autre choix que « Stock net (pour inventaire) »</b>, par exemple « reste à rapprocher ». Format .ods, quantités en « Unité ».</li>
-<li>Si Socleo refuse aussi ce choix, cliquer sur <b>Annuler</b> et faire des captures d’écran de toute la liste « État de stock », lots compris.</li>
-<li>Nommer le fichier <code>3-stock.ods</code>.</li>
+<li>Cliquer sur <b>Export niveaux</b>. Dans « Niveaux exportés », choisir <b>« Reste à rapprocher (pour contrôle des lots) »</b>. Socleo refuse « Stock net (pour inventaire) » tant que des lots n’ont pas de numéro. Format .ods, quantités en « Unité ».</li>
+<li>Si Socleo refuse ce choix, cliquer sur <b>Annuler</b> et faire des captures d’écran de toute la liste « État de stock », lots compris.</li>
+<li>Nommer le fichier <code>3-stock</code>.</li>
 </ol>
 <div class="stop"><b>Ne pas cliquer sur « Autres » puis « Générer les numéros de lot »</b>, même si Socleo le propose dans son message « Export de l’inventaire impossible ». Ce bouton écrit un numéro sur tous les lots qui n’en ont pas : ce n’est plus une simple copie.</div>
 <div class="piege"><b>Attention :</b> « Import inventaire » se trouve près de « Export niveaux ». Un inventaire importé remplace les niveaux de stock, et tout lot absent du fichier passe à zéro.</div>
-<div class="voir"><b>On doit y trouver :</b> une ligne par produit ou par lot, avec la quantité. Comparer deux ou trois produits avec l’écran.</div></section>
+<div class="voir"><b>On doit y trouver :</b> une ligne par lot, avec la quantité. Cette quantité peut être <b>plus petite qu’à l’écran</b> : elle ne compte pas ce qui est déjà affecté à une commande. Certains produits en rupture n’y sont pas. C’est normal, et cela suffit pour l’essai.</div></section>
 
 <section class="bloc"><h2>Export 4 : les commandes de novembre 2026</h2><ol>
 <li>Dans le menu de gauche, cliquer sur <b>Commandes</b>.</li>
@@ -83,16 +83,16 @@ td.v { width: 32mm; }
 <li>Rester sur l’onglet <b>Vue client</b>. Ouvrir les filtres avec « Afficher » : aucun client, aucune ferme, aucun groupe, aucun favori. Les états « en cours », « clôturées » et « facturées » doivent tous être compris.</li>
 <li>Ne cocher aucune commande. Faire la capture d’écran, avec le total du mois s’il est affiché.</li>
 <li>À droite, sur la ligne des onglets, cliquer sur <b>Autres</b>, puis <b>Exporter</b>. Choisir le format <b>Socleo</b> (et non « Détailler le lot ») et .ods.</li>
-<li>Nommer le fichier <code>4-commandes-2026-11.ods</code>.</li>
+<li>Nommer le fichier <code>4-commandes-2026-11</code>.</li>
 </ol>
 <div class="piege"><b>Attention :</b> le menu « Autres » contient aussi « Importer » et « Calcul des emballages réemployables ». Ne pas cliquer dessus : le calcul des emballages se refait à chaque clic.</div>
-<div class="voir"><b>On doit y trouver :</b> une ligne par produit commandé, avec la date de livraison, le client, le produit, la ferme (fournisseur), la quantité, le poids et le prix. La première et la dernière date doivent être en novembre. <b>S’il manque la ferme ou le prix, le dire à François</b> : c’est l’information la plus importante.</div></section>
+<div class="voir"><b>On doit y trouver :</b> une ligne par produit commandé, donc <b>beaucoup plus de lignes que de commandes affichées</b>, avec la date de livraison, le client, le produit, la ferme (fournisseur), la quantité, le poids et le prix. La première et la dernière date doivent être en novembre. <b>S’il manque la ferme ou le prix, le dire à François</b> : c’est l’information la plus importante.</div></section>
 
 <section class="bloc"><h2>Vérifier les fichiers</h2><ol>
 <li>Ouvrir chaque fichier, regarder, puis <b>fermer sans enregistrer</b> : Excel peut abîmer les longs numéros et les dates.</li>
 <li>Remplir ce tableau, ou recopier les chiffres dans un message à François.</li>
 </ol>
-<table><tr><th>Fichier</th><th>Nombre affiché dans Socleo</th><th>Lignes dans le fichier (sans le titre)</th><th>Remarque (bouton absent, doute…)</th></tr>
+<table><tr><th>Fichier</th><th>Nombre affiché dans Socleo</th><th>Lignes dans le fichier (sans le titre ; plus nombreuses pour le stock et les commandes)</th><th>Remarque (bouton absent, doute…)</th></tr>
 <tr><td>1-produits</td><td class="v"></td><td class="v"></td><td></td></tr>
 <tr><td>2-membres</td><td class="v"></td><td class="v"></td><td></td></tr>
 <tr><td>3-stock</td><td class="v"></td><td class="v"></td><td></td></tr>
@@ -105,18 +105,21 @@ td.v { width: 32mm; }
 <li>Quand François confirme que tout est lisible, supprimer le fichier de la conversation WhatsApp, chacun sur son téléphone, puis le dossier et les fichiers restés dans Téléchargements.</li>
 </ol></section>
 
-<section class="bloc"><h2>Ensuite, seulement après l’accord de François : les autres mois</h2><ol>
-<li>Refaire l’export 4 mois par mois, en remontant à partir d’octobre 2026, jusqu’au premier mois qui contient des commandes. Un fichier par mois : <code>4-commandes-2026-10.ods</code>, <code>4-commandes-2026-09.ods</code>, etc.</li>
-<li>Garder les mêmes réglages à chaque fois et faire une capture d’écran par mois.</li>
-<li>Noter le mois où l’on s’est arrêté si l’on fait le travail en plusieurs fois. On peut refaire un mois sans risque : d’après l’aide de Socleo, exporter les commandes ne les modifie pas.</li>
+<section class="bloc"><h2>Ensuite, seulement après l’accord de François : les autres commandes</h2><ol>
+<li>Reprendre l’export 4 avec les mêmes réglages, mais choisir <b>« Libre »</b> au lieu de « Mois ». Essayer du <b>1er janvier au 31 octobre 2026</b>, en un seul fichier : <code>4-commandes-2026-01-a-10</code>.</li>
+<li>Si cela marche, continuer avec <b>une année par fichier</b>, en remontant jusqu’aux toutes premières commandes : <code>4-commandes-2025</code>, <code>4-commandes-2024</code>, etc.</li>
+<li>Si Socleo refuse ou tourne sans fin, revenir à un mois par fichier : <code>4-commandes-2026-10</code>, <code>4-commandes-2026-09</code>, etc.</li>
+<li>Pour chaque fichier, faire une capture d’écran et noter le <b>nombre de commandes</b> et le <b>montant total</b> affichés : c’est ce qui permet de vérifier que rien ne manque.</li>
+<li>Noter la période où l’on s’est arrêté si l’on fait le travail en plusieurs fois. On peut refaire une période sans risque : d’après l’aide de Socleo, exporter les commandes ne les modifie pas.</li>
+<li>Dans <b>Stock</b>, cliquer sur <b>États de stock</b> et télécharger celui de la fin de novembre 2026, s’il existe. Ce bouton n’a pas encore été essayé : s’il demande autre chose qu’un téléchargement, ne pas valider et faire une capture d’écran.</li>
 </ol></section>
 
 <section class="bloc"><h2>Si quelque chose bloque</h2><ul>
 <li><b>Le bouton n’existe pas</b> : le compte n’a sans doute pas le droit nécessaire. Ne pas chercher ailleurs, faire une capture d’écran et passer à l’export suivant.</li>
-<li><b>L’écran ne ressemble pas à la description</b> : même chose. Cette fiche n’a pas encore été vérifiée en entier sur Socleo.</li>
+<li><b>L’écran ne ressemble pas à la description</b> : même chose. La dernière partie, « les autres commandes », n’a pas encore été essayée sur Socleo.</li>
 <li><b>L’export échoue ou tourne sans fin</b> : attendre quelques minutes et recommencer une fois. Pour les commandes, choisir « Libre » et exporter le mois en deux moitiés.</li>
 <li><b>Un clic de trop</b> : ne rien essayer de réparer, noter l’heure et le bouton, prévenir François tout de suite.</li>
 </ul></section>
 
-<p class="bas">À vérifier sur le vrai outil ; dernière vérification : premier essai le 24/12/2026, export du stock refusé avec « Stock net » et fiche corrigée ; le choix de remplacement reste à essayer. Rédigé le 23/12/2026 d’après l’aide et les manuels de Socleo et le relevé de ses écrans du 14/11/2026. Le nom exact du bouton d’export des membres et les droits du compte utilisé ne sont pas connus.</p>
+<p class="bas">Vérifiée le 24/12/2026 : les quatre exports ont été faits sur Socleo et les fichiers contrôlés. À vérifier : les périodes longues avec « Libre » et le bouton « États de stock ». Rédigée le 23/12/2026 d’après l’aide et les manuels de Socleo.</p>
 </body></html>

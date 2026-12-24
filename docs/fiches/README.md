@@ -10,7 +10,7 @@ Une page A4, gros caractères, pictogrammes, une tâche par fiche (étape 6 de l
 | [repartition-du-soir.html](repartition-du-soir.html) | docs/procedures/repartition-du-soir.md | à vérifier (idem) |
 | [mise-a-jour-de-la-mercuriale.html](mise-a-jour-de-la-mercuriale.html) | docs/procedures/mise-a-jour-de-la-mercuriale.md | à vérifier (reconstituée d'après des images seules, recoupée avec l'aide) |
 | [facturation-mensuelle-prestations.html](facturation-mensuelle-prestations.html) | docs/procedures/facturation-mensuelle-prestations.md | à vérifier ; outil Socleo aujourd'hui, OTF demain (D-093) |
-| [export-socleo.html](export-socleo.html) | étape 10 bis de la roadmap, F23, docs/outils/socleo.md (D-205) | à vérifier ; fiche **détaillée de quatre pages**, à suivre devant l'écran et non à afficher ; à usage unique, pour l'extraction de Socleo |
+| [export-socleo.html](export-socleo.html) | étape 10 bis de la roadmap, F23, docs/outils/socleo.md (D-205) | vérifiée le 24/12/2026 pour les quatre premiers exports, à vérifier pour les longues périodes ; fiche **détaillée de quatre pages**, à suivre devant l'écran et non à afficher ; à usage unique, pour l'extraction de Socleo |
 
 Chaque fiche existe en HTML et en PDF (prêt à imprimer, une page A4, sauf l'export de Socleo). Imprimer : ouvrir la fiche dans un navigateur, Imprimer, A4, sans marges, « graphiques d'arrière-plan » activés. Aucune donnée réelle dans ces fichiers (ni nom, ni numéro) ; le numéro d'astreinte se note à la main sur l'exemplaire affiché.
 
