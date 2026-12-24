@@ -139,6 +139,8 @@ Voir [couverture.md](couverture.md). Tout ce qui suit vient de l'aide en ligne (
 13. Archivage comptable : irréversible ; fige la période.
 14. Facture téléchargée, envoyée ou exportée : plus modifiable, seulement rééditée avec un avoir et un nouveau numéro (aide publique de Socleo, lue le 23/12/2026).
 15. Membres : la liste d'actions en lot permet d'envoyer un message à tous les membres cochés.
+16. « Export niveaux », choix « Stock net (pour inventaire) » : refusé tant qu'un lot n'a pas de numéro (« Export de l'inventaire impossible : tous les lots ne sont pas numérotés », vu le 24/12/2026). Socleo propose « Autres » puis « Générer les numéros de lot » (format jjMM) : c'est une écriture sur les lots, à ne pas faire pour un simple export. « Reste à rapprocher (pour contrôle des lots) » est accepté : une ligne par lot, quantités non encore affectées à une commande, fichier non réimportable.
+17. Exports constatés le 24/12/2026 : « Export membres » (page Membres) ; commandes au format Socleo : une ligne par produit, avec la ferme, le prix, les emballages réemployables et les numéros de factures client et fournisseur.
 
 ## 8. Non relevé
 Comptabilité, Caisse, Paramétrage, droits et rôles, Contrats, Offres, Fabrication (absents du menu consulté), boutons au bout des lignes de données, écrans de saisie (nouvelle commande, fiche produit, fiche membre : non ouverts pour ne rien enregistrer), Chargement et Livraisons en détail, manuels téléchargeables.

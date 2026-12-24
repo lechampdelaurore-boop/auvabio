@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-24 (premier envoi des exports de Socleo contrôlé, D-205 complétée)
+- docs/fiches/export-socleo.html et .pdf (corrigés d'après l'essai réel) ; docs/fiches/README.md ; docs/outils/socleo.md (§ 7.3, points 16 et 17) ; docs/DECISIONS.md (complément de D-205) ; docs/ROADMAP.md (étape 10 bis) ; docs/ETAT_DU_PROJET.md. Aucune donnée réelle.
+
 ## 2026-12-23 (bouton « Mon espace » pour le trésorier, D-203 complétée)
 - docs/DECISIONS.md (complément de D-203) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Le code est dans le dépôt privé (PR 59). Aucune donnée réelle.
 

@@ -1828,6 +1828,12 @@ L'employé de la coordination sort lui-même les données de Socleo avec son com
 Raison : l'employé a déjà son accès, et personne n'a de mot de passe à transmettre.
 Tranché par : François (23/12/2026) pour qui exporte, le but et la remise ; Claude, par l'option recommandée, pour l'ordre des exports et l'absence des factures.
 
+**Complément du 24/12/2026 (premier envoi contrôlé).**
+- Produits, membres et commandes de novembre 2026 : complets (nombres et total de l'écran retrouvés ; ferme et prix sur chaque ligne ; commandes recoupées avec la copie de Zandoly). L'export des commandes porte aussi les emballages réemployables et les numéros de factures.
+- Stock : « Stock net (pour inventaire) » est refusé tant que des lots n'ont pas de numéro. On ne génère pas ces numéros (écriture dans l'outil réel) ; on prend « Reste à rapprocher (pour contrôle des lots) », qui ne compte pas ce qui est déjà affecté à une commande. Suffisant pour l'essai de reprise ; l'inventaire complet se fait le jour de la bascule (F23-R08).
+- Autres commandes : par longues périodes avec « Libre », sinon mois par mois (à essayer).
+- Le bouton des membres s'appelle « Export membres » ; le compte de l'employé a les droits nécessaires. Les deux points « non vérifiés » ci-dessus sont levés.
+
 ## D-206 — Kit de l'employé de la coordination ramené sous 40 Ko (23/12/2026) — complète D-049, D-113 et D-162
 Le kit chargé dans son compte Claude passait la taille visée depuis le 20/12/2026 : 50 406 octets pour 40 000. Il en fait maintenant 39 851 (mesuré par `wc -c` sur ce que le projet « Assistant AUVABIO » charge : instructions à coller, repères privés, fichiers 1 à 4 et 6).
 - **Méthode** : une information n'est écrite qu'à un seul endroit, les autres fichiers y renvoient ; l'historique des versions et les sources détaillées restent au dépôt. Les dix procédures, les interdits, les pièges et les marques [vu], [doc], [à vérifier] sont gardés.
