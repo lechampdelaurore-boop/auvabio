@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 (message de confirmation sur quatre autres écrans, D-210 complétée)
+- docs/DECISIONS.md (complément de D-210) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Le code est dans le dépôt privé (PR 68). Aucune donnée réelle.
+
 ## 2026-12-28 (suites de la recette du serveur d'essai, D-210 complétée)
 - docs/DECISIONS.md (complément de D-210) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13) ; docs/controle-du-lundi.md (`tournee/Reprise` retiré des rouges connus). Le code est dans le dépôt privé (PR 65 et 66). Aucune donnée réelle.
 
