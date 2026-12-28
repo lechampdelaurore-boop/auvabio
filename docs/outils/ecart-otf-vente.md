@@ -6,7 +6,7 @@ Statut : **fait le 17/12/2026 au soir**, Opus 5.5 · Élevé (réglage lu sur la
 
 **Marques.** « Le fait » : OTF couvre le besoin tel qu'il est écrit. « Autrement » : OTF couvre le besoin d'une autre façon, ou en partie. « Ne le fait pas » : rien de tel dans le code lu. **[E]** : vu aussi à l'écran sur l'installation locale. Sans [E] : lu dans le code seulement.
 
-**Suite proposée**, dans l'ordre de préférence d'AGENTS.md (« Travailler avec OTF », point 4) : **rien** (OTF suffit, éventuellement par un réglage) ; **Cageot-API** (une fonction du Cageot qui passe par l'API d'OTF) ; **demande** (à OTF) ; **contribution** (contribution candidate au code d'OTF, étape 12, pas ouverte). « Cageot » seul : la fonction reste dans Le Cageot, sans OTF. **28/12/2026 (D-218) : la suite « Cageot-API » est dépassée** ; elle se lit « à faire dans le code d'OTF » (D-142).
+**Suite proposée**, dans l'ordre de préférence d'AGENTS.md (« Travailler avec OTF », point 4) : **rien** (OTF suffit, éventuellement par un réglage) ; **Cageot-API** (une fonction du Cageot qui passe par l'API d'OTF) ; **demande** (à OTF) ; **contribution** (contribution candidate au code d'OTF, étape 12, pas ouverte). « Cageot » seul : la fonction reste dans Le Cageot, sans OTF. **28/12/2026 (D-218) : la suite « Cageot-API » est dépassée** ; elle se lit « à faire dans la copie du code d'OTF, puis à intégrer avec son équipe » (D-142).
 
 ## 1. L'essentiel
 

@@ -1117,7 +1117,7 @@ Raison : les maquettes servent aux essais avec l'employé de la coordination, le
 Tranché par : François (18/12/2026 : demande) ; contenu repris des décisions déjà prises.
 
 
-## D-142 — Le Cageot est intégré au code source d'OTF : preuve de concept dans une copie de son code, puis architecture technique avec OTF (18/12/2026) — répond à Q-070, remplace D-032 — complétée par D-217 (règles d'écran d'OTF)
+## D-142 — Le Cageot est intégré au code source d'OTF : preuve de concept dans une copie de son code, puis architecture technique avec OTF (18/12/2026) — répond à Q-070, remplace D-032 — complétée par D-217 (règles d'écran d'OTF) ; précisée par D-219 (tout est recodé ensuite)
 Décidé par François avec le développeur d'OTF au rendez-vous du 18/12/2026, rapporté par François le même jour (réponses détaillées : docs/cooperation-otf/code-otf-libre.md § 9).
 - **État de départ** (vérifié le 18/12/2026) : D-032 en vigueur (preuve de concept en module à part relié par l'API, voie 1 ; puis intégration dans OTF, voie 3 ; copie modifiée d'OTF, voie 2, écartée) ; Q-070 (place du Cageot à terme) à décider après ce rendez-vous ; Q-074 en partie répondue (D-137, D-139) ; code du Cageot en TypeScript dans `logiciel/` (la plupart des lots faits, dont la reprise de Zandoly (lot 13) et le dessous du lot 14, écrans du lot 14 en attente, D-132).
 - **Décidé** : le Cageot (planification et stock collectifs, et le reste de l'outil) est **intégré au code source d'OTF**. Pour y arriver : une **preuve de concept dans une copie du code source d'OTF**, autour de laquelle on développe tout l'outil. C'est du **code jetable** : on n'y suit **pas** les fichiers CLAUDE.md, les autres fichiers .md ni les « skills » fournis par les développeurs d'OTF. Une fois terminée, elle est **relue de fond en comble** avec les outils des développeurs d'OTF et **en partie refaite par eux**, selon une segmentation à définir. Vient ensuite une **phase d'architecture technique** : ce qui est repris tel quel dans le code d'OTF, ce qui est réarchitecturé par rapport à l'existant.
@@ -1199,7 +1199,7 @@ Raison : sans méthode écrite, la preuve de concept risquait de refaire ce qu'O
 Tranché par : François pour les décisions du rendez-vous (D-142 à D-144) et pour la demande ; conclusions et choix de méthode proposés par Claude (règle 4 du projet), à revoir par François quand il le veut.
 Complément du 18/12/2026 au soir : François a retenu le texte proposé pour les instructions du projet, dans une forme plus courte (volet C, ajout à la règle 5, ajout à la règle 8) ; elles ont été mises à jour le jour même et relues ensuite. Q-076 est répondue (D-151) ; règles PC-16 et PC-17 ajoutées (D-152).
 
-## D-150 — Roadmap révisée après les conclusions du rendez-vous : cinq phases, étapes 13 et 14 découpées, étapes 15 et 16 inscrites (18/12/2026)
+## D-150 — Roadmap révisée après les conclusions du rendez-vous : cinq phases, étapes 13 et 14 découpées, étapes 15 et 16 inscrites (18/12/2026) — précisée par D-219 (tout est recodé ensuite)
 Application de D-149 à la roadmap et aux registres (demande de François du 18/12/2026).
 - **Roadmap** : § 2, suite en **cinq phases** (préparer, prouver, relire et dessiner, intégrer, basculer), avec qui fait quoi et ce que chacune attend ; le seul chantier de code est la preuve de concept, dès son lancement ; les étapes sans code (1, 4 à 8, 10 bis) continuent et comptent davantage ; jalon 1 suspendu à Q-076, jalon 2 devenu la phase 5 ; aucune date. Étape 13 : méthode et sous-étapes 13.0 à 13.8 (§ 3.14). Étape 14 : la relecture par OTF devient la sous-étape 14.1, suivie de 14.2 architecture (dont le tri des exigences de fiabilité et de sécurité, écrites pour un outil que nous aurions hébergé), 14.3 partage du travail, 14.4 accord (§ 3.15). **Étapes nouvelles, inscrites sans être ouvertes** : 15, intégration dans le code d'OTF et mise en service (§ 3.16) ; 16, bascule de l'association (§ 3.17). Étapes 8, 9 (sous-étapes 9.5, 9.6, 9.8, 9.9), 10.2 et 10 bis annotées.
 - **Autres registres** : AGENTS.md (travailler avec OTF, code) ; ETAT_DU_PROJET.md (où on en est, actions en attente de François remises à jour) ; canal-github-otf.md ; notes datées en tête des documents qui décrivaient l'ancien plan (liste dans CHANGELOG.md) ; questions-ouvertes.md (Q-075, Q-076).
@@ -1974,14 +1974,25 @@ Le 18/12, François avait décidé de ne pas suivre les consignes d'OTF dans la 
 Raison : moins d'écrans à refaire pour la version finale, qui ne contournera pas le design system d'OTF (D-200) ; le code, lui, est jetable.
 Tranché par : François (28/12/2026, « Ses règles d'écran seulement »).
 
-## D-218 — L'API d'OTF n'est plus la voie du Cageot : nous modifions directement le code source d'OTF, avec son équipe (28/12/2026) — précise D-142, dépasse D-024, D-092, D-105 et D-129 pour le lien par l'API
+## D-218 — L'API d'OTF n'est plus la voie du Cageot : il se construit dans une copie du code d'OTF, puis l'intégration se fait avec son équipe (28/12/2026) — précise D-142, dépasse D-024, D-092, D-105 et D-129 pour le lien par l'API
 François, 28/12/2026 : l'histoire des API « n'est plus à jour » ; « nous allons directement modifier le code source d'OTF, en collaboration avec les gens d'OTF ». D-142 l'avait décidé le 18/12, mais plusieurs registres gardaient l'API au second plan et des demandes à faire à OTF.
+- **Précision de François, le même soir** : « on utilise une copie du code source, parce que le code source est libre », installée « sur un serveur d'essai ». Aujourd'hui, **le code d'OTF lui-même n'est pas touché** par le Cageot : tout se fait dans cette copie. L'intégration au code d'OTF viendra ensuite, avec son équipe (étapes 14 et 15).
 - **Étape 10 de la roadmap** : fermée. L'offre et l'abonnement de l'association passent à la sous-étape 14.4.
 - **Plus rien à demander à OTF** pour l'API : ni confirmation écrite de l'écriture, ni plafonds d'appels, ni accès pour un outil à part (Q-029, Q-051, Q-066, questions du lot 14).
 - **Chercher une réponse sur OTF** : son code d'abord, sa documentation ensuite.
-- **Ce qui ne change pas** : les routes que la preuve de concept ajoute à OTF pour l'assistant IA (D-179, D-182) sont du code dans OTF et restent ; « toute action existe aussi dans l'API » (F25, D-017) parle du Cageot lui-même ; l'accès à l'API de Socleo pour le secours de la vente (D-076) est un autre sujet.
+- **Ce qui ne change pas** : les routes que la preuve de concept ajoute à OTF pour l'assistant IA (D-179, D-182) sont du code ajouté à la copie d'OTF et restent ; « toute action existe aussi dans l'API » (F25, D-017) parle du Cageot lui-même ; l'accès à l'API de Socleo pour le secours de la vente (D-076) est un autre sujet.
 - **Sécurité** : les limites d'appel et la lecture seule restent écrites dans AGENTS.md comme garde-fou, tant que François n'a pas changé la règle 5 des instructions du projet. Une vraie structure d'OTF ne s'écrit toujours pas sans son accord, action par action.
 - **Historique** : les anciens textes sont marqués et datés, pas effacés.
 
 Raison : le Cageot sera une partie d'OTF ; il lit et écrit dans la même base, sans passer par l'extérieur.
 Tranché par : François (28/12/2026) ; Claude pour le relevé des textes à marquer.
+
+## D-219 — Après la preuve de concept, le logiciel est recodé en entier avec les critères de qualité et les procédures d'OTF (28/12/2026) — précise D-142, D-149, D-150 et D-217
+François, 28/12/2026 au soir : modifier la copie du code « jusqu'à ce que ça fonctionne », en respectant « à peu près » les consignes d'OTF « uniquement pour les écrans » ; « pour le code […] c'est du code jetable » ; une fois que tout marche, « recoder l'intégralité du logiciel avec les critères de qualité et les procédures d'OTF ».
+- **Preuve de concept (étape 13)** : le but est un outil qui marche. Le code est jetable et n'a pas à suivre les règles d'OTF. Les écrans suivent ses règles d'écran, à peu près : un petit écart est permis, et Claude le signale (D-217).
+- **Ensuite (étapes 14 et 15)** : tout est recodé avec les règles, les outils et les procédures d'OTF. D-142 et D-150 prévoyaient de reprendre des morceaux de code tels quels : ce n'est plus le point de départ. Ce qui passe de l'une à l'autre, ce sont les règles, les scénarios chiffrés, les écrans validés et les essais.
+- **Reste à convenir avec OTF** (14.2 et 14.3) : l'architecture, l'ordre et qui recode quoi. L'équipe d'OTF a le dernier mot sur ce qui entre dans son code.
+- **Ne change pas** : nos règles de sécurité et de données valent aussi pour le code jetable ; la liste des fichiers d'OTF modifiés reste tenue, comme convenu avec OTF (D-200).
+
+Raison : aller vite pour prouver, sans faire entrer de code provisoire dans OTF.
+Tranché par : François (28/12/2026).
