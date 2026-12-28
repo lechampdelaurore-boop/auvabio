@@ -1904,3 +1904,11 @@ François a demandé que la commande de quelques clients, qui achètent en gross
 
 Raison : sur une grosse commande, une ferme qui ne livre pas ne se remplace pas au dernier moment.
 Tranché par : François (28/12/2026) pour la demande et pour le lundi à 12 h ; Claude pour la façon de faire.
+
+## D-212 — Un contrôle automatique chaque lundi (28/12/2026)
+Chaque lundi à 6 h 32 (heure de Paris), Claude relance les tests du Cageot, compare les registres aux deux dépôts, corrige seul les petits écarts des registres et envoie à François un seul message court avec ce qui l'attend. Premier passage le 4 janvier 2027. Règles et rouges connus : docs/controle-du-lundi.md.
+- **Limites** : Claude ne corrige ni le code ni une décision dans ce contrôle ; il les signale. Le serveur d'essai n'est pas vérifié.
+- **Un seul chantier de code** : le contrôle n'ouvre aucun chantier et laisse aux fils en cours les écarts de moins de 48 heures.
+
+Raison : aucune vérification régulière n'existait ; un écart n'était vu qu'à la reprise d'un fil.
+Tranché par : François (28/12/2026, « fais un contrôle automatique chaque lundi ») ; Claude pour l'heure et les limites.
