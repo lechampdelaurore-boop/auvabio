@@ -1868,3 +1868,13 @@ François a demandé un protocole pour gagner en ergonomie et en vitesse, pour l
 
 Raison : un défaut qui fait perdre une saisie passe avant la vitesse, et la répartition offre le plus gros gain des trois tâches.
 Tranché par : François (24/12/2026, carte « Une tâche par métier », puis « Ok vas y bosse » pour corriger puis dessiner) ; Claude pour la façon de compter.
+
+## D-209 — Le compte d'essai reste ouvert sur l'appareil du testeur (28/12/2026)
+François a signalé que les testeurs devaient refaire toute la connexion à chaque essai. Le Cageot en porte une part, l'entrée du serveur d'essai l'autre, traitée à part.
+- **Compte gardé** (dépôt privé, PR 61, sans migration) : le compte choisi sur la page « Essayer le Cageot » reste ouvert après la fermeture du navigateur ou une longue pause, par la reconnexion automatique d'OTF. Aucun fichier d'OTF n'est modifié.
+- **Changer de rôle** : le testeur revient sur la page et se déconnecte ; le compte précédent ne se rouvre pas.
+- **Défaut trouvé et corrigé en vérifiant** : une saisie faite sans réseau se perdait, sans message, si la session avait expiré au retour du réseau. Elle attend maintenant sur le téléphone, et l'écran demande de se reconnecter (F17-R05, CTRL-T06).
+- **Limites** : essayé dans un navigateur sur la copie locale, pas sur un vrai téléphone. Un formulaire envoyé avec du réseau après l'expiration, sans reconnexion automatique, reste à refaire.
+
+Raison : un testeur qui doit se reconnecter à chaque fois n'essaie plus, et une livraison saisie ne doit jamais disparaître.
+Tranché par : François pour la demande (28/12/2026) ; Claude pour la façon de faire.
