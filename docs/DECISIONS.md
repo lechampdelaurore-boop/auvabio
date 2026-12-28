@@ -1937,8 +1937,8 @@ François a demandé, après un retour de la coordination, un jeu d'essai qui mo
 - **44 cas prêts**, rangés par thème dans la page « Les cas à essayer » : offres (12), commandes et répartition (10), jours fériés et dates (6), tournées (3), livraison (8), stock (5). Un bouton ouvre chaque cas avec le bon compte.
 - **18 cas à provoquer** soi-même, que des données ne peuvent pas préparer : camion en panne, réseau coupé, deux personnes sur la même demande, mauvais client livré.
 - **Un défaut corrigé en construisant le jeu** (dépôt privé, PR 67) : une heure limite qui tombe un dimanche ou un jour férié s'avance toujours. Elle pouvait reculer jusqu'après la livraison des fermes.
-- **Recette** : les 62 cas joués le 28/12/2026 sur une copie locale, en données inventées. 45 cas se passent comme attendu ; 17 montrent un manque (9 des 44 cas prêts, 8 des 18 à provoquer). La liste des améliorations attend le tri de François ; rien n'est codé avant.
-- **Limites** : ni vrai téléphone ni impression ; pas de bouton pour remettre le jeu à neuf ; dans les deux jeux, créer un client dans OTF demande d'abord que l'administration confirme le pays de la structure.
+- **Recette** : les 62 cas joués le 28/12/2026 sur une copie locale, en données inventées. 45 cas se passent comme attendu ; 17 montrent un manque (9 des 44 cas prêts, 8 des 18 à provoquer). Le tri de François est en D-220.
+- **Limites** : ni vrai téléphone ni impression ; pas de bouton pour remettre le jeu à neuf ; créer un client était bloqué dans les deux jeux, corrigé depuis (D-220).
 
 Raison : un cas anormal coûte moins cher à corriger dans la preuve de concept que dans le vrai logiciel.
 Tranché par : François (28/12/2026, le second jeu et la recette de tous les cas) ; Claude pour le choix des cas et leur présentation.
@@ -1996,3 +1996,17 @@ François, 28/12/2026 au soir : modifier la copie du code « jusqu'à ce que ça
 
 Raison : aller vite pour prouver, sans faire entrer de code provisoire dans OTF.
 Tranché par : François (28/12/2026).
+
+## D-220 — Seize améliorations issues de la semaine à problèmes (28/12/2026) — complète D-214
+La recette des 62 cas a donné 20 améliorations, classées par importance. François a retenu les 16 premières ; elles sont codées dans le dépôt privé (PR 70, 71 et 73 à 86).
+- **Éviter une erreur de livraison** : un produit déjà réparti dont des colis viennent à manquer est signalé ; le compteur du camion est vérifié et se corrige ; une offre qui vient de changer ne se valide pas ; une livraison faite au mauvais client s'annule ; la coordination note qu'une ferme annule après son bon de commande.
+- **Jours fériés et dates** : « Offres reçues » dit qu'une date est annulée ; un jour férié ajouté après coup montre les dates touchées, que la coordination déplace ; un secteur de fermes attendu un jour férié change de jour, et les fermes le lisent dans leur espace ; annuler une date donne la liste de qui prévenir.
+- **Avertir avant** : client sans adresse et véhicule pris deux fois, avant de valider les tournées ; mercuriale à publier de nouveau après un changement de prix ; clients à qui sont promis les colis d'un lot à jeter ; lot d'une ferme suspendue.
+- **Mentions justes** : une alerte d'offre réglée ne s'affiche plus ; une carte acceptée dit les colis qui manquent au client. Une offre dont toutes les alertes sont réglées compte parmi les offres « sans alerte » du geste groupé (D-210).
+- **Le Cageot avertit, il ne décide pas** : aucun de ces avertissements ne bloque ni n'écrit à quelqu'un. Seule la validation d'une offre changée est refusée, le temps de la relire.
+- **Jeu d'essai** : créer un client marche ; la page « Les cas à essayer » dit quoi noter et se suffit, sans guide à part.
+- **Gardé pour plus tard** : client créé en double, préparation sans réseau automatique, décision d'anomalie à changer, remise à neuf du jeu.
+- **Écarts aux règles d'écran d'OTF gardés** (D-217) : cases « Je confirme », liste des personnes à prévenir dans le panneau d'annulation, texte d'explication sur la page des cas.
+
+Raison : corriger maintenant ce que la recette a montré, sans attendre que la coordination le redécouvre.
+Tranché par : François (28/12/2026, les points 1 à 16) ; Claude pour la forme des écrans.
