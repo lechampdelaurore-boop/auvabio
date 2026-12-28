@@ -1,7 +1,7 @@
 # Recueil des types de caisse par produit (fiches d'agréage MAGASINS)
 
 Source : « Fiches d'agréage MAGASINS », version du 18/05/2026 (69 pages, 65 pages de fiches produits), groupe de travail Agréage d'AUVABIO, validées par vote des fermes. Les dates de version de chaque fiche vont de février 2023 à mai 2026 ; la date de la fiche est donnée par produit.
-Dernière vérification : 04/12/2026, relevé complet des 65 pages de fiches (texte du PDF, pages contrôlées à l'image pour les cas douteux). **À vérifier** avec Romain sur le terrain.
+Dernière vérification : 04/12/2026, relevé complet des 65 pages de fiches (texte du PDF, pages contrôlées à l'image pour les cas douteux). **À vérifier** avec l'employé de la coordination sur le terrain.
 
 ## Les types de caisse
 

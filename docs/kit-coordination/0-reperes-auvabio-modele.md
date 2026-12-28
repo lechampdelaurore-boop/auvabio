@@ -1,6 +1,6 @@
 # 0. Repères AUVABIO (modèle public, sans donnée réelle)
 
-> Ceci est le **modèle** déposé dans le dépôt public. La version remplie (adresses des outils, semaine type avec les heures, qui fait quoi, contacts par rôle, secours en cas de panne) est tenue **hors dépôt**, dans l'espace privé du projet (`prive/kit-romain/0-reperes-auvabio.md`). C'est elle qui est chargée dans le projet Claude de Romain. Ne jamais remplir ce modèle-ci.
+> Ceci est le **modèle** déposé dans le dépôt public. La version remplie (adresses des outils, semaine type avec les heures, qui fait quoi, contacts par rôle, secours en cas de panne) est tenue **hors dépôt**, dans l'espace privé du projet (`0-reperes-auvabio.md`, dossier privé du kit). C'est elle qui est chargée dans le projet Claude de l'employé. Ne jamais remplir ce modèle-ci.
 
 ## Adresses des outils
 - Zandoly : [adresse, version privée]

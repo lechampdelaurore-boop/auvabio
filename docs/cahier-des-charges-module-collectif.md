@@ -10,7 +10,7 @@ Règles qui s'appliquent à tout ce document : le dépôt est public, donc aucun
 1. Fiabilité, sécurité et reprise après panne, dont 1.8 « Pistes pour aller plus loin (non retenues) »
 2. Choix de la voie technique et démarche de cadrage
 3. Détail des fonctions : [cadre commun](cahier-des-charges/00-cadre-commun.md) (acteurs, semaine type, périmètre OTF / module, modèle des données) et fiches F01 à F25 (F25 : API et pilotage par un assistant IA), dont la planification collective ([F04](cahier-des-charges/F04-planification-commune.md)) et le stock collectif ([F12](cahier-des-charges/F12-stock-collectif.md), [F13](cahier-des-charges/F13-inventaire.md)) ; liste dans le [README du dossier](cahier-des-charges/README.md)
-4. Questions ouvertes pour Romain, le bureau, l'expert-comptable et OTF : [questions-ouvertes.md](cahier-des-charges/questions-ouvertes.md)
+4. Questions ouvertes pour l'employé de la coordination, le bureau, l'expert-comptable et OTF : [questions-ouvertes.md](cahier-des-charges/questions-ouvertes.md)
 5. Liens avec OTF et accès API : [F21](cahier-des-charges/F21-lien-avec-otf.md) (voir aussi ROADMAP étape 10)
 6. Reprise des données de Zandoly et Socleo : [F23](cahier-des-charges/F23-reprise-des-donnees.md) (voir D-005, ROADMAP étape 10 bis)
 
@@ -53,7 +53,7 @@ Ces chiffres sont des points de départ. Plus on monte, plus c'est cher : le bur
 
 **E3. Sécurité des accès**
 - E3.1 **Double authentification** obligatoire pour tout compte (mot de passe plus code sur le téléphone ou clé de sécurité). Aucun mot de passe n'est vu ni saisi par Claude.
-- E3.2 **Droits par rôle**, au moindre privilège : une ferme ne voit que ses propres données ; Romain voit ce qui sert à son travail ; le bureau voit l'ensemble ; un compte « lecture seule » existe pour les contrôles. Les droits sont vérifiés côté serveur, pas seulement à l'écran.
+- E3.2 **Droits par rôle**, au moindre privilège : une ferme ne voit que ses propres données ; l'employé de la coordination voit ce qui sert à son travail ; le bureau voit l'ensemble ; un compte « lecture seule » existe pour les contrôles. Les droits sont vérifiés côté serveur, pas seulement à l'écran.
 - E3.3 Un jeton OTF par ferme, stocké chiffré, jamais dans le dépôt ni dans les journaux ; renouvelable en quelques minutes.
 - E3.4 Chiffrement des échanges (TLS) et des disques ; hébergement **en France ou dans l'Union européenne**, contrats conformes au RGPD ; données d'adhérents jamais partagées entre fermes.
 - E3.5 Journal des connexions et des actions sensibles (export, changement de droits), conservé au moins 12 mois ; alerte sur les comportements anormaux (nombreux échecs de connexion, export massif).
@@ -212,8 +212,8 @@ Ces travaux servent quelle que soit la voie ; ils sont sans risque et sans code 
 1. **Règles métier écrites** : calcul de la mercuriale, validation d'une offre, entrées et sorties de stock, facturation à chaque ferme.
 2. **Modèle des données** : liste des objets (ferme, produit, conditionnement, offre, planification, lot, tournée, etc.) et de leurs liens.
 3. **Scénarios de test en données fictives** : par exemple « la ferme A offre 10 colis, le magasin B en commande 6, il doit en rester 4 ». Ils vérifieront le logiciel, quelle que soit la voie.
-4. **Maquettes d'écrans cliquables**, sans vrai logiciel derrière, à montrer à Romain et aux fermes pour valider la façon de travailler.
-Les règles réelles viennent des procédures reconstituées (docs/procedures/), à vérifier avec Romain et le bureau. Aucune donnée réelle dans le dépôt : scénarios et maquettes en données fictives.
+4. **Maquettes d'écrans cliquables**, sans vrai logiciel derrière, à montrer à l'employé de la coordination et aux fermes pour valider la façon de travailler.
+Les règles réelles viennent des procédures reconstituées (docs/procedures/), à vérifier avec l'employé de la coordination et le bureau. Aucune donnée réelle dans le dépôt : scénarios et maquettes en données fictives.
 
 ### 2.4 Principe d'architecture
 Le **cœur métier** (calculs et règles) est écrit à part, sans dépendre d'OTF. Tout ce qui touche OTF passe par **un seul « branchement »** : voie 1, il parle à l'API ; voie 3, il greffe le même cœur dans le code d'OTF. Ainsi, une grande partie du travail est conservée quelle que soit la voie, et la section 1 (reprise après panne) est plus facile à tenir. **18/12/2026 (D-149)** : ce qui est conservé, ce sont les règles, les scénarios chiffrés et les maquettes ; le code est réécrit dans la technique d'OTF, en s'appuyant sur ce qu'OTF a déjà.

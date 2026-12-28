@@ -1,9 +1,9 @@
 # Grille de séance : essais de la maquette du Cageot
 
-Statut : **prête le 5/12/2026** (Opus 5.5 · Élevé), décision D-046. Elle sert le jour où Romain, puis un ou deux producteurs, essaient la maquette (ordre choisi par François : lui d'abord, puis Romain, puis un ou deux producteurs à l'aise en informatique). **Elle ne déclenche aucune relance** : elle attend que chacun soit disponible, et évite seulement une deuxième séance. Les réponses contenant des données réelles (noms, quantités, prix) se notent **hors dépôt** ; seules les décisions qui en sortent viennent au dépôt.
+Statut : **prête le 5/12/2026** (Opus 5.5 · Élevé), décision D-046. Elle sert le jour où l'employé de la coordination, puis un ou deux producteurs, essaient la maquette (ordre choisi par François : lui d'abord, puis l'employé de la coordination, puis un ou deux producteurs à l'aise en informatique). **Elle ne déclenche aucune relance** : elle attend que chacun soit disponible, et évite seulement une deuxième séance. Les réponses contenant des données réelles (noms, quantités, prix) se notent **hors dépôt** ; seules les décisions qui en sortent viennent au dépôt.
 
 ## 1. Déroulé conseillé
-| Temps | Romain (coordination et bâtiment), environ 1 h 30 | Producteur (ferme), environ 45 min |
+| Temps | Employé de la coordination (coordination et bâtiment), environ 1 h 30 | Producteur (ferme), environ 45 min |
 |---|---|---|
 | 5 min | but de la séance : la maquette est fausse exprès sur certains points, on cherche ce qui gêne | idem |
 | 30 min | tâches chronométrées du § 2 (rôles coordination et bâtiment), sur ordinateur et sur téléphone | tâches chronométrées du § 2 (rôle ferme), sur **son** téléphone, puis sur ordinateur (E-03) |
@@ -42,7 +42,7 @@ L'essai chronométré de la maquette (bouton « Copier les résultats ») donne 
 ## 4. Questions à poser
 Chaque question donne la recommandation déjà écrite au cahier ; si la personne est d'accord, cocher et passer. Une réponse qui contredit le cahier se note mot pour mot.
 
-### 4.1 Pour Romain (bloquent ou orientent le code)
+### 4.1 Pour l'employé de la coordination (bloquent ou orientent le code)
 | N° | Question | Recommandation par défaut | Bloque |
 |---|---|---|---|
 | Q-001 | Le calendrier du pense-bête de février 2025 (tournées, heures limites, bons de commande, livraisons des fermes) est-il celui d'aujourd'hui ? Qu'est-ce qui a changé ? Jours fériés ? | garder le pense-bête ; jour férié : avancer d'un jour | valeurs du lot 4 (réglages, ne bloque pas le code) |

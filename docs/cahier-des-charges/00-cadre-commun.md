@@ -154,7 +154,7 @@ Chaque objet a un identifiant interne, une date de création, l'auteur, et un hi
 | P11 | Chaque ferme ne voit que ses propres données, sauf ce que le bureau décide de partager (Q-034) | fiche principale E3.2 |
 | P12 | Tout courriel ou message envoyé est conservé et consultable | [C] Socleo ne garde pas ses courriels |
 | P13 | Aucune écriture dans OTF sans accord écrit d'OTF ; à défaut, fichier préparé et contrôlé par un humain. Accord oral obtenu le 29/11/2026 : le module est conçu pour écrire, l'écriture réelle attend la confirmation écrite | règle 5 du projet ; D-024 |
-| P14 | Nombre de clics : pas de mesure avec Romain (D-006) ; les maquettes (étape 9.4) donnent une estimation par tâche, comparée aux estimations du comparatif (§ 5) | D-006 |
+| P14 | Nombre de clics : pas de mesure avec l'employé de la coordination (D-006) ; les maquettes (étape 9.4) donnent une estimation par tâche, comparée aux estimations du comparatif (§ 5) | D-006 |
 | P15 | **Rapidité** : objectifs de vitesse chiffrés et testés, voir § 9 | D-015 |
 | P16 | **Principe de premier rang : API d'abord** ; toute action faite à l'écran existe dans l'API, et le module peut être entièrement piloté par un assistant IA, avec les niveaux d'autorisation, la confirmation humaine, le journal et le bac à sable de F25 | D-017 |
 | P17 | **L'aide au bon endroit** : chaque écran ouvre la procédure de sa tâche ; mode « débutant » pas à pas (§ 11.2) | D-018 |
@@ -189,7 +189,7 @@ François demande (29/11/2026) « un logiciel performant, qui ne rame pas ». Re
 | PERF-M1 | **Préparer à l'avance plutôt que calculer à chaque clic** : la mercuriale, les disponibilités, les niveaux de stock, les restes d'offre, les cibles de répartition et les totaux des rapports sont recalculés dès qu'une offre, une commande ou un mouvement change ; à l'ouverture, il n'y a rien à attendre | F06, F09, F12, F22 |
 | PERF-M2 | **Ne pas attendre OTF** : le module garde sa propre copie à jour des données d'OTF (clients, produits, ventes) ; aucun écran n'appelle OTF pour s'afficher ; la vitesse et le quota d'OTF (100 appels par jour avec Gestion) n'ont aucun effet sur l'usage | F21 |
 | PERF-M3 | **Écrans légers** : chaque écran ne charge que ce qui est utile (la date, la tournée, le débouché du moment), le reste à la demande ; utilisable sur un vieux PC ou un téléphone, avec une connexion faible ; l'essentiel marche **hors ligne** (E2.1) | tous ; P08 |
-| PERF-M4 | **Moins de clics** : reprise de l'offre de la semaine précédente (F05-R06), commandes types (F08), saisie entièrement au clavier (tabulation et Entrée pour passer à la ligne suivante), actions groupées (accepter une proposition pour tous les produits), filtres favoris enregistrés, valeurs par défaut (date du jour, débouché habituel). Objectif : les tâches des trois ventes de la semaine se font en quelques gestes ; estimation par tâche sur les maquettes (9.4), sans mesure avec Romain (D-006) | F05, F07, F08, F09 |
+| PERF-M4 | **Moins de clics** : reprise de l'offre de la semaine précédente (F05-R06), commandes types (F08), saisie entièrement au clavier (tabulation et Entrée pour passer à la ligne suivante), actions groupées (accepter une proposition pour tous les produits), filtres favoris enregistrés, valeurs par défaut (date du jour, débouché habituel). Objectif : les tâches des trois ventes de la semaine se font en quelques gestes ; estimation par tâche sur les maquettes (9.4), sans mesure avec l'employé de la coordination (D-006) | F05, F07, F08, F09 |
 | PERF-M5 | Données rangées pour être lues vite (index sur les dates, les fermes, les produits) ; les historiques anciens restent consultables sans ralentir le travail du jour | modèle des données (9.5) |
 
 ### 9.3 Surveillance continue
@@ -222,7 +222,7 @@ François demande (29/11/2026) « un logiciel conçu du départ pour travailler 
 | VITE-07 | **Actions groupées** | accepter une proposition pour tous les produits, valider toutes les offres sans alerte, envoyer tous les bons prêts, en un geste, avec un récapitulatif avant |
 | VITE-08 | **Tests chronométrés** | voir § 10.3 |
 
-### 10.2 Objectifs par tâche clé (propositions à valider avec Romain sur les maquettes)
+### 10.2 Objectifs par tâche clé (propositions à valider avec l'employé de la coordination sur les maquettes)
 Temps d'aujourd'hui : d'après les vidéos [C] ou les estimations du comparatif [S, non mesuré, D-006].
 | Tâche | Qui | Aujourd'hui | Objectif (gestes et temps) |
 |---|---|---|---|
@@ -240,9 +240,9 @@ Temps d'aujourd'hui : d'après les vidéos [C] ou les estimations du comparatif 
 | Relevés et paiements des fermes du mois | facturation | environ une heure et vingt minutes de versements saisis un par un [C] | moins de 15 minutes, contrôle compris |
 
 ### 10.3 Comment on vérifie
-- VITE-T01 : à la sous-étape 9.4, chaque tâche du § 10.2 est faite **par Romain sur la maquette, chronomètre en main**, et ses gestes sont comptés ; une tâche qui n'atteint pas son objectif est redessinée.
+- VITE-T01 : à la sous-étape 9.4, chaque tâche du § 10.2 est faite **par l'employé de la coordination sur la maquette, chronomètre en main**, et ses gestes sont comptés ; une tâche qui n'atteint pas son objectif est redessinée.
 - VITE-T02 : à chaque tranche de l'étape 11, même essai chronométré sur le vrai module, en données fictives ; la tranche n'est acceptée que si l'objectif est tenu.
-- VITE-T03 : la comparaison avec le temps passé aujourd'hui dans Zandoly et Socleo s'appuie sur les durées des vidéos, les estimations du comparatif et ce que Romain dit de son temps actuel ; on ne chronomètre pas les tâches actuelles dans Zandoly et Socleo : D-006 reste valable (Q-040, réglée le 29/11/2026).
+- VITE-T03 : la comparaison avec le temps passé aujourd'hui dans Zandoly et Socleo s'appuie sur les durées des vidéos, les estimations du comparatif et ce que l'employé de la coordination dit de son temps actuel ; on ne chronomètre pas les tâches actuelles dans Zandoly et Socleo : D-006 reste valable (Q-040, réglée le 29/11/2026).
 - VITE-T04 : une ferme volontaire fait sa propre offre sur la maquette, chronométrée.
 
 ### 10.4 Les dix mesures validées par François (29/11/2026)
@@ -257,7 +257,7 @@ Temps d'aujourd'hui : d'après les vidéos [C] ou les estimations du comparatif 
 | VITE-M7 | **Contrôles en direct** | alerte au moment de la saisie si un prix est anormal, une quantité incohérente ou un stock insuffisant (VITE-05) | F05, F06, F07, F09, F19 |
 | VITE-M8 | **Téléphone au bâtiment** | écrans très simples pour la réception, la préparation, le chargement et l'inventaire, avec **lecture des codes-barres par l'appareil photo** (étiquettes de lot, colis) | F11, F13, F16, F17 |
 | VITE-M9 | **Rappels automatiques aux fermes** | rappel avant l'heure limite à la ferme qui n'a pas saisi son offre, au lieu de relancer à la main (F03-R10) | F03, F05, F24 |
-| VITE-M10 | **Un objectif chiffré par tâche** | § 10.2, par exemple la mercuriale en moins de 5 minutes et moins de 10 clics ; mesuré avec Romain sur les maquettes avant tout code (VITE-T01) ; objectifs à confirmer avec lui | toutes |
+| VITE-M10 | **Un objectif chiffré par tâche** | § 10.2, par exemple la mercuriale en moins de 5 minutes et moins de 10 clics ; mesuré avec l'employé de la coordination sur les maquettes avant tout code (VITE-T01) ; objectifs à confirmer avec lui | toutes |
 
 ## 11. Ambitions : un bijou plutôt qu'un simple remplaçant (D-018)
 François valide le 29/11/2026 douze ambitions (puis huit de plus, § 11.4) proposées par le coordinateur, en plus de la vitesse (§ 9 et 10), de la sécurité (fiche principale § 1) et de l'API pour l'IA (F25). **Quatre sont prioritaires**, parce qu'elles répondent à nos difficultés actuelles : 2, 5, 9 et 10. Les autres viennent **par étapes** (ROADMAP § 3.12). Une ambition n'invente aucune règle métier : ce qui n'est pas confirmé reste une question.

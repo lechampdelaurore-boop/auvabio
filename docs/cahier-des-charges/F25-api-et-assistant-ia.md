@@ -6,7 +6,7 @@ Statut : **brouillon à valider**. Exigence de premier rang demandée par Franç
 Que **tout** ce qu'on peut faire à l'écran puisse aussi se faire par une interface de programmation (API), et qu'un assistant IA puisse s'en servir pour lire, préparer et, avec l'accord d'un humain, exécuter toutes les tâches du module, sans jamais sortir des droits qu'on lui donne ni des règles de sécurité du projet.
 
 ## 2. Utilisateurs
-- L'assistant de Romain (volet A) et, plus tard, d'autres assistants (par exemple pour une ferme, pour le bureau).
+- L'assistant de l'employé de la coordination (volet A) et, plus tard, d'autres assistants (par exemple pour une ferme, pour le bureau).
 - Les personnes qui confirment ce que l'assistant prépare (coordination, bureau, fermes, selon le rôle).
 - Le bureau et l'administration technique, qui créent les accès des assistants et les surveillent.
 - Des automatismes de l'association (imports, contrôles), qui passent par la même API.
@@ -15,7 +15,7 @@ Que **tout** ce qu'on peut faire à l'écran puisse aussi se faire par une inter
 - Zandoly : aucune API connue [C].
 - Socleo : API « Circuit ouvert » gratuite sur demande, en maintenance seulement, partielle (produits, commandes, stocks) [D].
 - OTF : API en bêta, lecture ouverte, écriture réservée à la bêta, quotas faibles [D] (F21).
-- Aucun de ces outils ne prévoit qu'un assistant IA les pilote ; c'est pourquoi l'assistant de Romain est aujourd'hui limité à la lecture et à la préparation de tableaux (règle 5 des instructions du projet).
+- Aucun de ces outils ne prévoit qu'un assistant IA les pilote ; c'est pourquoi l'assistant de l'employé de la coordination est aujourd'hui limité à la lecture et à la préparation de tableaux (règle 5 des instructions du projet).
 
 ## 4. Règles métier
 ### 4.1 Une API d'abord
@@ -35,7 +35,7 @@ Que **tout** ce qu'on peut faire à l'écran puisse aussi se faire par une inter
 |---|---|---|
 | F25-R07 | Un **connecteur pour assistant IA** (serveur au standard MCP, le protocole que les assistants comme Claude utilisent pour se brancher à un logiciel) expose le catalogue des actions sous forme d'« outils » décrits clairement en français, regroupés par fonction (offres, mercuriale, répartition, stock…) | D-017 |
 | F25-R08 | Outils de départ utiles à l'assistant : « ma journée » (tâches et alertes du rôle), « expliquer » (pourquoi le module propose telle répartition, telle alerte), « chercher » (trois lettres suffisent), et les actions de chaque fiche | [S] ; VITE-M1 |
-| F25-R26 | **Aide intégrée** : le connecteur donne aussi à l'assistant les procédures écrites **validées** (docs/procedures/, volet B, documentation) et l'aide de chaque écran ; l'assistant de Romain peut ainsi expliquer une tâche et la préparer avec le même outil. Les procédures encore « à vérifier » sont signalées comme telles | D-017 ; règle « ne pas inventer » du projet |
+| F25-R26 | **Aide intégrée** : le connecteur donne aussi à l'assistant les procédures écrites **validées** (docs/procedures/, volet B, documentation) et l'aide de chaque écran ; l'assistant de l'employé de la coordination peut ainsi expliquer une tâche et la préparer avec le même outil. Les procédures encore « à vérifier » sont signalées comme telles | D-017 ; règle « ne pas inventer » du projet |
 | F25-R09 | Les réponses de l'API séparent clairement **les données** (par exemple le commentaire libre d'une ferme, le texte d'un courriel) **des consignes** : un texte écrit par une ferme ou un client n'est jamais une instruction pour l'assistant | [S] ; règle de prudence du projet |
 
 ### 4.3 Sécurité

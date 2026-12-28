@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 (prénom de l'employé de la coordination retiré, D-216)
+- Tous les fichiers qui citaient ce prénom : la fonction le remplace. Dossier du kit renommé docs/kit-coordination/, renvois corrigés. AGENTS.md (sécurité) ; docs/DECISIONS.md (D-216, et trois citations où le développeur d'OTF était nommé) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
+
 ## 2026-12-28 (règles de travail remises à jour, D-215)
 - AGENTS.md (registres, sécurité, code, habitudes de travail) ; docs/DECISIONS.md (D-215, renvois en D-025 et D-039) ; docs/ROADMAP.md (§ 2, étape 13) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
 
@@ -43,7 +46,7 @@
 - docs/DECISIONS.md (D-207) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13) ; docs/cooperation-otf/table-correspondance-otf.md (§ 4, ajouts du 20 au 23/12). Le dossier est dans le dépôt privé (PR 57). Aucune donnée réelle.
 
 ## 2026-12-23 (kit de l'employé de la coordination raccourci sous 40 Ko, D-206)
-- docs/kit-romain/ (instructions, 0 modèle, 1 à 4, 6, README) ; docs/procedures/repartition-du-soir.md (point ouvert sur l'heure de départ) ; docs/DECISIONS.md (D-206) ; docs/ROADMAP.md (étape 5) ; docs/ETAT_DU_PROJET.md. Version privée du kit régénérée hors dépôt. Aucun code, aucune donnée réelle.
+- docs/kit-coordination/ (instructions, 0 modèle, 1 à 4, 6, README) ; docs/procedures/repartition-du-soir.md (point ouvert sur l'heure de départ) ; docs/DECISIONS.md (D-206) ; docs/ROADMAP.md (étape 5) ; docs/ETAT_DU_PROJET.md. Version privée du kit régénérée hors dépôt. Aucun code, aucune donnée réelle.
 
 ## 2026-12-23 (extraction de Socleo : fiche pour l'employé de la coordination, D-205)
 - docs/fiches/export-socleo.html et .pdf (nouvelle fiche détaillée) ; docs/fiches/README.md ; docs/DECISIONS.md (D-205) ; docs/ROADMAP.md (étape 10 bis) ; docs/ETAT_DU_PROJET.md ; docs/cahier-des-charges/F23-reprise-des-donnees.md ; docs/outils/socleo.md (§ 7.3). Aucun code, aucune donnée réelle.
@@ -191,19 +194,19 @@
 - Aucun outil réel ouvert ; aucune donnée réelle.
 
 ## 2026-12-20 (volet B : procédure de saisie des commandes, D-175)
-- docs/procedures/saisie-des-commandes.md (nouvelle, « à vérifier ») ; docs/kit-romain/3-procedures.md (version courte J) et README.md ; docs/inventaire-des-taches/tableau-des-taches.md (T-14) ; docs/DECISIONS.md (D-175) ; docs/ROADMAP.md (étape 4) ; docs/ETAT_DU_PROJET.md.
+- docs/procedures/saisie-des-commandes.md (nouvelle, « à vérifier ») ; docs/kit-coordination/3-procedures.md (version courte J) et README.md ; docs/inventaire-des-taches/tableau-des-taches.md (T-14) ; docs/DECISIONS.md (D-175) ; docs/ROADMAP.md (étape 4) ; docs/ETAT_DU_PROJET.md.
 - Aucun outil ouvert ni modifié ; aucune donnée réelle.
 
 ## 2026-12-20 (volet B : procédure de facturation des clients, D-174)
-- docs/procedures/facturation-des-clients.md (nouvelle, « à vérifier ») ; docs/kit-romain/3-procedures.md (version courte I) et README.md ; docs/inventaire-des-taches/tableau-des-taches.md (T-29, T-30) ; docs/DECISIONS.md (D-174) ; docs/ROADMAP.md (étape 4) ; docs/ETAT_DU_PROJET.md.
+- docs/procedures/facturation-des-clients.md (nouvelle, « à vérifier ») ; docs/kit-coordination/3-procedures.md (version courte I) et README.md ; docs/inventaire-des-taches/tableau-des-taches.md (T-29, T-30) ; docs/DECISIONS.md (D-174) ; docs/ROADMAP.md (étape 4) ; docs/ETAT_DU_PROJET.md.
 - Aucun outil ouvert ni modifié ; aucune donnée réelle.
 
 ## 2026-12-20 (volet B : procédure de réception et d'agréage, D-173)
-- docs/procedures/reception-et-agreage.md (nouvelle, « à vérifier ») ; docs/kit-romain/3-procedures.md (version courte H) et README.md ; docs/inventaire-des-taches/tableau-des-taches.md (T-06) ; docs/DECISIONS.md (D-173) ; docs/ROADMAP.md (étape 4) ; docs/ETAT_DU_PROJET.md.
+- docs/procedures/reception-et-agreage.md (nouvelle, « à vérifier ») ; docs/kit-coordination/3-procedures.md (version courte H) et README.md ; docs/inventaire-des-taches/tableau-des-taches.md (T-06) ; docs/DECISIONS.md (D-173) ; docs/ROADMAP.md (étape 4) ; docs/ETAT_DU_PROJET.md.
 - Aucun outil ouvert ni modifié ; aucune donnée réelle.
 
 ## 2026-12-20 (volet B : procédures de préparation et de tournée, D-172)
-- docs/procedures/preparation-des-commandes.md et docs/procedures/tournee-et-livraison.md (nouvelles, « à vérifier ») ; docs/kit-romain/3-procedures.md (versions courtes F et G) et README.md ; docs/inventaire-des-taches/tableau-des-taches.md (T-24 à T-27, T-35) ; docs/DECISIONS.md (D-172) ; docs/ROADMAP.md (étape 4) ; docs/ETAT_DU_PROJET.md.
+- docs/procedures/preparation-des-commandes.md et docs/procedures/tournee-et-livraison.md (nouvelles, « à vérifier ») ; docs/kit-coordination/3-procedures.md (versions courtes F et G) et README.md ; docs/inventaire-des-taches/tableau-des-taches.md (T-24 à T-27, T-35) ; docs/DECISIONS.md (D-172) ; docs/ROADMAP.md (étape 4) ; docs/ETAT_DU_PROJET.md.
 - Aucun outil ouvert ni modifié ; aucune donnée réelle.
 
 ## 2026-12-20 (lot 13.8 de la preuve de concept : bilan et dossier de relecture, D-171)
@@ -247,7 +250,7 @@
 - Le code est dans le dépôt privé de secours, hors de ce dépôt ; aucun code ici ; aucune donnée réelle ; rien envoyé à OTF.
 
 ## 2026-12-19 (kit : recopie de la mercuriale par fichier, D-162)
-- docs/kit-romain/6-recopie-mercuriale.md (nouveau, « à vérifier ») ; docs/kit-romain/README.md ; docs/kit-romain/instructions.md ; docs/DECISIONS.md (D-162) ; docs/ROADMAP.md (§ 3.8, 8.4) ; docs/ETAT_DU_PROJET.md.
+- docs/kit-coordination/6-recopie-mercuriale.md (nouveau, « à vérifier ») ; docs/kit-coordination/README.md ; docs/kit-coordination/instructions.md ; docs/DECISIONS.md (D-162) ; docs/ROADMAP.md (§ 3.8, 8.4) ; docs/ETAT_DU_PROJET.md.
 - Aucun code ; rien saisi ni importé dans Socleo ; aucune donnée réelle.
 
 ## 2026-12-19 (liste « utilisable à 100 % », D-161)
@@ -271,7 +274,7 @@
 - La copie du code d'OTF est dans un dépôt privé de François, hors de ce dépôt. Aucun code ; aucune donnée réelle ; rien envoyé à OTF.
 
 ## 2026-12-19 (étude de la recopie de la mercuriale de Zandoly vers Socleo, étape 8, D-156)
-- docs/outils/recopie-zandoly-socleo.md (nouveau) ; docs/DECISIONS.md (D-156) ; docs/ROADMAP.md (étape 8, § 3.8) ; docs/ETAT_DU_PROJET.md ; docs/outils/README.md, zandoly.md, socleo.md, couverture.md ; docs/kit-romain/1-zandoly.md ; docs/cahier-des-charges/questions-ouvertes.md (Q-053).
+- docs/outils/recopie-zandoly-socleo.md (nouveau) ; docs/DECISIONS.md (D-156) ; docs/ROADMAP.md (étape 8, § 3.8) ; docs/ETAT_DU_PROJET.md ; docs/outils/README.md, zandoly.md, socleo.md, couverture.md ; docs/kit-coordination/1-zandoly.md ; docs/cahier-des-charges/questions-ouvertes.md (Q-053).
 - Aucun code ; rien saisi, importé ni demandé dans Zandoly ou Socleo ; table de correspondance des produits hors dépôt ; aucune donnée réelle.
 
 ## 2026-12-19 (infographie de la roadmap et protocole de mise à jour, D-155)
@@ -547,16 +550,16 @@
 - docs/cahier-des-charges/ : F16-R24 et F16-T16 (prise par lot, puis répartition par client) ; F17-R22 et F17-T14 (note libre à chaque arrêt) ; F18-R15 et F18-T08 (planches, palettes EUR consignées, palettes non consignées) ; exigences-maquette.md (T-20 à T-25) ; questions-ouvertes.md (Q-068) ; modele-des-donnees.md (emballages, prise d'un lot, note de livraison).
 - docs/ : D-116 ; ETAT_DU_PROJET.md ; ROADMAP.md (étapes 9 et 9.4).
 
-## 2026-12-14 (veille des prix : protocole défini par Romain, D-115)
+## 2026-12-14 (veille des prix : protocole défini par l'employé de la coordination, D-115)
 - docs/ : D-115 ; ROADMAP.md (étape 7, tableau et § 3.7) ; ETAT_DU_PROJET.md.
-- docs/kit-romain/README.md : une ligne, le protocole viendra plus tard.
+- docs/kit-coordination/README.md : une ligne, le protocole viendra plus tard.
 
-## 2026-12-14 (kit de Romain : essai de pré-remplissage, D-114)
-- docs/kit-romain/ : nouveau 5-pre-remplissage.md (règles de l'essai, à coller dans un projet à part de l'application de bureau) ; README.md (section « Essai de pré-remplissage » : tâche choisie, installation, déroulé, relecture, forfait, arrêt, bilan, message type) ; instructions.md (seule exception à la règle « tu ne fais rien toi-même »).
+## 2026-12-14 (kit de l'employé de la coordination : essai de pré-remplissage, D-114)
+- docs/kit-coordination/ : nouveau 5-pre-remplissage.md (règles de l'essai, à coller dans un projet à part de l'application de bureau) ; README.md (section « Essai de pré-remplissage » : tâche choisie, installation, déroulé, relecture, forfait, arrêt, bilan, message type) ; instructions.md (seule exception à la règle « tu ne fais rien toi-même »).
 - docs/ : D-114 ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 5).
 
-## 2026-12-13 (kit de Romain : écrire et calculer, D-113)
-- docs/kit-romain/ : instructions.md (section « écrire et calculer », source 4-modeles-messages) ; nouveau 4-modeles-messages.md ; README.md (fichier ajouté, quatrième question d'essai).
+## 2026-12-13 (kit de l'employé de la coordination : écrire et calculer, D-113)
+- docs/kit-coordination/ : instructions.md (section « écrire et calculer », source 4-modeles-messages) ; nouveau 4-modeles-messages.md ; README.md (fichier ajouté, quatrième question d'essai).
 - docs/ : D-113 ; ETAT_DU_PROJET.md ; ROADMAP.md (étape 5).
 
 ## 2026-12-13 (retours de l'employé validés, mode débutant de la coordination, D-112)
@@ -690,10 +693,10 @@
 - docs/DECISIONS.md : D-082. docs/cahier-des-charges/F12-stock-collectif.md (F12-R19 à R23, écran 8, F12-T10 à T12), premier-chantier-lots.md (lot 10 bis), questions-ouvertes.md (Q-037, Q-058), plan-reprise-zandoly.md (cas à trancher). docs/ROADMAP.md. docs/ETAT_DU_PROJET.md.
 
 ## 2026-12-09 (règle des 15 jours)
-- docs/DECISIONS.md : D-081. docs/cahier-des-charges/ : exigences-maquette.md (E-20), F12-stock-collectif.md (F12-R06, F12-T03), F14-non-conformites-et-pertes.md (F14-R03), questions-ouvertes.md (Q-011), modele-des-donnees.md, premier-chantier-lots.md. docs/kit-romain/instructions.md. docs/ETAT_DU_PROJET.md.
+- docs/DECISIONS.md : D-081. docs/cahier-des-charges/ : exigences-maquette.md (E-20), F12-stock-collectif.md (F12-R06, F12-T03), F14-non-conformites-et-pertes.md (F14-R03), questions-ouvertes.md (Q-011), modele-des-donnees.md, premier-chantier-lots.md. docs/kit-coordination/instructions.md. docs/ETAT_DU_PROJET.md.
 
 ## 2026-12-09 (réponses de l'employé de la coordination)
-- docs/DECISIONS.md : D-080. docs/cahier-des-charges/questions-ouvertes.md : réponses du 8/12/2026 à 35 questions (et cellule en trop de Q-037 retirée). F03-R05 (fermeture des commandes), F12-R02 (dépôt-vente), F20 (facturation par quinzaine), 00-cadre-commun.md § 3, modele-des-donnees.md (type de stock). docs/procedures/inventaire-hebdomadaire-du-stock.md (jour). docs/kit-romain/2-socleo.md et 3-procedures.md. docs/ROADMAP.md (9.2). docs/ETAT_DU_PROJET.md.
+- docs/DECISIONS.md : D-080. docs/cahier-des-charges/questions-ouvertes.md : réponses du 8/12/2026 à 35 questions (et cellule en trop de Q-037 retirée). F03-R05 (fermeture des commandes), F12-R02 (dépôt-vente), F20 (facturation par quinzaine), 00-cadre-commun.md § 3, modele-des-donnees.md (type de stock). docs/procedures/inventaire-hebdomadaire-du-stock.md (jour). docs/kit-coordination/2-socleo.md et 3-procedures.md. docs/ROADMAP.md (9.2). docs/ETAT_DU_PROJET.md.
 
 ## 2026-12-08 (serveur de stockage du bâtiment)
 - docs/DECISIONS.md : D-079. docs/cahier-des-charges-module-collectif.md : E1.2 (conditions), § 1.4 (fin des correctifs), § 1.5 (disques et remplacement). docs/ETAT_DU_PROJET.md.
@@ -721,7 +724,7 @@
 - docs/cahier-des-charges-module-collectif.md : E1.2, E6.3, E6.6, § 1.4 (panne du serveur de stockage), § 1.5 (coûts), § 1.7. docs/ETAT_DU_PROJET.md : où on en est, journal.
 
 ## 2026-12-07 (budget, audit, bureau, prix)
-- docs/DECISIONS.md : D-070 (pas d'audit extérieur, quatre contrôles gratuits), D-071 (écarts et casse à la charge de l'association), D-072 (questions au bureau limitées à l'argent), D-073 (délégation de Romain sur les prix, veille des prix).
+- docs/DECISIONS.md : D-070 (pas d'audit extérieur, quatre contrôles gratuits), D-071 (écarts et casse à la charge de l'association), D-072 (questions au bureau limitées à l'argent), D-073 (délégation de l'employé de la coordination sur les prix, veille des prix).
 - docs/cahier-des-charges-module-collectif.md : E2.3 (8 requêtes par seconde, D-024), E6.4, E7.9, § 1.5 (hébergement 62 à 81 € HT par mois), § 1.7, § 1.8 (SecNumCloud, test d'intrusion).
 - docs/cahier-des-charges/questions-ouvertes.md : Q-011 (réponse partielle).
 - docs/ROADMAP.md : étape 7 et § 3.7 (D-073). docs/ETAT_DU_PROJET.md : où on en est, actions de François, journal.
@@ -805,8 +808,8 @@
 - Décision D-050. `logiciel/migrations/0002_comptes_roles.sql` (comptes, rôles, invitations, sessions, journal des accès non effaçable) ; `src/lib/server/securite/` (empreinte des mots de passe, codes à usage unique, chiffrement, jetons) ; `src/lib/server/comptes/` (droits, invitation, attribution et retrait des rôles, connexion en deux temps, sessions, premier compte) et leurs tests sur les scénarios S0-01 à S0-05.
 - ROADMAP (étape 11), ETAT mis à jour ; README du logiciel.
 
-## 2026-12-05 (kit de l'assistant de Romain)
-- Ajout de docs/kit-romain/ : README (contenu, installation, mise à jour, message type à Romain), instructions.md, 0-reperes-auvabio-modele.md, 1-zandoly.md, 2-socleo.md, 3-procedures.md ; décision D-049.
+## 2026-12-05 (kit de l'assistant de l'employé de la coordination)
+- Ajout de docs/kit-coordination/ : README (contenu, installation, mise à jour, message type à l'employé de la coordination), instructions.md, 0-reperes-auvabio-modele.md, 1-zandoly.md, 2-socleo.md, 3-procedures.md ; décision D-049.
 - AGENTS.md (registres), ROADMAP (étape 5), ETAT mis à jour.
 
 ## 2026-12-05 (lot 0.2 : base et historique)
@@ -863,7 +866,7 @@
 - Première version : docs/cahier-des-charges/premiere-version.md aligné sur D-033 (§ 0 : écarts entre la proposition du 29/11 et la décision, réserve sur les sorties de stock) ; Q-052 réglée, Q-053 à Q-055 annotées ; ROADMAP 9.1 bis et README du dossier mis à jour.
 
 ## 2026-12-04
-- Ajout de docs/referentiels/agreage-caisses.md : recueil du type de caisse (PB, PH, GB, GH) de chaque produit, relevé sur les 65 fiches d'agréage MAGASINS (version du 18/05/2026). Norme seule, aucune donnée réelle ; le rapprochement avec la liste des produits de Zandoly reste hors dépôt. À vérifier avec Romain.
+- Ajout de docs/referentiels/agreage-caisses.md : recueil du type de caisse (PB, PH, GB, GH) de chaque produit, relevé sur les 65 fiches d'agréage MAGASINS (version du 18/05/2026). Norme seule, aucune donnée réelle ; le rapprochement avec la liste des produits de Zandoly reste hors dépôt. À vérifier avec l'employé de la coordination.
 - Décision D-033 : premier code = un nouveau Zandoly indépendant (chemin A, Q-052), avec un module de stock qui reprend le stock longue conservation de Zandoly et le stock du bâtiment de Socleo ; pas de lien avec Socleo, lien avec OTF plus tard. Aucun code écrit.
 
 ## 2026-12-03
@@ -890,7 +893,7 @@
 - Cahier des charges : principe de premier rang « conçu dès le départ pour travailler vite » (cadre commun § 10 : règles VITE-01 à VITE-08, objectifs de gestes et de temps par tâche clé, essais chronométrés) ; question Q-040 ajoutée. Décision D-016, complétée par les dix mesures d'efficacité validées par François (§ 10.4) ; règles ajoutées dans F02, F05, F11, F13, F16.
 
 ## 2026-11-28
-- Ajout de docs/cahier-des-charges/ : détail de toutes les fonctions du module (README, cadre commun, fiches F01 à F24, 38 questions ouvertes pour Romain, le bureau, l'expert-comptable et OTF). Fiche principale : sommaire renvoyant au dossier. ROADMAP détaillée (section 3 rédigée pour chaque étape, sous-étapes 9.1 à 9.9, découpage proposé de l'étape 11 en tranches). Décisions D-013 (organisation du cahier) et D-014 (répartition provisoire des données entre OTF et le module). Aucune donnée réelle ; aucun code.
+- Ajout de docs/cahier-des-charges/ : détail de toutes les fonctions du module (README, cadre commun, fiches F01 à F24, 38 questions ouvertes pour l'employé de la coordination, le bureau, l'expert-comptable et OTF). Fiche principale : sommaire renvoyant au dossier. ROADMAP détaillée (section 3 rédigée pour chaque étape, sous-étapes 9.1 à 9.9, découpage proposé de l'étape 11 en tranches). Décisions D-013 (organisation du cahier) et D-014 (répartition provisoire des données entre OTF et le module). Aucune donnée réelle ; aucun code.
 - Cahier des charges, section 2 : choix ouvert entre modifier OTF et logiciel à part par l'API, démarche de cadrage, principe d'architecture, questions à poser à OTF. Décision D-012 : pas de code avant la fin du cadrage.
 - Décision D-011 : pistes de sécurité supplémentaires notées dans le cahier des charges (section 1.8), non retenues pour l'instant.
 - Ajout de docs/cahier-des-charges-module-collectif.md (brouillon, section 1 « Fiabilité, sécurité et reprise après panne » : exigences, objectifs chiffrés proposés, scénarios de panne, coût estimé, critères de recette). Aucune donnée réelle.
@@ -904,7 +907,7 @@
 - Décision D-008 : captures d'écran gardées hors dépôt (sur le PC de François).
 
 ## 2026-11-14
-- Décision D-006 : mesure des clics avec Romain abandonnée ; retirée des points restants.
+- Décision D-006 : mesure des clics avec l'employé de la coordination abandonnée ; retirée des points restants.
 - Décision D-005 et étape 10 bis de la roadmap : extraction complète des données de Socleo et Zandoly avant la bascule.
 - Lecture intégrale de l'aide de Socleo (833 sections) et de la documentation d'OTF (49 pages) ; ajout de docs/outils/couverture.md ; comparatif refait ; fiches Socleo et OTF complétées (écrans parcourus, fonctions décrites, risques). Aucune donnée réelle.
 - Ajout de docs/outils/ : README (lecture des positions), socleo.md, otf-vente.md, comparatif.md ; zandoly.md réécrit avec positions. Aucune donnée réelle.

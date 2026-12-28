@@ -1,6 +1,6 @@
 # Cahier des charges du module : détail des fonctions
 
-Statut : **brouillon à valider** avec Romain, le bureau et, pour la facturation, l'expert-comptable. Rédigé le 28/11/2026 (étape 9 de la ROADMAP, sans code, décision D-012). Ce dossier complète [la fiche principale](../cahier-des-charges-module-collectif.md), qui garde la section 1 (fiabilité et reprise après panne) et la section 2 (choix de la voie technique).
+Statut : **brouillon à valider** avec l'employé de la coordination, le bureau et, pour la facturation, l'expert-comptable. Rédigé le 28/11/2026 (étape 9 de la ROADMAP, sans code, décision D-012). Ce dossier complète [la fiche principale](../cahier-des-charges-module-collectif.md), qui garde la section 1 (fiabilité et reprise après panne) et la section 2 (choix de la voie technique).
 
 Le module doit remplacer « en mieux » le duo Zandoly + Socleo pour tout ce qu'Ouvre ta ferme (OTF) ne fait pas : moins de clics, moins d'erreurs, une seule source de données. Il sert à **toute l'association et à tous ses adhérents**, jamais à une seule ferme.
 
