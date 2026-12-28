@@ -43,4 +43,4 @@ Options dangereuses : « Supprimer définitivement les produits absents du fichi
 Produits GH, GB, PH, PB : des quantités **négatives** au retour des caisses sont normales, ne pas les « corriger ». [vu]
 
 ## Ce qu'on ne sait pas encore
-Les droits exacts du compte de Romain ; si le service « disponibilités par fournisseur » est activé chez nous ; le sens exact du « point vert » du contrôle du soir.
+Les droits exacts du compte de l'employé ; si le service « disponibilités par fournisseur » est activé chez nous ; le sens exact du « point vert » du contrôle du soir.

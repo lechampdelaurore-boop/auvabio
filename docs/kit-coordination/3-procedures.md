@@ -2,7 +2,7 @@
 
 Version du 23/12/2026. La version complète (docs/procedures/ du dépôt) fait foi.
 
-**Aucune procédure n'est validée** : aucune n'a été faite en entier sur nos vrais outils, donc tout est [à vérifier] à l'écran, noms de boutons compris. Sources : vidéos des anciens cadres (A à D), démonstration de l'éditeur (E), réponses de Romain et captures de nos écrans (F à J), aide de Socleo.
+**Aucune procédure n'est validée** : aucune n'a été faite en entier sur nos vrais outils, donc tout est [à vérifier] à l'écran, noms de boutons compris. Sources : vidéos des anciens cadres (A à D), démonstration de l'éditeur (E), réponses de l'employé et captures de nos écrans (F à J), aide de Socleo.
 
 Pas encore écrites : vente du jeudi, site internet, commandes de stock aux fermes.
 
@@ -67,7 +67,7 @@ Par la personne qui a les droits de comptabilité, après les ventes du mois et 
 Piège : un versement oublié, et la ferme est payée en trop.
 
 ## F. Préparation des commandes et chargement (chaque jour de livraison)
-Prépare : le chauffeur-livreur (Romain aussi). Imprime : la coordination. Après la répartition du soir et la tournée construite.
+Prépare : le chauffeur-livreur (l'employé aussi). Imprime : la coordination. Après la répartition du soir et la tournée construite.
 1. Socleo › Commandes, date du jour, Éditer : bon de préparation en colis, par produit, avec la zone ; bons de livraison client et synthèse transporteur, avec « Ordonner et filtrer avec la tournée » sur la tournée du jour.
 2. Synthèse : nom, adresse, nombre de colis et poids de chaque client obligatoires (loi), plus téléphone et observations.
 3. Bon de préparation : « O » = sort du stock ; sans marque = apport d'une ferme. Code court des lignes du stock : sens inconnu.
@@ -89,7 +89,7 @@ Le chauffeur-livreur ; construction la veille l'après-midi.
 Inconnu : client qui commande après la construction de la tournée ; où arrivent les réserves ; suite d'un client non livré ; nombre de véhicules.
 
 ## H. Réception et agréage des livraisons des fermes
-Le chauffeur-livreur ou Romain, à chaque livraison (souvent hors créneau). Deux cas : apport pour la livraison du lendemain (va à la préparation) ; entrée en stock (commande de réapprovisionnement au compte « z#stock », visible dans Commandes à sa date).
+Le chauffeur-livreur ou l'employé, à chaque livraison (souvent hors créneau). Deux cas : apport pour la livraison du lendemain (va à la préparation) ; entrée en stock (commande de réapprovisionnement au compte « z#stock », visible dans Commandes à sa date).
 1. Avant : Commandes, date « livraison fournisseur », Vue fournisseur : qui doit livrer quoi.
 2. À l'arrivée : une pile = un produit ; produit, colis, type de caisse et étiquetage **exactement** comme le bon de commande ; son colisage prévaut sur la fiche d'agréage.
 3. Agréer avec la fiche d'agréage ; en cas de doute, voir les photos ou l'appel de la ferme avant de refuser.
@@ -99,7 +99,7 @@ Le chauffeur-livreur ou Romain, à chaque livraison (souvent hors créneau). Deu
 Pièges : lots mal rangés ; portes des chambres laissées ouvertes.
 
 ## I. Facturation des clients à la quinzaine (le 15 et le 31)
-Romain, avec les droits de comptabilité. **Jamais avant l'inventaire** : « Clôturer » ne se défait pas. Écrans jamais vus chez nous : tout est [doc].
+L'employé, avec les droits de comptabilité. **Jamais avant l'inventaire** : « Clôturer » ne se défait pas. Écrans jamais vus chez nous : tout est [doc].
 1. Commandes : livraison client, période Libre sur la quinzaine, commandes non facturées.
 2. Saisir les quantités et poids livrés ; supprimer les lignes à 0 des manques (« aléa »).
 3. Vérifier les lignes à la main : « Transport » (pas pour les enlèvements sur place ni le gros client concerné), frais d'emballage du grossiste, remises « bons plans ».
@@ -110,7 +110,7 @@ Romain, avec les droits de comptabilité. **Jamais avant l'inventaire** : « Cl�
 8. Erreur après coup : un avoir [façon utilisée chez nous : à vérifier].
 
 ## J. Saisir une commande reçue par courriel ou par téléphone
-Romain, au fil de l'eau. Heures de fermeture des commandes : `0-reperes-auvabio`.
+L'employé, au fil de l'eau. Heures de fermeture des commandes : `0-reperes-auvabio`.
 1. Bonne **date de livraison** d'abord (piège : commande du vendredi passée le mercredi sur les disponibilités de l'Allier).
 2. Après la fermeture : seulement sur les produits qui ont encore des disponibilités.
 3. Commandes › « Nouvelle commande » : client, date, filtres, pastilles, plus et moins, « Détail » ; « Commande type » si le client en a une ; ligne « Transport » si le client n'en est pas dispensé ; « Valider ».

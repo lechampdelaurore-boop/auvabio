@@ -1,6 +1,6 @@
 # Cartes des outils (Zandoly, Socleo, Ouvre ta ferme)
 
-Ces fiches décrivent à quoi sert chaque outil, ses menus, ses écrans, ses boutons et leur emplacement. Elles servent à écrire les procédures (docs/procedures/), à préparer l'assistant de Romain et à cadrer le volet C.
+Ces fiches décrivent à quoi sert chaque outil, ses menus, ses écrans, ses boutons et leur emplacement. Elles servent à écrire les procédures (docs/procedures/), à préparer l'assistant de l'employé de la coordination et à cadrer le volet C.
 
 **Statut général : à vérifier.** Relevés faits le 14/11/2026, en lecture seule, avec un compte de consultation. L'aide en ligne de Socleo (833 sections) et la documentation d'OTF (49 pages) ont été lues en entier : voir [couverture.md](couverture.md). Rien n'a été saisi, enregistré ni validé dans Zandoly ni Socleo. Les écrans de saisie ont été ouverts puis quittés sans enregistrer.
 

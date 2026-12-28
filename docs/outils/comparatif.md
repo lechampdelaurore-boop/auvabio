@@ -3,12 +3,12 @@
 
 > **Relevé partiel : compte non administrateur.** Ce relevé a été fait avec un compte sans droits d'administration (le compte Socleo est en consultation seule). Il manque sûrement des écrans, des boutons, des modules (par exemple Comptabilité, Caisse, paramétrage, droits, comptes, éditions) et des fonctions réservées aux administrateurs. Une absence dans cette fiche veut dire « non vu », pas « n'existe pas ». À refaire avec un compte administrateur, en lecture seule, quand François le décidera.
 
-Statut : **brouillon à vérifier avec Romain et le bureau**. Version du 14/11/2026, refaite après lecture **intégrale** de l'aide de Socleo (833 sections) et de la documentation d'OTF (49 pages), et après parcours des écrans accessibles. Voir [couverture.md](couverture.md) pour la liste de ce qui a été lu. Aucune donnée réelle.
+Statut : **brouillon à vérifier avec l'employé de la coordination et le bureau**. Version du 14/11/2026, refaite après lecture **intégrale** de l'aide de Socleo (833 sections) et de la documentation d'OTF (49 pages), et après parcours des écrans accessibles. Voir [couverture.md](couverture.md) pour la liste de ce qui a été lu. Aucune donnée réelle.
 
 Règles de rédaction :
 - une fonction n'est dite « absente » d'un outil que si elle a été cherchée dans sa documentation et sur ses écrans ;
 - « Décrit » veut dire « décrit dans l'aide ou la documentation » ; ce n'est pas « testé » ni « activé chez nous » ;
-- les nombres de clics sont des **estimations**, pas des mesures : à confirmer avec Romain.
+- les nombres de clics sont des **estimations**, pas des mesures : à confirmer avec l'employé de la coordination.
 
 Rappel : Zandoly et Socleo vont par deux chez nous. On compare donc le duo à OTF.
 
@@ -105,7 +105,7 @@ Rappel : Zandoly et Socleo vont par deux chez nous. On compare donc le duo à OT
 | Faire un avoir | trois voies selon le cas | 6 à 12 | mauvaise voie choisie |
 | Saisir une offre (ferme) | Zandoly : Saisir une offre, date, débouché, Enregistrer, lignes, soumettre | 6 + 3 par ligne | offre figée après soumission |
 
-À mesurer : refaire ces parcours avec Romain en comptant clics, écrans et temps.
+À mesurer : refaire ces parcours avec l'employé de la coordination en comptant clics, écrans et temps.
 
 ## 6. Les trois reproches de François, et la réponse visée
 1. **Procédure complexe, erreur facile.** Réponse : un seul écran par tâche, vérifications avant envoi (doublon, variante de produit, facture déjà émise), jamais d'option destructrice.

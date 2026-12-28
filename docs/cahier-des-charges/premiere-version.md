@@ -58,7 +58,7 @@ Remarque sur la voie technique : le chemin A est forcément un logiciel à part,
 D'après son aide, Socleo a un service « disponibilités par fournisseur » : chaque ferme saisit sa quantité, le coordinateur voit la somme et la reporte, avec un prix par fournisseur et par période [D]. C'est très proche de l'offre hebdomadaire de Zandoly. Nous ne savons pas s'il est activé chez nous, ni pourquoi l'association utilise deux outils.
 - Si ce service convient et s'active sans surcoût : la recopie peut disparaître **sans développement**, et la première version se réduit au relevé de stock et à la préparation de la suite.
 - S'il ne convient pas (trop compliqué pour les fermes, pas de débouchés, pas d'heure limite, coût) : nous saurons pourquoi, et la première version ci-dessous est justifiée.
-Dans les deux cas, la réponse coûte un message au support de Socleo et une question à Romain. Elle passe avant les maquettes.
+Dans les deux cas, la réponse coûte un message au support de Socleo et une question à l'employé de la coordination. Elle passe avant les maquettes.
 
 ## 5. La sortie vers Socleo : trois niveaux
 Règle absolue du projet : Socleo est en lecture seule pour Claude. Toute écriture est faite par une personne, ou après un « vas-y » exprès pour l'opération précise.
@@ -70,7 +70,7 @@ Règle absolue du projet : Socleo est en lecture seule pour Claude. Toute écrit
 | 3. API de Socleo (« Circuit ouvert ») | notre outil prépare l'envoi ; une personne le confirme | un contrôle et un clic | accès gratuit sur demande au support [D] ; API en maintenance seule ; clé gardée par l'association, jamais vue par Claude ; Q-053, Q-054 |
 
 - Le niveau 1 est sûr dès le premier jour : plus de lecture de Zandoly, plus de somme à la main, plus d'erreur de variante. La saisie dans Socleo reste, mais réduite aux écarts.
-- Les niveaux 2 et 3 suppriment la saisie. Ils se vérifient d'abord sur un essai sans effet (fichier testé, sans enregistrement), avec Romain.
+- Les niveaux 2 et 3 suppriment la saisie. Ils se vérifient d'abord sur un essai sans effet (fichier testé, sans enregistrement), avec l'employé de la coordination.
 - Point à éclaircir : comment Socleo traite une quantité republiée quand des commandes sont déjà prises (quantité totale ou quantité restante) ? Tant que ce n'est pas clair, on ne republie pas en cours de vente (Q-053).
 - Cette étude est celle de l'étape 8 de la ROADMAP (« recopie Zandoly → Socleo »), vue depuis notre outil au lieu de Zandoly.
 
@@ -164,7 +164,7 @@ Bilan : la première version demande une douzaine de réponses, contre 51 pour l
 L'étape 3 est grosse. Elle devra être découpée à son tour, quand OTF aura répondu par écrit et que l'expert-comptable aura tranché Q-009 et Q-010. Si la planification de la prochaine campagne se saisit bientôt, l'étape 2 peut passer avant la brique 3 (Q-056).
 
 ## 10. Mise en service prudente
-- Maquettes cliquables des écrans, essayées par Romain, une ferme volontaire et le chauffeur-livreur, chronomètre en main (D-016), avant tout code.
+- Maquettes cliquables des écrans, essayées par l'employé de la coordination, une ferme volontaire et le chauffeur-livreur, chronomètre en main (D-016), avant tout code.
 - Pilote : une seule tournée et quelques fermes volontaires, pendant que les autres continuent dans Zandoly (Q-057).
 - Travail en parallèle deux à quatre semaines : la coordination compare la mercuriale de notre outil à celle faite à la main.
 - Retour arrière : Zandoly reste ouvert pendant tout le pilote ; revenir en arrière ne demande aucune reprise de données.

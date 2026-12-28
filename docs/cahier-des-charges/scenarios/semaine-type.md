@@ -1,11 +1,11 @@
 # Une semaine type, de l'offre au relevé (données fictives)
 
-Statut : rédigé le 5/12/2026, décision D-045. Données : le [jeu de base](README.md#1-jeu-de-données-de-base), stock de départ compris, **sans** les scénarios du lot 3. Les étapes marquées **(après les retours)** concernent des écrans qui attendent les retours de Romain et des fermes sur la maquette : leurs résultats attendus pourront changer, pas les chiffres du stock. Les ventes aux clients et la répartition restent dans Socleo pendant le premier chantier (D-033, D-035) : elles sont simulées ici par des « bons de commande reçus ».
+Statut : rédigé le 5/12/2026, décision D-045. Données : le [jeu de base](README.md#1-jeu-de-données-de-base), stock de départ compris, **sans** les scénarios du lot 3. Les étapes marquées **(après les retours)** concernent des écrans qui attendent les retours de l'employé de la coordination et des fermes sur la maquette : leurs résultats attendus pourront changer, pas les chiffres du stock. Les ventes aux clients et la répartition restent dans Socleo pendant le premier chantier (D-033, D-035) : elles sont simulées ici par des « bons de commande reçus ».
 
 | Quand | Qui | Action | Résultat attendu |
 |---|---|---|---|
 | Vendredi 11/12, 8 h | Anne (Alouettes) | **(après les retours)** choisit la date du lundi 14/12, débouché magasin ; reprend son offre précédente ; offre 12 colis de P1 et 6 de P3 ; envoie | offre « envoyée » ; le rappel du calendrier affiche limite vendredi 10 h, livraison lundi 7 h à 9 h (secteur Nord) (E-21, E-22) |
-| Vendredi 11/12, 9 h 50 | Chloé (Combe) | **(après les retours)** offre 8 colis de P3 pour le lundi 14/12 | offre « envoyée » ; le secteur Sud livre la veille, ici un dimanche : le report (samedi ou lundi) est un réglage, à confirmer avec Romain |
+| Vendredi 11/12, 9 h 50 | Chloé (Combe) | **(après les retours)** offre 8 colis de P3 pour le lundi 14/12 | offre « envoyée » ; le secteur Sud livre la veille, ici un dimanche : le report (samedi ou lundi) est un réglage, à confirmer avec l'employé de la coordination |
 | Vendredi 11/12, 10 h 05 | Denis (Dolmen) | tente d'offrir pour le lundi 14/12 | refus : limite passée ; renvoi vers « Changer ma disponibilité » (F03-T02) |
 | Vendredi 11/12, 10 h 10 | Claire | **(après les retours)** publie la mercuriale du lundi 14/12, magasin | P1 : 12 colis d'offre + 16 en stock courte durée = 28 colis disponibles ; P3 : 14 + 8 = 22 ; prix communs affichés aux fermes « pour information » (E-04) ; tableau prêt à recopier dans Socleo (D-033) |
 | Vendredi 11/12, 16 h | Claire | bons de commande reçus de Socleo, recopiés : Alouettes 10 colis de P1, Combe 8 colis de P3 ; sortie de stock 6 colis de L-26-00001 | L-26-00001 = 0 (visible avec « vides ») |
