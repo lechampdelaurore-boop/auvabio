@@ -122,7 +122,7 @@ Raison : information de François (« on aura le droit, je l'ai eu au tel » ; �
 Tranché par : François (29/11/2026 ; « Oui » au passage des instructions du projet à 8 requêtes par seconde). L'écriture réelle attend la confirmation écrite.
 
 ## D-025 — Coordination avec OTF : méthode en brouillon, sans nom de personne dans le dépôt (30/11/2026)
-La méthode de coordination avec OTF (docs/cooperation-otf/) est rédigée comme brouillon à valider : 11 étapes, règle de fusion et de surveillance, modèles de règles, de contrat d'échange et de décisions (numérotées CO-01…). Le développeur d'OTF y est désigné par sa fonction, sans nom : le dépôt est public et OTF ne s'est pas exprimé sur sa mention. Aucun message n'est envoyé à OTF et aucun dépôt commun n'est créé avant l'accord de François. Lieu des pages communes (A) : François a d'abord choisi un dépôt commun, puis précisé le 30/11/2026 : tout dans le même dépôt, notre dépôt actuel, pour des échanges fluides et automatisés ; aucun second dépôt, accès en écriture d'OTF seulement sur invitation de François. Autorisation de fusion (B) : François a choisi le 30/11/2026 une autorisation pour le dossier docs/cooperation-otf/ du dépôt lechampdelaurore-boop/auvabio (jobs verts, sans conflit, jamais d'écriture réelle dans OTF) ; une PR qui touche d'autres fichiers garde son « vas-y ». Licence et propriété (C) : François a accepté le 30/11/2026 les points du § 7 comme base, sans juriste pour l'instant ; juriste seulement si OTF propose un accord engageant l'association, bureau informé de tout engagement.
+La méthode de coordination avec OTF (docs/cooperation-otf/) est rédigée comme brouillon à valider : 11 étapes, règle de fusion et de surveillance, modèles de règles, de contrat d'échange et de décisions (numérotées CO-01…). Le développeur d'OTF y est désigné par sa fonction, sans nom : le dépôt est public et OTF ne s'est pas exprimé sur sa mention. Aucun message n'est envoyé à OTF et aucun dépôt commun n'est créé avant l'accord de François. Lieu des pages communes (A) : François a d'abord choisi un dépôt commun, puis précisé le 30/11/2026 : tout dans le même dépôt, notre dépôt actuel, pour des échanges fluides et automatisés ; aucun second dépôt, accès en écriture d'OTF seulement sur invitation de François. Autorisation de fusion (B) : François a choisi le 30/11/2026 une autorisation pour le dossier docs/cooperation-otf/ du dépôt lechampdelaurore-boop/auvabio (jobs verts, sans conflit, jamais d'écriture réelle dans OTF) ; une PR qui touche d'autres fichiers garde son « vas-y ». (Remplacé le 5/12/2026 : Claude fusionne seul toute PR prête, D-215.) Licence et propriété (C) : François a accepté le 30/11/2026 les points du § 7 comme base, sans juriste pour l'instant ; juriste seulement si OTF propose un accord engageant l'association, bureau informé de tout engagement.
 Raison : s'inspirer de la méthode du projet d'irrigation sans la copier, car OTF est un logiciel commercial dont nous sommes clients par l'API.
 Tranché par : Claude, option recommandée pour le nom (règle 4 des instructions du projet) ; A, B et C réservés à François (contact extérieur).
 
@@ -203,7 +203,7 @@ Points de vigilance signalés à François : (1) le dépôt public nomme désorm
 Raison : « je décide que le code m'appartient. Donc appartient à l'entreprise, le GAEC, le champ de l'aurore. »
 Tranché par : François (5/12/2026).
 
-## D-039 — Étapes 1, 3 bis, 4, 5 et 10 de la roadmap passées en Opus 5.5 · Élevé (5/12/2026)
+## D-039 — Étapes 1, 3 bis, 4, 5 et 10 de la roadmap passées en Opus 5.5 · Élevé (5/12/2026) — modèle mis à jour par D-201
 Application de D-037 : ces cinq étapes comportent de l'analyse (synthèse de l'entretien, comparatif, recoupement des procédures, choix du contenu du kit, préparation de l'accord et de la démonstration OTF). Leur réglage passe de Sonnet 5.5 · Moyen à Opus 5.5 · Élevé ; Sonnet peut seulement rassembler les documents (chemins et extraits exacts) ou manipuler du texte.
 Raison : règle D-037.
 Tranché par : François (5/12/2026, « oui »).
@@ -1942,3 +1942,13 @@ François a demandé, après un retour de la coordination, un jeu d'essai qui mo
 
 Raison : un cas anormal coûte moins cher à corriger dans la preuve de concept que dans le vrai logiciel.
 Tranché par : François (28/12/2026, le second jeu et la recette de tous les cas) ; Claude pour le choix des cas et leur présentation.
+
+## D-215 — Règles de travail remises à jour dans AGENTS.md et la roadmap (28/12/2026) — complète D-025, D-039 et D-201
+François a demandé un fichier des instructions en vigueur, à comparer avec celles d'un autre agent. En le préparant, Claude a trouvé des règles périmées ou absentes du dépôt. Celles qui ne demandent aucun choix sont corrigées ici ; aucune règle nouvelle n'est créée.
+- **AGENTS.md** : la fusion par Claude seul (règle 8 des instructions du projet, 5/12/2026) et les contrôles du code actif y sont écrits ; l'ancien code y est dit gelé ; une nouvelle section, « Habitudes de travail avec François », reprend des règles qui n'étaient que dans la mémoire du projet, dont le sens de « 333 » ; deux mentions dépassées sont corrigées.
+- **Roadmap** : la première phrase du § 2 désigne l'étape 13 comme seul chantier de code ; PC-16 et PC-17 sont citées.
+- **Décisions** : D-025 et D-039 renvoient à la règle qui les a remplacées.
+- **Laissé à François** : les instructions du projet elles-mêmes, et les écarts qui demandent son choix.
+
+Raison : un assistant qui ne lit que le dépôt doit y trouver toutes les règles, et une seule version de chacune.
+Tranché par : Claude (règle 4 des instructions du projet) ; les règles reprises viennent de François, aux dates indiquées.
