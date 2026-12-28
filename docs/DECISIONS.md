@@ -1878,3 +1878,16 @@ François a signalé que les testeurs devaient refaire toute la connexion à cha
 
 Raison : un testeur qui doit se reconnecter à chaque fois n'essaie plus, et une livraison saisie ne doit jamais disparaître.
 Tranché par : François pour la demande (28/12/2026) ; Claude pour la façon de faire.
+
+## D-210 — Le Cageot valide seul les offres sans alerte (28/12/2026) — complète D-016, D-022 et D-120
+François a demandé des seuils pour que la coordination ne valide plus toutes les offres une par une. Les seuils ont été essayés sur des offres passées, hors du dépôt.
+- **Quantité inhabituelle** : moins du tiers ou plus du triple de la moyenne des 8 dernières offres de la ferme, pour le même produit et le même débouché, et au moins 5 colis d'écart. « Moitié ou double » est écarté : beaucoup plus d'alertes, pour à peine plus de fautes repérées.
+- **Produit nouveau** : moins de 3 offres passées, alerte à partir de 10 colis.
+- **Sans alerte**, l'offre est validée à l'envoi, sans personne. **Avec une alerte**, la ferme confirme d'abord sa quantité, puis la coordination regarde l'offre.
+- **Après l'heure limite**, rien ne change : chaque demande est validée à la main (D-022).
+- **Réglages** : les seuils et la validation automatique se règlent par la coordination seule, et chaque changement est tracé.
+- **Cas particuliers** (dépôt privé, PR 62, une migration) : une quantité envoyée et inchangée n'est pas jugée deux fois ; une ligne refusée puis modifiée retourne à la coordination ; une quantité en alerte pas encore validée n'entre pas dans la moyenne.
+- **Limites** : une erreur plausible (18 au lieu de 28) passe toujours. Sans reprise des offres passées, tout produit serait « nouveau » au démarrage : cette reprise doit précéder l'ouverture aux fermes. L'écart avec la planification n'entre pas dans la règle.
+
+Raison : la coordination garde son temps pour les quantités qui sortent de l'ordinaire.
+Tranché par : François (28/12/2026, seuils proposés, « on passe de 20 à 10 colis » pour un produit nouveau ; le reste de la proposition compris comme accepté) ; Claude pour les cas particuliers.

@@ -24,7 +24,7 @@ Le lieu de livraison est toujours la plateforme principale.
 ### 1.3 Autres données
 - Ferme du Bouleau : indisponible du 12/12 au 20/12/2026 (motif « congés »).
 - P7 « Carotte colis 10 kg restauration » : produit réservé au débouché restauration collective (fictif, ajouté pour S05-08).
-- Réglages : `offres.vraisemblance` = 8 offres regardées, 3 au moins pour juger, seuils 1/3 et 3 ; `offres.changement.jusqua` = « bon_commande ».
+- Réglages : `offres.vraisemblance` = 8 offres regardées, 3 au moins pour juger, seuils 1/3 et 3, 5 colis d'écart au moins, produit nouveau à partir de 10 colis, validation automatique (D-210) ; `offres.changement.jusqua` = « bon_commande ».
 
 ## 2. Scénarios
 
@@ -32,12 +32,12 @@ Le lieu de livraison est toujours la plateforme principale.
 | N° | Situation | Résultat attendu | Couvre |
 |---|---|---|---|
 | S05-01 | Jeudi 10/12, 15 h : Anne (Alouettes, secteur Nord) choisit « lundi 14/12 » comme jour de livraison à la plateforme, puis le débouché magasin (D1) | rappel : « vous livrez la plateforme principale lundi 14/12, 7 h à 9 h ; limite des offres vendredi 11/12, 10 h ; bon de commande vendredi 11/12, 16 h » ; ses produits habituels P1, P3, P6 sont déjà listés, sans quantité | F05-T01, E-21, E-22, E-38, OFF-02, OFF-12 |
-| S05-02 | Anne saisit 12 colis de P1 et 6 de P3, écrit « livraison vers 8 h 30 » et envoie | offre « envoyée » ; total 18 colis, 150 kg, caisses 12 PH et 6 GB ; le champ du mot est visible sans aucun clic | F05-T01, F05-T12, OFF-03, OFF-11 |
+| S05-02 | Anne saisit 12 colis de P1 et 6 de P3, écrit « livraison vers 8 h 30 » et envoie | aucune alerte, offre « validée » sans personne ; total 18 colis, 150 kg, caisses 12 PH et 6 GB ; le champ du mot est visible sans aucun clic | F05-T01, F05-T12, OFF-03, OFF-11 |
 | S05-03 | Chloé (Combe, secteur Sud) choisit « mardi 15/12 » | deux débouchés proposés pour ce jour : magasin (D2) et restauration collective (D3) ; elle choisit D3 ; une seconde offre pour D2 est une offre à part | E-38, D-082, OFF-01 |
-| S05-04 | (suite de S05-02) Vendredi 11/12, 9 h 40 : Anne passe P1 de 12 à 14 colis | accepté ; l'offre reste « envoyée » | F05-T02, OFF-04 |
+| S05-04 | (suite de S05-02) Vendredi 11/12, 9 h 40 : Anne passe P1 de 12 à 14 colis | accepté ; l'offre reste « validée » | F05-T02, OFF-04 |
 | S05-05 | (suite de S05-04) Vendredi 11/12, 10 h 01 : Anne veut passer P1 de 14 à 15 | refus : « l'heure limite est passée ; utilisez Changer ma disponibilité » | F05-T02, OFF-04 |
 | S05-06 | Paul (Alouettes) a ouvert l'offre en version 2 ; Anne enregistre (version 3) ; Paul enregistre ensuite | Paul reçoit un conflit qui montre la version d'Anne ; rien n'est écrasé | E2.1, M-02, OFF-08 |
-| S05-07 | Anne saisit 8 colis de P1 (moyenne 28) et envoie | l'envoi demande confirmation : « 8 colis, d'habitude 28 » ; confirmée, l'offre est « envoyée » et l'alerte reste visible à la coordination ; Dolmen, avec une seule offre passée, n'a aucun contrôle | F05-T03, OFF-07 |
+| S05-07 | Anne saisit 8 colis de P1 (moyenne 28) et envoie | l'envoi demande confirmation : « 8 colis, d'habitude 28 » ; confirmée, l'offre est « envoyée » et l'alerte reste visible à la coordination ; Dolmen, avec une seule offre passée de P4, confirme ses 20 colis : « Produit nouveau » | F05-T03, OFF-07 |
 | S05-08 | Anne ajoute P7 (réservé à la restauration collective) à son offre magasin D1 | refus : « ce produit n'est pas proposé pour le débouché magasin » | F05-R09, OFF-08 |
 | S05-09 | Gaëlle (Genêt) ouvre D1 et clique « Reprendre ma dernière offre » alors qu'elle n'en a aucune | message « aucune offre précédente pour cette tournée et ce débouché » ; rien n'est créé | F05-R06 |
 | S05-10 | Anne, sur D1 vide, clique « Reprendre ma dernière offre » ; P6 a été désactivé entre-temps | brouillon avec P1 28 et P3 6, quantités modifiables ; P6 signalé « n'est plus proposé » ; rien n'est envoyé | F05-T06, OFF-12 |
@@ -48,10 +48,10 @@ Le lieu de livraison est toujours la plateforme principale.
 ### 2.2 Coordination (lot 5.2, écrans 5.4)
 | N° | Situation | Résultat attendu | Couvre |
 |---|---|---|---|
-| S05-14 | Vendredi 11/12, 10 h 05 : Claire ouvre « Offres reçues » pour D1. Alouettes : envoyée avec l'alerte de S05-07 et un mot ; Dolmen : envoyée, P4 20 colis ; Écureuils : brouillon jamais envoyé ; Combe et Genêt : rien | une ligne par ferme ayant envoyé (état, nombre de lignes, alertes, mot) ; « fermes sans offre » : Combe, Écureuils (brouillon non envoyé), Genêt ; Bouleau affiché « indisponible » ; Houx et Iris absents | F05 § 6 écran 3, F05-R14 |
-| S05-15 | (suite de S05-14) Claire clique « Valider les offres sans alerte » | Dolmen validée ; Alouettes reste à valider (alerte) ; la réponse dit « 1 validée, 1 laissée (alerte) » | F05-R17, OFF-06 |
+| S05-14 | Vendredi 11/12, 10 h 05 : Claire ouvre « Offres reçues » pour D1. Alouettes : envoyée avec l'alerte de S05-07 et un mot ; Dolmen : envoyée, P4 20 colis, alerte « Produit nouveau » ; Écureuils : brouillon jamais envoyé ; Combe et Genêt : rien | une ligne par ferme ayant envoyé (état, nombre de lignes, alertes, mot) ; « fermes sans offre » : Combe, Écureuils (brouillon non envoyé), Genêt ; Bouleau affiché « indisponible » ; Houx et Iris absents | F05 § 6 écran 3, F05-R14 |
+| S05-15 | (variante de S05-14, jeudi 10/12, 17 h, avant l'heure limite ; Alouettes et Dolmen ont envoyé) Écureuils envoie 6 colis de P2, jamais offert ; puis Claire coupe la validation automatique, et Genêt envoie la même chose ; Claire clique « Valider les offres sans alerte » | Écureuils validée sans personne ; Genêt reste « envoyée » jusqu'au clic, puis validée ; Alouettes et Dolmen restent à valider (alerte) ; la réponse dit « 1 validée, 2 laissées (alerte) » | F05-R17, OFF-06 |
 | S05-16 | Claire refuse la ligne P4 de Dolmen avec le motif « calibre hors cahier des charges », puis la rétablit | refus : la ligne est marquée refusée, Denis voit le motif et reçoit une alerte ; rétablie : la ligne compte de nouveau ; un refus sans motif est refusé | F05-R04, OFF-06 |
-| S05-17 | Jeudi 10/12, 18 h : Claire valide l'offre de Dolmen ; vendredi 8 h, Denis passe P4 de 20 à 18 | l'offre repasse « envoyée » (à valider) et réapparaît dans « à valider » chez Claire | E-44, OFF-04 |
+| S05-17 | Jeudi 10/12, 18 h : Claire valide l'offre de Dolmen ; vendredi 8 h, Denis passe P4 de 20 à 18 | 18 colis d'un produit nouveau demandent confirmation ; l'offre repasse « envoyée » (à valider) et réapparaît dans « à valider » chez Claire | E-44, OFF-04 |
 | S05-18 | (suite de S05-07) Vendredi 11/12, 11 h : Claire passe P1 d'Alouettes de 8 à 10 colis avec le motif « appel de la ferme » ; elle essaie aussi sans motif | avec motif : accepté, tracé avec le motif, Anne prévenue ; sans motif : refus | F05-R03, OFF-05 |
 | S05-19 | Claire ouvre « ma journée » le vendredi | le mot d'Alouettes y figure avec le nom court « Alouettes » ; l'offre de Dolmen, sans mot, n'ajoute rien | F05-T12, OFF-11 |
 | S05-20 | Anne demande l'offre de Dolmen ; l'assistant A (coordination, niveau 1) lit « Offres reçues » puis essaie de valider | Anne : refus ; assistant A : lecture permise, validation refusée (niveau) | F02-R02, F25-R10 |
