@@ -1912,3 +1912,19 @@ Chaque lundi à 6 h 32 (heure de Paris), Claude relance les tests du Cageot, com
 
 Raison : aucune vérification régulière n'existait ; un écart n'était vu qu'à la reprise d'un fil.
 Tranché par : François (28/12/2026, « fais un contrôle automatique chaque lundi ») ; Claude pour l'heure et les limites.
+
+## D-213 — Le Cageot relance les fermes sans réponse, puis dit qui appeler (28/12/2026) — complète D-198 et D-211, remplace les H−3 et H−1 de F03-R10
+François a demandé une relance automatique des fermes qui n'ont pas répondu, a validé le système proposé, puis a demandé que les jours fériés comptent et que les heures se règlent, y compris pour une seule semaine.
+- **Ce qui se relance** : une commande que la ferme confirme (stock, ou client de D-211) et l'offre qu'elle n'a pas envoyée.
+- **Une commande** : un message à l'envoi, une première relance le jour même à 18 h, une dernière le jour de l'heure limite à 8 h. **Une offre** : la veille de l'heure limite à 18 h, puis le jour même à 8 h (heures choisies par Claude, réglables).
+- **Deux relances au plus**, jamais avant 7 h ni après 20 h, ni un dimanche ni un jour férié ; elles s'arrêtent dès que la ferme répond. Un seul message par ferme, même si elle doit plusieurs réponses.
+- **Après l'heure limite** : la ferme passe dans la liste « À appeler », avec ce qui manque. Rien n'est accepté à sa place. La coordination note l'appel ou repousse l'heure limite.
+- **Jours fériés** : la liste du calendrier fait foi. L'heure limite d'une commande qui tombe un dimanche ou un jour férié passe au jour ouvré suivant à la même heure, sans dépasser la veille de la livraison ; la coordination est avertie quand il ne reste que la veille. Le samedi compte comme un jour ouvré, réglage à changer.
+- **Réglages** : par défaut, pour une semaine à part sans toucher aux autres, ou pour une seule heure limite. La coordination peut couper les messages d'une ferme, qui reste à appeler.
+- **« Rien à offrir »** : une réponse ajoutée pour la ferme, sans laquelle elle serait relancée à chaque date où elle n'a rien à vendre.
+- **Moyen** : le courriel. Le SMS, payant, reste pour plus tard, pour la dernière relance seulement.
+- **Pendant les essais, aucune ferme ne reçoit rien** : chaque message s'écrit dans l'écran « Relances » et ne part pas ; un test le vérifie.
+- **Limites** (dépôt privé, PR 64, une migration et une tâche programmée toutes les cinq minutes) : un jour férié ajouté après coup ne déplace pas une heure limite déjà posée, elle se corrige à la main.
+
+Raison : la coordination n'appelle plus que les fermes qui n'ont vraiment pas répondu.
+Tranché par : François (28/12/2026, « Ok, on valide », puis les jours fériés et la semaine à part) ; Claude pour les heures des offres, « Rien à offrir » et la façon de faire.
