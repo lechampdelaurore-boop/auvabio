@@ -66,3 +66,9 @@ Mêmes personnes fictives que le jeu de base. **Adresses en `@example.org`**, do
 - Aucun nom de ce jeu ne doit se trouver dans la liste de noms réels tenue hors dépôt (F25-T11) : le contrôle se relance avant chaque chargement sur le serveur d'essai.
 - Le jeu ne part jamais dans le décor ni dans la base de démonstration d'OTF ; il ne sort pas de la copie.
 - Une donnée réelle ne s'y ajoute jamais, même « pour voir », même sur le serveur d'essai verrouillé (PC-08, § 5 bis de la [méthode](methode-preuve-de-concept.md)).
+
+## 9. La semaine à problèmes (28/12/2026, D-214)
+- **Un second groupement**, avec les mêmes fermes et clients fictifs et ses propres comptes en `@example.org`. Il ne touche pas à la semaine normale (§ 1 à 7).
+- **Les cas** : 44 prêts, et 18 à provoquer. Leur liste vit dans l'écran « Les cas à essayer » et dans la note du dépôt privé, pas ici, pour ne pas tenir deux listes.
+- **Le jeu suit la date** : chaque nuit, il ajoute ce qui manque aux semaines à venir. Il ne remet pas à neuf un cas déjà joué.
+- **Contrôle** : un test charge le jeu sur quatre semaines, vérifie que les 44 cas existent, et qu'un second passage n'écrit rien.

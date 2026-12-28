@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 (semaine à problèmes et recette des cas anormaux, D-214)
+- docs/DECISIONS.md (D-214) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13) ; docs/cooperation-otf/jeu-invente-groupement.md (§ 9). Le code est dans le dépôt privé (PR 67 et 69). Aucune donnée réelle.
+
 ## 2026-12-28 (message de confirmation sur quatre autres écrans, D-210 complétée)
 - docs/DECISIONS.md (complément de D-210) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Le code est dans le dépôt privé (PR 68). Aucune donnée réelle.
 
