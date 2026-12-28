@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 (seize améliorations issues de la semaine à problèmes, D-220)
+- docs/DECISIONS.md (D-220, D-214 mise à jour) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13) ; docs/cooperation-otf/jeu-invente-groupement.md (§ 9). Le code est dans le dépôt privé (PR 70, 71 et 73 à 86). Aucune donnée réelle.
+
 ## 2026-12-28 (copie du code d'OTF, D-218 précisée ; logiciel recodé en entier ensuite, D-219 ; relance d'OTF)
 - docs/cooperation-otf/code-otf-libre.md (§ 9) ; docs/DECISIONS.md (D-218, D-219, renvois en D-142 et D-150) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étapes 10, 13, 14 et 15) ; AGENTS.md (sécurité ; « Travailler avec OTF », point 7) ; docs/cahier-des-charges-module-collectif.md ; docs/cooperation-otf/methode-preuve-de-concept.md ; docs/outils/ecart-otf-vente.md. Aucun code, aucune donnée réelle.
 

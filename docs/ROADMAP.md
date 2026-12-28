@@ -267,6 +267,7 @@ Réglage : Opus 5.6 · Élevé (à confirmer avant le lancement).
 - **28/12/2026 (D-211)** : les fermes confirment les commandes de certains clients, comme une commande de stock (dépôt privé, PR 63).
 - **28/12/2026 (D-213)** : le Cageot relance les fermes sans réponse, offres et commandes, puis dit qui appeler (dépôt privé, PR 64).
 - **28/12/2026 (D-214)** : une semaine à problèmes s'ajoute au jeu d'essai, 44 cas prêts et 18 à provoquer, recette faite (dépôt privé, PR 67 et 69).
+- **28/12/2026 (D-220)** : seize améliorations issues de cette recette, codées (dépôt privé, PR 70, 71 et 73 à 86, deux migrations). Quatre autres gardées pour plus tard.
 - Découpage **proposé** le 18/12/2026 (D-149), à confirmer par François au lancement. Ordre : le socle d'abord ; ensuite ce qui supprime la recopie trois fois par semaine ; les tournées en dernier, comme dans l'ordre de D-119.
 
 | Sous-étape | Contenu | Fiches | État |

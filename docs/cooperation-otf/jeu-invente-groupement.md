@@ -71,4 +71,5 @@ Mêmes personnes fictives que le jeu de base. **Adresses en `@example.org`**, do
 - **Un second groupement**, avec les mêmes fermes et clients fictifs et ses propres comptes en `@example.org`. Il ne touche pas à la semaine normale (§ 1 à 7).
 - **Les cas** : 44 prêts, et 18 à provoquer. Leur liste vit dans l'écran « Les cas à essayer » et dans la note du dépôt privé, pas ici, pour ne pas tenir deux listes.
 - **Le jeu suit la date** : chaque nuit, il ajoute ce qui manque aux semaines à venir. Il ne remet pas à neuf un cas déjà joué.
+- **La page des cas se suffit** (D-220) : elle dit quoi essayer, ce que le Cageot doit faire et quoi noter.
 - **Contrôle** : un test charge le jeu sur quatre semaines, vérifie que les 44 cas existent, et qu'un second passage n'écrit rien.
