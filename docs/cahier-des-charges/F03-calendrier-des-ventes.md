@@ -25,7 +25,7 @@ Coordination et production (tiennent le calendrier) ; bureau (valide les changem
 | F03-R07 | Une ferme peut se déclarer **indisponible** pour une date (vacances) : elle ne reçoit ni rappel ni attribution. Complété le 18/12/2026 (demande du conseil d'administration, D-146) : modification à tout moment, **jour sans livraison qui revient chaque semaine** (« je ne livre jamais le lundi ») et autres contraintes logistiques : fiche [F26](F26-absences-contraintes-ruptures.md) | [D] fermes disponibles par date dans Socleo ; [S] ; F26 |
 | F03-R08 | Un **jour férié** déplace la date selon une règle choisie par le bureau (avancer, reculer, supprimer) ; les fermes et les clients sont prévenus 7 jours avant au moins | [S] ; Q-001 |
 | F03-R09 | Le **stock de courte durée** a son propre rythme : appel le lundi pour le lundi suivant, ou le jeudi pour le jeudi suivant | [C] pense-bête |
-| F03-R10 | Rappel automatique à la ferme qui n'a pas envoyé d'offre, à H−3 et H−1 avant l'heure limite (canal à choisir) | [S] ; tâche probable « relancer les fermes » [C] carte Zandoly ; Q-027 |
+| F03-R10 | Rappel automatique à la ferme qui n'a pas envoyé d'offre : par courriel, la veille de l'heure limite à 18 h, puis le jour même à 8 h ; jamais un dimanche, un jour férié ni la nuit. Heures réglables, par défaut, pour une semaine à part ou pour une seule heure limite. Aucun rappel à une ferme qui a répondu « Rien à offrir » ou qui ne livre pas cette date | D-213 (remplace H−3 et H−1) ; Q-027 |
 | F03-R11 | Un changement du calendrier type est daté, historisé et ne touche pas les dates déjà ouvertes, sauf choix exprès | [S] |
 
 ## 5. Données
@@ -50,6 +50,8 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F03-T03 : la coordination ferme une date de vente un jour férié : les fermes qui avaient une offre en brouillon et les clients qui avaient commandé apparaissent dans la liste à prévenir.
 - F03-T04 : la ferme B se déclare indisponible la semaine 2 : elle ne reçoit aucun rappel pour cette semaine.
 - F03-T05 : à 16 h 59 la veille, un client commande ; à 17 h 01, une commande est refusée ou passe en « hors délai » selon la règle choisie (Q-019).
+- F03-T06 : heure limite le mercredi à 10 h, mardi férié : la première relance part le lundi à 18 h, la dernière le mercredi à 8 h (F03-R10).
+- F03-T07 : la coordination règle à part la semaine de Noël : les relances des autres semaines ne changent pas (F03-R10).
 
 ## 9. Questions ouvertes
 Q-001 (calendrier 2026), Q-002 (jours de livraison clients), Q-019 (heures de fermeture), Q-027 (canal des rappels).

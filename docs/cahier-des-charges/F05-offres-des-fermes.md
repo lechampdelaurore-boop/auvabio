@@ -32,7 +32,7 @@ Fermes (saisissent) ; coordination et production (valident, corrigent, relancent
 | F05-R11 | **Mot pour la coordination** : commentaire libre et facultatif de la ferme (« livraison vers 15 h », « calibre petit cette semaine », « pensez à ma commande de stock »), saisi dans un champ **toujours ouvert**, sous la liste des produits de l'offre, jamais replié (un champ replié est oublié : retour d'un producteur, T-01). La coordination le voit en tête de la consultation de l'offre (« Offres reçues ») et, quand il y en a un, dans « ma journée » (VITE-M1), avec le nom court de la ferme. Il évite un SMS ou un appel | [C] commentaire affiché dans Zandoly ; T-01, D-084 |
 | F05-R12 | **Reste** d'une ligne = quantité offerte − quantité attribuée (F09), mis à jour en direct | [D] quantité restante de Socleo ; [S] |
 | F05-R13 | Une offre en transit (produit livré pour une date mais pas vendu) peut basculer en **stock** si l'association le décide : la ferme est prévenue et une entrée en stock est créée (F12) | [C] procédure Répartition du soir, étape 3 |
-| F05-R14 | Relance automatique des fermes sans offre (F03-R10) ; liste « fermes sans offre » pour la coordination | [C] tâche probable ; [S] |
+| F05-R14 | Relance automatique des fermes sans offre (F03-R10) ; liste « fermes sans offre » pour la coordination, avec les relances déjà parties ; après l'heure limite, ces fermes passent dans « À appeler » jusqu'au bon de commande | D-213 ; [C] tâche probable |
 | F05-R16 | Saisie **en tableau au clavier** (Entrée = ligne suivante) et **copier-coller depuis un tableur** ; les lignes collées sont contrôlées (produit reconnu, quantité vraisemblable) avant l'enregistrement (VITE-M4) | D-016 |
 | F05-R17 | **Validation automatique** : le Cageot valide seul chaque offre sans alerte, à l'envoi. La coordination peut couper ce réglage ; elle garde alors la **validation groupée** en un clic (VITE-M5). Les changements après l'heure limite restent validés à la main (R18 à R22) | D-210 ; D-016 |
 | F05-R15 | Stock de courte durée : une ferme peut proposer un dépôt en stock (appel du lundi ou du jeudi) ; la demande est saisie comme une offre de type « stock » | [C] pense-bête ; [S] pour la saisie |
@@ -43,6 +43,7 @@ Fermes (saisissent) ; coordination et production (valident, corrigent, relancent
 | F05-R22 | La coordination peut aussi **refuser** la requête avec un motif (par exemple commandes déjà préparées) ; la ferme est prévenue et voit la décision. Règles à fixer par le bureau : jusqu'à quelle heure une requête est possible, qui arbitre un manque, et si une hausse sans commande touchée peut être validée automatiquement (proposition de départ : jamais automatique, validation en un geste) | D-022 ; Q-050 |
 | F05-R23 | Quitter une saisie non enregistrée (autre jour, autre débouché, autre écran) demande **confirmation** ; aucune quantité tapée ne se perd sans avertissement | D-208 |
 | F05-R24 | La saisie de l'offre rappelle les colis **déjà demandés ou confirmés pour un client** ce jour-là (F12-R28) : l'offre les comprend | D-211 |
+| F05-R25 | **« Rien à offrir »** : la ferme peut répondre qu'elle n'offre rien pour une date, et revenir dessus, jusqu'à l'heure limite ; elle ne reçoit alors plus de rappel et n'est pas à appeler. Une offre envoyée remplace cette réponse | D-213 |
 
 ## 5. Données
 Crée et modifie : *Offre*, *Ligne d'offre*. Lit : *Date de vente*, *Produit*, *Débouché*, *Ferme*, *Attribution*.
@@ -79,6 +80,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F05-T13 : la ferme A, moyenne 1 colis, en offre 4 : aucune alerte, l'écart est sous 5 colis ; l'offre est validée sans personne.
 - F05-T14 : la ferme B offre un produit pour la première fois : 9 colis, offre validée sans personne ; 10 colis, confirmation demandée puis coordination.
 - F05-T15 : la coordination coupe la validation automatique : une offre sans alerte reste « envoyée » jusqu'à son geste.
+- F05-T16 : la ferme A répond « Rien à offrir » pour D : aucune relance, et la coordination la lit parmi les fermes qui n'ont rien à offrir ; la ferme B, sans réponse, reçoit deux relances puis passe dans « À appeler » (F05-R14, F05-R25).
 
 ## 9. Questions ouvertes
 Q-003 (validation), Q-004 (règle de prix), Q-021 (disponibilités dans Socleo), Q-037 (débouchés multiples), Q-027 (relances), Q-050 (changement de disponibilité en cours de vente).

@@ -557,6 +557,7 @@ Statut : **version 1, figée pour le lot 8** (17/12/2026, Opus 5.5 · Élevé, D
 | CST-12 | **Droits** : coordination pour tout ; bureau en lecture ; une ferme lit et répond seulement pour ses lignes, jamais pour une autre ferme | cadre commun |
 | CST-13 | **Traces** : préparation, envoi, réponse, annulation au journal (qui, quand, avant, après). **Pas dans ce lot** : proposition automatique et partage au prorata (lot 10 bis), lien entre la commande et l'entrée en stock (« livrée », comparaison demandé, promis, entré : lot 10 bis), message envoyé hors de l'outil (aucun envoi de message, comme pour les offres) | F12-R25, F24 |
 | CST-14 | **Commande pour un client** (hors du lot 8, preuve de concept) : une commande aux fermes peut porter un **client** de la liste réglable ; mêmes règles, sauf : le jour est celui de la livraison du client et ne se change pas (CST-02), l'heure limite passe au lundi si elle tombe un week-end (CST-04), les horaires viennent du calendrier et sont relus à l'envoi (CST-05), et le promis n'entre pas dans le commandé des entrées en stock (ENT-08) | D-211, F12-R28 |
+| CST-15 | **Relances et heure limite** (hors du lot 8, preuve de concept) : l'heure limite évite le dimanche et le jour férié (CST-04) et se change après l'envoi, au journal ; annonce, relances et appels sont gardés à part de la réponse, qui reste celle de la ferme seule (CST-07) | D-213, F12-R29, F12-R30 |
 
 ### 13.2 Objets
 | Objet | Champs | Contraintes |

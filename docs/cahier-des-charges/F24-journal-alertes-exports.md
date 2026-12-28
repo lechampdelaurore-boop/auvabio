@@ -11,8 +11,9 @@ Tous reçoivent des alertes selon leur rôle ; bureau et administration pour le 
 ## 3. Catalogue des alertes [S], à valider (destinataires et canaux : Q-027)
 | Alerte | Quand | À qui | Fonction |
 |---|---|---|---|
-| Offre à envoyer | H−3 et H−1 avant l'heure limite | ferme | F03, F05 |
-| Fermes sans offre | à l'heure limite | production, coordination | F05 |
+| Offre à envoyer | la veille de l'heure limite à 18 h, puis le jour même à 8 h (D-213) | ferme | F03, F05 |
+| Commande à confirmer | à l'envoi, le jour même à 18 h, puis le jour de l'heure limite à 8 h (D-213) | ferme | F12 |
+| Fermes sans réponse, à appeler | à l'heure limite (D-213) | production, coordination | F05, F12 |
 | Quantité d'offre inhabituelle | à la saisie | ferme, puis coordination | F05 |
 | Produit planifié sans offre | à l'heure limite | production | F06 |
 | Mercuriale non publiée | 1 h après l'heure limite des offres | coordination | F06 |
