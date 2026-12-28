@@ -262,7 +262,7 @@ Réglage : Opus 5.6 · Élevé (à confirmer avant le lancement).
 - **23/12/2026 (D-203 complétée)** : défauts 23 et 24, trouvés en contrôlant les corrections sur le serveur d'essai, corrigés (dépôt privé, PR 58). Le trésorier a un bouton « Mon espace » (PR 59).
 - **24/12/2026 (D-208)** : gestes mesurés sur trois tâches, deux défauts corrigés (dépôt privé, PR 60). Ensuite : la répartition allégée en maquette, codée après le choix de François.
 - **28/12/2026 (D-209)** : le compte d'essai reste ouvert sur l'appareil du testeur, et une saisie sans réseau ne se perd plus quand la session expire (dépôt privé, PR 61).
-- **28/12/2026 (D-210)** : le Cageot valide seul les offres sans alerte, la coordination regarde les autres (dépôt privé, PR 62).
+- **28/12/2026 (D-210)** : le Cageot valide seul les offres sans alerte, la coordination regarde les autres (dépôt privé, PR 62). Message de confirmation corrigé pour le téléphone après la recette du serveur (PR 65).
 - **28/12/2026 (D-211)** : les fermes confirment les commandes de certains clients, comme une commande de stock (dépôt privé, PR 63).
 - **28/12/2026 (D-213)** : le Cageot relance les fermes sans réponse, offres et commandes, puis dit qui appeler (dépôt privé, PR 64).
 - Découpage **proposé** le 18/12/2026 (D-149), à confirmer par François au lancement. Ordre : le socle d'abord ; ensuite ce qui supprime la recopie trois fois par semaine ; les tournées en dernier, comme dans l'ordre de D-119.

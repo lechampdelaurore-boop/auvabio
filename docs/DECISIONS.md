@@ -1892,6 +1892,8 @@ François a demandé des seuils pour que la coordination ne valide plus toutes l
 Raison : la coordination garde son temps pour les quantités qui sortent de l'ordinaire.
 Tranché par : François (28/12/2026, seuils proposés, « on passe de 20 à 10 colis » pour un produit nouveau ; le reste de la proposition compris comme accepté) ; Claude pour les cas particuliers.
 
+Complément du 28/12/2026 (dépôt privé, PR 65, sans migration) : la recette sur le serveur d'essai a montré que, sur téléphone, le message des quantités à vérifier pouvait cacher la case de confirmation et le bouton d'envoi. Il s'écrit maintenant dans le formulaire, juste à côté de la case. La règle ne change pas.
+
 ## D-211 — Les fermes confirment les commandes de certains clients (28/12/2026) — complète D-084, D-122 et D-169
 François a demandé que la commande de quelques clients, qui achètent en grosse quantité, marche comme une commande de stock : la ferme a l'obligation de répondre « Je livrerai », « Je livrerai une partie » ou « Je ne peux pas ».
 - **Liste des clients** : un réglage tenu par la coordination. Aucun nom dans le programme ni dans ce dépôt.

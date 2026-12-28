@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 (suites de la recette du serveur d'essai, D-210 complétée)
+- docs/DECISIONS.md (complément de D-210) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13) ; docs/controle-du-lundi.md (`tournee/Reprise` retiré des rouges connus). Le code est dans le dépôt privé (PR 65 et 66). Aucune donnée réelle.
+
 ## 2026-12-28 (relance des fermes sans réponse, D-213)
 - docs/DECISIONS.md (D-213) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13) ; docs/cahier-des-charges/F03-calendrier-des-ventes.md (R10, T06, T07), F05-offres-des-fermes.md (R14, R25, T16), F12-stock-collectif.md (R29, R30, T18, T19), F24-journal-alertes-exports.md (catalogue des alertes), modele-des-donnees.md (CST-15), questions-ouvertes.md (Q-027). Le code est dans le dépôt privé (PR 64). Aucune donnée réelle.
 

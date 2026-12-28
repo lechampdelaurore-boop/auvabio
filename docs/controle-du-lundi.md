@@ -13,10 +13,11 @@ Rouges connus au 28/12/2026, sans lien avec une panne du Cageot :
 
 | Test | Raison |
 |---|---|
-| `tournee/Reprise` | il demande une tournée que le jeu inventé ne crée pas sur une base neuve : défaut du test, à corriger dans un fil de code |
 | `AnchorSentinel`, `PublicDataSentinel` | contrôles prévus pour le dépôt de l'équipe d'OTF, rouges sur sa copie |
 | « Contribution » sur GitHub | la machine de GitHub a PHP 8.3, le script d'OTF demande 8.4 |
 | « Scorecard » sur GitHub | prévu par OTF pour son dépôt public, il n'arrive pas à lire notre copie privée |
+
+`tournee/Reprise`, rouge le 28/12/2026 pour un défaut du test, est corrigé (dépôt privé, PR 66) : il n'est plus un rouge connu.
 
 Un rouge connu se vérifie à chaque passage (même test, même message) avant d'être dit connu. Un test qui n'a pas tourné est dit « non lancé », jamais « vert ».
 
