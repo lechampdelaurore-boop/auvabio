@@ -1117,7 +1117,7 @@ Raison : les maquettes servent aux essais avec l'employé de la coordination, le
 Tranché par : François (18/12/2026 : demande) ; contenu repris des décisions déjà prises.
 
 
-## D-142 — Le Cageot est intégré au code source d'OTF : preuve de concept dans une copie de son code, puis architecture technique avec OTF (18/12/2026) — répond à Q-070, remplace D-032
+## D-142 — Le Cageot est intégré au code source d'OTF : preuve de concept dans une copie de son code, puis architecture technique avec OTF (18/12/2026) — répond à Q-070, remplace D-032 — complétée par D-217 (règles d'écran d'OTF)
 Décidé par François avec le développeur d'OTF au rendez-vous du 18/12/2026, rapporté par François le même jour (réponses détaillées : docs/cooperation-otf/code-otf-libre.md § 9).
 - **État de départ** (vérifié le 18/12/2026) : D-032 en vigueur (preuve de concept en module à part relié par l'API, voie 1 ; puis intégration dans OTF, voie 3 ; copie modifiée d'OTF, voie 2, écartée) ; Q-070 (place du Cageot à terme) à décider après ce rendez-vous ; Q-074 en partie répondue (D-137, D-139) ; code du Cageot en TypeScript dans `logiciel/` (la plupart des lots faits, dont la reprise de Zandoly (lot 13) et le dessous du lot 14, écrans du lot 14 en attente, D-132).
 - **Décidé** : le Cageot (planification et stock collectifs, et le reste de l'outil) est **intégré au code source d'OTF**. Pour y arriver : une **preuve de concept dans une copie du code source d'OTF**, autour de laquelle on développe tout l'outil. C'est du **code jetable** : on n'y suit **pas** les fichiers CLAUDE.md, les autres fichiers .md ni les « skills » fournis par les développeurs d'OTF. Une fois terminée, elle est **relue de fond en comble** avec les outils des développeurs d'OTF et **en partie refaite par eux**, selon une segmentation à définir. Vient ensuite une **phase d'architecture technique** : ce qui est repris tel quel dans le code d'OTF, ce qui est réarchitecturé par rapport à l'existant.
@@ -1962,3 +1962,14 @@ Ce prénom figurait 214 fois dans 30 fichiers, alors que nos règles excluent le
 
 Raison : le dépôt est lisible par tous, et la fonction suffit pour comprendre les textes.
 Tranché par : François (28/12/2026, « Le remplacer partout ») ; Claude pour les trois citations, en application de D-025.
+
+## D-217 — La preuve de concept suit les règles d'écran d'OTF, pas ses règles de code (28/12/2026) — complète D-142, D-149, D-199 et D-200
+Le 18/12, François avait décidé de ne pas suivre les consignes d'OTF dans la preuve de concept. Le 20/12, il a choisi l'apparence d'OTF pour les écrans (D-199), puis demandé fin décembre une maquette qui respecte à peu près ses consignes. Les registres ne disaient pas ce qui valait pour la suite.
+- **Écrans** : toute maquette et tout écran nouveau ou modifié suivent les composants et l'apparence d'OTF. Claude le vérifie avant de les montrer à François et signale chaque écart gardé.
+- **Code** : rien ne change ; les autres consignes d'OTF se lisent comme une documentation (PC-03).
+- **Lecture de Claude**, à corriger si elle est fausse : la règle porte sur l'apparence, les composants et la mise en page. Elle ne porte ni sur le choix des mots (« ferme » reste le mot de nos écrans), ni sur la façon de contrôler un écran, ni sur les écrans déjà faits, dont les écarts restent listés au dossier de relecture.
+- **Priorité** : nos règles de sécurité et de données passent avant celles d'OTF. François garde la main sur l'organisation et le contenu des écrans (PC-16).
+- **Instructions du projet** : le même jour, cinq passages dépassés ont été corrigés avec l'accord de François (nom du dossier du kit, intégration à OTF décidée mais pas faite, interlocuteur, « association », ordre des étapes).
+
+Raison : moins d'écrans à refaire pour la version finale, qui ne contournera pas le design system d'OTF (D-200) ; le code, lui, est jetable.
+Tranché par : François (28/12/2026, « Ses règles d'écran seulement »).

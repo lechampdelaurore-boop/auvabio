@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 28/12/2026 : **les prochains écrans du Cageot suivent les règles d'écran d'OTF** (D-217, choix de François) : chaque maquette est vérifiée avant de lui être montrée ; le code de la preuve de concept reste libre. Le même jour, cinq passages dépassés des instructions du projet ont été corrigés avec son accord. Aucun code.
 - 28/12/2026 : **le dépôt ne contient plus le prénom de l'employé de la coordination** (D-216) : sa fonction le remplace dans tous les fichiers, et le dossier du kit s'appelle docs/kit-coordination/. L'historique du dépôt garde les anciennes versions. Aucun code.
 - 28/12/2026 : **règles de travail remises à jour** (D-215) : AGENTS.md dit qui fusionne et comment contrôler le code actif, et reprend des règles qui n'étaient que dans la mémoire du projet ; mentions dépassées corrigées dans la roadmap. Les écarts qui demandent un choix attendent François. Aucun code.
 - 28/12/2026 : **une semaine à problèmes s'ajoute au jeu d'essai** (D-214, dépôt privé, PR 67 et 69 fusionnées), installée sur le serveur d'essai avec les PR 65 à 68, sans migration : 44 cas anormaux prêts et 18 à provoquer, à côté de la semaine normale. Les 62 cas joués sur une copie locale. Ensuite : François trie la liste des améliorations, la coordination essaie les cas.

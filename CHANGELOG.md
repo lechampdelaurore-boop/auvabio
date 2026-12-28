@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 (règles d'écran d'OTF suivies dans la preuve de concept, D-217)
+- AGENTS.md (« Travailler avec OTF », point 7) ; docs/cooperation-otf/methode-preuve-de-concept.md (§ 2, PC-03) ; docs/ROADMAP.md (§ 3.14) ; docs/DECISIONS.md (D-217, renvoi en D-142) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
+
 ## 2026-12-28 (prénom de l'employé de la coordination retiré, D-216)
 - Tous les fichiers qui citaient ce prénom : la fonction le remplace. Dossier du kit renommé docs/kit-coordination/, renvois corrigés. AGENTS.md (sécurité) ; docs/DECISIONS.md (D-216, et trois citations où le développeur d'OTF était nommé) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
 
