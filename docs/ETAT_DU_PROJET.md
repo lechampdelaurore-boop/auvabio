@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 28/12/2026 au soir : **la méthode est confirmée par François** (D-219) : une preuve de concept en code jetable, jusqu'à ce que l'outil marche ; les règles d'OTF pour les écrans seulement ; ensuite, tout le logiciel recodé avec les critères de qualité et les procédures d'OTF. Aucun code.
 - 28/12/2026 au soir : **François a relancé le développeur d'OTF** sur trois points : ouvrir le dépôt privé (D-143), relire le correctif du message rouge (D-200), relire la preuve de concept. Le dossier de relecture n'est pas envoyé : François a annoncé qu'il sera déposé sur le dépôt privé dès son ouverture. Réponse attendue. Aucun code.
 - 28/12/2026 : **l'API d'OTF n'est plus la voie du Cageot** (D-218, François) : il se construit dans une **copie du code libre d'OTF**, installée sur le serveur d'essai ; le code d'OTF lui-même n'est pas touché, et l'intégration se fera avec son équipe (étapes 14 et 15). L'étape 10 est fermée ; plus aucun accord, plafond ou accès à l'API n'est attendu d'OTF. Les anciens textes sont marqués, pas effacés. Aucun code.
 - 28/12/2026 : **les prochains écrans du Cageot suivent les règles d'écran d'OTF** (D-217, choix de François) : chaque maquette est vérifiée avant de lui être montrée ; le code de la preuve de concept reste libre. Le même jour, cinq passages dépassés des instructions du projet ont été corrigés avec son accord. Aucun code.

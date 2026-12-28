@@ -140,7 +140,7 @@ Rapportées par François le 18/12/2026, à son retour du rendez-vous (messages 
 **Décisions** [F] :
 1. **Licence** : « on fait comme OTF le dit, on respecte leurs règles » (D-144). Ce qui entre dans le code d'OTF suit sa licence (AGPL-3.0 ou ultérieure) et ses règles. La bascule du dossier `logiciel/` reste à part, sur « vas-y » exprès de François (D-127).
 2. **Le Cageot est intégré au code source d'OTF** (décision prise ensemble au rendez-vous ; répond à Q-070 ; D-142). Méthode : une **copie du code source d'OTF**, autour de laquelle on développe tout l'outil. C'est une **preuve de concept, du code jetable** : on n'y suit **pas** les fichiers CLAUDE.md, les autres fichiers .md ni les « skills » fournis par les développeurs d'OTF. Une fois terminée, elle est **relue et revue de fond en comble** avec les outils des développeurs d'OTF, et **en partie refaite par eux**, selon une segmentation à définir.
-3. **Après la preuve de concept, une phase d'architecture technique** : ce qu'on reprend tel quel dans le code d'OTF, ce qu'il faut réarchitecturer par rapport à l'existant.
+3. **Après la preuve de concept, une phase d'architecture technique** : ce qu'on reprend tel quel dans le code d'OTF, ce qu'il faut réarchitecturer par rapport à l'existant. **28/12/2026 (D-219)** : le code de la preuve de concept n'est pas repris ; tout le logiciel est recodé avec les règles d'OTF.
 4. **Canal de discussion** : un **dépôt GitHub privé appartenant à OTF**, pour que le Claude de François et celui d'OTF se parlent par écrit, sans risque de fuite sur notre dépôt public ; OTF enverra sans doute un fichier .md pour s'y connecter (D-143, méthode : [canal-github-otf.md](canal-github-otf.md)).
 
 **Réponses aux questions du § 4** :
