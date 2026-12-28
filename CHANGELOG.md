@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 (l'API d'OTF n'est plus la voie du Cageot, D-218)
+- AGENTS.md (sécurité ; « Travailler avec OTF », points 1 et 4) ; docs/ROADMAP.md (étape 10 fermée, § 2, § 3.10) ; docs/DECISIONS.md (D-218, renvois en D-024, D-092, D-105, D-129) ; docs/ETAT_DU_PROJET.md ; docs/cahier-des-charges-module-collectif.md ; docs/cahier-des-charges/ (questions Q-029, Q-051, Q-065, Q-066, F06, F09, F21, modèle des données) ; docs/cooperation-otf/ (README, méthode, questions du lot 14) ; docs/outils/ecart-otf-vente.md. Aucun code, aucune donnée réelle.
+
 ## 2026-12-28 (règles d'écran d'OTF suivies dans la preuve de concept, D-217)
 - AGENTS.md (« Travailler avec OTF », point 7) ; docs/cooperation-otf/methode-preuve-de-concept.md (§ 2, PC-03) ; docs/ROADMAP.md (§ 3.14) ; docs/DECISIONS.md (D-217, renvoi en D-142) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
 

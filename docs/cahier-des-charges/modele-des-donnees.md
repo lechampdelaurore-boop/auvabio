@@ -2,6 +2,8 @@
 
 Statut : **version 1, figée pour les lots 0 à 4** du premier chantier, complétée le 11/12/2026 pour le lot 14 (§ 10, D-107) (D-033, découpage : [premier-chantier-lots.md](premier-chantier-lots.md)) ; rédigée le 5/12/2026 en Opus 5.5 · Élevé ; décision D-043. Les objets des lots 5 à 13 sont **esquissés** (§ 8) et seront figés après les retours sur la maquette. Ce modèle précise le cadre commun § 5 ; en cas d'écart, il l'emporte pour le premier chantier. Aucune donnée réelle : les exemples sont fictifs.
 
+**28/12/2026 (D-218) : lecture par l'API d'OTF dépassée.** Là où ce modèle prévoit de lire plus tard les commandes par l'API d'OTF (§ 10, OFF-10, MER-04), le Cageot les lit dans OTF même, puisqu'il entre dans son code source (D-142).
+
 Sources : cadre commun (§ 5 objets, § 12 requêtes), F01, F02, F03, F12, F24, F25, exigences de la maquette (E-01 à E-31), D-035, et la **structure** (noms des tables et des champs, sans les valeurs) de l'extraction de Zandoly du 3/12/2026 (voir § 9).
 
 ## 1. Règles communes à tous les objets

@@ -11,7 +11,7 @@ Règles qui s'appliquent à tout ce document : le dépôt est public, donc aucun
 2. Choix de la voie technique et démarche de cadrage
 3. Détail des fonctions : [cadre commun](cahier-des-charges/00-cadre-commun.md) (acteurs, semaine type, périmètre OTF / module, modèle des données) et fiches F01 à F25 (F25 : API et pilotage par un assistant IA), dont la planification collective ([F04](cahier-des-charges/F04-planification-commune.md)) et le stock collectif ([F12](cahier-des-charges/F12-stock-collectif.md), [F13](cahier-des-charges/F13-inventaire.md)) ; liste dans le [README du dossier](cahier-des-charges/README.md)
 4. Questions ouvertes pour l'employé de la coordination, le bureau, l'expert-comptable et OTF : [questions-ouvertes.md](cahier-des-charges/questions-ouvertes.md)
-5. Liens avec OTF et accès API : [F21](cahier-des-charges/F21-lien-avec-otf.md) (voir aussi ROADMAP étape 10)
+5. Liens avec OTF : le Cageot entre dans son code source (§ 2.2, D-142) ; l'ancien lien par l'API, [F21](cahier-des-charges/F21-lien-avec-otf.md), est dépassé (D-218)
 6. Reprise des données de Zandoly et Socleo : [F23](cahier-des-charges/F23-reprise-des-donnees.md) (voir D-005, ROADMAP étape 10 bis)
 
 ---
@@ -219,6 +219,8 @@ Les règles réelles viennent des procédures reconstituées (docs/procedures/),
 Le **cœur métier** (calculs et règles) est écrit à part, sans dépendre d'OTF. Tout ce qui touche OTF passe par **un seul « branchement »** : voie 1, il parle à l'API ; voie 3, il greffe le même cœur dans le code d'OTF. Ainsi, une grande partie du travail est conservée quelle que soit la voie, et la section 1 (reprise après panne) est plus facile à tenir. **18/12/2026 (D-149)** : ce qui est conservé, ce sont les règles, les scénarios chiffrés et les maquettes ; le code est réécrit dans la technique d'OTF, en s'appuyant sur ce qu'OTF a déjà.
 
 ### 2.5 Questions à poser au développeur d'OTF
+**28/12/2026 (D-218) : les questions sur l'API (3, 4, 5, 9 et 11) sont sans objet.** Le Cageot entre dans le code source d'OTF. Les autres se traitent à l'étape 14 de la roadmap.
+
 1. Sous quelle licence est le code d'OTF ? Avons-nous le droit de le modifier, de l'héberger nous-mêmes, d'en publier des extensions ? **Réponse publique du 17/12/2026 : AGPL-3.0 ou ultérieure (D-126).**
 2. Comment les mises à jour sont-elles publiées, et comment garder nos changements compatibles ?
 3. Que permet réellement l'API : lecture, écriture, quels objets (stocks, offres, commandes, factures) ? **17/12/2026 : la référence de l'API est publique, route par route ; elle se relit à la sous-étape 10.1 de la roadmap avant de poser cette question.**
@@ -232,4 +234,4 @@ Le **cœur métier** (calculs et règles) est écrit à part, sans dépendre d'O
 11. Peut-on mettre à jour **en direct** les disponibilités de notre boutique OTF par l'API, à chaque changement en cours de vente ? Avec quel délai d'affichage pour les clients, et combien d'appels cela coûte-t-il ? (ajout du 29/11/2026, Q-051)
 
 Liste à jour pour le rendez-vous du 18/12/2026 (17 questions) : [cooperation-otf/code-otf-libre.md](cooperation-otf/code-otf-libre.md) § 4.
-Ces questions alimentent l'étape 10 de la ROADMAP (accès API OTF).
+Ces questions alimentaient l'étape 10 de la ROADMAP, fermée (D-218).
