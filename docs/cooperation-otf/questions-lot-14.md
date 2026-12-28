@@ -1,5 +1,7 @@
 # Questions au développeur d'OTF pour le lot 14 (logistique et préparation)
 
+**28/12/2026 (D-218) : liste sans objet, gardée pour mémoire ; rien ne sera envoyé.** Elle préparait la lecture des commandes par l'API d'OTF ; le Cageot entre dans son code source.
+
 Statut : **préparées le 11/12/2026, rien n'est envoyé.** François veut d'abord reprendre le détail en séance (Q-062) ; ces questions partent seulement après cette séance, par lui. Aucune donnée réelle : les exemples sont fictifs. Le développeur d'OTF est désigné par sa fonction (D-025). Marques de source : **[D]** écrit dans la documentation d'OTF ; **[O]** dit oralement ; **[S]** suggestion de notre part.
 
 **Relecture du 17/12/2026 au soir (étude d'écart, D-136)** : chaque question est marquée « répondue par la source », « en partie » ou « à poser » dans [../outils/ecart-otf-vente.md](../outils/ecart-otf-vente.md) § 3. Restent à poser : L14-05 (filtre « modifié depuis » pour une vente saisie hors boutique), L14-07 (effet d'un import qui écrase), L14-09 (codes d'accès dans les consignes), L14-13 (droit de l'association à l'API) et L14-17 (chiffres des plafonds, question 15). Rien n'est envoyé.

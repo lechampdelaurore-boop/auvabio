@@ -116,7 +116,7 @@ Après la validation d'un changement de disponibilité (requête d'une ferme, co
 Raison : François : « La mercuriale ok, mais c'est surtout le site marchand qu'il faut mettre à jour ».
 Tranché par : François (29/11/2026).
 
-## D-024 — Accord oral d'OTF pour l'écriture et limite de 8 requêtes par seconde : à confirmer par écrit (29/11/2026)
+## D-024 — Accord oral d'OTF pour l'écriture et limite de 8 requêtes par seconde : à confirmer par écrit (29/11/2026) — dépassée pour le lien par l'API (D-218)
 François rapporte un échange téléphonique avec OTF le 29/11/2026 : l'association aura le droit d'écrire dans OTF par l'API, et la limite est maintenant de 8 requêtes par seconde au lieu de 4. Conséquences : le cadrage prévoit l'écriture dans OTF, en premier lieu la mise à jour en direct des disponibilités de la boutique (F06-R15, F21-R19) ; mais, conformément aux règles du projet (AGENTS.md), **aucune écriture réelle** n'a lieu avant une confirmation écrite d'OTF, avec son périmètre et ses quotas, La limite retenue est **8 requêtes par seconde**, sur demande expresse de François (instructions du projet et AGENTS.md passés à 8), avec la mention « indiqué oralement par OTF, à confirmer par écrit » ; la limite est un réglage. La limite par jour selon l'offre (100 appels avec Gestion) n'a pas été évoquée : elle reste à vérifier. Demande de confirmation écrite : Q-051.
 Raison : information de François (« on aura le droit, je l'ai eu au tel » ; « maintenant c'est 8 requêtes par seconde »).
 Tranché par : François (29/11/2026 ; « Oui » au passage des instructions du projet à 8 requêtes par seconde). L'écriture réelle attend la confirmation écrite.
@@ -597,7 +597,7 @@ Répond en partie à Q-062 (D-088). François (10/12/2026) : ces fonctions peuve
 Raison : avancer sans attendre la décision sur le code d'OTF, sans rien construire qu'il faudrait jeter ensuite.
 Tranché par : François (10/12/2026) ; mise en œuvre (ensemble séparé, lecture seule des commandes, émission des factures dans l'outil de vente) par Claude, modifiable.
 
-## D-092 — Lien Le Cageot – OTF d'abord par l'API d'OTF, sans API de Socleo ; les deux sens du mot « transit » (10/12/2026)
+## D-092 — Lien Le Cageot – OTF d'abord par l'API d'OTF, sans API de Socleo ; les deux sens du mot « transit » (10/12/2026) — dépassée pour le lien par l'API (D-218)
 Complète D-091. François (10/12/2026) :
 - **Lien avec OTF** : on commence par l'API d'OTF ; on prévoit que ce soit éventuellement intégré plus tard au code d'OTF (voie 3, D-032). Q-062 répondue sur ce point. Le code reste donc rangé en ensembles séparés qui ne passent que par des actions de l'API (D-091).
 - **Commandes lues par l'API d'OTF, pas de Socleo** (Q-065) : François ne veut **pas** prévoir d'API de Socleo pour l'instant. Les lots 14 et 15 lisent donc les commandes et la répartition par l'API d'OTF, en lecture seule (F21). Conséquence : ils peuvent être codés et essayés en données fictives, mais ne serviront pour de vrai que lorsque la vente sera passée dans OTF ; d'ici là, la préparation et la facturation restent dans Socleo. La recommandation de Q-065 (API de Socleo) est écartée. D-076 (secours de la vente) n'est pas modifiée ici.
@@ -719,7 +719,7 @@ Tranché par : François (11/12/2026) ; détails par Claude, modifiables.
 Raison : une fiche par tâche répétée, lisible d'un coup d'œil, sans inventer d'information.
 Tranché par : recommandation de Claude (documentation, hors métier, hors budget).
 
-## D-105 — Questions au développeur d'OTF pour le lot 14, et hypothèses du code en attendant (11/12/2026)
+## D-105 — Questions au développeur d'OTF pour le lot 14, et hypothèses du code en attendant (11/12/2026) — dépassée pour le lien par l'API (D-218)
 Étape 10. Les questions au développeur d'OTF utiles au lot 14 sont préparées dans docs/cooperation-otf/questions-lot-14.md (L14-01 à L14-17) : commandes réparties entre les fermes, provenance stock ou apport du jour, date de livraison, commandes modifiées après la fermeture, colis par ligne, coordonnées des clients, colis par type et poids sur le bon de livraison, accès de l'application, structure de test, notifications, lecture groupée et quotas. **Rien n'est envoyé** : séance de détail avec François d'abord (Q-062), puis relecture de la référence détaillée des routes de l'API ; Q-066.
 Hypothèses de travail du code du lot 14 en attendant les réponses (choix sans enjeu métier, par recommandation, règle 4), modifiables :
 - un **format neutre** de ligne de commande lue (vente, client, date de livraison, produit, ferme, quantité en colis, provenance « stock », « apport du jour » ou « à préciser », état), derrière une **prise fictive** ; les réponses d'OTF ne changent que l'adaptateur du branchement unique (F21 § 2.4) ;
@@ -951,7 +951,7 @@ Découpage en trois PR : 10.1 modèle (§ 17, règles RAP-01 à RAP-10) et scén
 Raison : livrer ce que la maquette validée montre, avec les seules données que Le Cageot tient déjà, sans inventer de calcul du vendu par ferme.
 Tranché par : Claude (17/12/2026), par application de D-119, D-110, D-124 et des décisions citées ; François peut changer un choix d'un mot (par exemple réserver les exports au bureau).
 
-## D-129 — Révision de la roadmap après l'ouverture du code d'OTF : faits nouveaux, étapes ajoutées, ordre des lots inchangé (17/12/2026)
+## D-129 — Révision de la roadmap après l'ouverture du code d'OTF : faits nouveaux, étapes ajoutées, ordre des lots inchangé (17/12/2026) — dépassée pour le lien par l'API (D-218)
 François demande de réviser la roadmap pour tirer toutes les conséquences, sur la suite du Cageot, du code d'OTF devenu libre (D-126, D-127). Réglage demandé par François pour ce fil, à titre exceptionnel : Fable 5.2 · Élevé. **Écart à la règle 10** : ce premier passage a été fait en Fable 5.2 sans que l'effort « élevé » ait été vérifié ni réglé au départ ; François l'a relevé et a demandé de tout refaire (voir le complément en fin d'entrée). Aucun code touché ; l'ordre des lots en cours n'est pas modifié.
 **Faits nouveaux, lus le 17/12/2026** dans la documentation de l'API d'OTF, ses pages « Construire » et son dépôt public :
 - **Limites d'appels** écrites, par structure : 8 par seconde, 100 par minute, par jour 100 avec Gestion, 2 000 avec Pilotage, 500 sinon. **Complément de D-024** : la limite de 8 par seconde, indiquée oralement le 29/11/2026, est désormais écrite par OTF ; cette partie de la confirmation attendue est acquise. Le compteur d'appels du lot 14.3 reste réglé plus bas (30 par minute, 100 par jour), par prudence ; c'est un réglage. L'accord pour **écrire sur une vraie structure** reste à obtenir : la documentation réserve cette écriture aux structures qui participent à la bêta de l'écriture.
@@ -1973,3 +1973,15 @@ Le 18/12, François avait décidé de ne pas suivre les consignes d'OTF dans la 
 
 Raison : moins d'écrans à refaire pour la version finale, qui ne contournera pas le design system d'OTF (D-200) ; le code, lui, est jetable.
 Tranché par : François (28/12/2026, « Ses règles d'écran seulement »).
+
+## D-218 — L'API d'OTF n'est plus la voie du Cageot : nous modifions directement le code source d'OTF, avec son équipe (28/12/2026) — précise D-142, dépasse D-024, D-092, D-105 et D-129 pour le lien par l'API
+François, 28/12/2026 : l'histoire des API « n'est plus à jour » ; « nous allons directement modifier le code source d'OTF, en collaboration avec les gens d'OTF ». D-142 l'avait décidé le 18/12, mais plusieurs registres gardaient l'API au second plan et des demandes à faire à OTF.
+- **Étape 10 de la roadmap** : fermée. L'offre et l'abonnement de l'association passent à la sous-étape 14.4.
+- **Plus rien à demander à OTF** pour l'API : ni confirmation écrite de l'écriture, ni plafonds d'appels, ni accès pour un outil à part (Q-029, Q-051, Q-066, questions du lot 14).
+- **Chercher une réponse sur OTF** : son code d'abord, sa documentation ensuite.
+- **Ce qui ne change pas** : les routes que la preuve de concept ajoute à OTF pour l'assistant IA (D-179, D-182) sont du code dans OTF et restent ; « toute action existe aussi dans l'API » (F25, D-017) parle du Cageot lui-même ; l'accès à l'API de Socleo pour le secours de la vente (D-076) est un autre sujet.
+- **Sécurité** : les limites d'appel et la lecture seule restent écrites dans AGENTS.md comme garde-fou, tant que François n'a pas changé la règle 5 des instructions du projet. Une vraie structure d'OTF ne s'écrit toujours pas sans son accord, action par action.
+- **Historique** : les anciens textes sont marqués et datés, pas effacés.
+
+Raison : le Cageot sera une partie d'OTF ; il lit et écrit dans la même base, sans passer par l'extérieur.
+Tranché par : François (28/12/2026) ; Claude pour le relevé des textes à marquer.

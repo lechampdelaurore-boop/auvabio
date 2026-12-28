@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 28/12/2026 : **l'API d'OTF n'est plus la voie du Cageot** (D-218, François) : nous modifions directement le code source d'OTF, en collaboration avec son équipe. L'étape 10 est fermée ; plus aucun accord, plafond ou accès à l'API n'est attendu d'OTF. Les anciens textes sont marqués, pas effacés. Aucun code.
 - 28/12/2026 : **les prochains écrans du Cageot suivent les règles d'écran d'OTF** (D-217, choix de François) : chaque maquette est vérifiée avant de lui être montrée ; le code de la preuve de concept reste libre. Le même jour, cinq passages dépassés des instructions du projet ont été corrigés avec son accord. Aucun code.
 - 28/12/2026 : **le dépôt ne contient plus le prénom de l'employé de la coordination** (D-216) : sa fonction le remplace dans tous les fichiers, et le dossier du kit s'appelle docs/kit-coordination/. L'historique du dépôt garde les anciennes versions. Aucun code.
 - 28/12/2026 : **règles de travail remises à jour** (D-215) : AGENTS.md dit qui fusionne et comment contrôler le code actif, et reprend des règles qui n'étaient que dans la mémoire du projet ; mentions dépassées corrigées dans la roadmap. Les écarts qui demandent un choix attendent François. Aucun code.
@@ -239,7 +240,7 @@
 - Qui sont les deux membres du bureau qui ont repris les tâches ; qui valide les procédures.
 - Offres et droits d'accès de Zandoly et Socleo (export, API, import par fichier ?).
 - Liste exacte des tâches des deux anciens cadres (voir ROADMAP étape 1) : gabarit d'entretien et tableau pré-rempli prêts le 11/12/2026 (D-106), entretien à faire.
-- Interlocuteur chez OTF pour l'API : identifié, c'est le développeur d'OTF (désigné par sa fonction, D-025).
+- Interlocuteur chez OTF : identifié, c'est le développeur d'OTF (désigné par sa fonction, D-025).
 
 ## Actions en attente de François
 Liste remise à jour le 18/12/2026 après le rendez-vous avec OTF (D-149, D-150), puis le soir même (D-151, D-152).
@@ -266,8 +267,8 @@ Liste remise à jour le 18/12/2026 après le rendez-vous avec OTF (D-149, D-150)
 - 18/12/2026 (D-150) : le point budgétaire ci-dessous est **à revoir avant d'être présenté** : avec l'intégration dans OTF, l'hébergement et une partie de la sécurité seraient portés par OTF ; le tri se fait à la sous-étape 14.2 de la roadmap ; depuis D-151 (le code actuel n'est pas mis en service), ce budget ne vaut plus tel quel.
 - Présenter au bureau le point budgétaire (hébergement et cybersécurité, trois niveaux ; D-072), puis, avant la mise en service, le modèle de maintenance et d'astreinte, après avoir vérifié le conflit d'intérêts et ce que le GAEC peut facturer. Matériel (Q-038, François le 9/12/2026) : les téléphones existent sans doute déjà ; une tablette au bâtiment seulement si un vrai besoin se confirme.
 - Demander à OTF son prix pour une association (abonnement unique ou par ferme) : c'est la grande inconnue du budget. 18/12/2026 : non abordé au rendez-vous ; sujet de la sous-étape 14.4 de la roadmap (accord), à ouvrir sur le canal seulement avec votre accord.
-- Questions ouvertes : l'employé de la coordination a répondu le 8/12 (D-080) ; règle des 15 jours tranchée le 9/12 (D-081) ; les autres, François les tranche lui-même ou la recommandation s'applique (D-072) ; Q-010 à l'expert-comptable et Q-029, Q-051 à OTF restent à poser.
-- Obtenir d'OTF une confirmation écrite (par exemple un courriel) de l'accord oral du 29/11/2026 pour l'écriture par l'API, avec le périmètre (Q-051, D-024). Depuis le 17/12/2026 : la limite de 8 requêtes par seconde est écrite dans sa documentation publique ; restent à obtenir la participation à la bêta de l'écriture, la bonne version des plafonds par minute et par jour, et l'accès pour un outil qui sert plusieurs structures (questions 12, 13 et 15 du rendez-vous). 18/12/2026 : non abordé au rendez-vous et **moins urgent** (D-142) : la preuve de concept n'utilise pas l'API.
+- Questions ouvertes : l'employé de la coordination a répondu le 8/12 (D-080) ; règle des 15 jours tranchée le 9/12 (D-081) ; les autres, François les tranche lui-même ou la recommandation s'applique (D-072) ; Q-010 à l'expert-comptable reste à poser ; Q-029 et Q-051 à OTF sont sans objet (D-218).
+- Confirmation écrite d'OTF pour l'écriture par l'API (Q-051, D-024) : **sans objet depuis le 28/12/2026** (D-218) ; rien à demander.
 - 18/12/2026 : l'essai de l'hébergeur ci-dessous est **sans objet** depuis D-151 (le code actuel n'est pas mis en service) ; le serveur d'essai de la preuve de concept est un autre sujet (D-152).
 - Possible dès maintenant (lot 3 terminé) : créer soi-même l'essai gratuit de l'hébergeur et saisir les secrets, essayer le mode hors ligne sur un vrai téléphone en chambre froide, puis tout supprimer avant le 30e jour de l'essai (D-047).
 - Première version (D-033) : Q-057 (pilote ou démarrage de toutes les fermes à la fois) reste ouverte, à poser au bureau avant la mise en service.
