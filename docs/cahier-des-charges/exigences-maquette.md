@@ -13,7 +13,7 @@ Statut : **exigences données par François en essayant la maquette du nouveau Z
 - **Date d'une offre (E-38)** : c'est toujours le jour où la ferme livre la plateforme, comme dans les outils actuels. Précise E-22.
 - **Texte sur téléphone (E-36)** : 15 points pour le texte courant, 13 pour les précisions, dans l'espace ferme et au bâtiment. Modifie E-01 pour le téléphone seulement.
 - **Prix affiché (E-35, E-37)** : le libellé complet « Prix de vente client HT, commission incluse » une fois par écran ; le total de l'offre en euros dit que la commission est dedans. Nuance E-04.
-- **Validation d'une offre (E-44)** : la coordination peut valider avant l'heure limite, mais la ferme garde la main jusqu'à l'heure limite ; une modification remet l'offre « à valider ». Conforme à F05-R03.
+- **Validation d'une offre (E-44)** : la coordination peut valider avant l'heure limite, mais la ferme garde la main jusqu'à l'heure limite ; une modification avec alerte remet l'offre « à valider » ; sans alerte, elle est validée sans personne (D-210). Conforme à F05-R03.
 - **Commandes de stock (E-18, E-19, T-02)** : bloc distinct dans « Mes commandes » de la ferme, avec réponse « Je livrerai », « Je livrerai une partie » (baisse seulement, motif obligatoire, avant l'heure limite, D-084) ou « Je ne peux pas », et rappel des horaires (14 h à 17 h, lundi ou jeudi, plateforme principale, à confirmer ; seule source : le pense-bête V3).
 - **Mot de la ferme (T-01)** : le champ « Un mot pour la coordination » de l'offre est toujours ouvert ; le mot remonte dans « ma journée » de la coordination (F05-R11, D-084).
 

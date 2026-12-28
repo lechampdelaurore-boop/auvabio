@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 (validation automatique des offres sans alerte, D-210)
+- docs/DECISIONS.md (D-210) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13) ; docs/cahier-des-charges/F05-offres-des-fermes.md (R03, R04, R07, R17, écran 3, T01, T03, T13 à T15), modele-des-donnees.md (OFF-04, OFF-06, OFF-07), exigences-maquette.md (E-44), plan-reprise-zandoly.md (ligne 9), scenarios/lot-05.md. Le code est dans le dépôt privé (PR 62). Aucune donnée réelle.
+
 ## 2026-12-28 (compte d'essai gardé sur l'appareil, D-209)
 - docs/DECISIONS.md (D-209) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13). Le code est dans le dépôt privé (PR 61). Aucune donnée réelle.
 
