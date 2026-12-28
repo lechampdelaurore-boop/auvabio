@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 (le Cageot se construit dans une copie du code d'OTF, D-218 précisée ; relance d'OTF)
+- docs/DECISIONS.md (D-218) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étapes 10 et 13.0) ; AGENTS.md (sécurité) ; docs/cooperation-otf/methode-preuve-de-concept.md ; docs/outils/ecart-otf-vente.md. Aucun code, aucune donnée réelle.
+
 ## 2026-12-28 (l'API d'OTF n'est plus la voie du Cageot, D-218)
 - AGENTS.md (sécurité ; « Travailler avec OTF », points 1 et 4) ; docs/ROADMAP.md (étape 10 fermée, § 2, § 3.10) ; docs/DECISIONS.md (D-218, renvois en D-024, D-092, D-105, D-129) ; docs/ETAT_DU_PROJET.md ; docs/cahier-des-charges-module-collectif.md ; docs/cahier-des-charges/ (questions Q-029, Q-051, Q-065, Q-066, F06, F09, F21, modèle des données) ; docs/cooperation-otf/ (README, méthode, questions du lot 14) ; docs/outils/ecart-otf-vente.md. Aucun code, aucune donnée réelle.
 

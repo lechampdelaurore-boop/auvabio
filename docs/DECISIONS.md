@@ -1974,12 +1974,13 @@ Le 18/12, François avait décidé de ne pas suivre les consignes d'OTF dans la 
 Raison : moins d'écrans à refaire pour la version finale, qui ne contournera pas le design system d'OTF (D-200) ; le code, lui, est jetable.
 Tranché par : François (28/12/2026, « Ses règles d'écran seulement »).
 
-## D-218 — L'API d'OTF n'est plus la voie du Cageot : nous modifions directement le code source d'OTF, avec son équipe (28/12/2026) — précise D-142, dépasse D-024, D-092, D-105 et D-129 pour le lien par l'API
+## D-218 — L'API d'OTF n'est plus la voie du Cageot : il se construit dans une copie du code d'OTF, puis l'intégration se fait avec son équipe (28/12/2026) — précise D-142, dépasse D-024, D-092, D-105 et D-129 pour le lien par l'API
 François, 28/12/2026 : l'histoire des API « n'est plus à jour » ; « nous allons directement modifier le code source d'OTF, en collaboration avec les gens d'OTF ». D-142 l'avait décidé le 18/12, mais plusieurs registres gardaient l'API au second plan et des demandes à faire à OTF.
+- **Précision de François, le même soir** : « on utilise une copie du code source, parce que le code source est libre », installée « sur un serveur d'essai ». Aujourd'hui, **le code d'OTF lui-même n'est pas touché** par le Cageot : tout se fait dans cette copie. L'intégration au code d'OTF viendra ensuite, avec son équipe (étapes 14 et 15).
 - **Étape 10 de la roadmap** : fermée. L'offre et l'abonnement de l'association passent à la sous-étape 14.4.
 - **Plus rien à demander à OTF** pour l'API : ni confirmation écrite de l'écriture, ni plafonds d'appels, ni accès pour un outil à part (Q-029, Q-051, Q-066, questions du lot 14).
 - **Chercher une réponse sur OTF** : son code d'abord, sa documentation ensuite.
-- **Ce qui ne change pas** : les routes que la preuve de concept ajoute à OTF pour l'assistant IA (D-179, D-182) sont du code dans OTF et restent ; « toute action existe aussi dans l'API » (F25, D-017) parle du Cageot lui-même ; l'accès à l'API de Socleo pour le secours de la vente (D-076) est un autre sujet.
+- **Ce qui ne change pas** : les routes que la preuve de concept ajoute à OTF pour l'assistant IA (D-179, D-182) sont du code ajouté à la copie d'OTF et restent ; « toute action existe aussi dans l'API » (F25, D-017) parle du Cageot lui-même ; l'accès à l'API de Socleo pour le secours de la vente (D-076) est un autre sujet.
 - **Sécurité** : les limites d'appel et la lecture seule restent écrites dans AGENTS.md comme garde-fou, tant que François n'a pas changé la règle 5 des instructions du projet. Une vraie structure d'OTF ne s'écrit toujours pas sans son accord, action par action.
 - **Historique** : les anciens textes sont marqués et datés, pas effacés.
 

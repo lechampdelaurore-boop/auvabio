@@ -22,7 +22,7 @@ Marques : **[F]** dit par François, d'après le rendez-vous ; **[C]** conclusio
 | Échanges avec OTF | courriels et messages, envoyés par François ; rien de public | un **dépôt GitHub privé d'OTF**, où notre Claude et le Claude d'OTF dédié à l'open source s'écrivent ; l'équipe d'OTF derrière lui (D-143) [F] |
 | Licence | cible « AGPL-3.0 ou ultérieure », à faire valider | **les règles d'OTF**, sans discussion (D-144) [F] |
 | Hébergement, sauvegardes, sécurité, astreinte | à notre charge, avec un budget à présenter au bureau | à terme portés par OTF ; ce qui reste à l'association se trie à l'étape 14 [C] |
-| Lien par l'API (étape 10) | le cœur du lien avec OTF | abandonné depuis le 28/12/2026 (D-218) : tout se fait dans le code source d'OTF |
+| Lien par l'API (étape 10) | le cœur du lien avec OTF | abandonné depuis le 28/12/2026 (D-218) : tout se fait dans la copie du code d'OTF, puis dans son code avec son équipe |
 | Contributions par le parcours public (étape 12) | la seule porte d'entrée dans le code d'OTF | remplacées par le travail commun sur le dépôt privé |
 
 Trois conséquences moins visibles [C] :
@@ -39,7 +39,7 @@ Trois conséquences moins visibles [C] :
 | | les volets A et B : kit de l'employé de la coordination, procédures, fiches, recopie Zandoly → Socleo | Zandoly et Socleo restent en service plus longtemps |
 | **Refait dans la technique d'OTF** | les écrans et les règles déjà codés dans `logiciel/` (lots 0 à 13) | « c'est à nous de le faire » [F] ; on s'appuie d'abord sur ce qu'OTF a déjà (comptes, produits, clients, ventes) |
 | | l'écriture des données reprises de Zandoly | sa cible devient la base d'OTF ; à revoir à l'étape 14, à faire à l'étape 16 |
-| **Arrêté** (étape 10 fermée le 28/12/2026, D-218) | le lien par l'API : sous-étapes 10.1 à 10.4, et la structure de test que François devait créer | le Cageot entre dans le code source d'OTF |
+| **Arrêté** (étape 10 fermée le 28/12/2026, D-218) | le lien par l'API : sous-étapes 10.1 à 10.4, et la structure de test que François devait créer | le Cageot se construit dans une copie du code d'OTF, puis entre dans son code avec son équipe |
 | | les contributions une à une par le parcours public (étape 12) | remplacées par le travail commun |
 | | les nouveaux lots dans `logiciel/`, dont les écrans du lot 14 ; l'hébergement et la mise en service du Cageot actuel | arrêtés : le code actuel n'est pas mis en service (D-151) |
 | | le lot 15 (factures des fermes) | fait par OTF [F] |
