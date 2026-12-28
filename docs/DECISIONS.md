@@ -1930,3 +1930,15 @@ François a demandé une relance automatique des fermes qui n'ont pas répondu, 
 
 Raison : la coordination n'appelle plus que les fermes qui n'ont vraiment pas répondu.
 Tranché par : François (28/12/2026, « Ok, on valide », puis les jours fériés et la semaine à part) ; Claude pour les heures des offres, « Rien à offrir » et la façon de faire.
+
+## D-214 — Un second jeu d'essai, la semaine à problèmes, à côté de la semaine normale (28/12/2026) — complète D-157
+François a demandé, après un retour de la coordination, un jeu d'essai qui montre les cas anormaux, pour les essayer avant que le Cageot devienne un vrai logiciel.
+- **La semaine normale ne change pas.** Le testeur choisit entre deux onglets avant de choisir son compte. Les deux jeux sont inventés, séparés, et suivent la date.
+- **44 cas prêts**, rangés par thème dans la page « Les cas à essayer » : offres (12), commandes et répartition (10), jours fériés et dates (6), tournées (3), livraison (8), stock (5). Un bouton ouvre chaque cas avec le bon compte.
+- **18 cas à provoquer** soi-même, que des données ne peuvent pas préparer : camion en panne, réseau coupé, deux personnes sur la même demande, mauvais client livré.
+- **Un défaut corrigé en construisant le jeu** (dépôt privé, PR 67) : une heure limite qui tombe un dimanche ou un jour férié s'avance toujours. Elle pouvait reculer jusqu'après la livraison des fermes.
+- **Recette** : les 62 cas joués le 28/12/2026 sur une copie locale, en données inventées. 45 cas se passent comme attendu ; 17 montrent un manque (9 des 44 cas prêts, 8 des 18 à provoquer). La liste des améliorations attend le tri de François ; rien n'est codé avant.
+- **Limites** : ni vrai téléphone ni impression ; pas de bouton pour remettre le jeu à neuf ; dans les deux jeux, créer un client dans OTF demande d'abord que l'administration confirme le pays de la structure.
+
+Raison : un cas anormal coûte moins cher à corriger dans la preuve de concept que dans le vrai logiciel.
+Tranché par : François (28/12/2026, le second jeu et la recette de tous les cas) ; Claude pour le choix des cas et leur présentation.
