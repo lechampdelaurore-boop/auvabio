@@ -1891,3 +1891,16 @@ François a demandé des seuils pour que la coordination ne valide plus toutes l
 
 Raison : la coordination garde son temps pour les quantités qui sortent de l'ordinaire.
 Tranché par : François (28/12/2026, seuils proposés, « on passe de 20 à 10 colis » pour un produit nouveau ; le reste de la proposition compris comme accepté) ; Claude pour les cas particuliers.
+
+## D-211 — Les fermes confirment les commandes de certains clients (28/12/2026) — complète D-084, D-122 et D-169
+François a demandé que la commande de quelques clients, qui achètent en grosse quantité, marche comme une commande de stock : la ferme a l'obligation de répondre « Je livrerai », « Je livrerai une partie » ou « Je ne peux pas ».
+- **Liste des clients** : un réglage tenu par la coordination. Aucun nom dans le programme ni dans ce dépôt.
+- **Demande aux fermes** : le Cageot compte ce que le stock ne sert pas et propose une part à chaque ferme, selon la règle de la répartition ; la coordination corrige, puis envoie. Rien ne part tout seul.
+- **Heure limite** : celle des commandes de stock, le lendemain à 12 h. Si ce jour tombe un samedi ou un dimanche, elle passe au **lundi à 12 h**. La coordination peut en donner une autre avant l'envoi. Les commandes de stock gardent leur règle.
+- **Ce que la ferme promet** sert ce client avant toute autre source, et lui seul. Sans réponse à l'heure limite, rien ne compte : les colis sont à demander ailleurs.
+- **L'offre du jour comprend ces colis** : la répartition n'en propose aux autres clients que le reste, et rien d'une ferme qui a baissé sa réponse ou refusé.
+- **Hors du stock** : ce qui est promis pour un client n'entre ni dans le stock à venir, ni dans l'aide aux entrées, ni dans le disponible de la mercuriale.
+- **Limites** (dépôt privé, PR 63, une migration) : la ferme lit le nom du client ; ces colis ne sont pas répétés sur le bon de commande, comme ceux d'une commande de stock ; aucun message ne part, la relance des fermes sans réponse est un travail à part.
+
+Raison : sur une grosse commande, une ferme qui ne livre pas ne se remplace pas au dernier moment.
+Tranché par : François (28/12/2026) pour la demande et pour le lundi à 12 h ; Claude pour la façon de faire.
