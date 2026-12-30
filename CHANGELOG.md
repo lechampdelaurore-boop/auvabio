@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-30 (auteur des commits destinés à OTF, D-221)
+- AGENTS.md (« Travailler avec OTF », point 8) ; docs/DECISIONS.md (D-221, complément de D-200) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
+
 ## 2026-12-28 (seize améliorations issues de la semaine à problèmes, D-220)
 - docs/DECISIONS.md (D-220, D-214 mise à jour) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13) ; docs/cooperation-otf/jeu-invente-groupement.md (§ 9). Le code est dans le dépôt privé (PR 70, 71 et 73 à 86). Aucune donnée réelle.
 
