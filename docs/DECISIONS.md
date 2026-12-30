@@ -1769,6 +1769,8 @@ Tranché par : OTF (21/12/2026), consigné à la demande de François.
 
 **Complément (22/12/2026)** : François a ouvert le 21/12 la pull request du correctif du message rouge sur le dépôt public d'OTF (n° 2). Elle attend la relecture d'OTF.
 
+**Complément (30/12/2026)** : OTF a fusionné cette pull request le 28/12/2026. L'auteur de son commit était faux : voir D-221.
+
 ## D-201 — Opus 5.6 remplace Opus 5.5 dans les réglages en vigueur (22/12/2026) — complète D-037 et D-039 — complétée par D-204 (Sonnet)
 Tout réglage « Opus 5.5 · Élevé » de la roadmap devient « Opus 5.6 · Élevé » : la colonne « Modèle · effort » du tableau, le partage des rôles (§ 3) et la ligne « Réglage » de chaque étape. AGENTS.md (point 3 bis) et la règle PC-14 de la méthode de la preuve de concept suivent.
 - **Ne change pas** : l'effort (Élevé), le partage des rôles entre Opus et Sonnet, et les étapes réglées sur Sonnet 5.5 · Moyen (2, 3, 6 et 7), dont la demande ne parle pas.
@@ -2010,3 +2012,13 @@ La recette des 62 cas a donné 20 améliorations, classées par importance. Fran
 
 Raison : corriger maintenant ce que la recette a montré, sans attendre que la coordination le redécouvre.
 Tranché par : François (28/12/2026, les points 1 à 16) ; Claude pour la forme des écrans.
+
+## D-221 — Les commits destinés à OTF portent le compte GitHub de François, contrôlé avant l'envoi (30/12/2026) — complète D-200
+Le développeur d'OTF a signalé que le commit du correctif du message rouge (6d36d98, fusionné le 28/12/2026) porte l'auteur « x » et l'adresse « x@x ». GitHub reconnaît un auteur à sa seule adresse : il affiche donc, parmi les contributeurs d'OTF, un compte inconnu, sans rapport avec nous.
+- **Cause** : une erreur de Claude, pas un réglage du poste de François. Un commit d'essai avait été fait sous une identité provisoire, puis repris avec `git commit --amend`, qui change le valideur mais garde l'auteur. L'auteur n'avait pas été relu avant l'envoi.
+- **Ce commit reste tel quel**, comme le conseille OTF : le corriger réécrirait son historique public.
+- **Recherche** : aucun autre commit sous cette identité dans les branches de nos deux dépôts, lues le 30/12/2026. Le fichier de sauvegarde du correctif, hors dépôt, la portait aussi : corrigé.
+- **Règle** : identité à régler et contrôle à faire avant tout envoi, dans AGENTS.md (« Travailler avec OTF », point 8). Dans nos dépôts, les commits de Claude restent signés Claude.
+
+Raison : une contribution chez OTF doit porter le nom de la personne qui l'envoie.
+Tranché par : François (30/12/2026, « règle le problème ») ; Claude pour la forme du contrôle.
