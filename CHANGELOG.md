@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-30 (remise à niveau sur la version d'OTF du 30/12 préparée à part, D-222 complétée)
+- docs/DECISIONS.md (D-222) ; docs/ETAT_DU_PROJET.md. Le code est dans le dépôt privé (PR 87, non fusionnée). Aucune donnée réelle.
+
 ## 2026-12-30 (remise à niveau sur la version d'OTF du 30/12 : on attend la réponse d'OTF, D-222 complétée)
 - docs/DECISIONS.md (D-222, décision de François) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
 
