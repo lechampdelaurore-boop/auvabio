@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-30 (étude avant la remise à niveau sur la version d'OTF du 30/12, D-222)
+- docs/DECISIONS.md (D-222) ; docs/ETAT_DU_PROJET.md ; docs/cooperation-otf/methode-preuve-de-concept.md (PC-01, renvoi à D-222). Aucun code, aucune donnée réelle.
+
 ## 2026-12-30 (auteur des commits destinés à OTF, D-221)
 - AGENTS.md (« Travailler avec OTF », point 8) ; docs/DECISIONS.md (D-221, complément de D-200) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
 

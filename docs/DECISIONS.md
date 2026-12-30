@@ -2022,3 +2022,18 @@ Le développeur d'OTF a signalé que le commit du correctif du message rouge (6d
 
 Raison : une contribution chez OTF doit porter le nom de la personne qui l'envoie.
 Tranché par : François (30/12/2026, « règle le problème ») ; Claude pour la forme du contrôle.
+
+## D-222 — Remise à niveau sur la version d'OTF du 30/12/2026 : étude préliminaire et méthode (30/12/2026) — complète D-149 (règle PC-01) et D-157
+OTF a publié le 30/12/2026 une nouvelle version de son code (« Export du 2026-12-30 », commit `9059839` de son dépôt public, lu le jour même). Elle contient le correctif du message rouge (D-200, D-221). Notre copie part toujours de la version du 16/12/2026. François a demandé une étude avant toute remise à niveau, et un point à transmettre à l'assistant du développeur d'OTF. L'étude est faite sur une copie locale jetable, en données de démonstration et en données inventées. Rien n'est appliqué au dépôt privé ni au serveur d'essai.
+- **Écart mesuré** : 6 762 fichiers changés chez OTF en deux semaines ; 67 scripts de migration ajoutés, dont 8 sans retour possible.
+- **Fusion** : 5 conflits courts, sur nos 17 fichiers d'OTF modifiés. Chacun se résout en prenant la version d'OTF, puis en y remettant nos lignes.
+- **Base** : la commande de remise à niveau d'OTF (`data/upgrade`) s'arrête sur une erreur, sur le code d'OTF seul comme sur notre copie. Un contournement est vérifié : jouer d'abord, seul, un des scripts de migration. Le défaut est décrit dans le point pour OTF.
+- **Tests** : 33 classes de tests du Cageot sur 33 sans échec, avant et après. L'essai complet d'OTF (`dev/try`) refuse 8 points de notre code, par des contrôles nouveaux dans cette version ; son contrôle des appels ne refuse rien.
+- **Non vérifié** : les écrans dans un navigateur ; l'essai sous Docker.
+- **Méthode retenue pour toute remise à niveau** (précise PC-01) : 1) lire le journal des versions d'OTF et la liste de ses migrations ; 2) avancer `otf-amont` jusqu'à la nouvelle version, sans rien y ajouter ; 3) fusionner dans une branche tirée de `main`, la version d'OTF d'abord, nos lignes ensuite ; 4) répéter sur une copie jetable, depuis une base dans l'état du serveur d'essai, après sauvegarde ; 5) contrôler : tests du Cageot, contrôles d'OTF, puis les écrans à 390, 768 et 1280 px ; 6) une PR pour la fusion seule, puis une PR par correction de notre code ; 7) le serveur d'essai en dernier, après sauvegarde, avec un retour arrière prévu.
+- **Point pour OTF** : sept remarques sur sa méthode de mise à jour, notre méthode, trois questions. Il est tenu hors dépôt ; François le transmet lui-même (AGENTS.md, « Travailler avec OTF », point 5).
+- **Reste à décider par François** : lancer la remise à niveau tout de suite sans toucher au serveur d'essai, attendre la réponse d'OTF, ou tout faire d'un coup.
+- Étude faite en Fable 5.2 · Élevé, réglage demandé par François pour ce travail.
+
+Raison : plus la copie prend de retard, plus l'écart est long à rattraper (risque n° 8 de la méthode de la preuve de concept) ; une remise à niveau mal faite casserait le serveur d'essai des testeurs.
+Tranché par : François pour l'étude (30/12/2026) ; Claude pour la méthode, d'après la règle 4 du projet, que François peut revoir ; le lancement reste à François.
