@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-31 (canal avec OTF ouvert, trois sujets posés, D-223)
+- docs/DECISIONS.md (D-223, compléments de D-143 et D-157) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étapes 13 et 14, sous-étape 13.0 terminée) ; docs/cooperation-otf/ (canal-github-otf.md, methode-preuve-de-concept.md, table-correspondance-otf.md, code-otf-libre.md) ; docs/cahier-des-charges/questions-ouvertes.md (Q-075) ; AGENTS.md (« Travailler avec OTF », point 5). Aucun code, aucune donnée réelle.
+
 ## 2026-12-30 (version d'OTF du 30/12 fusionnée et installée sur le serveur d'essai, D-222 complétée)
 - docs/DECISIONS.md (D-222) ; docs/ETAT_DU_PROJET.md. Le code est dans le dépôt privé (PR 87, fusionnée). Aucune donnée réelle.
 

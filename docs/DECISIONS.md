@@ -1139,6 +1139,7 @@ Tranché par : François et le développeur d'OTF (rendez-vous du 18/12/2026) ; 
 Raison : demande de François ; un canal écrit unique évite les pertes d'information ; un dépôt privé protège ce qui ne doit pas aller au dépôt public.
 Tranché par : François (18/12/2026 : canal, dépôt privé d'OTF, interlocuteur) ; règles détaillées proposées par Claude d'après le modèle de François.
 **Complément du 18/12/2026 (D-149)** : règles du modèle de François qui manquaient ajoutées à canal-github-otf.md (nommer chaque chose par son numéro et par son dépôt, une PR par sujet, mise à jour par fusion, répondre vite, qui fusionne, droit d'écriture, par où commencer, premiers sujets).
+**Complément du 31/12/2026 (D-223)** : le canal est ouvert ; l'accès passe par l'outil `gh` sur l'ordinateur de François, et non par les réglages du projet.
 
 ## D-144 — Licence : on suit les règles d'OTF (18/12/2026)
 - **François, 18/12/2026**, sur les questions de licence posées au développeur d'OTF : « on fait comme OTF le dit, on respecte leurs règles, et c'est très bien comme ça ».
@@ -1281,6 +1282,7 @@ François, 19/12/2026, en attendant la réponse d'OTF et la livraison du serveur
 - **Serveur d'essai** : il suit la branche `main` du dépôt privé ; mise à jour par Claude après chaque lot fusionné, ou par François sur demande ; les noms du domaine d'essai ne sont adaptés que sur le serveur, jamais committés dans les fichiers d'OTF.
 Raison : avancer la préparation pendant l'attente, sans rien engager avec OTF ; rien à défaire si OTF propose son propre dépôt.
 Tranché par : François (19/12/2026) ; méthode par Claude.
+**Complément du 31/12/2026 (D-223)** : OTF a ouvert son dépôt, mais les droits reçus ne permettent pas d'y déposer des fichiers. La copie reste dans le dépôt privé de François.
 
 ## D-158 — Recopie de la mercuriale : même référence dans Zandoly et Socleo ; fichier d'import réduit possible (19/12/2026) — complète D-156
 François s'est connecté lui-même à Socleo dans le navigateur intégré (19/12/2026), avec un compte de l'association qui n'est pas celui de la coordination ; Claude a lu en lecture seule l'aide intégrée et la liste des produits (seul geste : un filtre d'affichage).
@@ -2044,3 +2046,17 @@ OTF a publié le 30/12/2026 une nouvelle version de son code (« Export du 2026-
 
 Raison : plus la copie prend de retard, plus l'écart est long à rattraper (risque n° 8 de la méthode de la preuve de concept) ; une remise à niveau mal faite casserait le serveur d'essai des testeurs.
 Tranché par : François pour l'étude (30/12/2026) ; Claude pour la méthode, d'après la règle 4 du projet, que François peut revoir ; le lancement reste à François.
+
+## D-223 — Le canal avec OTF est ouvert ; accès par l'ordinateur de François, messages techniques envoyés sans relecture préalable (31/12/2026) — complète D-143 et D-157
+OTF a ouvert son dépôt privé et François a accepté l'invitation le 31/12/2026. Le même jour, trois sujets y sont ouverts depuis son compte GitHub.
+- **Accès** : par l'outil `gh`, sur l'ordinateur de François, déjà connecté à son compte. L'accès par les réglages du projet, prévu par D-143, n'est pas possible : OTF a choisi l'outil `gh` et n'ajoute pas l'application GitHub de Claude à son organisation. Un fil dans le nuage ne lit donc pas le canal ; il faut un fil qui travaille sur cet ordinateur, allumé.
+- **Droits** : lire, et ouvrir ou commenter un sujet. Pas de dépôt de fichiers ni de branche.
+- **Conséquence pour D-157** : le transfert de notre copie du code dans le dépôt d'OTF n'est pas possible avec ces droits. Elle reste dans le dépôt privé de François (Q-075).
+- **Les trois sujets** : 1) présentation du Cageot, et façon dont l'équipe veut lire notre code ; 2) forme de la ferme d'origine sur une ligne de vente (A-06) ; 3) défaut d'écriture de fichiers dans l'installation Docker d'OTF.
+- **Réponses au 31/12/2026** : l'agent automatique d'OTF a répondu aux trois sujets sans rien trancher. Il a transmis les questions à l'équipe, sans date. Ses réponses n'engagent pas l'équipe.
+- **La forme actuelle reste provisoire** : une table d'attribution à nous relie la ligne de vente, la ferme et la quantité. Elle s'adaptera à la réponse de l'équipe.
+- **Messages techniques** : François, 31/12/2026, à propos des brouillons des sujets 2 et 3 : « Envoie les brouillons sans me les montrer, démerde-toi. » Lecture retenue par Claude : les messages techniques partent sans lui être montrés, et il en est prévenu en une ligne. Attendent toujours son accord écrit : le dossier de relecture, tout engagement, toute question métier, toute donnée réelle.
+- **Reste à faire** : mettre à jour le dossier de relecture, qui décrit la version du 23/12/2026 et ne parle pas de la remise à niveau du 30/12/2026 (D-222) ; puis demander à François son accord pour l'envoyer.
+
+Raison : le canal décidé le 18/12/2026 existe, avec un accès et des droits différents de ceux prévus.
+Tranché par : OTF pour l'accès et les droits ; François pour les envois (31/12/2026) ; Claude pour la lecture de sa phrase, que François peut revoir.
