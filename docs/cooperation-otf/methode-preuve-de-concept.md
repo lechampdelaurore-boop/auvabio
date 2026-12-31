@@ -128,7 +128,7 @@ Fiches qui ne sont pas dans la preuve de concept [C] :
 | F24 (journal, alertes, exports), F25 (API et assistant IA) | ce qu'OTF a déjà (export, API, connecteur pour assistant IA) ; écarts listés en 13.0, tranchés à l'étape 14 |
 
 ## 7. Le canal, en pratique
-Les règles du canal sont dans [canal-github-otf.md](canal-github-otf.md). Sujets à y ouvrir, dans l'ordre [C] :
+Les règles du canal sont dans [canal-github-otf.md](canal-github-otf.md). Sujets à y ouvrir, dans l'ordre [C] ; **les points 1 à 3 sont ouverts depuis le 31/12/2026** (D-223), la réponse de l'équipe d'OTF est attendue :
 1. **Se présenter et s'entendre sur la forme** (technique, Claude seul) : qui écrit, comment numéroter les décisions, où vit la copie, qui fusionne quoi, si une note par lot convient.
 2. **Le point de rencontre avec la facturation des fermes** (technique, Claude seul, à partir de l'exemple fictif) : la ferme d'origine sur la ligne de vente.
 3. **Ce qui aide OTF dès maintenant** : nos règles, scénarios et maquettes sont publics ; lui dire où ils sont.
@@ -162,12 +162,12 @@ Avant chaque question, vérifier qu'elle n'a pas déjà sa réponse dans la docu
 | 12 | Le serveur d'essai est ouvert à tous par erreur, ou reçoit une donnée réelle | accès verrouillé, données inventées seulement, secrets saisis par François (§ 5 bis) |
 
 ## 10. Qui attend quoi
-- **OTF** : ouvrir le dépôt privé et envoyer la façon de s'y connecter ; faire la facturation au nom des fermes ; dire s'il a un serveur d'essai (§ 5 bis).
-- **François** : si OTF n'a pas de serveur d'essai (question envoyée le 18/12/2026), louer un petit serveur (§ 5 bis) ; à l'arrivée du fichier d'OTF, le lire, ajouter le dépôt au projet et dire où vit la copie (Q-075) ; confirmer l'ordre des lots. Fait le 18/12/2026 au soir : réponse à Q-076 (D-151) ; instructions du projet mises à jour (§ 12).
+- **OTF** : dépôt privé ouvert le 31/12/2026 (D-223) ; répondre aux trois sujets ; faire la facturation au nom des fermes ; dire s'il a un serveur d'essai (§ 5 bis).
+- **François** : si OTF n'a pas de serveur d'essai (question envoyée le 18/12/2026), louer un petit serveur (§ 5 bis) ; accès au dépôt d'OTF : fait le 31/12/2026 (D-223) ; confirmer l'ordre des lots. Fait le 18/12/2026 au soir : réponse à Q-076 (D-151) ; instructions du projet mises à jour (§ 12).
 - **Claude** : rien à coder avant ces réponses. La table de correspondance (13.0) : première version faite le 18/12/2026, à la demande de François ([table-correspondance-otf.md](table-correspondance-otf.md), D-154).
 
 ## 11. Ce qui n'est pas décidé
-- Où vit la copie (Q-075) : **réglé le 19/12/2026** (D-157), dépôt privé de secours de François, transféré chez OTF s'il ouvre le sien. Q-076 est répondue : le code actuel n'est pas mis en service (D-151).
+- Où vit la copie (Q-075) : **réglé le 19/12/2026** (D-157), dépôt privé de secours de François ; elle y reste, car les droits reçus le 31/12/2026 sur le dépôt d'OTF ne permettent pas d'y déposer des fichiers (D-223). Q-076 est répondue : le code actuel n'est pas mis en service (D-151).
 - Qui fournit le serveur d'essai, OTF ou une location ; son prix ; son nom de domaine (§ 5 bis).
 - Ce que veut dire « utilisable à 100 % » (D-151) : la liste des fonctions de Zandoly et de Socleo que Le Cageot doit couvrir avant la bascule ; à écrire à l'étape 14 [C]. **Première version écrite le 19/12/2026** (D-161, [../cahier-des-charges/utilisable-a-100.md](../cahier-des-charges/utilisable-a-100.md)) ; reste à la relire avec OTF (14.2) et à confirmer 12 usages.
 - Le partage du travail avec OTF, qui maintient quoi, la propriété et une éventuelle rémunération (D-029, D-030) : étape 14.
