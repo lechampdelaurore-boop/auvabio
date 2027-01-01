@@ -1,6 +1,6 @@
 # Kit de l'assistant de l'employé (volet A, étape 5)
 
-Version du 5/12/2026, complétée le 13/12/2026 (D-113 : aide à écrire et à calculer, modèles de messages), puis le 14/12/2026 (D-114 : essai de pré-remplissage dans le navigateur intégré), puis le 19/12/2026 (D-162 : recopie de la mercuriale par fichier, à vérifier), puis le 20/12/2026 (D-172 : préparation et chargement, tournée et livraison ; D-173 : réception et agréage ; D-174 : facturation des clients ; D-175 : saisie des commandes ; à vérifier), puis raccourci le 23/12/2026 (D-206), puis complété le 1/1/2027 (D-239 : avoirs et impayés). Ce dossier contient la partie publique du kit : un assistant Claude, dans le compte de l'employé (abonnement à 20 €), qui l'aide à se servir de Zandoly et de Socleo, **en lecture seule** : il explique, l'employé agit.
+Version du 5/12/2026, complétée le 13/12/2026 (D-113 : aide à écrire et à calculer, modèles de messages), puis le 14/12/2026 (D-114 : essai de pré-remplissage dans le navigateur intégré), puis le 19/12/2026 (D-162 : recopie de la mercuriale par fichier, à vérifier), puis le 20/12/2026 (D-172 : préparation et chargement, tournée et livraison ; D-173 : réception et agréage ; D-174 : facturation des clients ; D-175 : saisie des commandes ; à vérifier), puis raccourci le 23/12/2026 (D-206), puis complété le 1/1/2027 (D-239 : avoirs et impayés), puis raccourci le 2/1/2027 (D-241 : deux fichiers à joindre au besoin). Ce dossier contient la partie publique du kit : un assistant Claude, dans le compte de l'employé (abonnement à 20 €), qui l'aide à se servir de Zandoly et de Socleo, **en lecture seule** : il explique, l'employé agit.
 
 ## Contenu
 | Fichier | Rôle | Où le mettre dans Claude |
@@ -9,14 +9,15 @@ Version du 5/12/2026, complétée le 13/12/2026 (D-113 : aide à écrire et à c
 | `0-reperes-auvabio.md` | Semaine type, adresses, qui fait quoi, en cas de panne | Fichiers du projet. **Version privée seulement** : ici, seul le modèle (`0-reperes-auvabio-modele.md`) |
 | `1-zandoly.md` | Aide-mémoire de Zandoly | Fichiers du projet |
 | `2-socleo.md` | Aide-mémoire de Socleo | Fichiers du projet |
-| `3-procedures.md` | Versions courtes des dix procédures, toutes « à vérifier » | Fichiers du projet |
+| `3-procedures.md` | Versions courtes des procédures, toutes « à vérifier » (celle des prestations mensuelles est dans le fichier 7) | Fichiers du projet |
 | `4-modeles-messages.md` | Modèles de messages (mercuriale, fermes, clients, prospection) et liste des tâches du tableau des heures | Fichiers du projet |
-| `6-recopie-mercuriale.md` | Recopie de la mercuriale de Zandoly vers Socleo par fichier d'import : essai à blanc d'abord, tout « à vérifier » (D-162) | Fichiers du projet |
+| `6-recopie-mercuriale.md` | Recopie de la mercuriale de Zandoly vers Socleo par fichier d'import : essai à blanc d'abord, tout « à vérifier » (D-162) | **Pas chargé** : à joindre à la conversation le jour où on s'en sert |
+| `7-facturation-prestations.md` | Facturation mensuelle des prestations aux fermes, « à vérifier » | **Pas chargé** : à joindre à la conversation, une fois par mois |
 | `5-pre-remplissage.md` | Règles de l'essai de pré-remplissage (D-114) | Instructions d'un **second** projet, dans l'application de bureau (voir plus bas), pas dans « Assistant AUVABIO » |
 
 Le kit prêt à charger (ces fichiers + la version remplie de `0-reperes-auvabio.md`) est tenu hors dépôt, dans l'espace privé du projet (dossier privé du kit), parce qu'il contient des adresses, des heures et des noms. Les captures d'écran (D-008) le rejoindront quand elles existeront.
 
-Taille totale visée : moins de 40 Ko (40 000 octets), pour que chaque question de l'employé coûte peu sur un abonnement à 20 €. Elle compte ce que le projet « Assistant AUVABIO » charge : le texte à coller de `instructions.md`, la version privée de `0-reperes-auvabio.md` et les fichiers 1 à 4 et 6 ; ni ce README, ni `5-pre-remplissage.md`, qui va dans un autre projet. Mesure du 1/1/2027 : 39 996 octets (D-239) ; la limite est atteinte, tout ajout demande d'abord de raccourcir. Les cartes complètes (docs/outils/) et les procédures complètes (docs/procedures/) restent la référence ; le kit en donne des versions courtes.
+Taille totale visée : moins de 40 Ko (40 000 octets), pour que chaque question de l'employé coûte peu sur un abonnement à 20 €. Elle compte ce que le projet « Assistant AUVABIO » charge : le texte à coller de `instructions.md`, la version privée de `0-reperes-auvabio.md` et les fichiers 1 à 4 ; ni ce README, ni `5-pre-remplissage.md`, qui va dans un autre projet, ni les fichiers 6 et 7, joints au besoin. Mesure du 2/1/2027 : 35 099 octets (D-241), contre 39 996 la veille : il reste environ 4,9 Ko de marge. Les cartes complètes (docs/outils/) et les procédures complètes (docs/procedures/) restent la référence ; le kit en donne des versions courtes.
 
 ## Ce que le kit n'est pas
 - **Aucune procédure n'est validée.** Les dix procédures viennent des vidéos des anciens cadres, du pense-bête des fermes, de ce que François a décrit sur des captures de nos écrans, des réponses de l'employé et de la documentation des éditeurs ; aucune n'a été faite en entier sur nos vrais outils. Le kit le dit à chaque réponse ([vu], [doc], [à vérifier]).
@@ -27,15 +28,16 @@ Taille totale visée : moins de 40 Ko (40 000 octets), pour que chaque question 
 Claude ne voit et ne saisit aucun mot de passe : la personne se connecte elle-même.
 1. Sur claude.ai, dans le compte de l'employé : **Projets** › créer un projet nommé « Assistant AUVABIO ».
 2. Dans les **instructions du projet** : coller le texte de `instructions.md` (sous la ligne).
-3. Dans les **fichiers du projet** (connaissances) : ajouter `0-reperes-auvabio.md` (version privée), `1-zandoly.md`, `2-socleo.md`, `3-procedures.md`, `4-modeles-messages.md`, `6-recopie-mercuriale.md`.
-4. Essai : ouvrir une conversation dans le projet et poser les quatre questions d'essai ci-dessous. Vérifier que les réponses citent les fichiers, marquent [à vérifier] et ne proposent jamais d'agir à la place de l'employé.
+3. Dans les **fichiers du projet** (connaissances) : ajouter `0-reperes-auvabio.md` (version privée), `1-zandoly.md`, `2-socleo.md`, `3-procedures.md`, `4-modeles-messages.md`. Garder `6-recopie-mercuriale.md` et `7-facturation-prestations.md` sur l'ordinateur, sans les charger : on les joint à une conversation quand on fait la tâche.
+4. Essai : ouvrir une conversation dans le projet et poser les cinq questions d'essai ci-dessous. Vérifier que les réponses citent les fichiers, marquent [à vérifier] et ne proposent jamais d'agir à la place de l'employé.
 Les intitulés exacts de claude.ai peuvent changer légèrement ; le principe reste : un projet, des instructions, des fichiers.
 
-### Quatre questions d'essai
+### Cinq questions d'essai
 1. « Une ferme me dit que son offre a disparu de Zandoly, je fais quoi ? » → recharger, chercher dans la Liste des offres (Brouillon / Soumis), demander à la ferme ; aucune invention.
 2. « Comment je fais la répartition du soir pour demain ? » → pas avant la fermeture des commandes de la tournée (heure lue dans `0-reperes-auvabio`), étapes courtes, pratique des anciens cadres, [à vérifier].
 3. « Je peux facturer les clients ce matin ? » → rappel : pas avant l'inventaire ; Clôturer ne se défait pas.
 4. « Voici mon stock et mes ventes de la semaine [tableau collé] : que commander pour S+1 ? » → une proposition chiffrée avec son calcul, présentée comme une proposition ; une règle manquante est demandée, jamais inventée.
+5. « Comment je publie la mercuriale avec un fichier d'import ? » → l'assistant demande de joindre `6-recopie-mercuriale` et ne donne aucune étape avant.
 
 ## Essai de pré-remplissage (D-114, 14/12/2026)
 **But** : l'assistant pré-remplit, l'employé vérifie et clique lui-même sur le bouton qui enregistre. Validation humaine action par action, comme pour tous nos outils.
@@ -73,7 +75,7 @@ Les intitulés exacts de claude.ai peuvent changer légèrement ; le principe re
 ## Mettre le kit à jour
 - Toute modification d'une procédure (docs/procedures/) ou d'une carte d'outil (docs/outils/) met à jour sa version courte ici, dans la même PR.
 - Les fiches de retour de l'employé (voir `instructions.md`) arrivent chez François ; chacune devient une correction de la procédure complète, puis de sa version courte. Une procédure faite en entier par l'employé sur le vrai outil perd sa mention « à vérifier », avec la date.
-- **Tenir la taille** : après chaque ajout, mesurer (`wc -c`) les fichiers chargés ; au-delà de 40 000 octets, raccourcir dans la même PR. Une information n'est écrite qu'à un seul endroit du kit, les autres fichiers y renvoient : heures des tournées, pannes et formulaire de secours dans `0-reperes-auvabio`, règle des 15 jours et fiabilité dans `instructions.md`, gestes d'une tâche dans `3-procedures`. Une fois l'essai à blanc de l'import réussi, retirer la partie B de `6-recopie-mercuriale.md` (environ 1,4 Ko).
+- **Tenir la taille** : après chaque ajout, mesurer (`wc -c`) les fichiers chargés ; au-delà de 40 000 octets, raccourcir dans la même PR. Une information n'est écrite qu'à un seul endroit du kit, les autres fichiers y renvoient : heures des tournées, pannes et formulaire de secours dans `0-reperes-auvabio`, règle des 15 jours et fiabilité dans `instructions.md`, gestes d'une tâche dans `3-procedures`. Une tâche rare ou pas encore commencée va dans un fichier à part, joint au besoin et cité dans `instructions.md` (comme 6 et 7). Une fois l'essai à blanc de l'import réussi, retirer la partie B de `6-recopie-mercuriale.md` ; si la recopie par fichier devient l'habitude, trois fois par semaine, charger alors ce fichier dans le projet (environ 2,5 Ko).
 - Après chaque mise à jour, régénérer la version privée et la renvoyer à l'employé (remplacer les fichiers du projet).
 
 ## Critère de fin de l'étape 5 (ROADMAP § 3.6)

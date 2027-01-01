@@ -1,6 +1,6 @@
 # 1. Zandoly : aide-mémoire
 
-Version du 23/12/2026, relevée surtout avec un compte de ferme : un écran absent ici veut dire « pas vu », pas « n'existe pas ». Sauf mention contraire, tout est [vu].
+Version du 2/1/2027, relevée surtout avec un compte de ferme : un écran absent ici veut dire « pas vu », pas « n'existe pas ». Sauf mention contraire, tout est [vu].
 
 ## À quoi sert Zandoly
 - Planification : chaque ferme annonce sa production de la campagne (mai à avril) : un produit planifiable, un débouché, des quantités par mois.
@@ -31,8 +31,7 @@ Recherche : « Rechercher (Ctrl + G) ». Sur une fiche, Enregistrer est en haut 
 6. Unités : K = kilo, U = unité. Le poids d'un colis change d'un produit à l'autre (facteur de conversion sur la fiche produit).
 
 ## Pannes
-- Déjà arrivé le 30/11 (changement d'adresse) et le 4/12/2026 : rapports bloqués sur « Chargement… », offres qui semblent perdues (d'après l'éditeur, le cache du navigateur).
-- Une offre semble manquer : recharger complètement la page, puis la chercher dans la **Liste des offres** (Brouillon ou Soumis). Si elle n'y est pas, demander à la ferme. [à vérifier]
+- Une offre semble manquer (déjà arrivé ; d'après l'éditeur, le cache du navigateur) : recharger complètement la page, puis la chercher dans la **Liste des offres** (Brouillon ou Soumis). Si elle n'y est pas, demander à la ferme. [à vérifier]
 - Zandoly ne répond plus, ou des offres sont arrivées par le formulaire de secours : `0-reperes-auvabio`, « En cas de panne ».
 
 ## Ce qu'on ne sait pas encore
