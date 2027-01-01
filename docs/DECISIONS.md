@@ -2205,10 +2205,11 @@ Tranché par : François (1/1/2027).
 
 **Complément (1/1/2027)** : les autres documents (registres, cahier des charges, une procédure) sont reformulés dans le même esprit : ils disent ce que l'on attend du futur outil. Aucune décision ni règle ne change ; les textes des décisions D-093 et D-096 et de la comparaison de l'écran de livraison du 10/12/2026 sont reformulés, sans changer leur sens. Tranché par : Claude (règle 4 des instructions du projet), modifiable par François.
 
-## D-235 — La règle sur OTF des instructions du projet est remplacée, et un contrôle rouge bloque toute fusion au dépôt privé (1/1/2027) — complète D-218, clôt l'exception de D-166
+## D-235 — Instructions du projet : règle sur OTF remplacée, ordre des fusions assoupli ; un contrôle rouge bloque toute fusion au dépôt privé (1/1/2027) — complète D-218, clôt l'exception de D-166
 - **Instructions du projet, règle 5** : le point sur l'API d'OTF est remplacé, avec l'accord de François. Il dit maintenant que le Cageot se construit dans une copie du code libre d'OTF, que le code d'OTF n'est pas touché, et qu'une vraie structure d'OTF reste en lecture seule pour Claude, sauf accord écrit de François, action par action.
 - **Inchangé** : la limite de 8 appels par seconde reste dans AGENTS.md, comme garde-fou pour un appel qui serait fait à l'API.
+- **Instructions du projet, règle 8** : la PR suivante se fusionne après avoir vérifié que la précédente est sur la branche principale, et non plus après son déploiement. Le serveur d'essai peut recevoir plusieurs PR à la fois. C'est déjà ce que nous faisions ; un défaut vu sur le serveur peut donc venir de plusieurs PR.
 - **Contrôles du dépôt privé** : D-166 permettait de fusionner malgré un rouge connu, dû à la machine de GitHub. Ce contrôle est réparé depuis le 1/1/2027 (dépôt privé, PR 89 et 90), et les PR suivantes sont vertes. L'exception n'a plus d'objet : tout rouge bloque la fusion (règle 8).
 
 Raison : une exception qui ne sert plus pourrait cacher un vrai défaut.
-Tranché par : François (1/1/2027, « Remplacer par le nouveau texte ») pour la règle 5 ; Claude pour la fin de l'exception (règle 4 des instructions du projet), modifiable par François.
+Tranché par : François (1/1/2027, « Remplacer par le nouveau texte ») pour la règle 5, et « Changer la règle » pour la règle 8 ; Claude pour la fin de l'exception (règle 4 des instructions du projet), modifiable par François.

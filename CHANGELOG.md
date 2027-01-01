@@ -1,6 +1,6 @@
 # Changelog
 
-## 2027-01-01 (règle sur OTF des instructions du projet, fin de l'exception sur les contrôles rouges, D-235)
+## 2027-01-01 (règles 5 et 8 des instructions du projet, fin de l'exception sur les contrôles rouges, D-235)
 - AGENTS.md (« Code ») ; docs/DECISIONS.md (D-235, renvoi en D-166) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
 
 ## 2027-01-01 (formulations sur les outils actuels, D-234 complétée)
