@@ -2089,7 +2089,7 @@ François, 1/1/2027 : chercher la réponse dans les textes officiels, puis la d�
 - **Ne pas écrire** « au nom et pour le compte de la ferme » sur la facture du client : cette formule désigne l'autre façon de facturer, avec une TVA par ferme et un mandat par ferme.
 - **Portée** : lecture des textes par Claude et constat de la pratique ; ce n'est pas un avis professionnel. L'expert-comptable n'a pas été interrogé. Étude complète remise à François, hors du dépôt.
 - **Non vérifié** : une vraie facture qui réunit des fermes de régimes différents ; le régime de TVA de chaque ferme, à relever avant la bascule.
-- **Rien n'est envoyé à OTF** : la réponse à sa question attend l'accord écrit de François.
+- **Rien n'est envoyé à OTF** : la réponse à sa question attend l'accord écrit de François. **Envoyée le même jour sur son accord ; maintenue après lecture du mandat des fermes (D-227).**
 
 Raison : même facture pour le client qu'aujourd'hui, une seule règle de TVA, et la forme la plus simple à faire dans OTF.
 Tranché par : François (1/1/2027, « faire pareil » qu'aujourd'hui) ; forme des lignes et points à prévoir proposés par Claude.
@@ -2102,3 +2102,16 @@ François veut qu'un « 333 » lui dise aussi ce qu'il y a de neuf avec OTF, san
 
 Raison : les réponses d'OTF arrivent sans date annoncée, et GitHub ne prévient pas toujours Claude.
 Tranché par : François (1/1/2027).
+
+## D-227 — Le mandat de facturation des fermes ne change pas le nom du vendeur ; il sert à établir la facture d'apport (1/1/2027) — confirme et complète D-225
+François a signalé, le 1/1/2027, le papier que chaque ferme signe tous les ans avec son adhésion. C'est un « mandat de facturation ». Il dit que l'association vend « pour le compte et au nom » de la ferme, alors que les factures des clients sont au nom de l'association. Mandats et règlement intérieur lus hors du dépôt.
+- **Ce qui compte pour la TVA** : le nom présenté au client, d'après le contrat avec lui, sinon d'après la facture ; les clauses du mandat ne viennent qu'à défaut des deux (BOFiP, BOI-TVA-CHAMP-10-10-40-40, § 20 et 30). La facture porte le nom de l'association : D-225 ne change pas.
+- **Retenu par François** : garder la facture du client au nom de l'association.
+- **Facture d'apport** : l'association l'établit à la place de la ferme, grâce à ce mandat écrit, avec la mention « Autofacturation » et une suite de numéros par ferme (D-225). Le mandat doit être signé avant la première facture (BOI-TVA-DECLA-30-20-10-30, § 110).
+- **Ferme au remboursement forfaitaire agricole** : ni taux ni montant de TVA sur sa facture d'apport. L'association lui remet aussi un bulletin d'achat à chaque paiement et une attestation annuelle, calculée commission déduite (BOI-TVA-SECT-80-60-10-50, § 10 à 20 et 90 ; BOI-TVA-SECT-80-60-10-20, § 20).
+- **À proposer à l'association pour le prochain mandat** : écrire qu'elle vend « en son propre nom » pour le compte de la ferme ; dire que le mandat couvre la facture d'apport ; ajouter le régime et le numéro de TVA de la ferme (BOI-TVA-SECT-80-30-50-10, § 160). Texte proposé dans l'étude, hors du dépôt. C'est à l'association d'en décider.
+- **OTF** : réponse à ses deux questions sur la facture d'apport (qui l'établit, et sa forme pour une ferme qui ne facture pas la TVA), approuvée mot pour mot par François le 1/1/2027. Son envoi passe par le fil qui tient le canal ; il est noté dans canal-github-otf.md § 9.
+- **Limite** : un contrat écrit avec un client qui nommerait les fermes comme vendeuses changerait la réponse. Aucun n'a été trouvé. Lecture des textes par Claude, pas un avis professionnel.
+
+Raison : la TVA suit ce que voit le client, et rien ne change pour lui.
+Tranché par : François (1/1/2027, sur carte de décision) ; compléments du mandat proposés par Claude.

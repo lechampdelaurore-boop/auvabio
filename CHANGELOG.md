@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (mandat de facturation des fermes, facture d'apport, D-227)
+- docs/DECISIONS.md (D-227 ; renvoi en D-225) ; docs/cahier-des-charges/ (F20-R09 ; questions-ouvertes.md : Q-081) ; docs/outils/ecart-otf-vente.md (§ 5) ; docs/cooperation-otf/ (canal-github-otf.md, table-correspondance-otf.md) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
+
 ## 2027-01-01 (« 333 » donne aussi les nouvelles d'OTF, D-226)
 - AGENTS.md (« Habitudes de travail avec François ») ; docs/cooperation-otf/canal-github-otf.md (§ 4, règle 7) ; docs/DECISIONS.md (D-226, renvoi en D-215) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
 
