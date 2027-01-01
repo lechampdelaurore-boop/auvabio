@@ -2178,3 +2178,16 @@ L'équipe d'OTF a lu le code des tournées sans le lancer et fait deux remarques
 
 Raison : un client ne doit jamais être remboursé d'un autre montant que celui qu'il a payé.
 Tranché par : François (1/1/2027) pour corriger ; la façon de faire par Claude.
+
+## D-233 — Dossier de relecture pour OTF réécrit d'après le code du 1/1/2027, gardé hors du dépôt privé jusqu'à l'accord de François (1/1/2027) — complète D-171, D-207 et D-223
+Le dossier du 23/12/2026 décrivait une version dépassée. Il est réécrit sur la version fusionnée du 1/1/2027 (dépôt privé, PR 99), remise à niveau d'OTF du 30/12/2026 comprise (D-222). Chaque chiffre est recompté dans le code.
+
+- **Mesuré** : dix packages, 77 tables, 26 migrations, 23 ressources d'API, vingt fichiers d'OTF modifiés. Tests du Cageot : 33 classes, 4 815 assertions, aucun échec.
+- **Essai d'OTF sur tout notre code** : rouge, deux refus. Les cinq contrôles rouges le sont aussi sur la copie d'OTF sans nos ajouts. 23 tests sur les 1 256 atteints ont été joués dans le temps que l'essai se donne ; les autres ne l'ont pas été.
+- **Questions** : 14 au lieu de 18. Ce que le code ou les documents d'OTF règlent déjà n'est plus demandé (allumage par structure, page d'accueil, notifications, historique, anonymisation, migrations). Les questions déjà posées dans l'état des lieux renvoient à leur numéro. Les questions de sécurité n'y sont pas (D-231).
+- **Écarts au cadre d'OTF** : 31, dont 10 conformes, 15 à faire valider et 6 contraires. Les contraires sont le travail sans réseau, l'origine d'une ligne de vente écrite sans passer par la fonction d'OTF, des appels directs à l'outil d'images, nos écritures directes dans nos tables, nos migrations, et le contrôle de GitHub modifié. À reprendre quand le logiciel sera recodé (D-219).
+- **Où il est** : hors des deux dépôts. Le déposer dans le dépôt privé le rendrait lisible par l'équipe d'OTF ; il y entrera après l'accord écrit de François.
+- **Non vérifié** : le serveur d'essai, un vrai téléphone, une commande passée par la boutique.
+
+Raison : OTF doit relire ce qui existe aujourd'hui, et François voit le dossier avant elle.
+Tranché par : Claude pour la forme (règle 4 des instructions du projet) ; l'envoi attend François.
