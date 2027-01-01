@@ -2278,3 +2278,26 @@ Le kit était revenu à sa limite : 39 996 octets pour 40 000. Il en charge main
 
 Raison : chaque question relit tout le kit, et il faut de la place pour les prochaines corrections.
 Tranché par : François pour le chantier (2/1/2027, « ok ») ; Claude, par l'option recommandée, pour ce qui sort des fichiers chargés.
+
+## D-242 — Boutique, droits et assistant : les quatre remarques d'OTF sont justes et corrigées (2/1/2027) — complète D-166, D-182 et D-196
+L'agent automatique d'OTF a relu le code sans le lancer et fait quatre remarques. Chacune a été reproduite sur une copie locale, en données inventées, avant d'être corrigée (dépôt privé, PR 101 à 104, fusionnées, aucune migration).
+- **Republier la mercuriale** (PR 103) : une nouvelle publication remettait en boutique tous les colis offerts, ceux déjà commandés compris, et la même quantité pouvait se vendre deux fois. Les colis commandés en boutique sont maintenant retranchés, comme le demande F06-R01. L'écran montre « commandés » et « reste », et prévient si les clients ont commandé plus que les fermes n'offrent.
+- **Vente annulée ou déplacée** (PR 104) : elle restait ouverte en boutique à l'ancienne date. L'annulation ferme maintenant la date en boutique ; un déplacement ou une nouvelle heure limite y est reporté, et les commandes de la boutique suivent la nouvelle date.
+- **Droits** (PR 101) : tout membre de la structure, un comptable par exemple, pouvait valider, corriger ou refuser une offre, et confirmer une proposition de l'assistant. Il faut maintenant le droit de vente, comme décidé en D-196. La règle existait ; le code ne l'appliquait pas.
+- **Proposition de l'assistant** (PR 102) : si une action était refusée en route, les précédentes restaient écrites. Maintenant, tout passe ou rien ne s'écrit.
+- **Reste à la coordination** : prévenir les clients d'une vente annulée, puis annuler leurs commandes. Leurs commandes restent visibles à la date annulée.
+- **Limites connues** : une commande saisie hors de la boutique n'est pas retranchée ; des colis rendus par une annulation de la coordination ne reviennent en vente qu'à la publication suivante ; le stock commun se montre en entier dans chaque boutique.
+- **Limites de l'essai** : non vérifié sur le serveur d'essai ni sur un vrai téléphone.
+
+Raison : un colis ne se vend qu'une fois, et seules les personnes chargées de la vente décident des offres.
+Tranché par : Claude, d'après F06-R01 et D-196 ; aucune règle de métier nouvelle.
+
+## D-243 — Une erreur trouvée après l'envoi de la facture d'apport se corrige tout de suite par un avoir, sur les apports et sur la commission (1/1/2027) — complète D-225, D-227 et D-239
+OTF a posé deux questions sur la facturation des fermes : le taux de la commission et les avoirs. Cette partie sera faite par OTF, pas dans la preuve de concept.
+- **Aujourd'hui, pour un avoir** : le client reçoit son avoir, et la ferme est corrigée sur sa facture d'apport du mois suivant (D-239).
+- **Retenu pour le futur logiciel** (François) : la ferme reçoit tout de suite un avoir lié à sa facture d'apport, et un avoir est fait sur la commission. La facture d'origine ne change pas (F20-R22).
+- **Taux de la commission** : il suit la règle écrite de l'association ; la coordination peut le changer à la main pour une vente. Souhait transmis à OTF : taux proposé automatiquement, et motif demandé pour une correction (F20-R23). Les taux ne sont pas consignés ici (D-031).
+- **OTF** : les deux réponses ont été envoyées le 1/1/2027, sur accord de François.
+
+Raison : chaque facture garde sa correction à côté d'elle, sans attendre le mois suivant.
+Tranché par : François (1/1/2027).

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-02 (remarques d'OTF sur la boutique, les droits et l'assistant corrigées ; avoirs et commission ; D-242 et D-243)
+- docs/DECISIONS.md (D-242, D-243) ; docs/cahier-des-charges/F20-facturation-et-paiement-des-fermes.md (F20-R22, R23) ; docs/ROADMAP.md (13.2 et 13.3) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Le code est dans le dépôt privé (PR 101 à 104, fusionnées). Aucune donnée réelle.
+
 ## 2027-01-02 (une seule feuille pour les demandes à la coordination et au chauffeur-livreur)
 - docs/ETAT_DU_PROJET.md (Où on en est, actions en attente) ; docs/ETAT_ARCHIVES.md. La feuille est hors dépôt. Aucun code, aucune donnée réelle.
 
