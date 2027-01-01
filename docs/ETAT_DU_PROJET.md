@@ -1,7 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
-- 1/1/2027 : **le mandat de facturation des fermes ne change pas le nom du vendeur** (D-227, François) : la facture du client reste au nom de l'association, et le mandat sert à établir la facture d'apport à la place de la ferme. À proposer à l'association : corriger et compléter le texte du prochain mandat. Aucun code.
+- 1/1/2027 : **le mandat de facturation des fermes ne change pas le nom du vendeur** (D-227, François) : la facture du client reste au nom de l'association, et le mandat sert à établir la facture d'apport à la place de la ferme. Réponse envoyée à OTF le même jour, avec trois documents masqués joints à la demande de François. À proposer à l'association : corriger et compléter le texte du prochain mandat. Aucun code.
 - 1/1/2027 : **la commande « 333 » donne aussi les nouvelles d'OTF** (D-226, François) : registres relus, puis nouveaux sujets et réponses du dépôt privé d'échange, lisible seulement depuis l'ordinateur de François. Aucun code.
 - 1/1/2027 : **la facture du client reste au nom de l'association, comme aujourd'hui** (D-225, François) : une ligne par ferme, avec le taux de TVA du produit quel que soit le régime de la ferme. Q-081 est répondue, à partir des textes officiels et de vraies factures lues hors du dépôt. Réponse envoyée à OTF. À relever avant la bascule : le régime de TVA de chaque ferme. Aucun code.
 - 1/1/2027 : **l'association vend pour le compte des fermes, elle n'achète pas pour revendre** (D-224, François) : F20-R09 est tranchée. Reste ouvert : la facture quand deux fermes d'une même ligne n'ont pas le même régime de TVA (Q-081) ; François demande de chercher d'abord dans les textes officiels. Aucun code.
