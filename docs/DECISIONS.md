@@ -2221,3 +2221,15 @@ Tranché par : François (1/1/2027, « Remplacer par le nouveau texte ») pour l
 
 Raison : la section pesait 136 Ko pour 246 entrées. Le sommaire de la mémoire dépassait la taille sûre d'être lue, et ses lignes les plus récentes étaient coupées.
 Tranché par : François (1/1/2027, « Raccourcir les deux »).
+
+## D-237 — Les 12 fonctions « à confirmer » de la liste « utilisable à 100 % » : trois servent, neuf restent à confirmer (1/1/2027) — complète D-161
+Demande de François (1/1/2027) : chercher dans les exports déjà reçus lesquelles servent vraiment. Travail sur fichiers, sans rien ouvrir dans les outils ni contacter personne.
+- **Servent** : les commandes de stock aux fermes (U-44), le suivi des adhésions (U-61), les exports de Zandoly (U-65). La liste compte donc 57 fonctions utilisées et 9 à confirmer, toujours 66 en tout.
+- **Aucune trace en novembre 2026** : les stocks de longue conservation (U-08), les commandes récurrentes (U-25), l'accès du comptable (U-59).
+- **Ne se voient pas dans ces exports** : étiquettes, chargement, facture électronique, messages en lot, documents édités, journal des modifications (U-45, U-51, U-60, U-63, U-64, U-66).
+- **Hors des 12** : Chorus Pro sert très probablement, pour les clients publics ; il passera dans la liste dès que la coordination l'aura confirmé. Les offres de prix par client servent ; elles sont déjà comptées (U-29).
+- **Règle gardée** : aucune ligne ne sort de la liste. Un seul mois de commandes a été lu, et une absence de trace ne prouve rien.
+- **Suite** : huit questions courtes que François posera à l'occasion, sans relance ; deux points pour l'entretien de l'étape 1 (Q-023, Q-026).
+
+Raison : ne pas oublier, à la bascule unique (D-151), une fonction dont l'association se sert.
+Tranché par : Claude (règle 4 des instructions du projet), modifiable par François.

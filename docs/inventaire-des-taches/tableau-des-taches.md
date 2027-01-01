@@ -14,14 +14,14 @@ Sources : **V** = vidéos des anciens cadres (septembre et octobre 2026), d'où 
 | N° | Tâche | Quand | Outil | Durée connue | Qui aujourd'hui | Procédure écrite | Source | Ancien poste (à l'entretien) |
 |---|---|---|---|---|---|---|---|---|
 | T-01 | Recueillir les offres des fermes ; les offres se verrouillent seules à l'heure limite ; corriger le prix d'une offre | à chaque tournée, heures limites du pense-bête | Zandoly | ? | les fermes saisissent ; l'employé de la coordination corrige les prix | non | PB, R (Q-003) | |
-| T-02 | Commandes de stock aux fermes (stock de courte durée) | lundi et jeudi matin en saison de stock ; en décembre 2026, étalées du mardi au vendredi (H) | téléphone ; Socleo ? | ≈ 8 % du temps mesuré, avec T-03 (H) | employé de la coordination ; les fermes n'appellent plus d'elles-mêmes | non | V, PB, R (Q-011), H | |
+| T-02 | Commandes de stock aux fermes (stock de courte durée) | lundi et jeudi matin en saison de stock ; en décembre 2026, étalées du mardi au vendredi (H) | téléphone, puis saisie dans Socleo (D-237) | ≈ 8 % du temps mesuré, avec T-03 (H) | employé de la coordination ; les fermes n'appellent plus d'elles-mêmes | non | V, PB, R (Q-011), H | |
 | T-03 | Décider des entrées en stock (volumes, minimum de livraison de chaque ferme) | ? | rapports de Zandoly, Socleo, appels aux fermes | compté avec T-02 (H) | employé de la coordination (« difficile ») | non | R (D-082), H | |
 | T-04 | Planification collective de la campagne | une fois par an, en général en septembre | Zandoly | ? | ? | non | F 4/12 (Q-056) | |
 | T-05 | Suivre la planification : aléas, écart entre planifié et réellement disponible | en continu | téléphone, Zandoly | ? | employé de la coordination | non | R (Q-006) | |
 | T-06 | Réceptionner et agréer les livraisons des fermes | à chaque livraison de ferme | fiches d'agréage (hors dépôt) | ≈ 12 % du temps mesuré de la coordination, dont des explications des règles au chauffeur-livreur (H) | chauffeur-livreur ou employé de la coordination | oui, à vérifier ([reception-et-agreage.md](../procedures/reception-et-agreage.md), 20/12/2026) | PB, R (Q-013), H | |
 | T-07 | Répondre aux fermes au quotidien (doute à l'agréage, photos, messagerie de groupe, téléphone) | en continu | messagerie, téléphone | ≈ 6 % du temps mesuré, avec T-05 (H) | employé de la coordination (H) | non | PB, H | |
 | T-08 | Tenir à jour les documents des fermes : contrats, étiquettes, fiches d'agréage, fiches techniques | ? | espace en ligne des fermes | ? | ? | non | PB | |
-| T-09 | Adhésions des fermes et « commandes groupées » (encaissement) | ? | ? | ? | ? | non | PB (Q-026) | |
+| T-09 | Adhésions des fermes et « commandes groupées » (encaissement) | ? | adhésions de l'année suivies dans Socleo (D-237) ; paiement en ligne, hors de Socleo (PB, à confirmer) | ? | ? | non | PB (Q-026) | |
 
 ## 2. Vente et clients
 | N° | Tâche | Quand | Outil | Durée connue | Qui aujourd'hui | Procédure écrite | Source | Ancien poste (à l'entretien) |
