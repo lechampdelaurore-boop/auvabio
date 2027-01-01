@@ -42,7 +42,7 @@ Chaque procédure tirée d'une vidéo est recoupée avec l'aide en ligne et les 
 Raison : la documentation est une source indépendante des vidéos, mais elle décrit l'offre complète de Socleo, pas ce qui est activé chez AUVABIO.
 Tranché par : François (demande du 23/11/2026).
 
-## D-010 — Exigences de fiabilité et de reprise après panne inscrites au cahier des charges (28/11/2026)
+## D-010 — Exigences de fiabilité et de reprise après panne inscrites au cahier des charges (28/11/2026) — cybersécurité et hébergement abandonnés (D-231)
 Le cahier des charges du module collectif (docs/cahier-des-charges-module-collectif.md, section 1) exige un niveau très élevé : sauvegardes 3-2-1 dont une copie non modifiable 30 jours, test de restauration mensuel, historique des modifications, mode hors ligne et plan papier quotidien, autonomie si OTF ou l'hébergeur tombe, double authentification, droits par rôle (multi-adhérents), chiffrement, hébergement dans l'Union européenne, alertes, fiche « que faire en cas de panne », accès au nom de l'association avec deux membres du bureau, export complet des données. Les objectifs chiffrés et le coût (environ 5 à 15 € par mois et un disque d'environ 100 €) sont des propositions et estimations à valider par le bureau puis par devis.
 Raison : les données et les tournées de l'association ne doivent dépendre ni d'un seul service ni d'une seule personne (leçon du départ des deux cadres).
 Tranché par : François (28/11/2026, accord sur la liste des exigences ; chiffres à confirmer).
@@ -173,7 +173,7 @@ Chemin A de Q-052 retenu : le premier code remplace Zandoly, sans OTF au départ
 Raison : François (4/12/2026) : « on va déjà commencer par remplacer Zandoly » ; « notre nouveau Zandoly ait un module de gestion des stocks » reprenant le stock longue durée de Zandoly et le stock de Socleo. Claude a donné son accord avec quatre réserves (périmètre en deux temps, cœur découplé, export vers Socleo, règles métier de répartition encore manquantes).
 Tranché par : François (4/12/2026), réponse à Q-052.
 
-## D-034 — Exigences de conduite du service tirées de l'incident du 30/11/2026 (30/11/2026)
+## D-034 — Exigences de conduite du service tirées de l'incident du 30/11/2026 (30/11/2026) — en partie abandonnée (D-231)
 Retour d'expérience anonymisé d'un incident chez un de nos outils actuels (changement d'adresse sans préavis en semaine de saisie, deux rapports en panne sans message, erreur de certificat, aucun contact joignable, secours monté dans l'urgence). Exigence E7 ajoutée à la section 1 du cahier des charges du module (E7.1 à E7.10) : préavis de 7 jours, créneaux de saisie protégés, tests avant et après chaque changement avec retour en arrière, jamais d'écran muet, solution de secours prête et testée, contact d'urgence et page d'état hébergée à part, certificats et adresses surveillés, export des données à tout moment, cybersécurité (relecture, environnements séparés, procédure d'incident), mêmes engagements demandés à OTF (projet d'accord, § 5 bis). Complète D-010 sans le répéter : D-010 couvre la perte de données et la reprise après panne ; E7 couvre la manière de conduire le service et de prévenir les utilisateurs. Délais et durées sont des propositions à valider par le bureau (§ 1.7, point 8).
 Raison : « ça renforce l'idée de créer notre propre outil, avec des notions de cybersécurité qui tiennent la route » ; l'incident montre ce qu'il faut exiger de nous comme de tout prestataire.
 Tranché par : François (30/11/2026, « Oui » à la proposition) ; chiffres à valider par le bureau.
@@ -398,7 +398,7 @@ F02-R07, F02-T03. Lancé sur l'accord de François du 5/12 (« lance les petits 
 Raison : choix de méthode sans enjeu métier, tranchés par l'option recommandée (instructions du projet, règle 4) ; F02-T03 essayé sur le jeu de base, plus un essai de bout en bout (lien créé, ouvert sans compte, révoqué, puis refusé).
 Tranché par : Claude, option recommandée (5/12/2026), sur l'accord de François pour les petits chantiers.
 
-## D-070 — Pas d'audit de sécurité extérieur : quatre contrôles gratuits à la place (7/12/2026)
+## D-070 — Pas d'audit de sécurité extérieur : quatre contrôles gratuits à la place (7/12/2026) — abandonnée (D-231)
 L'audit de sécurité par un professionnel extérieur prévu par E6.4 (avant la mise en service, puis chaque année) est **écarté pour son coût** : 4 000 à 6 000 € HT pour un audit ciblé, 8 000 à 12 000 € pour un audit complet (prix indicatifs relevés le 7/12/2026). Il est remplacé par quatre contrôles sans frais, faits avant la mise en service :
 1. analyses automatiques à chaque modification sur GitHub (dépendances, code, secrets oubliés) ;
 2. scan d'attaque automatique du logiciel avec un outil libre (OWASP ZAP), sur l'environnement d'essai ;
@@ -426,7 +426,7 @@ Précise E-04 (D-036) : les prix sont fixés par le groupe prix, mais **l'employ
 Raison : correction de François du 7/12/2026 sur la règle « prix fixé par le groupe prix ».
 Tranché par : François (7/12/2026).
 
-## D-074 — Deux clés physiques ; copie au bâtiment sur le serveur de stockage existant ; un seul disque hors ligne (7/12/2026)
+## D-074 — Deux clés physiques ; copie au bâtiment sur le serveur de stockage existant ; un seul disque hors ligne (7/12/2026) — clés physiques abandonnées, copie et disque gardés (D-231)
 Précise E1.2, E6.3 et E6.6 du cahier des charges et l'achat des clés prévu par D-068.
 - **Clés physiques** : deux en tout au départ, une pour l'administration technique et une pour un membre du bureau (au lieu de deux par personne). Le code à 6 chiffres reste accepté pour qui n'a pas de clé, et une clé perdue se retire depuis l'autre compte (D-068) : personne n'est enfermé dehors.
 - **Copie au bâtiment** (E1.2) : sur le serveur de stockage en réseau (NAS) que l'association possède déjà au bâtiment ; aucun disque à acheter pour cette copie. Son modèle reste à vérifier : il doit encore recevoir les correctifs de sécurité et ne pas être joignable depuis Internet.
@@ -2143,7 +2143,7 @@ La version d'OTF du 30/12/2026 apporte un format pour les listes lues sur un té
 Raison : les règles d'écran d'OTF s'appliquent au Cageot (D-217).
 Tranché par : François (1/1/2027) pour le lancement ; l'ordre et le découpage par Claude.
 
-## D-230 — Exigences de fiabilité et de sécurité : proposition de tri entre OTF et l'association (1/1/2027) — prépare la sous-étape 14.2, suite de D-149 et D-150
+## D-230 — Exigences de fiabilité et de sécurité : proposition de tri entre OTF et l'association (1/1/2027) — prépare la sous-étape 14.2, suite de D-149 et D-150 — remplacée par D-231
 François a demandé de lancer ce tri en avance. Le document est [cahier-des-charges/tri-fiabilite-securite.md](cahier-des-charges/tri-fiabilite-securite.md).
 - **Résultat** sur les 46 exigences E1.1 à E7.11 : 9 portées par OTF, 15 à lui demander, 4 à écrire avec le Cageot, 15 qui restent à l'association, 3 sans objet. Le rang « à écrire avec le Cageot » s'ajoute aux trois prévus par D-150.
 - **Sources** : le code publié par OTF (version du 30/12/2026) et ses documents publics, lus le 1/1/2027. Rien n'est vérifié sur ses serveurs.
@@ -2153,3 +2153,16 @@ François a demandé de lancer ce tri en avance. Le document est [cahier-des-cha
 
 Raison : le Cageot sera hébergé par OTF, alors que ces exigences supposaient un hébergement à notre charge.
 Tranché par : François (1/1/2027) pour le lancement ; le classement est une proposition de Claude, à valider.
+
+## D-231 — Cybersécurité : on abandonne notre cahier des charges et on s'en remet à OTF (1/1/2027) — remplace D-230 et D-070, modifie D-010, D-034 et D-074
+François, le 1/1/2027, après avoir reçu le tri de D-230 : « Concernant la cybersécurité, je pense qu'on peut abandonner notre cahier des charges et se fier à » OTF.
+- **Abandonné** : 24 des 46 exigences de la fiche principale § 1, celles de la sécurité du logiciel, de son hébergement et de sa conduite. Elles restent écrites pour mémoire, marquées « Abandonné ». Les demandes à OTF qui en venaient tombent : neuf sur onze. Plus de clé physique à acheter, plus de serveur de bascule, plus de scan ni de diagnostic à faire de notre côté.
+- **Gardé, à l'association** : deux administrateurs, retrait des accès au départ d'une personne, qui prévient en cas de fuite de données, plan papier et secours, notre copie des données (serveur de stockage et disque débranché).
+- **Gardé, à demander à OTF** à l'étape 14, sur accord de François : les données du Cageot dans l'archive d'une structure, et un contact en cas de panne un jour de livraison.
+- **Gardé, dans le logiciel** : historique, travail sans réseau, séparation entre les fermes, messages d'erreur clairs ; et l'effacement des copies du téléphone à la déconnexion, avant toute donnée réelle (D-228).
+- **Lecture retenue, à corriger par François si besoin** : sa phrase parle de cybersécurité. Claude y a rattaché l'hébergement (sauvegardes d'OTF, surveillance, reprise) et la conduite du service, dont le préavis de 7 jours et les créneaux sans mise en ligne, demandés après l'incident du 30/11/2026 (D-034).
+- **F02-R04** (double authentification pour tous) : abandonnée ; la connexion est celle d'OTF. Le point A-08 de la table de correspondance est clos.
+- **Limites** : ce qu'OTF fait pour la sécurité est lu dans son code publié et ses documents publics, pas vérifié sur ses serveurs.
+
+Raison : OTF hébergera le logiciel ; François estime que l'association ne ferait pas mieux que lui sur ce sujet.
+Tranché par : François (1/1/2027) pour l'abandon ; la liste de ce qui reste est proposée par Claude.
