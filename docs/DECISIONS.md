@@ -2256,3 +2256,15 @@ François, 1/1/2027, « vas-y » pour compléter la procédure. Réglage : Opus 
 
 Raison : une facture faite ne se modifie plus ; la procédure ne disait ni comment la corriger pour la ferme, ni qui supporte un impayé.
 Tranché par : François (1/1/2027), pour la ligne par ferme, les avoirs et les impayés ; la mise en étapes par Claude, modifiable par François.
+
+## D-240 — Clients publics à la bascule : factures faites dans OTF, déposées à la main sur Chorus Pro (2/1/2027) — complète D-237
+Étude demandée par François (« vas-y », 1/1/2027). Réglage : Opus 5.6 · Élevé. Sources officielles, aide et feuille de route d'OTF lues le 1/1/2027, et code publié d'OTF du 30/12/2026 ; rien n'a été essayé sur un vrai outil.
+- **Règle** : la facture d'un client public est obligatoirement électronique. Le fournisseur choisit entre une plateforme agréée et Chorus Pro, où la saisie et le dépôt à la main restent ouverts ([Service-Public](https://entreprendre.service-public.gouv.fr/vosdroits/F23386), vérifié le 1/1/2027 ; [collectivités locales](https://www.collectivites-locales.gouv.fr/actualites/facturation-electronique-partir-de-2026-chorus-pro-restera-la-plateforme-de-reference-du-secteur), 24/7/2025). Aucune date de fin trouvée pour ce dépôt.
+- **OTF** : l'envoi automatique n'est pas ouvert ; sa [feuille de route](https://blog.ouvretaferme.org/feuille-de-route) l'annonce sans date, en attente de sa plateforme agréée. Son code renvoie au dépôt à la main. Il n'a pas de case pour le numéro d'engagement ni pour le code service : le texte libre en haut de la facture en tient lieu. La fiche du client public doit porter son adresse de facturation électronique publique, sinon le PDF contient des données que Chorus Pro a déjà refusées (commentaire du code d'OTF).
+- **Conséquence** : Chorus Pro ne bloque pas la bascule. Le dépôt à la main est le plan normal ; l'envoi automatique sera un confort.
+- **À préparer** : l'accès au compte Chorus Pro de l'association, pour deux personnes ; le code service et le numéro d'engagement de chaque client public ; les derniers avoirs dans Socleo avant sa fermeture, car OTF ne connaît pas ses factures et un avoir doit citer la facture d'origine.
+- **Écarté** : garder Socleo pour ces seules factures ; prendre une autre plateforme agréée.
+- **Non établi** : comment l'association dépose ses factures aujourd'hui et qui a l'accès au compte (question prête pour la coordination) ; le texte de la page de Chorus Pro sur les changements de septembre 2026, qui ne s'est pas affiché.
+
+Raison : la condition de D-151 demande de ne rien perdre à la bascule ; ces clients ne peuvent pas être facturés par courriel.
+Tranché par : Claude (règle 4 des instructions du projet), modifiable par François.

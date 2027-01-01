@@ -50,7 +50,7 @@ Ce n'est pas la facturation mensuelle des prestations aux fermes, qui a sa proc�
 
 ### C. Envoyer et suivre
 9. **Envoyer les factures.** Socleo › Comptabilité, onglet Factures : cocher les factures, « Sélectionnez une action », **« Envoyer les factures par mail »** ; sujet et texte, avec un modèle de message enregistré si on en a un (manuel, § 6.4). États suivis : « À envoyer », « Éditée », « Envoyée », « Téléchargée » (aide).
-10. **Clients publics** (restauration collective) : leurs factures passent par Chorus Pro. D'après l'aide, l'envoi se fait depuis Socleo et les états se mettent à jour à la main ; le réglage chez nous n'est pas établi (un groupe de clients « Chorus » existe dans les filtres de Socleo).
+10. **Clients publics** (restauration collective) : leurs factures passent par Chorus Pro. D'après l'aide, l'envoi se fait depuis Socleo et les états se mettent à jour à la main ; le réglage chez nous n'est pas établi (un groupe de clients « Chorus » existe dans les filtres de Socleo). Le dépôt à la main sur le site de Chorus Pro est permis aussi (D-240).
 11. **Saisir les règlements** reçus : Comptabilité, onglet Versements, icône au bout de la ligne d'une facture, ou cocher plusieurs factures payées de la même façon et « Saisir un versement » (manuel, § 6.5). Un paiement en ligne crée son versement tout seul : ne pas le saisir une seconde fois (aide).
 12. **Relancer les impayés** : 15 jours après l'échéance, au moment de la facturation de la quinzaine suivante (questionnaire, 7.10). Même envoi que l'étape 9, case **« Relance »** cochée (première, puis deuxième relance, d'après l'aide). Si le client ne paie toujours pas : partie E.
 

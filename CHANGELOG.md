@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-02 (clients publics et Chorus Pro à la bascule, D-240)
+- docs/DECISIONS.md (D-240) ; docs/ROADMAP.md (§ 3.17) ; docs/cahier-des-charges/utilisable-a-100.md (§ 5) ; docs/outils/comparatif.md et otf-vente.md ; docs/procedures/facturation-des-clients.md (étape 10) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Aucun code, aucune donnée réelle.
+
 ## 2027-01-01 (avoirs et impayés dans la procédure de facturation des clients, D-239)
 - docs/procedures/facturation-des-clients.md (étapes 7 et 12, parties D et E, questions courtes) ; docs/procedures/facturation-mensuelle-prestations.md ; docs/kit-coordination/ (3-procedures.md, README.md) ; docs/cahier-des-charges/F20-facturation-et-paiement-des-fermes.md (§ 3, F20-R09) ; docs/inventaire-des-taches/tableau-des-taches.md (T-30, T-36) ; docs/DECISIONS.md (D-239) ; docs/ROADMAP.md (étape 4) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Aucun code, aucune donnée réelle.
 

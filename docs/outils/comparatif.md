@@ -31,7 +31,7 @@ Rappel : Zandoly et Socleo vont par deux chez nous. On compare donc le duo à OT
 | Demandes et non-conformités (produit manquant, DLC, température, réserves à la livraison) | Socleo | Non trouvé. |
 | Activités et relances clients (agenda, relances périodiques, mise en demeure) | Socleo | Partiel : relance des factures ; pas d'agenda client. |
 | Prélèvements SEPA, impayés, virements fournisseurs, pointage par reliquat | Socleo | Partiel : rapprochement bancaire (ci-dessous) ; création de prélèvements ou de virements non trouvée. |
-| Chorus Pro (établissements publics) | Socleo | Annoncé seulement. |
+| Chorus Pro (établissements publics) | Socleo | Envoi automatique pas encore ouvert ; dépôt du PDF à la main en attendant (D-240). |
 | Ordres de transport électroniques (transporteurs), casiers de distribution | Socleo | Non trouvé. |
 | Réception des bons de commande des clients par e-mail, lus par intelligence artificielle (service payant) | Socleo | Non trouvé. |
 | Accès dédié au comptable (codes comptables, factures, exports) | Socleo | OTF : accès comptable par rôle et droits ; comptabilité intégrée. |
