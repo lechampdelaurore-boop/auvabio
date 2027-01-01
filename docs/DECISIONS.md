@@ -2238,7 +2238,8 @@ Tranché par : Claude (règle 4 des instructions du projet), modifiable par Fran
 Réponse de François (1/1/2027) à une question de l'équipe d'OTF : que verse l'association à chaque ferme quand un client ne paie qu'une partie de sa facture ?
 - **Règle** : en général, l'association prend l'impayé à son compte, qu'il porte sur une partie ou sur la totalité d'une ou de plusieurs factures. Ce qui est dû à la ferme ne baisse pas.
 - **Conséquence pour le logiciel** : un impayé ne crée ni avoir à la ferme, ni correction de sa facture d'apport ou de sa facture de commission (F20-R21).
-- **Non établi** : le moment du versement à la ferme dans ce cas.
+- **Non établi** : le moment du versement à la ferme dans ce cas. Le logiciel ne verse rien tout seul ; il montre ce qui est dû à la ferme et ce qui lui a été versé.
+- **Envoyé à OTF** le 1/1/2027, sur accord de François, avec la page qui décrit la facturation attendue.
 
 Raison : pratique de l'association, décrite par François.
 Tranché par : François (1/1/2027), pour la règle ; la conséquence sur les documents est déduite par Claude.
