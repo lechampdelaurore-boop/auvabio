@@ -2233,3 +2233,12 @@ Demande de François (1/1/2027) : chercher dans les exports déjà reçus lesque
 
 Raison : ne pas oublier, à la bascule unique (D-151), une fonction dont l'association se sert.
 Tranché par : Claude (règle 4 des instructions du projet), modifiable par François.
+
+## D-238 — Un client qui ne paie pas : la perte est à la charge de l'association, pas de la ferme (1/1/2027)
+Réponse de François (1/1/2027) à une question de l'équipe d'OTF : que verse l'association à chaque ferme quand un client ne paie qu'une partie de sa facture ?
+- **Règle** : en général, l'association prend l'impayé à son compte, qu'il porte sur une partie ou sur la totalité d'une ou de plusieurs factures. Ce qui est dû à la ferme ne baisse pas.
+- **Conséquence pour le logiciel** : un impayé ne crée ni avoir à la ferme, ni correction de sa facture d'apport ou de sa facture de commission (F20-R21).
+- **Non établi** : le moment du versement à la ferme dans ce cas.
+
+Raison : pratique de l'association, décrite par François.
+Tranché par : François (1/1/2027), pour la règle ; la conséquence sur les documents est déduite par Claude.

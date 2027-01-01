@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (impayés à la charge de l'association, D-238)
+- docs/cahier-des-charges/F20-facturation-et-paiement-des-fermes.md (F20-R21) ; docs/DECISIONS.md (D-238) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Aucun code, aucune donnée réelle.
+
 ## 2027-01-01 (ferme d'origine absente de la facture groupée d'OTF, D-165 corrigée)
 - docs/outils/ecart-otf-vente.md (§ 1 et 5) ; docs/DECISIONS.md (D-165). Aucun code, aucune donnée réelle.
 
