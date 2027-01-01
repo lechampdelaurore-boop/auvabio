@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (feuille d'essai envoyée)
+- docs/ETAT_DU_PROJET.md (Où on en est, actions en attente). Aucun code, aucune donnée réelle.
+
 ## 2027-01-01 (facturation attendue et règle des impayés envoyées à OTF, D-238 complétée)
 - docs/ETAT_DU_PROJET.md (Où on en est, actions en attente) ; docs/DECISIONS.md (D-238). Aucun code, aucune donnée réelle.
 
