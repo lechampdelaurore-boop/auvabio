@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (formulations sur les outils actuels, D-234 complétée)
+- docs/DECISIONS.md (D-093, D-096, retours du 10/12/2026 sur l'écran de livraison, D-234) ; docs/ETAT_DU_PROJET.md ; docs/cahier-des-charges/ (README.md, 00-cadre-commun.md, fonctions-cote-otf.md, F01, F02, F07, F08, F10, F12, F13, F16, F17, F18) ; docs/procedures/preparation-des-commandes.md. Formulation seulement, aucune règle changée. Aucun code, aucune donnée réelle.
+
 ## 2027-01-01 (notes de relevé de Socleo déplacées dans l'espace privé, D-234)
 - docs/outils/socleo.md (retiré, gardé dans l'espace privé) ; docs/outils/comparatif.md (§ 4 à 6) ; docs/outils/README.md ; docs/cahier-des-charges/ (00-cadre-commun.md, utilisable-a-100.md, fonctions-cote-otf.md, exigences-maquette.md) ; docs/fiches/README.md ; docs/procedures/tournee-et-livraison.md (renvoi) ; AGENTS.md ; docs/ROADMAP.md (étape 3) ; docs/DECISIONS.md (D-234) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
 

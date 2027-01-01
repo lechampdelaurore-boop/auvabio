@@ -18,7 +18,7 @@ Préparation et livraison (compte) ; coordination (suit, relance) ; fermes et cl
 |---|---|---|
 | F18-R01 | Chaque type d'emballage a une fiche (F01-R13) avec sa valeur de consigne (ou « non consigné, à rendre ») | [C] ; Q-014 |
 | F18-R02 | Tout mouvement est un *Mouvement d'emballage* signé : dépôt chez un client (+), reprise (−), prêt à une ferme (+), retour d'une ferme (−), casse ou perte | [S] |
-| F18-R03 | Les caisses ne sont **plus** des lignes négatives de commande : elles ont leur propre compte, ce qui supprime le piège « ne pas corriger les quantités négatives » | [C] piège de Socleo ; [S] |
+| F18-R03 | Les caisses ne sont **plus** des lignes négatives de commande : elles ont leur propre compte, ce qui supprime le piège « ne pas corriger les quantités négatives » | [C] constat de relevé ; [S] |
 | F18-R04 | Calcul **une seule fois** par livraison, à partir des produits livrés et de leur conditionnement ; le chauffeur ajuste | [D] défaut « recréé à chaque clic » ; [S] |
 | F18-R05 | Solde par client et par ferme, à jour en direct ; seuil d'alerte par client (par exemple plus de deux livraisons de caisses non rendues) | [S] |
 | F18-R06 | Facturation de la consigne : **tranchée par le conseil d'administration le 18/12/2026** pour les caisses plastiques : facturées à chaque livraison, remboursées au retour (F18-R17 à F18-R22). Pour les autres emballages (palox, planches, palettes), règle du bureau encore ouverte (Q-014, Q-068) | CA (18/12/2026) ; D-145 ; Q-014 |

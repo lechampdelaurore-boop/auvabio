@@ -28,7 +28,7 @@ Sortir du stock et des apports des fermes tout ce qui part en livraison, le pose
 5. **Afficher la zone de préparation** : ce qui est affiché exactement reste à préciser (T-35).
 
 ### B. Préparer (chauffeur-livreur)
-6. **Rendre le bon lisible.** Sur Socleo, toutes les lignes sont écrites petit, de la même façon : le chauffeur-livreur surligne lui-même le nom des produits avant de commencer.
+6. **Rendre le bon lisible.** Toutes les lignes ont la même taille : le chauffeur-livreur surligne lui-même le nom des produits avant de commencer.
 7. **Repérer d'où vient chaque ligne.** Une ligne marquée **« O »** sort du **stock**. Une ligne sans marque est l'**apport d'une ferme** pour cette livraison (le « transit » au premier sens, D-092). Chaque produit porte sa zone (chambre froide, chambre chaude, entrepôt). Les lignes du stock portent souvent un **code court** dont le sens n'est pas établi (lot ou emplacement, Q-063).
 8. **Commencer par le stock**, avant l'arrivée des fermes : sortir tout le stock à préparer. Prendre le bon lot : quand le lot le plus ancien n'est pas devant, les lots s'inversent et l'inventaire ne tombe plus juste (procédure [Inventaire hebdomadaire du stock](inventaire-hebdomadaire-du-stock.md)).
 9. **Prendre par produit, puis répartir.** En tête de chaque produit, le bon donne le total à préparer : prendre ce total d'un coup, puis le répartir client par client sur les piles. Cocher chaque ligne sur le papier au fur et à mesure.

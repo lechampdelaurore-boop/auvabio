@@ -607,10 +607,10 @@ Complète D-091. François (10/12/2026) :
 Raison : un même mot pour deux choses, dans la liste de préparation et dans la jauge, conduirait à des erreurs de préparation.
 Tranché par : François (10/12/2026), sous réserve de confirmation ; affichage des deux sens par Claude, modifiable.
 
-## D-093 — Les factures mensuelles des fermes seront faites par OTF ; on se passe de Socleo au plus vite (10/12/2026)
+## D-093 — Les factures mensuelles des fermes seront faites par OTF ; Socleo sera remplacé dès que possible (10/12/2026)
 Complète D-091 et D-092. François (10/12/2026) :
 - **Factures** : c'est OTF, **sans aucun doute**, qui fera les factures des fermes : les obligations légales de la facturation (numérotation, facture électronique, archivage) sont déjà tenues par OTF, et Le Cageot n'est pas fait pour les tenir. Seule l'option « toutes les factures du mois d'un coup » est à voir avec le développeur d'OTF (facture des apports et facture de la commission). Le Cageot nourrit le stock commun du site marchand géré par OTF ; tous les produits de tous les producteurs seront dans OTF, ainsi que les bons de livraison et la facturation, qu'OTF fait déjà. Il manque seulement une **option dans OTF pour faire toutes les factures du mois d'un coup** (F20-R19). Le Cageot n'y prend qu'une petite part, à préciser avec le développeur d'OTF. Lot 15 recentré en conséquence. Q-064 répondue sur ce point.
-- **Socleo** : on s'en passe le plus vite possible, parce que c'est l'outil qui coûte le plus cher ; aucun temps passé à s'y relier (raison de D-092 : pas d'API de Socleo).
+- **Socleo** : il sera remplacé dès que possible, pour une raison de coût ; aucun temps passé à s'y relier (raison de D-092 : pas d'API de Socleo).
 - D-076 (secours de la vente, qui prévoit l'API de Socleo) n'est pas modifiée ici ; question posée à François.
 Raison : OTF tient déjà les obligations légales de la facturation et a toutes les informations pour faire les factures.
 Tranché par : François (10/12/2026) ; l'option à ajouter dans OTF reste à voir avec son développeur.
@@ -637,7 +637,7 @@ François (10/12/2026) :
 - **Papier et téléphone** : la version papier reste très importante (redondance, sécurité) ; la version téléphone s'en rapproche, au moins au début : une ligne cochée **reste dans la liste**, marquée comme faite (F16-R12).
 - **Filtres** : stock seulement, certains clients, certaines fermes ; avec les tris par produit, client ou fournisseur (F16-R17, F16-R13).
 - **Contrôle par client** : à la fin, on compte les colis de chaque palette et on compare au bon de livraison ; il faut donc le **nombre de colis prévu par client** sur le bon de livraison (demande à OTF, L-9) ; un écart devient une anomalie. L'écran de contrôle par client prévu ici dans Le Cageot est **retiré** par D-097.
-- **Lisibilité** (F16-R19) : sur Socleo « on ne voit rien », tout est écrit petit de la même façon ; le Cageot hiérarchise (regroupement en gros et surligné, comme le surligneur du chauffeur-livreur sur le nom des produits), marque nettement chaque changement de client ou de ferme, et montre toujours où on en est ; sur papier aussi.
+- **Lisibilité** (F16-R19) : François demande des écrans et des bons qui se lisent d'un coup d'œil ; le Cageot hiérarchise (regroupement en gros et surligné, comme le surligneur du chauffeur-livreur sur le nom des produits), marque nettement chaque changement de client ou de ferme, et montre toujours où on en est ; sur papier aussi.
 - Choix sans enjeu métier par recommandation (règle 4), modifiables : filtre « transit seulement » en plus ; papier imprimé avec le tri et le filtre choisis ; nombre compté saisi ou confirmé d'un geste.
 - Recettes F16-T11, F16-T12 ; fonctions-cote-otf.md L-9, L-10.
 Raison : coller à la façon de travailler du chauffeur-livreur et éviter de recompter les colis ligne par ligne.
@@ -666,7 +666,7 @@ Tranché par : François (10/12/2026) ; détails par Claude, modifiables.
 
 ## D-099 — Écran du livreur simplifié, réserves par catégorie, vente à la sauvette (10/12/2026)
 François (10/12/2026), après avoir comparé l'écran actuel « Suivi des livraisons » et la maquette :
-- L'écran actuel est « très mal foutu » : **beaucoup trop de clics** et des **boutons trop petits**, surtout les plus et moins des caisses. Bien : informations client, produits et consignes fermés au départ, emballages ouvert. F17-R14 réécrite (moins de gestes, gros boutons).
+- Attendu pour la maquette : **peu de clics** et de **gros boutons**, surtout les plus et moins des caisses. À garder de l'écran actuel : informations client, produits et consignes fermés au départ, emballages ouvert. F17-R14 réécrite (moins de gestes, gros boutons).
 - **Réserves** : le motif est toujours « produit non conforme », donc pas de champ motif ; on garde le choix du produit ; catégories : produit manquant, produit détérioré, défaut de DLC ou DDM, défaut d'agréage, défaut d'étiquetage (« ça fait déjà limite trop »), et au besoin « autre » précisé dans le commentaire ; **une seule case de commentaire**, sans titre ni message (F17-R16). Dicté « DDM low » : compris comme DDM (date de durabilité minimale), modifiable.
 - **Vente à la sauvette** : les produits en trop sont proposés aux clients pendant la tournée plutôt que gaspillés ; l'option est dans l'écran du livreur, et l'information est centralisée proprement à la coordination (F17-R17, L-13).
 - **Types de caisses** différenciés par un code couleur, comme le stock et le transit (F18-R13).
@@ -2202,3 +2202,5 @@ Tranché par : Claude pour la forme (règle 4 des instructions du projet) ; l'en
 
 Raison : ce sont des notes de travail internes, à garder avec les autres documents privés.
 Tranché par : François (1/1/2027).
+
+**Complément (1/1/2027)** : les autres documents (registres, cahier des charges, une procédure) sont reformulés dans le même esprit : ils disent ce que l'on attend du futur outil. Aucune décision ni règle ne change ; les textes des décisions D-093 et D-096 et de la comparaison de l'écran de livraison du 10/12/2026 sont reformulés, sans changer leur sens. Tranché par : Claude (règle 4 des instructions du projet), modifiable par François.
