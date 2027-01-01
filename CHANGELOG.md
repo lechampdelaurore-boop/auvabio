@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (format téléphone d'OTF, pages des fermes, D-229)
+- docs/DECISIONS.md (D-229 ; D-228 confirmée par François) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13) ; docs/cahier-des-charges/F09-repartition-entre-fermes.md (F09-R32) ; docs/controle-du-lundi.md (§ 1, rouges connus). Le code est dans le dépôt privé (PR 91 et 92, fusionnées). Aucune donnée réelle.
+
 ## 2027-01-01 (contrôle du lundi prêt pour la version d'OTF du 30/12)
 - docs/controle-du-lundi.md : rouges connus remis à jour après un essai complet sur une copie neuve (complète D-212). Aucun code, aucune donnée réelle.
 

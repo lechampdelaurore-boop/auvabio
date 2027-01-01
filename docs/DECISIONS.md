@@ -2125,7 +2125,20 @@ L'équipe d'OTF a lu le code de la répartition, sans le lancer, et relevé quat
 - **Règle retenue** (F09-R32) : dès qu'une vente de la carte est facturée, brouillon compris, la carte ne se rouvre plus, et « La ferme annule » est refusée si une de ses cartes est dans ce cas. Accepter une répartition reste possible, mais la ligne facturée n'est pas modifiée.
 - **Contrôles de GitHub réparés** (dépôt privé, PR 89 et 90, choix de François sur carte) : « Refus et gitleaks » plantait sans rien juger, faute de l'extension `mbstring` de PHP ; « Essai » n'arrivait pas à copier `main` et comptait donc comme refus des tests déjà rouges sans la PR. Le premier contrôle a refusé ces deux réparations, parce que le fichier modifié est réservé à l'équipe d'OTF ; elles sont fusionnées malgré ce seul refus. Les deux défauts sont aussi dans la version publiée par OTF, à lui signaler.
 - **Noté, pas fait** : effacer les copies gardées sur le téléphone à la déconnexion, à régler avant toute donnée réelle ; revoir le calcul du niveau d'un lot avec de vrais volumes.
-- **Limites** : non vérifié sur le serveur d'essai ni sur un vrai téléphone. Un test du calendrier est rouge, avec ou sans ces corrections, parce que ce test dépend du jour où on le joue.
+- **Limites** : non vérifié sur le serveur d'essai ni sur un vrai téléphone. Un test du calendrier est rouge, avec ou sans ces corrections, parce que ce test dépend du jour où on le joue (corrigé le même jour, D-229).
 
 Raison : OTF applique déjà cette règle à ses lignes de vente, et une vente facturée se corrige par un avoir (F20-R05).
-Tranché par : Claude, d'après la règle d'OTF et la fiche F20 ; François peut la changer.
+Tranché par : Claude, d'après la règle d'OTF et la fiche F20 ; **confirmé par François le 1/1/2027**.
+
+## D-229 — Les soixante pages du Cageot passent au format téléphone d'OTF, en cinq PR (1/1/2027) — suite de D-217 et D-222
+La version d'OTF du 30/12/2026 apporte un format pour les listes lues sur un téléphone, et un contrôle qui nomme les pages sans ce format. François a demandé d'enchaîner dès que les corrections de D-228 sont au vert.
+- **État mesuré avant de commencer**, à 360 px, en données inventées : aucune page ne dépassait de l'écran, mais 51 des 81 écrans et onglets mesurés réécrivaient le nom des colonnes à chaque ligne.
+- **Ce qui change sur un téléphone** : le nom des colonnes se lit une fois, en tête de liste ; chaque ligne commence par ce que la personne cherche ; une valeur absente ne se montre plus. L'ordinateur garde les mêmes tableaux. Aucun droit ni aucun calcul ne change.
+- **Ordre retenu**, du plus utilisé au téléphone au moins utilisé : les fermes (14 pages), le bâtiment et le livreur (14), la journée de la coordination (13), le stock et les tournées (9), les réglages et les rapports (10).
+- **Le contrôle d'OTF ne suffit pas** : il lit seulement une liste de pages déclarées. Chaque page est donc ouverte à 360, 390, 768 et 1280 px avant d'y être inscrite.
+- **Réparé au passage** (dépôt privé, PR 91, choix de François sur carte) : le contrôle « Essai » de GitHub ne chargeait pas nos données inventées, et le test du calendrier dépendait du jour où on le joue. L'écran du calendrier était juste.
+- **Avancement** : les fermes sont faites (PR 92, fusionnée, premier passage de « Essai » qui joue vraiment nos tests).
+- **Limites** : non vérifié sur le serveur d'essai ni sur un vrai téléphone.
+
+Raison : les règles d'écran d'OTF s'appliquent au Cageot (D-217).
+Tranché par : François (1/1/2027) pour le lancement ; l'ordre et le découpage par Claude.
