@@ -63,6 +63,7 @@ Coordination (répartit et valide) ; commercial (prévenu pour les clients sensi
 | F09-R29 | **Baisse d'une offre en cours de vente** (F05-R21) : si la nouvelle quantité est sous la quantité déjà attribuée, le module propose de compenser le manque, dans l'ordre de F09-R03 (stock, transit, autres fermes au prorata, manques), avec les priorités de F09-R20 ; la coordination confirme ; le client n'apprend jamais quelle ferme a manqué (F09-R22) | D-022 ; Q-050 |
 | F09-R30 | Un produit commandé que la répartition ne sait pas compter (conditionnement de référence ou contenu du colis absent) est **nommé en tête** des cartes du jour ; la journée ne se dit pas prête tant qu'il en reste un | D-208 |
 | F09-R31 | Ce qu'une ferme a **confirmé pour un client** (F12-R28) sert ce client avant le stock, le transit et les autres fermes, et ne sert que lui ; ces colis comptent dans ce que la ferme a déjà reçu, et sont retirés de son offre du jour. Une réponse reçue après l'acceptation signale la carte comme changée ; la journée ne se dit pas prête tant qu'il reste des colis à demander ou des réponses à attendre | D-211 |
+| F09-R32 | **Vente déjà facturée** (brouillon de facture compris) : la carte du produit ne se rouvre plus, et « La ferme annule » est refusée si une de ses cartes est dans ce cas ; l'écran le dit avant le clic, avec la vente concernée. L'erreur se corrige par un avoir (F20-R05) | D-228 |
 
 ## 5. Données
 Crée et modifie : *Attribution*, états des *Lignes de commande*. Lit : *Commande*, *Ligne d'offre*, *Planification*, *Lot*, *Client*, *Remise*. Prépare : *Bon de commande ferme* (F10), *Message* (F10).
@@ -82,7 +83,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - Attribution sur une variante sans lien avec le produit planifiable : refusée.
 - Lot à DLC dépassée : refusé ; DDM dépassée : alerte.
 - Deux personnes répartissent le même produit en même temps : verrou par produit planifiable, avec le nom de la personne qui le tient.
-- Commande arrivée après la validation (cas exceptionnel accepté par la coordination) : la carte du produit se rouvre et le changement est signalé.
+- Commande arrivée après la validation (cas exceptionnel accepté par la coordination) : la carte du produit se rouvre et le changement est signalé, sauf si une de ses ventes est déjà facturée (F09-R32).
 
 ## 8. Critères de recette (données fictives)
 - F09-T01 (stock d'abord) : stock de P : lot L1 (DLC J+2, 3 colis), lot L2 (DLC J+6, 5 colis) ; demande 4 colis : L1 3 colis, L2 1 colis.

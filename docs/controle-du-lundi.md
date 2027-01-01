@@ -14,7 +14,8 @@ Rouges connus au 28/12/2026, sans lien avec une panne du Cageot :
 | Test | Raison |
 |---|---|
 | `AnchorSentinel`, `PublicDataSentinel` | contrôles prévus pour le dépôt de l'équipe d'OTF, rouges sur sa copie |
-| « Contribution » sur GitHub | la machine de GitHub a PHP 8.3, le script d'OTF demande 8.4 |
+| « Contribution » sur GitHub | jusqu'à la PR 86, la machine de GitHub avait PHP 8.3 et le script d'OTF demandait 8.4 ; la panne suivante (`mbstring` absent du PHP du contrôle) est réparée depuis la PR 89 du dépôt privé, le 1/1/2027, et la copie de `main` par l'essai depuis la PR 90. Depuis, seul « réservé à l'équipe » est un refus normal, quand une PR modifie un fichier d'outillage d'OTF |
+| `calendrier/Calendrier` (`testPrevenir`) | vu le 1/1/2027 : le test dépend du jour où on le joue ; rouge aussi sans les corrections de la PR 88 |
 | « Scorecard » sur GitHub | prévu par OTF pour son dépôt public, il n'arrive pas à lire notre copie privée |
 
 `tournee/Reprise`, rouge le 28/12/2026 pour un défaut du test, est corrigé (dépôt privé, PR 66) : il n'est plus un rouge connu.

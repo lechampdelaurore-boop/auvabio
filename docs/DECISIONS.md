@@ -2117,3 +2117,15 @@ François a signalé, le 1/1/2027, le papier que chaque ferme signe tous les ans
 
 Raison : la TVA suit ce que voit le client, et rien ne change pour lui.
 Tranché par : François (1/1/2027, sur carte de décision) ; compléments du mandat proposés par Claude.
+
+## D-228 — Une carte de répartition dont une vente est facturée ne se rouvre plus ; remarques d'OTF corrigées (1/1/2027) — complète D-169
+L'équipe d'OTF a lu le code de la répartition, sans le lancer, et relevé quatre défauts. François a demandé le même jour de lancer les corrections.
+- **Les quatre défauts, reproduits sur une copie locale en données inventées, puis corrigés** (dépôt privé, PR 88) : deux personnes qui rouvrent la même carte au même instant rendaient deux fois les colis au stock ; une carte pouvait se rouvrir sans que ses colis reviennent ; la ferme d'origine d'une ligne déjà facturée pouvait changer ; la page du jour refaisait le même calcul pour chaque produit.
+- **Le même genre de défaut, corrigé ailleurs** : relevé de stock, niveau d'un lot, préparation, caisses d'une livraison annulée, changement de disponibilité, bons de commande et messages de manque.
+- **Règle retenue** (F09-R32) : dès qu'une vente de la carte est facturée, brouillon compris, la carte ne se rouvre plus, et « La ferme annule » est refusée si une de ses cartes est dans ce cas. Accepter une répartition reste possible, mais la ligne facturée n'est pas modifiée.
+- **Contrôles de GitHub réparés** (dépôt privé, PR 89 et 90, choix de François sur carte) : « Refus et gitleaks » plantait sans rien juger, faute de l'extension `mbstring` de PHP ; « Essai » n'arrivait pas à copier `main` et comptait donc comme refus des tests déjà rouges sans la PR. Le premier contrôle a refusé ces deux réparations, parce que le fichier modifié est réservé à l'équipe d'OTF ; elles sont fusionnées malgré ce seul refus. Les deux défauts sont aussi dans la version publiée par OTF, à lui signaler.
+- **Noté, pas fait** : effacer les copies gardées sur le téléphone à la déconnexion, à régler avant toute donnée réelle ; revoir le calcul du niveau d'un lot avec de vrais volumes.
+- **Limites** : non vérifié sur le serveur d'essai ni sur un vrai téléphone. Un test du calendrier est rouge, avec ou sans ces corrections, parce que ce test dépend du jour où on le joue.
+
+Raison : OTF applique déjà cette règle à ses lignes de vente, et une vente facturée se corrige par un avoir (F20-R05).
+Tranché par : Claude, d'après la règle d'OTF et la fiche F20 ; François peut la changer.

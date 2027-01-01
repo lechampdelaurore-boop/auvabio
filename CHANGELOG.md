@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (remarques d'OTF sur la répartition corrigées, D-228)
+- docs/DECISIONS.md (D-228) ; docs/cahier-des-charges/F09-repartition-entre-fermes.md (F09-R32, § 7) ; docs/ROADMAP.md (13.6) ; docs/controle-du-lundi.md (§ 1, rouges connus) ; docs/ETAT_DU_PROJET.md. Le code est dans le dépôt privé (PR 88, et PR 89 et 90 pour les contrôles de GitHub, fusionnées). Aucune donnée réelle.
+
 ## 2027-01-01 (franchise en base et réponse écrite de l'expert-comptable, D-225 complétée)
 - docs/DECISIONS.md (D-225) ; docs/cooperation-otf/canal-github-otf.md (§ 9) ; docs/ETAT_DU_PROJET.md (Où on en est, actions en attente). Aucun code, aucune donnée réelle.
 
