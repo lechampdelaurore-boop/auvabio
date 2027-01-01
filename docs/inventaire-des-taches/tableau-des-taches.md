@@ -58,7 +58,7 @@ Sources : **V** = vidéos des anciens cadres (septembre et octobre 2026), d'où 
 | N° | Tâche | Quand | Outil | Durée connue | Qui aujourd'hui | Procédure écrite | Source | Ancien poste (à l'entretien) |
 |---|---|---|---|---|---|---|---|---|
 | T-29 | Facturer les clients | deux fois par mois, le 15 et le 31 | Socleo | 1 à 3 h par semaine (R) ; ≈ 1 % du temps mesuré, une quinzaine facturée (H) | employé de la coordination | oui, à vérifier ([facturation-des-clients.md](../procedures/facturation-des-clients.md), 20/12/2026) | R (Q-031), H | |
-| T-30 | Relancer les impayés | 15 jours après l'échéance, à la facturation suivante | Socleo, courriel | ? | employé de la coordination | oui, à vérifier (dans [facturation-des-clients.md](../procedures/facturation-des-clients.md), étape 12) | R (Q-032) | |
+| T-30 | Relancer les impayés | 15 jours après l'échéance, à la facturation suivante | Socleo, courriel | ? | employé de la coordination | oui, à vérifier (dans [facturation-des-clients.md](../procedures/facturation-des-clients.md), étape 12 et partie E) | R (Q-032) | |
 | T-31 | Facturation mensuelle des prestations aux fermes, puis paiement des fermes par virement | fin de mois, après l'inventaire | Socleo (comptabilité), banque | environ 1 h 20 par mois | la personne chargée de la facturation (?) | oui ([facturation-mensuelle-prestations.md](../procedures/facturation-mensuelle-prestations.md)) | démonstration de l'éditeur de Socleo, F 2/12 | |
 | T-32 | Lien avec l'expert-comptable et la banque | ? | ? | ? | ? | non | D-031 | |
 | T-33 | Comptes des personnes et paramétrage des outils (Zandoly, Socleo) : accès, fiches produits et variantes, compte administrateur | ? | Zandoly, Socleo | ? | ? | non | ROADMAP étapes 2 et 3, R (Q-005) | |
@@ -68,7 +68,7 @@ Sources : **V** = vidéos des anciens cadres (septembre et octobre 2026), d'où 
 | N° | Tâche | Quand | Outil | Durée connue | Qui aujourd'hui | Procédure écrite | Source | Ancien poste |
 |---|---|---|---|---|---|---|---|---|
 | T-35 | Afficher la zone de préparation, imprimer les documents de préparation et de tournée, charger le camion, faire la synthèse transporteur (contenu exact de l'affichage à préciser) | chaque jour de préparation | Socleo, imprimante | ≈ 7 % du temps mesuré (H) | employé de la coordination | oui, à vérifier ([preparation-des-commandes.md](../procedures/preparation-des-commandes.md), 20/12/2026), sauf l'affichage | H (D-111) | |
-| T-36 | Traiter les litiges clients (colis manquant, pas au poids, produit refusé) et corriger les bons de livraison | à chaque cas | téléphone, Socleo | ≈ 3 % du temps mesuré (H) | employé de la coordination | non | H (D-111) ; F14 | |
+| T-36 | Traiter les litiges clients (colis manquant, pas au poids, produit refusé) et corriger les bons de livraison | à chaque cas | téléphone, Socleo | ≈ 3 % du temps mesuré (H) | employé de la coordination | en partie, à vérifier : l'avoir, dans [facturation-des-clients.md](../procedures/facturation-des-clients.md), partie D | H (D-111) ; F14 | |
 | T-37 | Faire face aux pannes des outils (imprimante, Zandoly, site de vente) | à chaque panne | — | ≈ 3 % du temps mesuré ; près d'un dixième du temps est touché par des bugs de Zandoly ou des manques de saisie (H) | employé de la coordination | « Le logiciel ne répond plus » (fiche) | H (D-111) | |
 | T-38 | Trier les courriels, répondre aux messages et aux appels (hors fermes) | chaque jour | courriel, téléphone | ≈ 7 % du temps mesuré (H) | employé de la coordination | non | H (D-111) | |
 | T-39 | | | | | | | entretien du … | |

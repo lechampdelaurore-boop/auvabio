@@ -21,6 +21,9 @@ Dans ce mode, l'association « achète » les produits aux producteurs au même 
 - Un produit « prestation de service » créé dans Socleo, avec la catégorie technique « prestations » (à faire une fois).
 - Ventes du mois closes, inventaire fait.
 
+## Avoirs du mois précédent (1/1/2027, D-239)
+Quand un avoir fait à un client est à la charge d'une ferme, sa facture d'apport du mois suivant porte une ligne en moins, et la commission se calcule sur le montant corrigé (François). Avant l'étape 1, reprendre la liste des corrections notées : [facturation des clients](facturation-des-clients.md), partie D. Le geste à l'écran est **à vérifier**. Un client qui ne paie pas ne change rien ici : en général, la perte est pour l'association (D-238).
+
 ## Étapes
 Légende des sources : **[manuel]** = manuel Socleo (guide « vente aux professionnels » ou accès comptable), nom de bouton relevé tel quel ; **[aide]** = aide en ligne ; **[vidéo]** = démonstration du fournisseur seule, nom exact à relever sur le vrai site.
 
@@ -36,6 +39,7 @@ Légende des sources : **[manuel]** = manuel Socleo (guide « vente aux professi
 ## Erreurs fréquentes
 - Générer les factures fournisseurs avec la commission.
 - Oublier de saisir un versement : le producteur est alors payé en trop.
+- Oublier la correction d'un avoir du mois précédent : même effet.
 - Mauvaise date (le dernier jour du mois, pas le premier du suivant). Une facture ne peut pas être datée avant la facture précédente (aide Socleo).
 
 ## Points ouverts
