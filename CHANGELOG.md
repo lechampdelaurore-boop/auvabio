@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (usages à confirmer avant la bascule, D-237)
+- docs/cahier-des-charges/utilisable-a-100.md (§ 1, 3, 5 à 8) ; docs/cahier-des-charges/questions-ouvertes.md (Q-023, Q-026) ; docs/inventaire-des-taches/tableau-des-taches.md (T-02, T-09) ; docs/DECISIONS.md (D-237) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Aucun code, aucune donnée réelle.
+
 ## 2027-01-01 (« Où on en est » raccourci, archives, D-236)
 - docs/ETAT_DU_PROJET.md (15 entrées) ; docs/ETAT_ARCHIVES.md (nouveau, 232 entrées) ; AGENTS.md (registres ; refus attendus au dépôt privé) ; docs/DECISIONS.md (D-236, D-235 précisée) ; docs/controle-du-lundi.md. Aucun code, aucune donnée réelle.
 

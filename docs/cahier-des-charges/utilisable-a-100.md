@@ -1,6 +1,6 @@
 # Liste « utilisable à 100 % » : ce que Le Cageot doit couvrir avant la bascule
 
-Statut : **première version, 19/12/2026**, écrite à la demande de François (« Lance la liste utilisable à 100 % »), en avance sur l'étape 14 où D-151 la plaçait. Réglage : Opus 5.5 · Élevé (modèle lu sur la session, effort réglé sur Élevé au début du fil, avant tout travail). Décision D-161. Sans code, rien envoyé à OTF, aucune donnée réelle.
+Statut : **première version, 19/12/2026**, écrite à la demande de François (« Lance la liste utilisable à 100 % »), en avance sur l'étape 14 où D-151 la plaçait. Réglage : Opus 5.5 · Élevé (modèle lu sur la session, effort réglé sur Élevé au début du fil, avant tout travail). Décision D-161. Sans code, rien envoyé à OTF, aucune donnée réelle. **Mise à jour du 1/1/2027** (D-237, Opus 5.6 · Élevé) : usages à confirmer cherchés dans les exports de l'étape 10 bis.
 
 **À quoi sert cette liste.** François l'a posé le 18/12/2026 (D-151) : Zandoly et Socleo restent en service jusqu'à ce que Le Cageot, version modifiée d'OTF, soit « utilisable à 100 % » ; il les remplace alors tous les deux d'un coup. Cette liste dit ce que « 100 % » veut dire : **chaque fonction de Zandoly et de Socleo dont l'association se sert aujourd'hui**, avec ce qu'OTF fait déjà et le lot qui la couvre. Elle donne une ligne d'arrivée à la preuve de concept (étape 13) et une base de discussion pour l'architecture avec OTF (étape 14).
 
@@ -11,7 +11,7 @@ Statut : **première version, 19/12/2026**, écrite à la demande de François (
 - les lots : la méthode de la preuve de concept ([../cooperation-otf/methode-preuve-de-concept.md](../cooperation-otf/methode-preuve-de-concept.md) § 6, D-149).
 
 ## 1. L'essentiel
-1. **La liste compte 66 fonctions** utilisées aujourd'hui, ou dont l'usage reste à confirmer : 54 sont utilisées d'après une procédure, une tâche ou une réponse de l'employé de la coordination ; 12 restent **à confirmer** (§ 6). Par prudence, une fonction à confirmer compte dans la liste tant que personne n'a dit qu'elle ne sert pas. 23 autres fonctions des deux outils sont **hors liste** parce que rien ne montre que l'association s'en sert (§ 5).
+1. **La liste compte 66 fonctions** utilisées aujourd'hui, ou dont l'usage reste à confirmer : 57 sont utilisées d'après une procédure, une tâche, une réponse de l'employé de la coordination ou les exports des outils ; 9 restent **à confirmer** (§ 6). Par prudence, une fonction à confirmer compte dans la liste tant que personne n'a dit qu'elle ne sert pas. 23 autres fonctions des deux outils sont **hors liste** parce que rien ne montre que l'association s'en sert, sauf deux signalées au § 5 (D-237).
 2. **Ce qu'OTF fait déjà** (colonne « OTF aujourd'hui ») : 12 fonctions « OTF l'a », 28 « en partie », 26 « ne l'a pas ». OTF couvre déjà presque toute la vente aux clients : boutique en ligne, saisie et modification des commandes, factures des clients, avoirs, relances, facture électronique, site, e-mailing, comptabilité.
 3. **Qui la couvre** (colonne « Couverte par ») :
    - **47 par un lot de la preuve de concept** (13.1 à 13.7) : tout Zandoly (offres, planification, mercuriale, rapports) et, de Socleo, la répartition entre fermes, les bons de commande aux fermes, le stock par lot, les tournées, la préparation, la livraison et les caisses ;
@@ -46,7 +46,7 @@ Une ligne est **couverte** quand sa fonction tourne dans Le Cageot, en données 
 | U-05 | Planification collective de la campagne : par ferme, produit planifiable et débouché, quantité par mois de mai à avril, prix moyen | Z | utilisée (T-04, une fois par an, en septembre, Q-056) | en partie : OTF planifie la production d'une seule ferme ; son prévisionnel n'a pas de mois | 13.4 | F04 |
 | U-06 | Rapport de planification, par mois ou par semaine | Z | utilisée (répartitions) | ne l'a pas | 13.4 | F04, F22 |
 | U-07 | Rapport de répartition : planifié, offert et vendu par ferme et par produit, en semaine et en synthèse, pour le calcul au prorata | Z | utilisée (répartition du soir, étape 6 ; ventes importées à la main, T-34, Q-022) | en partie : les ventes sont dans OTF, le rapprochement avec la planification et les offres est à créer | 13.4 | F04, F09, F22 |
-| U-08 | Stocks de longue conservation : quantité initiale, palox, entrepôt, ventes | Z | à confirmer (Q-023) | ne l'a pas : le stock d'OTF est un nombre par produit | 13.5 | F12 |
+| U-08 | Stocks de longue conservation : quantité initiale, palox, entrepôt, ventes | Z | à confirmer (Q-023) ; a servi en 2024-2025, plus de trace depuis le printemps 2025 (D-237) | ne l'a pas : le stock d'OTF est un nombre par produit | 13.5 | F12 |
 
 ### 3.2 Référentiels, comptes et droits
 | N° | Fonction aujourd'hui | Outil | Usage | OTF aujourd'hui | Couverte par | Fiche |
@@ -75,7 +75,7 @@ Une ligne est **couverte** quand sa fonction tourne dans Le Cageot, en données 
 | U-22 | Saisir une commande reçue par courriel ou par téléphone, et une commande tardive | S | utilisée (T-14, Q-019) | l'a : écran « Nouvelle vente » | OTF | F07 |
 | U-23 | Modifier une commande ou une ligne jusqu'à la facture ; états brouillon, annulée, livrée | S | utilisée | l'a | OTF | F07 |
 | U-24 | Dupliquer une commande vers une autre date, au tarif d'origine | S | utilisée (répartition du soir, étape 8) | l'a : duplication d'une vente vers une autre date | OTF | F08 |
-| U-25 | Commande type ou commandes récurrentes d'un client professionnel | S | à confirmer (Q-020 : nombre de clients inconnu ; souhait d'une commande préparée d'avance) | ne l'a pas pour les professionnels | étape 14 | F08 |
+| U-25 | Commande type ou commandes récurrentes d'un client professionnel | S | à confirmer (Q-020 : nombre de clients inconnu ; souhait d'une commande préparée d'avance) ; aucune commande répétée à l'identique en novembre 2026 (D-237) | ne l'a pas pour les professionnels | étape 14 | F08 |
 | U-26 | Ajouter la ligne « transport » à chaque livraison, avec ses exceptions | S | utilisée, à la main (T-16, Q-025) | en partie : frais de livraison de la boutique personnelle, avec franco ; rien sur une vente saisie | étape 14 | F07, F19 |
 | U-27 | Frais d'emballage d'un client grossiste | S | utilisée, à la main (T-16) | ne l'a pas (pas de frais par colis) | étape 14 | F19 |
 | U-28 | Remises « bons plans » à partir d'un nombre de caisses | S | utilisée (T-16, répartition du soir, étape 9) | l'a : paliers de prix par volume, affichés « dès N colis » | OTF | F19 |
@@ -102,8 +102,8 @@ Une ligne est **couverte** quand sa fonction tourne dans Le Cageot, en données 
 | U-41 | Activer le stock par lot d'un produit ; rapprocher une ligne de vente d'un lot, le plus ancien d'abord | S | utilisée (répartition du matin, étapes 3 et 4) | ne l'a pas | 13.5 | F12 |
 | U-42 | Inventaire : saisir le compte par lot, daté de la veille s'il est fait le matin ; recopier le relevé papier du bâtiment | S | utilisée (T-20, T-21) | ne l'a pas : le stock d'un produit se règle d'un coup | 13.5 | F13 |
 | U-43 | Pertes, colis non conformes, déclassements, règle des 15 jours : sortie de stock ou commande au compte de régulation | S | utilisée (T-22, inventaire, étapes 6 et 8) | ne l'a pas | 13.5 | F14 |
-| U-44 | Commandes de stock aux fermes (lundi et jeudi en saison) | S | à confirmer : faites surtout par téléphone, part de Socleo inconnue (T-02) | ne l'a pas | 13.5 | F12 |
-| U-45 | Éditer des étiquettes de produits ou de répartition | S | à confirmer (menu Produits) | en partie : étiquettes de colisage par vente, au nom d'un seul producteur | 13.5 | F12, F16 |
+| U-44 | Commandes de stock aux fermes (lundi et jeudi en saison) | S | utilisée : convenues par téléphone, puis saisies dans Socleo avant la livraison de la ferme (T-02, exports, D-237) | ne l'a pas | 13.5 | F12 |
+| U-45 | Éditer des étiquettes de produits ou de répartition | S | à confirmer (menu Produits) ; ne se voit pas dans les exports (D-237) | en partie : étiquettes de colisage par vente, au nom d'un seul producteur | 13.5 | F12, F16 |
 
 ### 3.7 Préparation, tournées, livraison, caisses
 | N° | Fonction aujourd'hui | Outil | Usage | OTF aujourd'hui | Couverte par | Fiche |
@@ -113,7 +113,7 @@ Une ligne est **couverte** quand sa fonction tourne dans Le Cageot, en données 
 | U-48 | Bons de livraison dans l'ordre de la tournée ; synthèse transporteur ; impression des documents de tournée | S | utilisée (T-35) | en partie : bon de livraison de chaque vente, sans ordre de tournée ni synthèse transporteur | 13.7 | F15, F16 |
 | U-49 | Poids et nombre de commandes du lendemain, pour décider d'un second chauffeur ou d'un second chargement | S | utilisée (répartition du soir, étape 16) | en partie : synthèse par produit d'un jour | 13.7 | F15 |
 | U-50 | Suivi des livraisons au téléphone : emballages, réserves, réceptionnaire, signature | S | utilisée par les livreurs (Q-017, D-098) | en partie : la vente passe à l'état « livrée » | 13.7 | F17 |
-| U-51 | Écran « Chargement » du camion | S | à confirmer (D-098) | ne l'a pas | 13.7 | F16 |
+| U-51 | Écran « Chargement » du camion | S | à confirmer (D-098) ; ne se voit pas dans les exports (D-237) | ne l'a pas | 13.7 | F16 |
 | U-52 | Emballages réemployables : caisses rendues saisies au retour, solde chez chaque client, calcul des emballages | S | utilisée (T-28, saisies du livreur, D-098) | ne l'a pas | 13.7 | F18 |
 
 ### 3.8 Facturation, paiements, comptabilité
@@ -125,18 +125,18 @@ Une ligne est **couverte** quand sa fonction tourne dans Le Cageot, en données 
 | U-56 | La ferme d'origine sur chaque ligne de la facture du client (D-139) | S | utilisée (fournisseur par ligne) | ne l'a pas | 13.6 (la donnée) et OTF à construire (la facture) | F09, F20 |
 | U-57 | Facture d'apport mensuelle à chaque ferme, moins la commission ou la prestation (D-139) | S | utilisée (T-31) | ne l'a pas | OTF à construire | F20 |
 | U-58 | Versements « autre mode » déduits du règlement des fermes (prestation, adhésion) ; paiement des fermes par fichier de virement SEPA | S | utilisée (T-31) | ne l'a pas | OTF à construire ; le paiement des fermes est à confirmer avec OTF à l'étape 14 | F20 |
-| U-59 | Accès du comptable, exports comptables, archives comptables | S | à confirmer (T-32) | l'a : la comptabilité est dans OTF, avec rôles et droits | étape 14 | F20 |
-| U-60 | Facture électronique : réception et émission | S | à confirmer (module en phase pilote chez Socleo ; obligations de l'association à confirmer avec l'expert-comptable) | l'a : par la même plateforme agréée | OTF | F20 |
-| U-61 | Adhésions des fermes et « commandes groupées » payées par les fermes | S | à confirmer (T-09, Q-026) | en partie : adhésions | étape 14 | F02, F20 |
+| U-59 | Accès du comptable, exports comptables, archives comptables | S | à confirmer (T-32) ; un accès existe et a servi en 2026, pas en novembre (D-237) | l'a : la comptabilité est dans OTF, avec rôles et droits | étape 14 | F20 |
+| U-60 | Facture électronique : réception et émission | S | à confirmer (module en phase pilote chez Socleo ; obligations de l'association à confirmer avec l'expert-comptable) ; ne se voit pas dans les exports (D-237) | l'a : par la même plateforme agréée | OTF | F20 |
+| U-61 | Adhésions des fermes et « commandes groupées » payées par les fermes | S | utilisée pour suivre les adhésions de l'année (exports, D-237) ; leur paiement et celui des commandes groupées se font en ligne, hors de Socleo, d'après le pense-bête de 2025 (T-09, Q-026) | en partie : adhésions | étape 14 | F02, F20 |
 
 ### 3.9 Site, messages, documents, exports
 | N° | Fonction aujourd'hui | Outil | Usage | OTF aujourd'hui | Couverte par | Fiche |
 |---|---|---|---|---|---|---|
 | U-62 | Site vitrine de l'association, qui ouvre la boutique et le compte client | S | utilisée (carte de Socleo, § 1) | l'a : site internet | OTF | F07 |
-| U-63 | Messages en lot aux membres, message de bienvenue | S | à confirmer | l'a : e-mailing | OTF | F10 |
-| U-64 | Retrouver et télécharger les documents édités (bons de livraison, par date, client, fournisseur) | S | à confirmer (menu « Etat ») | l'a : documents PDF de chaque vente | OTF | F24 |
-| U-65 | Exports en tableur : commandes, produits, niveaux de stock ; rapports et mercuriale de Zandoly | Z, S | à confirmer (prévus pour la recopie, D-156) | en partie : exports des ventes et des factures, archive complète ; nos exports de stock et de planification sont à créer | 13.4 et 13.5 | F24 |
-| U-66 | Journal des modifications d'une offre ou d'une planification (qui, quand) | Z | à confirmer (vu au relevé, usage inconnu) | en partie : historiques par domaine, rien de commun (A-07) | 13.2 et 13.4 | F24 |
+| U-63 | Messages en lot aux membres, message de bienvenue | S | à confirmer ; ne se voit pas dans les exports (D-237) | l'a : e-mailing | OTF | F10 |
+| U-64 | Retrouver et télécharger les documents édités (bons de livraison, par date, client, fournisseur) | S | à confirmer (menu « Etat ») ; ne se voit pas dans les exports ; le pense-bête de 2025 y envoie aussi les fermes pour leurs bons, leurs statistiques et leurs factures (D-237) | l'a : documents PDF de chaque vente | OTF | F24 |
+| U-65 | Exports en tableur : commandes, produits, niveaux de stock ; rapports et mercuriale de Zandoly | Z, S | utilisée dans Zandoly : la coordination en sort les rapports, surtout la mercuriale (D-237) ; dans Socleo, usage courant non établi | en partie : exports des ventes et des factures, archive complète ; nos exports de stock et de planification sont à créer | 13.4 et 13.5 | F24 |
+| U-66 | Journal des modifications d'une offre ou d'une planification (qui, quand) | Z | à confirmer : le journal se remplit seul, rien ne dit s'il est lu (D-237) | en partie : historiques par domaine, rien de commun (A-07) | 13.2 et 13.4 | F24 |
 
 ## 4. Récapitulatif
 ### 4.1 Par lot
@@ -173,14 +173,14 @@ Rien ne montre que l'association s'en sert : modules absents du menu consulté, 
 |---|---|---|
 | S | Activités : agenda de relation client, relances périodiques | vide sur la période relevée |
 | S | Demandes : demandes internes, de clients, de fournisseurs | vide sur la période relevée ; le besoin des non-conformités est couvert par U-43 (13.5) |
-| S | Caisse (webcaisse, ticket Z) | absent du menu consulté |
-| S | Contrats (abonnements de livraisons récurrentes) | absent du menu consulté ; le besoin est U-25 |
-| S | Fabrication (ordres de fabrication pour transformateurs) | absent du menu consulté |
-| S | Module Offres (remises datées, marchés publics) | absent du menu consulté ; les prix des appels d'offres sont U-29 |
+| S | Caisse (webcaisse, ticket Z) | absent du menu consulté, et du menu complet de la coordination (24/12/2026) |
+| S | Contrats (abonnements de livraisons récurrentes) | absent du menu consulté, et du menu complet de la coordination (24/12/2026) ; le besoin est U-25 |
+| S | Fabrication (ordres de fabrication pour transformateurs) | absent du menu consulté, et du menu complet de la coordination (24/12/2026) |
+| S | Module Offres (remises datées, marchés publics) | **sert** (menu complet et exports du 24/12/2026, D-237), pour les prix propres à certains clients : déjà compté en U-29 |
 | S | Tournées optimisées par un partenaire, export GPX | rien ne le montre ; les tournées sont construites à la main (Q-015) |
 | S | Ordres de transport électroniques, casiers de distribution | rien ne le montre |
 | S | Passerelle des bons de commande par courriel, lus par intelligence artificielle | service payant, non signalé chez nous |
-| S | Chorus Pro | à vérifier si un client public l'exige : passe alors dans la liste (étape 14) ; l'aide de Socleo le dit incompatible avec la facturation pour le compte des producteurs |
+| S | Chorus Pro | **sert très probablement** (D-237) : des clients publics sont suivis à part pour cela dans Socleo ; à confirmer auprès de la coordination, puis passe dans la liste (étape 14) ; l'aide de Socleo le dit incompatible avec la facturation pour le compte des producteurs |
 | S | Prélèvements SEPA des clients, rapprochement bancaire par un service tiers | rien ne le montre ; OTF a sa propre banque |
 | S | Paiement en ligne des clients | rien ne le montre ; OTF l'a (Stripe, SumUp) |
 | S | Crédit du compte client, fidélité, coupons | rien ne le montre |
@@ -198,22 +198,31 @@ Rien ne montre que l'association s'en sert : modules absents du menu consulté, 
 Ce qui n'est **ni dans Zandoly ni dans Socleo**, mais que Le Cageot apporte déjà dans ses lots (changement de disponibilité en cours de vente, absences et ruptures déclarées par les fermes, agréage, requêtes contrôlées, jauge des camions, consigne en option), n'entre pas dans la condition de D-151 : ces fonctions sont un gain, pas un préalable à la bascule. Elles restent dans le cahier des charges et dans leurs lots.
 
 ## 6. Usages à confirmer, et où les confirmer
-Les 12 lignes « à confirmer » sont U-08, U-25, U-44, U-45, U-51, U-59, U-60, U-61 et U-63 à U-66. S'y ajoute l'outil exact d'une ligne utilisée : l'envoi de la mercuriale aux clients (U-17). Trois sources les régleront sans question de plus à François :
-1. **L'extraction de Socleo** (étape 10 bis, déjà prévue) : un module qui contient des données sur les derniers mois est utilisé. C'est la source la plus sûre, et elle complète aussi la liste pour la comptabilité, que le relevé n'a pas vue.
-2. **L'entretien de l'étape 1** avec les deux membres du bureau : le tableau des tâches a déjà ses colonnes « Outil » et « Qui » ; on y ajoute la question « s'en sert-on ? » pour les lignes à confirmer.
-3. **Le relevé avec un compte administrateur** de Zandoly et de Socleo, quand François le décidera (étapes 2 et 3).
+Au 19/12/2026, 12 lignes étaient « à confirmer ». Elles ont été cherchées le 1/1/2027 (D-237) dans les exports de Socleo (commandes d'un seul mois, novembre 2026, produits, membres, stock) et dans la copie de la base de Zandoly. Le détail est gardé hors dépôt.
+
+| Résultat | Lignes |
+|---|---|
+| **Sert** | U-44 (commandes de stock), U-61 (suivi des adhésions ; le paiement se fait hors de Socleo), U-65 (exports de Zandoly) |
+| **Aucune trace en novembre 2026** | U-08 (longue conservation, plus rien depuis le printemps 2025), U-25 (commandes récurrentes), U-59 (accès du comptable : il existe et a servi plus tôt en 2026) |
+| **Ne se voit pas dans ces exports** | U-45 (étiquettes), U-51 (chargement), U-60 (facture électronique), U-63 (messages en lot), U-64 (documents édités), U-66 (journal des modifications) |
+
+« Aucune trace » ne veut pas dire « ne sert pas » : un seul mois de commandes a été lu. Les **9 lignes** des deux derniers groupes restent à confirmer. S'y ajoutent l'outil exact de l'envoi de la mercuriale (U-17) et Chorus Pro (§ 5). Ce qui les réglera :
+1. **Huit questions courtes**, prêtes, que François posera à la coordination et au chauffeur-livreur à l'occasion, sans relance : U-17, U-25, U-45, U-51, U-59, U-60, U-63, U-64, U-66 et Chorus Pro.
+2. **L'entretien de l'étape 1** avec les deux membres du bureau : U-08 (Q-023) et les commandes groupées (Q-026), que la coordination ne connaît pas.
+3. **Les exports des autres mois** (étape 10 bis) : U-25 sera relue sur une période plus longue.
+4. **Le relevé avec un compte administrateur** de Zandoly et de Socleo, quand François le décidera (étapes 2 et 3).
 
 Choix de méthode de Claude (règle 4 du projet : ni métier, ni budget, ni contact extérieur) : une ligne à confirmer **reste dans la liste** jusqu'à ce qu'une de ces sources dise qu'elle ne sert pas ; c'est le choix prudent pour une bascule unique.
 
 ## 7. Comptage
 Fait le 19/12/2026 par un script Python qui lit les tableaux du § 3 (colonnes « Usage », « OTF aujourd'hui », « Couverte par »), mesuré et non estimé :
-- lignes : 66 ; utilisées : 54 ; à confirmer : 12 ;
+- lignes : 66 ; utilisées : 54 ; à confirmer : 12 ; **au 1/1/2027 (recompté par script, D-237) : utilisées 57, à confirmer 9** ;
 - OTF l'a : 12 ; en partie : 28 ; ne l'a pas : 26 ;
 - couverte par un lot 13.x : 47 (13.1 : 6, 13.2 : 6, 13.3 : 6, 13.4 : 4, 13.5 : 9, 13.6 : 9, 13.7 : 7) ; OTF : 12 ; OTF à construire : 2 ; étape 14 : 5 ;
 - fonctions hors liste (§ 5) : 23.
 
 ## 8. Ce qui n'est pas fait, et la suite
-- **Pas vérifié** : l'usage des 12 lignes à confirmer (§ 6) ; les lignes « OTF l'a » restent à revoir à l'écran au début de chaque lot (PC-09) ; la facture de quinzaine dans OTF (U-53) n'a pas été essayée.
+- **Pas vérifié** : l'usage des 9 lignes encore à confirmer (§ 6) ; les lignes « OTF l'a » restent à revoir à l'écran au début de chaque lot (PC-09) ; la facture de quinzaine dans OTF (U-53) n'a pas été essayée.
 - **Pas dans cette version** : les fonctions que seul un compte administrateur montre ; les gestes de comptabilité de Socleo au-delà de la procédure de facturation mensuelle.
 - **Mise à jour** : chaque note de lot (PC-10) dit quelles lignes le lot couvre ; une ligne passe « couverte » quand François a validé son écran sur le serveur d'essai. À l'étape 14 (sous-étape 14.2), la liste est relue avec OTF et devient la version qui sert de critère à la bascule (étape 16).
 - **Avec OTF** : cette liste est publique et technique ; elle pourra être citée sur le canal (D-143) une fois ouvert. Rien n'est envoyé d'ici là.
