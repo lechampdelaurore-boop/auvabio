@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (cybersécurité : interroger OTF sur sa procédure, D-231 complétée)
+- docs/DECISIONS.md (D-231) ; docs/cahier-des-charges/tri-fiabilite-securite.md (§ 1) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
+
 ## 2027-01-01 (préavis et créneaux protégés remis parmi les demandes à OTF, D-231 corrigée)
 - docs/DECISIONS.md (D-231) ; docs/cahier-des-charges-module-collectif.md (E2.5, E7.1, E7.2, § 1.6, § 1.7) ; docs/cahier-des-charges/tri-fiabilite-securite.md ; docs/cooperation-otf/projet-accord-collaboration.md (§ 5 bis) ; docs/ROADMAP.md (14.2) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
 
