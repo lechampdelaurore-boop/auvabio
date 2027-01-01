@@ -8,7 +8,6 @@ Statut : **brouillon à vérifier avec l'employé de la coordination et le burea
 Règles de rédaction :
 - une fonction n'est dite « absente » d'un outil que si elle a été cherchée dans sa documentation et sur ses écrans ;
 - « Décrit » veut dire « décrit dans l'aide ou la documentation » ; ce n'est pas « testé » ni « activé chez nous » ;
-- les nombres de clics sont des **estimations**, pas des mesures : à confirmer avec l'employé de la coordination.
 
 Rappel : Zandoly et Socleo vont par deux chez nous. On compare donc le duo à OTF.
 
@@ -19,7 +18,7 @@ Rappel : Zandoly et Socleo vont par deux chez nous. On compare donc le duo à OT
 | Planification commune des cultures par campagne, produit, débouché et mois ; rapport planifié / offert / vendu | Zandoly | OTF planifie les cultures **d'une ferme** (plan de culture, assolement) ; pas de planification commune entre fermes. |
 | Mercuriale : prix et quantités de toutes les fermes par date de livraison | Zandoly | Rien d'équivalent. OTF a des « relevés de prix » (prix constatés chez les producteurs utilisateurs), ce qui est autre chose. |
 | Stocks de longue conservation partagés (palox, entrepôt) | Zandoly | Rien d'équivalent. |
-| **Disponibilités saisies par chaque fournisseur**, additionnées par le coordinateur, avec quantité restante calculée et prix par fournisseur et par période | Socleo (décrit) | Rien d'équivalent : les catalogues d'OTF gèrent les disponibilités d'une seule ferme. À vérifier chez nous si ce service est activé (voir §5). |
+| **Disponibilités saisies par chaque fournisseur**, additionnées par le coordinateur, avec quantité restante calculée et prix par fournisseur et par période | Socleo (décrit) | Rien d'équivalent : les catalogues d'OTF gèrent les disponibilités d'une seule ferme. À vérifier chez nous si ce service est activé (voir §7). |
 | Vente d'une ferme **pour le compte d'autres fermes**, avec tarif fournisseur, tarif client et marge par ligne, règles de marge | Socleo | Boutique collective OTF : pas de marge, pas de facture pour le compte des fermes, pas de choix du mode de paiement, pas de frais de livraison, pas de logistique. |
 | Facture fournisseur (en propre avec commission, ou justificatif avec prestation), facturation pour le compte des producteurs, virements SEPA aux fournisseurs | Socleo | Non trouvé. La facturation d'OTF part des ventes de la ferme elle-même. |
 | Tournées : plans fixes, optimisation, export GPX, chargement et livraison sur mobile avec signature, tableau de bord, justificatif de livraison | Socleo | Absent (ni documentation, ni feuille de route). Seul un export PDF des ventes du jour sert à préparer les livraisons. |
@@ -77,40 +76,18 @@ Rappel : Zandoly et Socleo vont par deux chez nous. On compare donc le duo à OT
 - Le tableau de lignes d'une offre n'apparaît qu'après un premier enregistrement.
 - Colonne « Ventes » non alimentée : aucun lien avec Socleo.
 
-**Socleo**
-- Un écran de commandes à cinq vues, plusieurs listes de dates et de montants, de nombreux filtres : il faut tout régler avant de lire.
-- Actions cachées dans « Autres » et « Sélectionnez une action », et fenêtres cachées dans la page (saisie, duplication, facturation).
-- Import de commandes : création seulement, doublon si on réimporte, pas d'annulation.
-- Import de produits : option de suppression définitive à un clic de distance. Autres options qui écrasent : tarif client forcé, mise à jour forcée des livraisons, contacts remplacés, lots absents clôturés à stock nul.
-- « Calcul des emballages réemployables » : recréé à chaque clic.
-- Commande facturée : plus modifiable ; annulation seulement par avoir.
-- Inventaire du matin à dater de la veille ; produits à stock nul supprimés automatiquement le premier du mois.
-- Écrans Chargement et Livraisons : s'ouvrent vides sur ordinateur (conçus pour mobile) ; données perdues si on quitte.
-- Comptabilité absente du menu du compte consulté.
-
 **OTF**
 - Une vente ne peut pas être supprimée (avoir par vente négative).
 - Une réimportation de produits écrase toutes les valeurs.
 - Pas de demandes de fonctionnalités acceptées. (17/12/2026 : OTF a ouvert un parcours de contributions à son code, « Construire » ; une proposition retenue par son équipe peut y entrer, D-126. Ce n'est pas un engagement d'OTF à développer une fonction demandée.)
 
-## 5. Clics et pièges pour les tâches courantes (estimations)
-| Tâche | Parcours aujourd'hui | Clics estimés | Pièges |
-|---|---|---|---|
-| Recopier la mercuriale dans Socleo, 3 fois par semaine | Zandoly : Mercuriale, date, lire ; Socleo : Nouvelle commande, client, date, filtres, quantité ligne par ligne, Détail, Valider | dizaines à centaines selon le nombre de lignes | variante de produit confondue, référence différente entre outils, double saisie |
-| Importer des commandes par fichier | Fichier vierge, remplir, Autres, Importer | environ 8 hors remplissage | réimport = doublons ; pas d'annulation |
-| Corriger une commande | Commandes, filtres, crayon, modifier, valider | 6 à 10 | impossible si facturée |
-| Dupliquer une commande | cocher, action, Dupliquer, date, tarif, quantités, cible, valider | 8 à 10 | tarif du jour ou d'origine, mauvaise cible |
-| Faire un inventaire | Stock, État de stock, cocher, Saisir un inventaire, date, saisir, valider | 8 et plus | date du matin, produits non cochés |
-| Éditer les bons de livraison d'une tournée | Commandes, Vue client, date, écran dédié, ordonner, enregistrer, éditer, tarification | 10 environ | client « non livré » exclu sans avertissement visible |
-| Faire un avoir | trois voies selon le cas | 6 à 12 | mauvaise voie choisie |
-| Saisir une offre (ferme) | Zandoly : Saisir une offre, date, débouché, Enregistrer, lignes, soumettre | 6 + 3 par ligne | offre figée après soumission |
+## 5. Parcours des tâches courantes
+Notes de travail gardées dans l'espace privé du projet (D-234).
 
-À mesurer : refaire ces parcours avec l'employé de la coordination en comptant clics, écrans et temps.
-
-## 6. Les trois reproches de François, et la réponse visée
-1. **Procédure complexe, erreur facile.** Réponse : un seul écran par tâche, vérifications avant envoi (doublon, variante de produit, facture déjà émise), jamais d'option destructrice.
-2. **Trop de clics pour la moindre action.** Réponse : mesurer les tâches ci-dessus et se fixer une cible chiffrée.
-3. **Zandoly et Socleo non connectés.** Réponse : une seule source (OTF et le module), la recopie disparaît ; en transition, fichier d'import préparé et contrôlé par un humain.
+## 6. Objectifs pour le module
+1. Un seul écran par tâche, avec des vérifications avant envoi (doublon, variante de produit, facture déjà émise) et sans option destructrice.
+2. Peu de clics pour les tâches courantes.
+3. Une seule source de données (OTF et le module) ; en transition, un fichier d'import préparé et contrôlé par un humain.
 
 ## 7. Conséquences pour le module complémentaire
 À construire par nous, parce que OTF ne l'a pas ou pas assez :

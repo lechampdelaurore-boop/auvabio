@@ -1,6 +1,6 @@
 # Construire la tournée et livrer les clients
 
-> **À vérifier.** Écrite le 20/12/2026, sans vidéo des anciens cadres sur ce sujet. Sources : les réponses de l'employé de la coordination au questionnaire du 8/12/2026 (D-080, partie 6) ; les captures de l'écran mobile « Suivi des livraisons » et de la page d'édition de Socleo montrées par François le 10/12/2026 (gardées hors dépôt, D-098, D-099) ; l'aide en ligne de Socleo, rubrique Tournées, lue en entier le 14/11/2026 ; la carte de Socleo (docs/outils/socleo.md) ; le pense-bête des fermes de février 2025 (hors dépôt, horaires seulement). Jamais faite sur le vrai outil en suivant ce texte. Aucune capture dans cette version.
+> **À vérifier.** Écrite le 20/12/2026, sans vidéo des anciens cadres sur ce sujet. Sources : les réponses de l'employé de la coordination au questionnaire du 8/12/2026 (D-080, partie 6) ; les captures de l'écran mobile « Suivi des livraisons » et de la page d'édition de Socleo montrées par François le 10/12/2026 (gardées hors dépôt, D-098, D-099) ; l'aide en ligne de Socleo, rubrique Tournées, lue en entier le 14/11/2026 ; la carte de Socleo (espace privé, D-234) ; le pense-bête des fermes de février 2025 (hors dépôt, horaires seulement). Jamais faite sur le vrai outil en suivant ce texte. Aucune capture dans cette version.
 > Dernière vérification : aucune.
 
 ## Objectif

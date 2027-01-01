@@ -5,7 +5,7 @@ Statut : **brouillon à valider**. Rédigé le 28/11/2026. Sources : cartes des 
 ## 1. But du module
 Le module est l'outil commun de l'association pour tout ce qui se joue **entre plusieurs fermes** : prévoir ensemble (planification), proposer chaque semaine (offres), publier ce qui est disponible (mercuriale), répartir les commandes entre les fermes, tenir le stock du bâtiment, préparer et livrer, suivre les caisses, calculer ce qui revient à chaque ferme. OTF garde ce qu'il fait déjà bien : clients, ventes, factures aux clients, encaissements, comptabilité (voir § 4).
 
-Trois reproches à corriger (comparatif, § 6) :
+Trois reproches à corriger (notes de travail dans l'espace privé, D-234) :
 1. procédures complexes où l'erreur est facile ;
 2. trop de clics pour la moindre action ;
 3. deux outils qui ne se parlent pas, d'où une recopie à la main trois fois par semaine.
@@ -141,7 +141,7 @@ Chaque objet a un identifiant interne, une date de création, l'auteur, et un hi
 | N° | Principe | Source |
 |---|---|---|
 | P00 | **Principe de premier rang : conçu pour travailler vite** ; chaque tâche répétée part du nombre de gestes, avec un objectif chiffré (§ 10) | D-016 |
-| P01 | **Un écran par tâche**, dans l'ordre de la journée (« Ce matin », « Ce soir », « Réception », « Tournée »), au lieu d'un écran unique à cinq vues et vingt filtres | [C] défauts de Socleo (comparatif § 4) |
+| P01 | **Un écran par tâche**, dans l'ordre de la journée (« Ce matin », « Ce soir », « Réception », « Tournée »), au lieu d'un écran unique à cinq vues et vingt filtres | [C] notes de travail (espace privé, D-234) |
 | P02 | Les filtres utiles sont déjà réglés à l'ouverture (date du jour, débouché, tournée) ; on peut les changer, jamais besoin de « tout régler avant de lire » | [C] |
 | P03 | **Aucune option destructrice** : pas de « supprimer les produits absents du fichier », pas d'écrasement silencieux ; tout se corrige par une action inverse visible | [C] pièges de Socleo |
 | P04 | **Vérification avant envoi** : doublon, variante de produit, facture déjà émise, heure limite passée, quantité anormale (par exemple dix fois la moyenne) | [C] comparatif § 6 |
@@ -154,7 +154,7 @@ Chaque objet a un identifiant interne, une date de création, l'auteur, et un hi
 | P11 | Chaque ferme ne voit que ses propres données, sauf ce que le bureau décide de partager (Q-034) | fiche principale E3.2 |
 | P12 | Tout courriel ou message envoyé est conservé et consultable | [C] Socleo ne garde pas ses courriels |
 | P13 | Aucune écriture dans OTF sans accord écrit d'OTF ; à défaut, fichier préparé et contrôlé par un humain. Accord oral obtenu le 29/11/2026 : le module est conçu pour écrire, l'écriture réelle attend la confirmation écrite | règle 5 du projet ; D-024 |
-| P14 | Nombre de clics : pas de mesure avec l'employé de la coordination (D-006) ; les maquettes (étape 9.4) donnent une estimation par tâche, comparée aux estimations du comparatif (§ 5) | D-006 |
+| P14 | Nombre de clics : pas de mesure avec l'employé de la coordination (D-006) ; les maquettes (étape 9.4) donnent une estimation par tâche, comparée aux estimations des notes de travail (espace privé, D-234) | D-006 |
 | P15 | **Rapidité** : objectifs de vitesse chiffrés et testés, voir § 9 | D-015 |
 | P16 | **Principe de premier rang : API d'abord** ; toute action faite à l'écran existe dans l'API, et le module peut être entièrement piloté par un assistant IA, avec les niveaux d'autorisation, la confirmation humaine, le journal et le bac à sable de F25 | D-017 |
 | P17 | **L'aide au bon endroit** : chaque écran ouvre la procédure de sa tâche ; mode « débutant » pas à pas (§ 11.2) | D-018 |

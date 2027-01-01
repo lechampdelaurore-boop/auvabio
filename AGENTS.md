@@ -15,7 +15,7 @@ Ce fichier est lu au début de chaque conversation. Les instructions du projet (
 - docs/DECISIONS.md : une décision par entrée, numérotée D-001…, avec date, raison, qui a tranché.
 - CHANGELOG.md : ce qui a changé et quand.
 - docs/procedures/ : procédures métier avec captures. docs/fiches/ : fiches visuelles à afficher.
-- docs/outils/zandoly.md et docs/outils/socleo.md : cartes de chaque outil (écrans, boutons, à quoi ils servent).
+- docs/outils/zandoly.md : carte de Zandoly (écrans, boutons, à quoi ils servent). La carte de Socleo est gardée dans l'espace privé du projet (D-234).
 - docs/outils/otf-vente.md : carte d'OTF pour la vente. docs/outils/couverture.md : ce qui a été lu de chaque outil, et ce qui reste à lire.
 - docs/cahier-des-charges/ : cahier des charges du volet C (fiches F01 à F26 ; questions-ouvertes.md pour les questions Q-xxx ; utilisable-a-100.md pour la liste des fonctions de Zandoly et de Socleo à couvrir avant la bascule, D-161 ; tri-fiabilite-securite.md pour ce qui reste à l'association en fiabilité et sécurité, la cybersécurité étant laissée à OTF, D-231).
 - docs/cooperation-otf/ : travail avec OTF (méthode ; code-otf-libre.md pour l'état du code libre d'OTF et les questions à son développeur ; installation-locale-otf.md pour l'installation locale d'OTF ; canal-github-otf.md pour le canal de discussion avec OTF (D-143) ; methode-preuve-de-concept.md pour les conclusions du rendez-vous du 18/12/2026 et la méthode de la preuve de concept (D-149) ; table-correspondance-otf.md pour la table de correspondance entre nos objets et ceux d'OTF (D-154) ; jeu-invente-groupement.md pour le jeu de données inventé de la preuve de concept (D-157) ; questions-lot-14.md ; projet d'accord).

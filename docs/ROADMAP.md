@@ -5,7 +5,7 @@
 |---|---|---|---|---|
 | 1 | Inventaire des tâches des deux anciens cadres (entretien avec les deux membres du bureau, un gabarit de questions) | B | Opus 5.6 · Élevé | en cours : gabarit d'entretien et tableau des tâches pré-rempli (34 tâches) prêts le 11/12/2026 (docs/inventaire-des-taches/, D-106) ; part du temps de chaque tâche mesurée le 13/12/2026 d'après le tableau hebdomadaire de l'employé de la coordination, 4 tâches ajoutées (38 en tout, D-111, mesure-du-temps.md) ; restent l'entretien (date et participants fixés par François), le tableau complété et sa relecture |
 | 2 | Carte de Zandoly : scan complet des écrans et boutons, avec captures | A/B | Sonnet 5.6 · Moyen | en cours (carte avec positions faite le 14/11 ; captures et compte administrateur à faire) |
-| 3 | Carte de Socleo : idem | A/B | Sonnet 5.6 · Moyen | carte faite le 14/11 (docs/outils/socleo.md), aide lue en entier ; écrans de saisie, compte administrateur et captures à faire |
+| 3 | Carte de Socleo : idem | A/B | Sonnet 5.6 · Moyen | carte faite le 14/11 (espace privé, D-234), aide lue en entier ; écrans de saisie, compte administrateur et captures à faire |
 | 3 bis | Carte d'OTF (vente) et comparatif avec le duo Zandoly + Socleo | C | Opus 5.6 · Élevé | cartes et comparatif faits le 14/11 (docs/outils/), documentation OTF lue en entier ; mesure des clics abandonnée (D-006) |
 | 3 ter | Lecture du code d'OTF, devenu libre, et étude d'écart pour la vente de l'association : ce qu'OTF fait déjà, fait autrement ou ne fait pas, sans code | C | Opus 5.6 · Élevé | **faite le 17/12/2026 au soir** (D-136) : docs/outils/ecart-otf-vente.md, questions du lot 14 relues, Q-074 posée ; lancée dans un fil à part : François a choisi le 17/12/2026 de la faire avant les écrans du lot 14 (D-132) ; ajoutée le 17/12/2026 (D-129) ; avance en parallèle du code, les registres passant par une seule modification à la fois |
 | 4 | Procédures prioritaires (vente du jeudi, facturation, tournées, etc.), écrites avec captures | B | Opus 5.6 · Élevé | en cours : 5 procédures rédigées le 23/11, puis recoupées avec la documentation de Socleo et Zandoly le 23/11 (dont mercuriale, d'abord d'après les seules images) d'après les vidéos (docs/procedures/, « à vérifier », sans capture) ; 20/12/2026 : préparation et chargement, tournée et livraison (D-172), puis réception et agréage (D-173) facturation des clients (D-174) et saisie des commandes (D-175), écrites d'après les sources déjà réunies, « à vérifier » ; restent vente du jeudi, site, captures, et la vérification de toutes sur le vrai outil |
@@ -86,7 +86,7 @@ Pour chaque étape : objectif, livrable, critère de fin, dépendances, points o
 - Réglage : Sonnet 5.6 · Moyen.
 
 ### 3.3 Étape 3 — Carte de Socleo
-- Objectif et livrable : idem pour Socleo (docs/outils/socleo.md, fait, partiel ; aide lue en entier).
+- Objectif et livrable : idem pour Socleo (espace privé, D-234, fait, partiel ; aide lue en entier).
 - Critère de fin : écrans de saisie et compte administrateur relevés en lecture seule ; captures hors dépôt.
 - Points ouverts : modules activés chez nous (calendrier de livraisons, offres, comptabilité…), service de disponibilités par fournisseur (Q-021).
 - Réglage : Sonnet 5.6 · Moyen.

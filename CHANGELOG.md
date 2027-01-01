@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (notes de relevé de Socleo déplacées dans l'espace privé, D-234)
+- docs/outils/socleo.md (retiré, gardé dans l'espace privé) ; docs/outils/comparatif.md (§ 4 à 6) ; docs/outils/README.md ; docs/cahier-des-charges/ (00-cadre-commun.md, utilisable-a-100.md, fonctions-cote-otf.md, exigences-maquette.md) ; docs/fiches/README.md ; docs/procedures/tournee-et-livraison.md (renvoi) ; AGENTS.md ; docs/ROADMAP.md (étape 3) ; docs/DECISIONS.md (D-234) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
+
 ## 2027-01-01 (dossier de relecture remis à OTF, D-233 complétée ; D-231 confirmée)
 - docs/DECISIONS.md (D-231, D-233) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (13.8 et 14.1) ; docs/cooperation-otf/canal-github-otf.md (§ 7 et § 9) ; docs/cahier-des-charges/tri-fiabilite-securite.md (§ 1). Aucun code, aucune donnée réelle.
 
