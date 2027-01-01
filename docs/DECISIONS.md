@@ -2268,3 +2268,13 @@ Tranché par : François (1/1/2027), pour la ligne par ferme, les avoirs et les 
 
 Raison : la condition de D-151 demande de ne rien perdre à la bascule ; ces clients ne peuvent pas être facturés par courriel.
 Tranché par : Claude (règle 4 des instructions du projet), modifiable par François.
+
+## D-241 — Kit de l'employé de la coordination ramené à 35 Ko : deux fichiers se joignent au besoin (2/1/2027) — complète D-162, D-206 et D-239
+Le kit était revenu à sa limite : 39 996 octets pour 40 000. Il en charge maintenant 35 099 (mesuré par `wc -c` sur les instructions, les repères privés et les fichiers 1 à 4). Réglage : Opus 5.6 · Élevé (étape 5), vérifié sur la session.
+- **Deux fichiers ne sont plus chargés**, parce que l'employé ne s'en sert pas au départ : `6-recopie-mercuriale.md` (recopie par fichier, pas commencée) et `7-facturation-prestations.md`, nouveau fichier qui reprend la partie E de `3-procedures.md` (une fois par mois, par qui a les droits de comptabilité). Ils restent dans le kit et se joignent à la conversation le jour voulu. L'assistant sait qu'ils existent, les demande, et ne donne aucune étape avant de les avoir lus.
+- **Doublons retirés** : changement de ferme, date de l'inventaire du matin, pannes de Zandoly, calendrier de facturation et commandes tardives étaient écrits à deux endroits. Chacun ne l'est plus qu'à un seul.
+- **Gardé** : toutes les règles de sécurité. Les deux cases à ne jamais cocher à l'import sont maintenant aussi dans `2-socleo.md`, qui est chargé.
+- **Non essayé** dans un vrai projet Claude ; une cinquième question d'essai du README vérifie que l'assistant demande le bon fichier.
+
+Raison : chaque question relit tout le kit, et il faut de la place pour les prochaines corrections.
+Tranché par : François pour le chantier (2/1/2027, « ok ») ; Claude, par l'option recommandée, pour ce qui sort des fichiers chargés.

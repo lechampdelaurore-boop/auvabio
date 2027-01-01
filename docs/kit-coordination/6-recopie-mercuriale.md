@@ -1,6 +1,6 @@
 # 6. Recopie de la mercuriale de Zandoly vers Socleo, par fichier
 
-Version du 23/12/2026. **Tout ce fichier est [à vérifier]** tant que l'essai à blanc (partie B) n'a pas été fait. Il vient de l'aide de Socleo [doc], sauf le code des produits [vu].
+Version du 2/1/2027. À joindre à la conversation le jour de l'essai, puis à chaque recopie par fichier ; pas à charger dans le projet. **Tout ce fichier est [à vérifier]** tant que l'essai à blanc (partie B) n'a pas été fait. Il vient de l'aide de Socleo [doc], sauf le code des produits [vu].
 
 ## A. Ce qu'il faut savoir
 - **Quantité à publier = offres des fermes (mercuriale de Zandoly) + stock du bâtiment**.

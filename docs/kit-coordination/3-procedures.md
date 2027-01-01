@@ -1,13 +1,13 @@
 # 3. Procédures (versions courtes)
 
-Version du 23/12/2026. La version complète (docs/procedures/ du dépôt) fait foi.
+Version du 2/1/2027. La version complète (docs/procedures/ du dépôt) fait foi.
 
-**Aucune procédure n'est validée** : aucune n'a été faite en entier sur nos vrais outils, donc tout est [à vérifier] à l'écran, noms de boutons compris. Sources : vidéos des anciens cadres (A à D), démonstration de l'éditeur (E), réponses de l'employé et captures de nos écrans (F à J), aide de Socleo.
+**Aucune procédure n'est validée** : aucune n'a été faite en entier sur nos vrais outils, donc tout est [à vérifier] à l'écran, noms de boutons compris. Sources : vidéos des anciens cadres (A à D), réponses de l'employé et captures de nos écrans (F à J), aide de Socleo.
 
 Pas encore écrites : vente du jeudi, site internet, commandes de stock aux fermes.
 
 ## A. Recopie de la mercuriale de Zandoly dans Socleo, à la main
-Trois fois par semaine. Source la plus faible : les images d'une vidéo sans son. Par fichier : `6-recopie-mercuriale`.
+Trois fois par semaine. Source la plus faible : les images d'une vidéo sans son. La quantité publiée est un plafond de commandes, pas un stock. Par fichier : joindre `6-recopie-mercuriale`.
 1. Zandoly › Mercuriale : date de livraison, famille, débouché (« Magasin »). Lire ligne par ligne, jamais les totaux. Ajouter les offres du formulaire de secours, s'il a servi.
 2. Socleo › Stock › Approvisionnement : stock présent (colonne « Aujourd'hui »).
 3. Quantité à publier = offres des fermes + stock présent, produit par produit.
@@ -27,7 +27,7 @@ Ouvrir : Socleo Commandes (deux onglets : modifier, statistiques) et Produits ; 
 8. Manque (aléa) : quantité livrée à 0, motif « aléa » (champ à trouver), compte de régulation. Ne jamais dire au client quelle ferme a manqué. Une fois les clients prévenus, **supprimer ces lignes avant la facturation** (filtre « commande invalide » pour les revoir).
 9. Client sous appel d'offres touché : prévenir le responsable commercial.
 10. Arbitrer un manque : priorité aux clients conventionnés ; ne pas pénaliser toujours le même ; mieux vaut refuser une ligne entière que livrer une fraction infime.
-11. Changer de ferme : changement de fournisseur, puis « producteur principal » (fiche produit).
+11. Changer de ferme : changement de fournisseur sur la ligne, puis « producteur principal » sur la fiche produit, pour que les commandes suivantes aillent à cette ferme [doc].
 12. Prévenir les clients touchés en une fois (modèle « aléa »).
 13. Vers midi : précommande aux fermes dont les commandes ne bougeront plus.
 
@@ -57,14 +57,7 @@ Ouvrir : Socleo Commandes (deux onglets : modifier, statistiques) et Produits ; 
 8. Signaler au préparateur les lots inversés ou mal rangés ; noter les produits à recommander.
 
 ## E. Facturation mensuelle des prestations aux fermes (fin de mois)
-Par la personne qui a les droits de comptabilité, après les ventes du mois et l'inventaire. Mode validé par l'expert-comptable d'après François ; TVA de la prestation : 20 %. Écrans jamais vus chez nous : boutons à relever.
-1. Commandes du mois : cocher les lignes, ajouter le produit « prestation » : ferme, date du **dernier jour du mois**.
-2. Ajuster les quantités livrées, puis générer les factures de prestation (d'après la démonstration : Générer les factures clients › Clôturer).
-3. Générer les factures fournisseurs du mois **sans commission**.
-4. Contrôler dans Comptabilité, onglets Factures et Versements.
-5. Pour chaque ferme : saisir en versement le montant de la prestation, mode « Autre mode de versement ».
-6. Générer le règlement par virement : seul le reste dû doit sortir ; contrôler avant d'envoyer le fichier à la banque.
-Piège : un versement oublié, et la ferme est payée en trop.
+Fichier à joindre : `7-facturation-prestations`.
 
 ## F. Préparation des commandes et chargement (chaque jour de livraison)
 Prépare : le chauffeur-livreur (l'employé aussi). Imprime : la coordination. Après la répartition du soir et la tournée construite.
@@ -111,7 +104,7 @@ L'employé, avec les droits de comptabilité. **Jamais avant l'inventaire** : «
 
 ## J. Saisir une commande reçue par courriel ou par téléphone
 L'employé, au fil de l'eau. Heures de fermeture des commandes : `0-reperes-auvabio`.
-1. Bonne **date de livraison** d'abord (piège : commande du vendredi passée le mercredi sur les disponibilités de l'Allier).
+1. Bonne **date de livraison** d'abord (piège : commande du vendredi passée le mercredi sur les disponibilités de l'Allier). Socleo peut obliger à choisir la date avant la commande [doc].
 2. Après la fermeture : seulement sur les produits qui ont encore des disponibilités.
 3. Commandes › « Nouvelle commande » : client, date, filtres, pastilles, plus et moins, « Détail » ; « Commande type » si le client en a une ; ligne « Transport » si le client n'en est pas dispensé ; « Valider ».
 4. Saisie après la répartition du soir : attribuer les lignes et envoyer le complément du bon de commande à la ferme (« transmettre uniquement les nouveautés » coché) [à vérifier].

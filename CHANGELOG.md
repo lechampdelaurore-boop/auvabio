@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-02 (kit de l'employé de la coordination ramené à 35 Ko, D-241)
+- docs/kit-coordination/ (instructions, 1, 2, 3, 6, README ; 7-facturation-prestations.md, nouveau) ; docs/DECISIONS.md (D-241) ; docs/ROADMAP.md (étapes 5 et 8.4) ; docs/ETAT_DU_PROJET.md, docs/ETAT_ARCHIVES.md. Version privée du kit régénérée hors dépôt. Aucun code, aucune donnée réelle.
+
 ## 2027-01-02 (essai de la facturation d'OTF, constats précisés après relecture du code)
 - docs/outils/ecart-otf-vente.md (F20-R06, § 5 : consigne, avoir, réglage) ; docs/cahier-des-charges/questions-ouvertes.md (Q-078, point pour l'expert-comptable). Aucun code, aucune donnée réelle.
 
