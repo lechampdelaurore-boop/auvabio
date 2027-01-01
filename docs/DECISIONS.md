@@ -2142,3 +2142,14 @@ La version d'OTF du 30/12/2026 apporte un format pour les listes lues sur un té
 
 Raison : les règles d'écran d'OTF s'appliquent au Cageot (D-217).
 Tranché par : François (1/1/2027) pour le lancement ; l'ordre et le découpage par Claude.
+
+## D-230 — Exigences de fiabilité et de sécurité : proposition de tri entre OTF et l'association (1/1/2027) — prépare la sous-étape 14.2, suite de D-149 et D-150
+François a demandé de lancer ce tri en avance. Le document est [cahier-des-charges/tri-fiabilite-securite.md](cahier-des-charges/tri-fiabilite-securite.md).
+- **Résultat** sur les 46 exigences E1.1 à E7.11 : 9 portées par OTF, 15 à lui demander, 4 à écrire avec le Cageot, 15 qui restent à l'association, 3 sans objet. Le rang « à écrire avec le Cageot » s'ajoute aux trois prévus par D-150.
+- **Sources** : le code publié par OTF (version du 30/12/2026) et ses documents publics, lus le 1/1/2027. Rien n'est vérifié sur ses serveurs.
+- **Onze demandes à faire à OTF** sont listées, dont cinq à régler avant la bascule. Aucune n'est envoyée.
+- **Six changements proposés** aux exigences, à trancher par François en 14.2, dont la double authentification obligatoire seulement pour ceux qui voient tout, et aucun achat de clé physique avant la réponse d'OTF. Les exigences, F02-R04, D-070 et D-074 restent inchangées d'ici là.
+- **Limites** : l'étape 14 n'est pas ouverte ; le partage définitif se décide avec OTF.
+
+Raison : le Cageot sera hébergé par OTF, alors que ces exigences supposaient un hébergement à notre charge.
+Tranché par : François (1/1/2027) pour le lancement ; le classement est une proposition de Claude, à valider.
