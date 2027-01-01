@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (dossier de relecture remis à OTF, D-233 complétée ; D-231 confirmée)
+- docs/DECISIONS.md (D-231, D-233) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (13.8 et 14.1) ; docs/cooperation-otf/canal-github-otf.md (§ 7 et § 9) ; docs/cahier-des-charges/tri-fiabilite-securite.md (§ 1). Aucun code, aucune donnée réelle.
+
 ## 2027-01-01 (dossier de relecture pour OTF réécrit, D-233)
 - docs/DECISIONS.md (D-233) ; docs/ETAT_DU_PROJET.md (Où on en est, actions en attente) ; docs/ROADMAP.md (13.8 et 14.1) ; docs/cooperation-otf/canal-github-otf.md (§ 7). Aucun code, aucune donnée réelle.
 

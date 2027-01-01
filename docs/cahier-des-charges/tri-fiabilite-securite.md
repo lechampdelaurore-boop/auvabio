@@ -16,7 +16,7 @@ Statut : **décidé par François le 1/1/2027** (D-231). Pour la cybersécurité
 2. Convenir d'un contact en cas de panne un jour de livraison (E7.6).
 3. Convenir de 7 jours de préavis avant un changement visible du Cageot, et d'aucune mise en ligne pendant les saisies et les livraisons, avec un retour en arrière rapide (E2.5, E7.1, E7.2). Ces points viennent de la panne du 30/11/2026 (D-034), pas de la cybersécurité.
 
-**Sur la cybersécurité** (précision de François, 1/1/2027) : OTF est interrogé sur sa procédure, puis sa réponse est comparée à nos attentes ; une question précise n'est posée que si un point ne suffit pas. Ce n'est plus une liste d'exigences. Message rédigé, non envoyé.
+**Sur la cybersécurité** : François fait confiance à OTF (D-231). Un message sur sa procédure est parti le 1/1/2027 ; sa réponse sera gardée, sans relance de notre part.
 
 **Dans le logiciel** : quatre règles restent, comme fonctions du Cageot et non comme exigences de cybersécurité : l'historique des modifications (E1.6), le travail sans réseau (E2.1), chaque ferme ne voit que ses données (E3.2), jamais d'écran muet (E7.4). Effacer les copies gardées sur le téléphone à la déconnexion reste à faire avant toute donnée réelle (D-228).
 
