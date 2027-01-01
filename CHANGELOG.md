@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (facturation attendue et règle des impayés envoyées à OTF, D-238 complétée)
+- docs/ETAT_DU_PROJET.md (Où on en est, actions en attente) ; docs/DECISIONS.md (D-238). Aucun code, aucune donnée réelle.
+
 ## 2027-01-01 (impayés à la charge de l'association, D-238)
 - docs/cahier-des-charges/F20-facturation-et-paiement-des-fermes.md (F20-R21) ; docs/DECISIONS.md (D-238) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Aucun code, aucune donnée réelle.
 
