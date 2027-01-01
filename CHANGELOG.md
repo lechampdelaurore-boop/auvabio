@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (feuille d'essai du Cageot)
+- docs/fiches/essai-du-cageot.html et .pdf (nouveaux) ; docs/fiches/README.md ; docs/ETAT_DU_PROJET.md (Où on en est, actions en attente). Aucun code, aucune donnée réelle.
+
 ## 2027-01-01 (tri des exigences de fiabilité et de sécurité, D-230)
 - docs/cahier-des-charges/tri-fiabilite-securite.md (nouveau) ; docs/DECISIONS.md (D-230) ; docs/ROADMAP.md (9.6 et 14.2) ; docs/cahier-des-charges-module-collectif.md (§ 1.1, renvoi) ; docs/cahier-des-charges/README.md ; AGENTS.md ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
 
