@@ -2194,3 +2194,11 @@ Raison : OTF doit relire ce qui existe aujourd'hui, et François voit le dossier
 Tranché par : Claude pour la forme (règle 4 des instructions du projet) ; l'envoi attend François.
 
 **Complément (1/1/2027, accord de François sur la carte « Remettre à OTF le dossier de relecture »)** : le dossier est déposé dans le dépôt privé (PR 100), à la place de celui du 23/12/2026, et l'équipe d'OTF est prévenue par un court message sur le canal. Il ne change pas l'ordre des étapes : François dit toujours quand la preuve de concept suffit (PC-16).
+
+## D-234 — Les notes de relevé de Socleo sont déplacées dans l'espace privé du projet (1/1/2027) — complète D-004
+- La carte de Socleo quitte docs/outils/. Elle est gardée en entier dans l'espace privé du projet.
+- Le comparatif garde ce que chaque outil fait ou non. Ses notes de travail sur Socleo et sur les parcours (§ 4 à 6) sont gardées dans l'espace privé.
+- Les renvois des autres documents sont corrigés. Les procédures, les fiches et le kit de la coordination ne changent pas.
+
+Raison : ce sont des notes de travail internes, à garder avec les autres documents privés.
+Tranché par : François (1/1/2027).

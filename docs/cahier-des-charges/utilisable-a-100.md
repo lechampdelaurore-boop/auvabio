@@ -4,8 +4,8 @@ Statut : **première version, 19/12/2026**, écrite à la demande de François (
 
 **À quoi sert cette liste.** François l'a posé le 18/12/2026 (D-151) : Zandoly et Socleo restent en service jusqu'à ce que Le Cageot, version modifiée d'OTF, soit « utilisable à 100 % » ; il les remplace alors tous les deux d'un coup. Cette liste dit ce que « 100 % » veut dire : **chaque fonction de Zandoly et de Socleo dont l'association se sert aujourd'hui**, avec ce qu'OTF fait déjà et le lot qui la couvre. Elle donne une ligne d'arrivée à la preuve de concept (étape 13) et une base de discussion pour l'architecture avec OTF (étape 14).
 
-**Sources**, toutes dans ce dépôt :
-- les cartes des outils : [../outils/zandoly.md](../outils/zandoly.md), [../outils/socleo.md](../outils/socleo.md), [../outils/comparatif.md](../outils/comparatif.md), [../outils/couverture.md](../outils/couverture.md) ;
+**Sources**, dans ce dépôt sauf mention contraire :
+- les cartes des outils : [../outils/zandoly.md](../outils/zandoly.md), celle de Socleo (espace privé, D-234), [../outils/comparatif.md](../outils/comparatif.md), [../outils/couverture.md](../outils/couverture.md) ;
 - ce que l'association fait vraiment : les procédures ([../procedures/](../procedures/)), le tableau des tâches ([../inventaire-des-taches/tableau-des-taches.md](../inventaire-des-taches/tableau-des-taches.md), tâches T-01 à T-38), les réponses de l'employé de la coordination du 8/12/2026 ([questions-ouvertes.md](questions-ouvertes.md)) ;
 - ce qu'OTF fait déjà : la table de correspondance ([../cooperation-otf/table-correspondance-otf.md](../cooperation-otf/table-correspondance-otf.md), D-154, relue à l'écran le 19/12/2026), l'étude d'écart sur la vente ([../outils/ecart-otf-vente.md](../outils/ecart-otf-vente.md), D-136), la carte d'OTF ([../outils/otf-vente.md](../outils/otf-vente.md)) ;
 - les lots : la méthode de la preuve de concept ([../cooperation-otf/methode-preuve-de-concept.md](../cooperation-otf/methode-preuve-de-concept.md) § 6, D-149).
