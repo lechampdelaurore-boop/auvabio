@@ -2243,3 +2243,16 @@ Réponse de François (1/1/2027) à une question de l'équipe d'OTF : que verse 
 
 Raison : pratique de l'association, décrite par François.
 Tranché par : François (1/1/2027), pour la règle ; la conséquence sur les documents est déduite par Claude.
+
+## D-239 — Avoirs et impayés ajoutés à la procédure de facturation des clients ; une ligne par ferme est un choix de l'association (1/1/2027) — complète D-174, D-225 et D-238
+François, 1/1/2027, « vas-y » pour compléter la procédure. Réglage : Opus 5.6 · Élevé (étape 4), conforme à la session.
+- **Une ligne par ferme** : quand deux fermes fournissent le même produit à un client, la facture du client garde deux lignes, une par ferme. C'est un **choix de l'association**, à garder. D-225 disait la règle, pas sa raison (F20-R09).
+- **Avoirs, pratique actuelle** : en général, avoir au client tout de suite, puis ligne en moins sur la facture d'apport de la ferme le mois suivant. La commission suit, car elle se calcule sur le montant corrigé. François dit que la pratique « ressemble plutôt » à cela : c'est la règle générale, pas un relevé fait à l'écran.
+- **Qui prend la perte** : la ferme, si les règles d'agréage n'ont pas été respectées, avec photo (règlement intérieur de l'association, version du 10/7/2026) ; l'association, pour la casse en préparation ou en livraison (D-071). Les autres cas ne sont pas établis.
+- **Impayés** : règle de D-238, mise en étapes. Ni avoir, ni retenue à la ferme.
+- **Livré** : docs/procedures/facturation-des-clients.md (parties D et E), avec un rappel dans la procédure des prestations et dans le kit de la coordination.
+- **Non vérifié** : tous les gestes à l'écran. Les écrans de comptabilité de Socleo n'ont jamais été vus chez nous, et l'export de novembre 2026 ne montre aucun avoir à un client. Six questions courtes sont écrites à la fin de la procédure ; François les posera à l'occasion, sans relance.
+- **Portée** : la procédure décrit l'outil actuel. Les règles du futur logiciel sont dans F20.
+
+Raison : une facture faite ne se modifie plus ; la procédure ne disait ni comment la corriger pour la ferme, ni qui supporte un impayé.
+Tranché par : François (1/1/2027), pour la ligne par ferme, les avoirs et les impayés ; la mise en étapes par Claude, modifiable par François.

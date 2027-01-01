@@ -99,15 +99,15 @@ Le chauffeur-livreur ou l'employé, à chaque livraison (souvent hors créneau).
 Pièges : lots mal rangés ; portes des chambres laissées ouvertes.
 
 ## I. Facturation des clients à la quinzaine (le 15 et le 31)
-L'employé, avec les droits de comptabilité. **Jamais avant l'inventaire** : « Clôturer » ne se défait pas. Écrans jamais vus chez nous : tout est [doc].
-1. Commandes : livraison client, période Libre sur la quinzaine, commandes non facturées.
-2. Saisir les quantités et poids livrés ; supprimer les lignes à 0 des manques (« aléa »).
-3. Vérifier les lignes à la main : « Transport » (pas pour les enlèvements sur place ni le gros client concerné), frais d'emballage du grossiste, remises « bons plans ».
-4. Cocher, « Sélectionnez une action » › « Générer les factures clients » ; fenêtre « Clôturer les commandes » : mode (facture globale : une par client et par quinzaine), date (jamais avant la facture précédente), échéance ; **ne pas cocher « Générer le versement »** si le client n'a pas payé ; « Clôturer ».
+L'employé, avec les droits de comptabilité. **Jamais avant l'inventaire** : « Clôturer » ne se défait pas. Écrans jamais vus : tout est [doc].
+1. Commandes : livraison client, période Libre sur la quinzaine, non facturées.
+2. Saisir quantités et poids livrés ; supprimer les lignes à 0 (« aléa »).
+3. Vérifier les lignes à la main : « Transport » (sauf enlèvement sur place et gros client concerné), emballages du grossiste, « bons plans ». Deux fermes, même produit : garder deux lignes.
+4. Cocher, « Sélectionnez une action » › « Générer les factures clients » ; fenêtre « Clôturer les commandes » : mode (globale : une par client et par quinzaine), date (jamais avant la facture précédente), échéance ; **ne pas cocher « Générer le versement »** si le client n'a pas payé ; « Clôturer ».
 5. Comptabilité › Factures : cocher, « Envoyer les factures par mail ». Clients publics : Chorus Pro [à vérifier].
-6. Règlements : « Saisir un versement » ou l'icône en bout de ligne (jamais pour un paiement en ligne, déjà saisi tout seul).
-7. Impayés : 15 jours après l'échéance, à la quinzaine suivante, même envoi avec la case « Relance ».
-8. Erreur après coup : un avoir [façon utilisée chez nous : à vérifier].
+6. Règlements : « Saisir un versement » ou l'icône en bout de ligne (sauf paiement en ligne, saisi tout seul).
+7. Impayés : 15 jours après l'échéance, à la quinzaine suivante, même envoi, case « Relance ». Somme perdue : en général pour l'association ; ni avoir, ni retenue à la ferme.
+8. Erreur après coup : avoir au client tout de suite [façon : à vérifier]. À la charge de la ferme : ligne en moins sur sa facture d'apport du mois suivant, commission recalculée.
 
 ## J. Saisir une commande reçue par courriel ou par téléphone
 L'employé, au fil de l'eau. Heures de fermeture des commandes : `0-reperes-auvabio`.
