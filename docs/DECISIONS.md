@@ -1363,7 +1363,7 @@ François, 19/12/2026 : « il faudra que tu vérifies toi-même sur le code » (
 Raison : vérification à la source demandée par François.
 Tranché par : Claude (19/12/2026), pour le constat ; rien de métier n'est tranché.
 
-## D-166 — Lot 13.3 codé et fusionné : prix communs et mercuriale ; accord permanent de fusion malgré le rouge habituel de GitHub (19/12/2026)
+## D-166 — Lot 13.3 codé et fusionné : prix communs et mercuriale ; accord permanent de fusion malgré le rouge habituel de GitHub (19/12/2026) — exception sans objet depuis D-235
 François, 19/12/2026 à 22 h 04 UTC : « Vas-y, mais ne m'attends pas pour fusionner. Enchaîne les chantiers de code. Et si c'est en rouge pour les mêmes raisons que d'habitude, à cause des contrôles d'[OTF], et ben, tu fusionnes quand même sans mon accord. » Réglage : Opus 5.5 · Élevé (étape 13), vérifié sur la session avant le travail.
 - **Accord permanent de fusion** (complète la règle de fusion des instructions du projet, § 8, pour le seul dépôt privé de la preuve de concept) : Claude enchaîne les lots 13.3 à 13.8 sans attendre François, et fusionne seul une PR du dépôt privé quand le seul contrôle rouge est celui d'OTF qui plante pour la raison habituelle (son script demande PHP 8.4, la machine de GitHub a PHP 8.3), et après l'avoir rejoué en local sans refus ni secret. Tout autre rouge suit la règle habituelle. Avant chaque lot, Claude vérifie le réglage « Modèle · effort » de la roadmap.
 - **Où** : dans le dépôt privé de secours (D-157), comme les lots 13.1 et 13.2, jamais dans ce dépôt. Données inventées seulement (PC-08).
@@ -2204,3 +2204,11 @@ Raison : ce sont des notes de travail internes, à garder avec les autres docume
 Tranché par : François (1/1/2027).
 
 **Complément (1/1/2027)** : les autres documents (registres, cahier des charges, une procédure) sont reformulés dans le même esprit : ils disent ce que l'on attend du futur outil. Aucune décision ni règle ne change ; les textes des décisions D-093 et D-096 et de la comparaison de l'écran de livraison du 10/12/2026 sont reformulés, sans changer leur sens. Tranché par : Claude (règle 4 des instructions du projet), modifiable par François.
+
+## D-235 — La règle sur OTF des instructions du projet est remplacée, et un contrôle rouge bloque toute fusion au dépôt privé (1/1/2027) — complète D-218, clôt l'exception de D-166
+- **Instructions du projet, règle 5** : le point sur l'API d'OTF est remplacé, avec l'accord de François. Il dit maintenant que le Cageot se construit dans une copie du code libre d'OTF, que le code d'OTF n'est pas touché, et qu'une vraie structure d'OTF reste en lecture seule pour Claude, sauf accord écrit de François, action par action.
+- **Inchangé** : la limite de 8 appels par seconde reste dans AGENTS.md, comme garde-fou pour un appel qui serait fait à l'API.
+- **Contrôles du dépôt privé** : D-166 permettait de fusionner malgré un rouge connu, dû à la machine de GitHub. Ce contrôle est réparé depuis le 1/1/2027 (dépôt privé, PR 89 et 90), et les PR suivantes sont vertes. L'exception n'a plus d'objet : tout rouge bloque la fusion (règle 8).
+
+Raison : une exception qui ne sert plus pourrait cacher un vrai défaut.
+Tranché par : François (1/1/2027, « Remplacer par le nouveau texte ») pour la règle 5 ; Claude pour la fin de l'exception (règle 4 des instructions du projet), modifiable par François.
