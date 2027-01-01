@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (franchise en base et réponse écrite de l'expert-comptable, D-225 complétée)
+- docs/DECISIONS.md (D-225) ; docs/cooperation-otf/canal-github-otf.md (§ 9) ; docs/ETAT_DU_PROJET.md (Où on en est, actions en attente). Aucun code, aucune donnée réelle.
+
 ## 2027-01-01 (réponse et documents envoyés à OTF, D-227 complétée)
 - docs/DECISIONS.md (D-227) ; docs/cooperation-otf/canal-github-otf.md (§ 9) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
 
