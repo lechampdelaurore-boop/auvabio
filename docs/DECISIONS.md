@@ -2209,7 +2209,15 @@ Tranché par : François (1/1/2027).
 - **Instructions du projet, règle 5** : le point sur l'API d'OTF est remplacé, avec l'accord de François. Il dit maintenant que le Cageot se construit dans une copie du code libre d'OTF, que le code d'OTF n'est pas touché, et qu'une vraie structure d'OTF reste en lecture seule pour Claude, sauf accord écrit de François, action par action.
 - **Inchangé** : la limite de 8 appels par seconde reste dans AGENTS.md, comme garde-fou pour un appel qui serait fait à l'API.
 - **Instructions du projet, règle 8** : la PR suivante se fusionne après avoir vérifié que la précédente est sur la branche principale, et non plus après son déploiement. Le serveur d'essai peut recevoir plusieurs PR à la fois. C'est déjà ce que nous faisions ; un défaut vu sur le serveur peut donc venir de plusieurs PR.
-- **Contrôles du dépôt privé** : D-166 permettait de fusionner malgré un rouge connu, dû à la machine de GitHub. Ce contrôle est réparé depuis le 1/1/2027 (dépôt privé, PR 89 et 90), et les PR suivantes sont vertes. L'exception n'a plus d'objet : tout rouge bloque la fusion (règle 8).
+- **Contrôles du dépôt privé** : D-166 permettait de fusionner malgré un rouge connu, dû à la machine de GitHub. Ce contrôle est réparé depuis le 1/1/2027 (dépôt privé, PR 86, 89 et 90), et les PR de code suivantes sont vertes. L'exception n'a plus d'objet : tout rouge bloque la fusion (règle 8). Deux refus restent attendus, par principe : un fichier de migration et un fichier réservé à l'équipe d'OTF. Une telle PR part seule et se fusionne sur l'accord de François, comme les PR 89 et 98.
 
 Raison : une exception qui ne sert plus pourrait cacher un vrai défaut.
 Tranché par : François (1/1/2027, « Remplacer par le nouveau texte ») pour la règle 5, et « Changer la règle » pour la règle 8 ; Claude pour la fin de l'exception (règle 4 des instructions du projet), modifiable par François.
+
+## D-236 — Les textes lus au début de chaque conversation sont raccourcis (1/1/2027) — complète D-215
+- **« Où on en est »** (docs/ETAT_DU_PROJET.md) garde 15 entrées au plus. Les 232 plus anciennes sont déplacées mot pour mot dans docs/ETAT_ARCHIVES.md. À chaque entrée ajoutée, la plus ancienne des 15 passe en tête des archives, dans la même PR.
+- **Sommaire de la mémoire du projet** (hors dépôt) : 15 Ko au plus. Il garde les préférences de François, la sécurité et les renvois ; les détails passent dans des notes.
+- **Rien n'est effacé.**
+
+Raison : la section pesait 136 Ko pour 246 entrées. Le sommaire de la mémoire dépassait la taille sûre d'être lue, et ses lignes les plus récentes étaient coupées.
+Tranché par : François (1/1/2027, « Raccourcir les deux »).

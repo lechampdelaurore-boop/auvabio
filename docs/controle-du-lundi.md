@@ -25,7 +25,7 @@ Rouges connus au 1/1/2027, sur la version d'OTF du 30/12/2026 :
 Un rouge connu se vérifie à chaque passage (même test, même message) avant d'être dit connu. Un test qui n'a pas tourné est dit « non lancé », jamais « vert ».
 
 ## 2. Les registres
-Comparés aux deux dépôts : numéros des décisions, pull requests fusionnées citées, fichiers cités qui existent, liste des fichiers d'OTF modifiés, ajouts de la semaine sans donnée réelle ni secret, infographie à jour. Puis lecture de « Où on en est » contre les fusions de la semaine.
+Comparés aux deux dépôts : numéros des décisions, pull requests fusionnées citées, fichiers cités qui existent, liste des fichiers d'OTF modifiés, ajouts de la semaine sans donnée réelle ni secret, infographie à jour. Puis lecture de « Où on en est », et au besoin du début de docs/ETAT_ARCHIVES.md, contre les fusions de la semaine ; au-delà de 15 entrées, les plus anciennes sont déplacées dans ces archives (D-236).
 
 ## 3. Ce que Claude corrige seul
 - **Oui**, en une seule pull request sur ce dépôt : une pull request oubliée, un numéro, une date ou un lien faux, une action déjà faite encore listée quand un registre ou une fusion le prouve. L'infographie se met à jour sans pull request.
