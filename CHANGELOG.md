@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (dossier de relecture pour OTF réécrit, D-233)
+- docs/DECISIONS.md (D-233) ; docs/ETAT_DU_PROJET.md (Où on en est, actions en attente) ; docs/ROADMAP.md (13.8 et 14.1) ; docs/cooperation-otf/canal-github-otf.md (§ 7). Aucun code, aucune donnée réelle.
+
 ## 2027-01-01 (feuille d'essai revérifiée après le format téléphone)
 - docs/fiches/essai-du-cageot.html et .pdf (bas de page) ; docs/fiches/README.md ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
 
