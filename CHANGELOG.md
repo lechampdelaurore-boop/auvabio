@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (préavis et créneaux protégés remis parmi les demandes à OTF, D-231 corrigée)
+- docs/DECISIONS.md (D-231) ; docs/cahier-des-charges-module-collectif.md (E2.5, E7.1, E7.2, § 1.6, § 1.7) ; docs/cahier-des-charges/tri-fiabilite-securite.md ; docs/cooperation-otf/projet-accord-collaboration.md (§ 5 bis) ; docs/ROADMAP.md (14.2) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
+
 ## 2027-01-01 (cybersécurité : on s'en remet à OTF, D-231)
 - docs/DECISIONS.md (D-231 ; renvois en D-010, D-034, D-070, D-074, D-230) ; docs/cahier-des-charges-module-collectif.md (§ 1, exigences marquées « Abandonné ») ; docs/cahier-des-charges/ (tri-fiabilite-securite.md, README.md, 00-cadre-commun.md § 7, F02-R04) ; docs/cooperation-otf/ (table-correspondance-otf.md, A-08 ; methode-preuve-de-concept.md ; projet-accord-collaboration.md, § 5 bis) ; docs/ROADMAP.md (9.6 et 14.2) ; AGENTS.md ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
 

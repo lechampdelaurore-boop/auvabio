@@ -53,7 +53,7 @@ Ces chiffres sont des points de départ. Plus on monte, plus c'est cher : le bur
 - E2.2 **Plan papier automatique** : chaque matin, et chaque fois que la préparation change, le module produit en PDF les bons de préparation, les tournées et les coordonnées utiles du jour. Le PDF est déposé sur le poste du bâtiment et envoyé par courriel à au moins deux personnes. Il suffit à charger les camions même si tout est en panne.
 - E2.3 **(Sans objet, D-231)** **Autonomie vis-à-vis d'OTF** : si OTF ne répond plus ou si son quota d'appels est atteint, le module continue avec ses données propres et se resynchronise ensuite, sans doublon (échanges rejouables sans effet double). Rappel : la limite de 8 requêtes par seconde (D-024, à confirmer par écrit) et la lecture seule tant qu'OTF n'a pas autorisé l'écriture par écrit restent obligatoires.
 - E2.4 **(Abandonné, D-231)** **Autonomie vis-à-vis de l'hébergeur** : une copie complète du module et de ses données peut être relancée sur un autre hébergeur ou sur une machine de l'association, avec un mode d'emploi testé (voir E5.3).
-- E2.5 **(Abandonné, D-231)** Mises à jour sans coupure en période de tournées ; jamais de mise en ligne un jour de préparation sans accord du bureau ; retour en arrière possible en quelques minutes.
+- E2.5 Mises à jour sans coupure en période de tournées ; jamais de mise en ligne un jour de préparation sans accord du bureau ; retour en arrière possible en quelques minutes.
 
 **E3. Sécurité des accès**
 - E3.1 **(Abandonné, D-231)** **Double authentification** obligatoire pour tout compte (mot de passe plus code sur le téléphone ou clé de sécurité). Aucun mot de passe n'est vu ni saisi par Claude.
@@ -88,8 +88,8 @@ Ces chiffres sont des points de départ. Plus on monte, plus c'est cher : le bur
 
 **E7. Conduite du service : ne jamais surprendre les utilisateurs (retour d'expérience du 30/11/2026, D-034)**
 Retour d'expérience anonymisé. Le lundi 30/11/2026, en pleine semaine de saisie des offres, un de nos outils actuels a changé d'adresse sans prévenir les fermes. Des offres saisies le matin ne se sont pas enregistrées chez certaines fermes. Ensuite, deux rapports essentiels (répartition et planification) sont tombés en panne : la page restait sur « Chargement… » sans message, alors que les données étaient intactes. Le site vitrine affichait en plus une erreur de certificat de sécurité, et aucun contact d'urgence n'était joignable. L'association a dû monter un formulaire de secours dans l'urgence. Ce sont surtout des fautes de méthode, pas de technique ; notre module ne serait pas à l'abri du même accident. Nous nous l'imposons donc, et nous l'exigerons de tout prestataire (dont OTF pour ce qu'il héberge).
-- E7.1 **(Abandonné, D-231)** **Prévenir avant d'intervenir.** Tout changement visible (adresse, écran, calcul, maintenance) est annoncé aux utilisateurs concernés **au moins 7 jours avant**, par courriel et par un bandeau dans le module, avec la date, la durée prévue et ce qui change. Une intervention d'urgence (faille de sécurité) est annoncée dès qu'elle est lancée.
-- E7.2 **(Abandonné, D-231)** **Calendrier protégé.** Aucune mise en ligne, changement d'adresse, migration ni maintenance planifiée pendant les créneaux de saisie des offres, de répartition, de préparation et de livraison (calendrier hebdomadaire du cadre commun § 3.1), sauf urgence de sécurité décidée par deux personnes du bureau. Les fenêtres de maintenance sont choisies hors de ces créneaux.
+- E7.1 **Prévenir avant d'intervenir.** Tout changement visible (adresse, écran, calcul, maintenance) est annoncé aux utilisateurs concernés **au moins 7 jours avant**, par courriel et par un bandeau dans le module, avec la date, la durée prévue et ce qui change. Une intervention d'urgence (faille de sécurité) est annoncée dès qu'elle est lancée.
+- E7.2 **Calendrier protégé.** Aucune mise en ligne, changement d'adresse, migration ni maintenance planifiée pendant les créneaux de saisie des offres, de répartition, de préparation et de livraison (calendrier hebdomadaire du cadre commun § 3.1), sauf urgence de sécurité décidée par deux personnes du bureau. Les fenêtres de maintenance sont choisies hors de ces créneaux.
 - E7.3 **(Abandonné, D-231)** **Tester avant et après chaque changement.** Une liste de contrôle des fonctions clés (saisie d'une offre, mercuriale, répartition, rapport de planification, bons de commande, export) est déroulée sur un environnement de test **avant** la mise en ligne, puis sur le vrai service **juste après**, avec un compte rendu daté. Chaque fonction clé a un test automatique qui tourne en continu (sonde « de bout en bout » : se connecter, ouvrir le rapport, vérifier qu'il répond). En cas d'échec après mise en ligne : retour en arrière immédiat (E2.5) avant toute analyse.
 - E7.4 **Jamais d'écran muet.** Un rapport ou une saisie qui échoue affiche un message clair en français (« ce rapport ne répond pas, voici quoi faire »), avec l'heure et un numéro d'incident ; jamais un « Chargement… » sans fin. Une saisie qui n'a pas pu être enregistrée est gardée sur l'appareil et signalée (E2.1), jamais perdue en silence.
 - E7.5 **Solution de secours prête avant d'en avoir besoin.** Pour chaque fonction critique de la semaine de saisie (offres, mercuriale, répartition), un secours est écrit, testé deux fois par an (E6.5) et affiché : formulaire d'offres de secours sur tableur, plan papier, tableau de répartition prêt à remplir. Le secours est utilisable en moins d'une heure par une personne non spécialiste. La vente (commandes des clients, bons de livraison) a aussi son secours : voir E7.11 (D-076).
@@ -148,7 +148,7 @@ Temps de mise en place et d'exercice annuel : en bénévolat ou en maintenance, 
 Ces coûts s'ajoutent à OTF Gestion (120 € par an HT) et aux comptes Claude déjà décrits au bureau.
 
 ### 1.6 Comment on saura que c'est atteint (critères de recette)
-Abandonné (D-231), sauf l'exercice avec le seul plan papier, l'exercice de panne, l'export complet relu et l'essai des secours.
+Abandonné (D-231), sauf l'exercice avec le seul plan papier, l'exercice de panne, l'export complet relu, le changement annoncé 7 jours avant et l'essai des secours.
 
 - Un test de restauration réussi, daté, avec un compte rendu, avant la première mise en service.
 - Un exercice « tout est en panne » : charger les camions avec le seul plan papier.
@@ -162,7 +162,7 @@ Abandonné (D-231), sauf l'exercice avec le seul plan papier, l'exercice de pann
 - Le formulaire ou le tableau de secours des offres utilisé par une personne non spécialiste, en moins d'une heure (E7.5).
 
 ### 1.7 Points ouverts pour le bureau
-Abandonné (D-231), sauf désigner les deux personnes d'urgence (point 2) et la personne qui garde le disque (point 7).
+Abandonné (D-231), sauf désigner les deux personnes d'urgence (point 2) et la personne qui garde le disque (point 7). Le préavis et les créneaux protégés (point 8) se demandent à OTF à l'étape 14.
 
 1. Valider ou ajuster les objectifs chiffrés du 1.2.
 2. Désigner les deux personnes d'urgence et l'astreinte les jours de tournée.
