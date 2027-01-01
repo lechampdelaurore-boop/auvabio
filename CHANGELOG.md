@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (« Où on en est » raccourci, archives, D-236)
+- docs/ETAT_DU_PROJET.md (15 entrées) ; docs/ETAT_ARCHIVES.md (nouveau, 232 entrées) ; AGENTS.md (registres ; refus attendus au dépôt privé) ; docs/DECISIONS.md (D-236, D-235 précisée) ; docs/controle-du-lundi.md. Aucun code, aucune donnée réelle.
+
 ## 2027-01-01 (règles 5 et 8 des instructions du projet, fin de l'exception sur les contrôles rouges, D-235)
 - AGENTS.md (« Code ») ; docs/DECISIONS.md (D-235, renvoi en D-166) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
 
