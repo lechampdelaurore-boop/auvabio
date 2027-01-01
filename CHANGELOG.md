@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (vente pour le compte des fermes, D-224 ; état des lieux envoyé à OTF, D-223 complétée)
+- docs/DECISIONS.md (D-224 ; D-223 complétée ; renvois en D-137 et D-139) ; docs/cahier-des-charges/ (F20, dont F20-R09 et F20-R16 ; questions-ouvertes.md : Q-009 et Q-074 complétées, Q-081 ajoutée ; premiere-version.md) ; docs/outils/ecart-otf-vente.md ; docs/procedures/facturation-mensuelle-prestations.md ; docs/cooperation-otf/ (canal-github-otf.md, methode-preuve-de-concept.md, table-correspondance-otf.md) ; docs/ROADMAP.md ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
+
 ## 2026-12-31 (canal avec OTF ouvert, trois sujets posés, D-223)
 - docs/DECISIONS.md (D-223, compléments de D-143 et D-157) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étapes 13 et 14, sous-étape 13.0 terminée) ; docs/cooperation-otf/ (canal-github-otf.md, methode-preuve-de-concept.md, table-correspondance-otf.md, code-otf-libre.md) ; docs/cahier-des-charges/questions-ouvertes.md (Q-075) ; AGENTS.md (« Travailler avec OTF », point 5). Aucun code, aucune donnée réelle.
 

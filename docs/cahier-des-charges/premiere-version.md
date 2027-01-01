@@ -161,7 +161,7 @@ Bilan : la première version demande une douzaine de réponses, contre 51 pour l
 | 3. La vente dans OTF | commandes, répartition complète, bons de commande (**dans la partie OTF, D-077**), réception et lots, tournées, relevés des fermes, lien avec OTF, fiabilité renforcée, reprise des données | **Socleo peut s'arrêter** ; l'économie d'abonnements arrive ici | T2 à T5, T7 |
 | 4. Ensuite | ambitions par étapes, pilotage par un assistant IA, partage avec d'autres groupements | le « bijou » | T6, T8 |
 
-L'étape 3 est grosse. Elle devra être découpée à son tour, quand OTF aura répondu par écrit et que l'expert-comptable aura tranché Q-009 et Q-010. Si la planification de la prochaine campagne se saisit bientôt, l'étape 2 peut passer avant la brique 3 (Q-056).
+L'étape 3 est grosse. Elle devra être découpée à son tour, quand OTF aura répondu par écrit et que Q-009 et Q-010 seront réglées (forme de la vente tranchée le 1/1/2027, D-224 ; restent la commission, son taux et la facture électronique). Si la planification de la prochaine campagne se saisit bientôt, l'étape 2 peut passer avant la brique 3 (Q-056).
 
 ## 10. Mise en service prudente
 - Maquettes cliquables des écrans, essayées par l'employé de la coordination, une ferme volontaire et le chauffeur-livreur, chronomètre en main (D-016), avant tout code.
