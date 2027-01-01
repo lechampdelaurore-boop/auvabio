@@ -13,13 +13,12 @@ Rouges connus au 1/1/2027, sur la version d'OTF du 30/12/2026 :
 
 | Test | Raison |
 |---|---|
-| `PhonePageSentinel` | 46 de nos 60 écrans n'ont pas encore le format téléphone d'OTF, chantier en cours (D-229) |
 | `AnchorSentinel`, `PublicDataSentinel` | contrôles prévus pour le dépôt de l'équipe d'OTF, rouges sur sa copie |
 | `PlainTextSentinel`, `SocleContradictionSentinel` | rouges aussi sur la version d'OTF sans nos ajouts : la copie publiée n'a pas tous les fichiers attendus |
 | `ReferenceSentinel`, `LegacyTokenSentinel` | rouges aussi sur la version d'OTF sans nos ajouts : deux échéances d'OTF passées au 1/1/2027 (articles de TVA remplacés, ancien format de panier) |
 | « Scorecard » sur GitHub | prévu par OTF pour son dépôt public, il n'arrive pas à lire notre copie privée |
 
-« Contribution » sur GitHub, longtemps rouge, est réparé depuis le 1/1/2027 (D-228) : version de PHP par la PR 86 du dépôt privé, `mbstring` par la PR 89, copie de `main` par l'essai par la PR 90, chargement de nos données inventées par la PR 91 (D-229). Seul « réservé à l'équipe » y reste un refus normal, quand une PR modifie un fichier d'outillage d'OTF ; tout autre rouge est une alerte.
+« Contribution » sur GitHub, longtemps rouge, est réparé depuis le 1/1/2027 (D-228) : version de PHP par la PR 86 du dépôt privé, `mbstring` par la PR 89, copie de `main` par l'essai par la PR 90, chargement de nos données inventées par la PR 91 (D-229). Seul « réservé à l'équipe » y reste un refus normal, quand une PR modifie un fichier d'outillage d'OTF, ainsi que « migration, que l'équipe écrit à la revue », quand une PR contient une migration (à envoyer seule, sur accord de François) ; tout autre rouge est une alerte.
 
 `tournee/Reprise`, rouge le 28/12/2026 pour un défaut du test, est corrigé (dépôt privé, PR 66) : il n'est plus un rouge connu. De même `calendrier/Calendrier` (`testPrevenir`), qui dépendait du jour où on le joue, corrigé le 1/1/2027 (dépôt privé, PR 91).
 

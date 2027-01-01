@@ -12,6 +12,9 @@
 ## 2027-01-01 (tri des exigences de fiabilité et de sécurité, D-230)
 - docs/cahier-des-charges/tri-fiabilite-securite.md (nouveau) ; docs/DECISIONS.md (D-230) ; docs/ROADMAP.md (9.6 et 14.2) ; docs/cahier-des-charges-module-collectif.md (§ 1.1, renvoi) ; docs/cahier-des-charges/README.md ; AGENTS.md ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
 
+## 2027-01-01 (format téléphone terminé, remarques d'OTF sur les tournées, D-229 et D-232)
+- docs/DECISIONS.md (D-232 ; D-229 complétée) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13) ; docs/cahier-des-charges/F18-caisses-consignees.md (F18-R17, R18) ; docs/controle-du-lundi.md (§ 1, un rouge connu en moins). Le code est dans le dépôt privé (PR 93 à 99, fusionnées). Aucune donnée réelle.
+
 ## 2027-01-01 (format téléphone d'OTF, pages des fermes, D-229)
 - docs/DECISIONS.md (D-229 ; D-228 confirmée par François) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13) ; docs/cahier-des-charges/F09-repartition-entre-fermes.md (F09-R32) ; docs/controle-du-lundi.md (§ 1, rouges connus). Le code est dans le dépôt privé (PR 91 et 92, fusionnées). Aucune donnée réelle.
 

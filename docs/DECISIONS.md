@@ -2137,7 +2137,7 @@ La version d'OTF du 30/12/2026 apporte un format pour les listes lues sur un té
 - **Ordre retenu**, du plus utilisé au téléphone au moins utilisé : les fermes (14 pages), le bâtiment et le livreur (14), la journée de la coordination (13), le stock et les tournées (9), les réglages et les rapports (10).
 - **Le contrôle d'OTF ne suffit pas** : il lit seulement une liste de pages déclarées. Chaque page est donc ouverte à 360, 390, 768 et 1280 px avant d'y être inscrite.
 - **Réparé au passage** (dépôt privé, PR 91, choix de François sur carte) : le contrôle « Essai » de GitHub ne chargeait pas nos données inventées, et le test du calendrier dépendait du jour où on le joue. L'écran du calendrier était juste.
-- **Avancement** : les fermes sont faites (PR 92, fusionnée, premier passage de « Essai » qui joue vraiment nos tests).
+- **Avancement** : les soixante pages sont faites et fusionnées (PR 92, 93, 94, 95 et 96), chacune avec les contrôles de GitHub au vert. `PhonePageSentinel` ne signale plus aucune de nos pages.
 - **Limites** : non vérifié sur le serveur d'essai ni sur un vrai téléphone.
 
 Raison : les règles d'écran d'OTF s'appliquent au Cageot (D-217).
@@ -2166,3 +2166,14 @@ François, le 1/1/2027, après avoir reçu le tri de D-230 : « Concernant la cy
 
 Raison : OTF hébergera le logiciel ; François estime que l'association ne ferait pas mieux que lui sur ce sujet.
 Tranché par : François (1/1/2027) pour l'abandon ; la liste de ce qui reste est proposée par Claude.
+
+## D-232 — La valeur de consigne se garde avec chaque caisse, et une saisie refaite ne compte qu'une fois (1/1/2027) — remarques d'OTF sur les tournées
+L'équipe d'OTF a lu le code des tournées sans le lancer et fait deux remarques. Les deux sont justes ; elles ont été vérifiées dans le code puis corrigées (dépôt privé, PR 97, 98 et 99, fusionnées).
+
+- **Valeur de consigne** : le compte d'un client se recalculait avec la valeur actuelle du type de caisse. Un changement de valeur refaisait donc ce qui était déjà facturé. Désormais, chaque mouvement de caisses garde la valeur de son jour. Une caisse est remboursée à la valeur de sa facture ; une correction suit la valeur de la livraison corrigée ; l'état d'un client a une ligne par type de caisse et par valeur (F18-R17, R18).
+- **Double envoi** : la correction des caisses et l'ajout d'une réserve pouvaient compter deux fois quand la réponse du serveur se perdait et que la personne recommençait. Le second envoi est maintenant reconnu et signalé. Le même défaut est corrigé dans la préparation (anomalie), la consigne (remboursement décidé) et le stock (entrée et sortie d'un lot, lot trouvé pendant un relevé).
+- **Migration** : une, `2027-01-01-cageot-valeur-consigne`. Les mouvements déjà écrits prennent la valeur actuelle de leur type ; les états arrêtés ne changent pas. Le contrôle d'OTF refuse tout fichier de migration, qu'il réserve à son équipe : elle est donc partie seule (PR 98), fusionnée sur le choix de François malgré ce refus attendu.
+- **Limites** : non vérifié sur le serveur d'essai ni sur un vrai téléphone. Le remboursement d'une caisse facturée avant un changement de valeur suit la règle déjà écrite « à la même valeur » (F18-R18), sans nouvelle règle métier.
+
+Raison : un client ne doit jamais être remboursé d'un autre montant que celui qu'il a payé.
+Tranché par : François (1/1/2027) pour corriger ; la façon de faire par Claude.

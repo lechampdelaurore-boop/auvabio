@@ -268,7 +268,8 @@ Réglage : Opus 5.6 · Élevé (à confirmer avant le lancement).
 - **28/12/2026 (D-213)** : le Cageot relance les fermes sans réponse, offres et commandes, puis dit qui appeler (dépôt privé, PR 64).
 - **28/12/2026 (D-214)** : une semaine à problèmes s'ajoute au jeu d'essai, 44 cas prêts et 18 à provoquer, recette faite (dépôt privé, PR 67 et 69).
 - **28/12/2026 (D-220)** : seize améliorations issues de cette recette, codées (dépôt privé, PR 70, 71 et 73 à 86, deux migrations). Quatre autres gardées pour plus tard.
-- **1/1/2027 (D-229)** : les pages du Cageot passent au format téléphone d'OTF, en cinq PR du dépôt privé. Faites : les 14 pages des fermes (PR 92). Restent 46 pages.
+- **1/1/2027 (D-229)** : les 60 pages du Cageot sont au format téléphone d'OTF, en cinq PR du dépôt privé (PR 92 à 96).
+- **1/1/2027 (D-232)** : les deux remarques d'OTF sur les tournées sont corrigées (PR 97 à 99, une migration). Reste : l'installation sur le serveur d'essai.
 - Découpage **proposé** le 18/12/2026 (D-149), à confirmer par François au lancement. Ordre : le socle d'abord ; ensuite ce qui supprime la recopie trois fois par semaine ; les tournées en dernier, comme dans l'ordre de D-119.
 
 | Sous-étape | Contenu | Fiches | État |
