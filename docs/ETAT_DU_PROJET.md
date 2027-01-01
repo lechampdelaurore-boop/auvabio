@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 1/1/2027 : **la commande « 333 » donne aussi les nouvelles d'OTF** (D-226, François) : registres relus, puis nouveaux sujets et réponses du dépôt privé d'échange, lisible seulement depuis l'ordinateur de François. Aucun code.
 - 1/1/2027 : **la facture du client reste au nom de l'association, comme aujourd'hui** (D-225, François) : une ligne par ferme, avec le taux de TVA du produit quel que soit le régime de la ferme. Q-081 est répondue, à partir des textes officiels et de vraies factures lues hors du dépôt. Reste à faire : répondre à OTF, sur accord écrit de François. À relever avant la bascule : le régime de TVA de chaque ferme. Aucun code.
 - 1/1/2027 : **l'association vend pour le compte des fermes, elle n'achète pas pour revendre** (D-224, François) : F20-R09 est tranchée. Reste ouvert : la facture quand deux fermes d'une même ligne n'ont pas le même régime de TVA (Q-081) ; François demande de chercher d'abord dans les textes officiels. Aucun code.
 - 1/1/2027 : **état des lieux du Cageot envoyé à OTF, à la demande de son équipe** (D-223 complétée), avec la liste technique et cinq captures en données inventées, sur accord écrit de François. Réponse de l'équipe attendue, sans date. Le dossier de relecture reste à mettre à jour, puis à envoyer sur un accord à part. Aucun code.

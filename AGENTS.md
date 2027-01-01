@@ -64,7 +64,7 @@ Français, vouvoiement de François, phrases simples, l'essentiel d'abord, une q
 ## Habitudes de travail avec François (D-215)
 Règles données par François, tenues jusque-là dans la seule mémoire du projet.
 - **Avant de lui poser une question** (10/12/2026) : relire les registres et docs/outils/ ; ne jamais lui demander ce qu'ils disent déjà.
-- **« 333 »** (5/12/2026) veut dire : que fais-tu en ce moment, ai-je une action à faire, quels chantiers peuvent avancer en parallèle sans conflit. La réponse se vérifie sur l'état réel du dépôt, pas de mémoire.
+- **« 333 »** (5/12/2026) veut dire : que fais-tu en ce moment, ai-je une action à faire, quels chantiers peuvent avancer en parallèle sans conflit, et, depuis le 1/1/2027 (D-226), **quoi de neuf avec OTF**. La réponse se vérifie sur l'état réel du dépôt, pas de mémoire. Pour OTF : relire les registres utiles (« Où on en est », docs/cooperation-otf/canal-github-otf.md § 7 et § 9), puis regarder sur le dépôt privé d'échange les nouveaux sujets et les nouvelles réponses, sujets fermés compris. Ce dépôt ne se lit que depuis l'ordinateur de François ; s'il est éteint, le dire et donner la date du dernier contrôle.
 - **« Tout scanner »** (14/11/2026) veut dire tout : toute l'aide et tous les écrans accessibles, avec la liste de ce qui a été lu. Jamais « non lu » pour une chose lisible.
 - **Travail urgent, ou visible par la coordination ou les fermes** (30/11/2026) : Opus 5.6 · Élevé et double vérification.
 - **Maquettes** (10/12/2026) : tous ses retours vont dans les registres ; chaque écran est contrôlé à 390, 768 et 1280 px, en faisant défiler, avant d'être livré.

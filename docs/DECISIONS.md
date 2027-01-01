@@ -1949,7 +1949,7 @@ Tranché par : François (28/12/2026, le second jeu et la recette de tous les ca
 
 ## D-215 — Règles de travail remises à jour dans AGENTS.md et la roadmap (28/12/2026) — complète D-025, D-039 et D-201
 François a demandé un fichier des instructions en vigueur, à comparer avec celles d'un autre agent. En le préparant, Claude a trouvé des règles périmées ou absentes du dépôt. Celles qui ne demandent aucun choix sont corrigées ici ; aucune règle nouvelle n'est créée.
-- **AGENTS.md** : la fusion par Claude seul (règle 8 des instructions du projet, 5/12/2026) et les contrôles du code actif y sont écrits ; l'ancien code y est dit gelé ; une nouvelle section, « Habitudes de travail avec François », reprend des règles qui n'étaient que dans la mémoire du projet, dont le sens de « 333 » ; deux mentions dépassées sont corrigées.
+- **AGENTS.md** : la fusion par Claude seul (règle 8 des instructions du projet, 5/12/2026) et les contrôles du code actif y sont écrits ; l'ancien code y est dit gelé ; une nouvelle section, « Habitudes de travail avec François », reprend des règles qui n'étaient que dans la mémoire du projet, dont le sens de « 333 » (complété par D-226) ; deux mentions dépassées sont corrigées.
 - **Roadmap** : la première phrase du § 2 désigne l'étape 13 comme seul chantier de code ; PC-16 et PC-17 sont citées.
 - **Décisions** : D-025 et D-039 renvoient à la règle qui les a remplacées.
 - **Laissé à François** : les instructions du projet elles-mêmes, et les écarts qui demandent son choix.
@@ -2093,3 +2093,12 @@ François, 1/1/2027 : chercher la réponse dans les textes officiels, puis la d�
 
 Raison : même facture pour le client qu'aujourd'hui, une seule règle de TVA, et la forme la plus simple à faire dans OTF.
 Tranché par : François (1/1/2027, « faire pareil » qu'aujourd'hui) ; forme des lignes et points à prévoir proposés par Claude.
+
+## D-226 — La commande « 333 » donne aussi les nouvelles d'OTF (1/1/2027) — complète D-215 et D-223
+François veut qu'un « 333 » lui dise aussi ce qu'il y a de neuf avec OTF, sans avoir à le demander à part.
+- **Inchangé** : ce que Claude fait en ce moment, les actions qui attendent François, les chantiers possibles en parallèle sans conflit, vérifiés sur l'état réel du dépôt.
+- **Ajouté** : relire les registres utiles sur OTF, puis regarder les nouveaux sujets et les nouvelles réponses sur le dépôt privé d'échange (D-223).
+- **Limite** : ce dépôt ne se lit que depuis l'ordinateur de François. S'il est éteint, la réponse le dit et donne la date du dernier contrôle.
+
+Raison : les réponses d'OTF arrivent sans date annoncée, et GitHub ne prévient pas toujours Claude.
+Tranché par : François (1/1/2027).
