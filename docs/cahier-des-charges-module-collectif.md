@@ -21,6 +21,8 @@ Règles qui s'appliquent à tout ce document : le dépôt est public, donc aucun
 ### 1.1 Pourquoi cette section
 Notre association a déjà perdu des informations lors du départ de deux cadres. Le module va porter nos stocks, nos commandes et nos tournées : une panne ou une perte de données arrêterait les chargements de camions. Nous demandons donc un niveau de fiabilité très élevé, avec plusieurs filets de sécurité indépendants.
 
+**1/1/2027 (D-230)** : ces exigences ont été écrites pour un outil hébergé par nous. Une proposition dit, pour chacune, si OTF la porte déjà, si elle est à lui demander ou si elle reste à l'association : [tri-fiabilite-securite.md](cahier-des-charges/tri-fiabilite-securite.md). Les exigences ci-dessous ne changent pas tant que la sous-étape 14.2 n'est pas faite.
+
 ### 1.2 Objectifs chiffrés (propositions à valider par le bureau)
 | Mesure | Signification | Objectif proposé |
 |---|---|---|

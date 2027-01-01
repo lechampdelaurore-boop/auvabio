@@ -79,5 +79,7 @@ Fonctions écartées ou reportées : voir le cadre commun, § 4.3.
 
 **Liste « utilisable à 100 % »** (19/12/2026, D-161) : [utilisable-a-100.md](utilisable-a-100.md) : les 66 fonctions de Zandoly et de Socleo que Le Cageot doit couvrir avant la bascule unique (D-151), avec ce qu'OTF fait déjà et le lot qui couvre chacune.
 
+**Tri de la fiabilité et de la sécurité** (1/1/2027, D-230, proposition) : [tri-fiabilite-securite.md](tri-fiabilite-securite.md) : pour chacune des 46 exigences de la fiche principale § 1, ce qu'OTF porte déjà, ce qui est à lui demander et ce qui reste à l'association.
+
 ## 3. Ce qui reste à faire pour que le cahier soit complet
 Voir la ROADMAP, étape 9 et ses sous-étapes 9.1 à 9.9. En bref : faire répondre les questions (9.2), écrire les scénarios de test fictifs complets, dont le jeu de test de performance de cinq campagnes (9.3), faire les maquettes cliquables (9.4), figer le modèle des données (9.5), trancher la voie technique après les réponses d'OTF (9.7), puis relire et figer la version 1 (9.9).

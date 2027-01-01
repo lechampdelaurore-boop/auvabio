@@ -1,6 +1,7 @@
 # État du projet AUVABIO
 
 ## Où on en est (mettre à jour à chaque fin de tâche)
+- 1/1/2027 : **les exigences de fiabilité et de sécurité sont triées entre OTF et l'association** (D-230, proposition) : sur 46, 9 sont portées par OTF, 15 sont à lui demander, 4 sont à écrire avec le Cageot, 15 restent à l'association et 3 n'ont plus d'objet. Le document liste onze demandes, non envoyées, et six changements à trancher en 14.2. L'étape 14 n'est pas ouverte. Aucun code.
 - 1/1/2027 : **le Cageot passe au format téléphone d'OTF** (D-229, dépôt privé) : sur un téléphone, le nom des colonnes ne se répète plus à chaque ligne. Faites : les 14 pages des fermes (PR 92). Restent 46 pages, en quatre PR : le bâtiment et le livreur, la journée de la coordination, le stock et les tournées, les réglages et les rapports. Le contrôle « Essai » de GitHub et le test du calendrier sont réparés (PR 91). À installer sur le serveur d'essai, sans migration. Ensuite : la mise à jour du dossier de relecture.
 - 1/1/2027 : **les remarques d'OTF sur la répartition sont corrigées** (D-228, dépôt privé, PR 88 fusionnée). L'équipe d'OTF avait relevé quatre défauts en lisant le code ; les quatre ont été reproduits, puis corrigés, et le même genre de défaut a été corrigé dans le stock, la préparation, les livraisons, les offres, les bons et les messages. Changement visible : une carte dont une vente est déjà facturée ne se rouvre plus, règle confirmée par François le même jour. 32 classes de tests du Cageot sur 33 sans échec ; la dernière (`calendrier/Calendrier`) est rouge sans ces corrections aussi : ce test dépend du jour où on le joue (corrigé depuis, PR 91).
 - 1/1/2027 : **le mandat de facturation des fermes ne change pas le nom du vendeur** (D-227, François) : la facture du client reste au nom de l'association, et le mandat sert à établir la facture d'apport à la place de la ferme. Réponse envoyée à OTF le même jour, avec trois documents masqués joints à la demande de François. À proposer à l'association : corriger et compléter le texte du prochain mandat. Aucun code.
@@ -257,6 +258,7 @@
 - Interlocuteur chez OTF : identifié, c'est le développeur d'OTF (désigné par sa fonction, D-025).
 
 ## Actions en attente de François
+- **Tri de la fiabilité et de la sécurité (D-230)** : relire docs/cahier-des-charges/tri-fiabilite-securite.md, surtout le § 6 (six changements proposés). Sans urgence, à trancher en 14.2.
 Liste remise à jour le 18/12/2026 après le rendez-vous avec OTF (D-149, D-150), puis le soir même (D-151, D-152).
 - **Facture du client au nom de l'association (D-225)** : obtenir, par le trésorier, une réponse écrite de l'expert-comptable. Le message est rédigé ; son envoi n'est pas encore confirmé (1/1/2027).
 - **Régime de TVA de chaque ferme (D-225)** : à relever avant la mise en service, avec le numéro de TVA des fermes redevables. Sans urgence.
