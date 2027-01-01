@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (feuille d'essai revérifiée après le format téléphone)
+- docs/fiches/essai-du-cageot.html et .pdf (bas de page) ; docs/fiches/README.md ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
+
 ## 2027-01-01 (cybersécurité : interroger OTF sur sa procédure, D-231 complétée)
 - docs/DECISIONS.md (D-231) ; docs/cahier-des-charges/tri-fiabilite-securite.md (§ 1) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
 
