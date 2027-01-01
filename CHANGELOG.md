@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (contrôle du lundi prêt pour la version d'OTF du 30/12)
+- docs/controle-du-lundi.md : rouges connus remis à jour après un essai complet sur une copie neuve (complète D-212). Aucun code, aucune donnée réelle.
+
 ## 2027-01-01 (remarques d'OTF sur la répartition corrigées, D-228)
 - docs/DECISIONS.md (D-228) ; docs/cahier-des-charges/F09-repartition-entre-fermes.md (F09-R32, § 7) ; docs/ROADMAP.md (13.6) ; docs/controle-du-lundi.md (§ 1, rouges connus) ; docs/ETAT_DU_PROJET.md. Le code est dans le dépôt privé (PR 88, et PR 89 et 90 pour les contrôles de GitHub, fusionnées). Aucune donnée réelle.
 

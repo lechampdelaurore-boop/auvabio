@@ -9,14 +9,18 @@ Sur une copie de test installée dans l'environnement de travail de Claude, à l
 
 Les autres tests d'OTF ne sont pas rejoués : chaque pull request de code les passe déjà. Le serveur d'essai et le code gelé de `logiciel/` ne sont pas essayés.
 
-Rouges connus au 28/12/2026, sans lien avec une panne du Cageot :
+Rouges connus au 1/1/2027, sur la version d'OTF du 30/12/2026 :
 
 | Test | Raison |
 |---|---|
+| `calendrier/Calendrier` (`testPrevenir`) | défaut du test : il dépend du jour où on le joue, rouge aussi sans les corrections de la PR 88 (D-228) ; à corriger dans un fil de code |
+| `PhonePageSentinel` | nos 60 écrans n'ont pas encore le format téléphone d'OTF, chantier déjà inscrit à l'état du projet |
 | `AnchorSentinel`, `PublicDataSentinel` | contrôles prévus pour le dépôt de l'équipe d'OTF, rouges sur sa copie |
-| « Contribution » sur GitHub | jusqu'à la PR 86, la machine de GitHub avait PHP 8.3 et le script d'OTF demandait 8.4 ; la panne suivante (`mbstring` absent du PHP du contrôle) est réparée depuis la PR 89 du dépôt privé, le 1/1/2027, et la copie de `main` par l'essai depuis la PR 90. Depuis, seul « réservé à l'équipe » est un refus normal, quand une PR modifie un fichier d'outillage d'OTF |
-| `calendrier/Calendrier` (`testPrevenir`) | vu le 1/1/2027 : le test dépend du jour où on le joue ; rouge aussi sans les corrections de la PR 88 |
+| `PlainTextSentinel`, `SocleContradictionSentinel` | rouges aussi sur la version d'OTF sans nos ajouts : la copie publiée n'a pas tous les fichiers attendus |
+| `ReferenceSentinel`, `LegacyTokenSentinel` | rouges aussi sur la version d'OTF sans nos ajouts : deux échéances d'OTF passées au 1/1/2027 (articles de TVA remplacés, ancien format de panier) |
 | « Scorecard » sur GitHub | prévu par OTF pour son dépôt public, il n'arrive pas à lire notre copie privée |
+
+« Contribution » sur GitHub, longtemps rouge, est réparé depuis le 1/1/2027 (D-228) : version de PHP par la PR 86 du dépôt privé, `mbstring` par la PR 89, copie de `main` par l'essai par la PR 90. Seul « réservé à l'équipe » y reste un refus normal, quand une PR modifie un fichier d'outillage d'OTF ; tout autre rouge est une alerte.
 
 `tournee/Reprise`, rouge le 28/12/2026 pour un défaut du test, est corrigé (dépôt privé, PR 66) : il n'est plus un rouge connu.
 
