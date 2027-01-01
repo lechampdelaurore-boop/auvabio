@@ -186,7 +186,7 @@
 - 10/12/2026 (nuit) : préparation des commandes précisée par François (D-096) : papier toujours possible ; sur téléphone, une ligne cochée reste visible ; filtres « stock seulement », par client, par ferme ; contrôle par client à la fin avec le nombre de colis prévu, aussi à demander sur le bon de livraison d'OTF ; mise en page hiérarchisée et lisible d'un coup d'œil (produits surlignés, changements de client ou de ferme bien marqués, avancement visible).
 - 10/12/2026 (nuit) : bon de préparation de Socleo décrit sans donnée réelle (F16 § 3) ; la liste de préparation du Cageot se trie par produit, client, livraison ou fournisseur, en colis ou en unités, tri par produit au départ (D-095).
 - 10/12/2026 (nuit) : structure d'un bon de livraison et de la synthèse transporteur de Socleo notée sans donnée réelle (F17 § 3, F15 § 3) ; la synthèse transporteur du Cageot porte toujours le nom du client, l'adresse, le nombre de colis et le poids (obligations légales), plus le téléphone et les observations de livraison (D-094).
-- 10/12/2026 (nuit) : les factures mensuelles des fermes (apports et commission) seront faites par OTF, avec une option à y ajouter pour toutes les faire d'un coup ; Le Cageot nourrit le stock commun du site marchand géré par OTF ; on se passe de Socleo au plus vite, sans y passer de temps (D-093 ; l'option à ajouter dans OTF est à voir avec son développeur).
+- 10/12/2026 (nuit) : les factures mensuelles des fermes (apports et commission) seront faites par OTF, avec une option à y ajouter pour toutes les faire d'un coup ; Le Cageot nourrit le stock commun du site marchand géré par OTF ; Socleo sera remplacé dès que possible, sans temps d'intégration (D-093 ; l'option à ajouter dans OTF est à voir avec son développeur).
 - 10/12/2026 (nuit) : lien entre Le Cageot et OTF d'abord par l'API d'OTF, une intégration au code d'OTF restant possible plus tard ; les commandes des lots 14 et 15 seront lues par l'API d'OTF, pas d'API de Socleo pour l'instant (ces fonctions serviront donc une fois la vente passée dans OTF) ; les deux sens du mot « transit » notés (livraison des fermes pour le lendemain, opposée au stock ; « transit 03 vers 63 » et l'inverse), à confirmer avec le chauffeur-livreur et l'employé de la coordination (D-092).
 - 10/12/2026 (nuit) : les fonctions de logistique, de préparation et de facturation des fermes (D-088) se coderont d'abord dans Le Cageot, comme un ensemble séparé qui pourra rejoindre OTF plus tard (code d'OTF ou API) (D-091) ; lots 14 et 15 ajoutés au premier chantier. Le Cageot lira les commandes et la répartition dans l'outil de vente sans les modifier : d'où les lire reste à choisir (Q-065). Pas encore de code.
 - 10/12/2026 (soir) : la réserve d'un camion varie selon la saison et au cas par cas, et les piles de caisses vides transportées se règlent chaque jour (D-090).
@@ -252,7 +252,7 @@
 - Zandoly : stocks communs et planification culturale commune.
 - Socleo : commercialisation, facturation, gestion des tournées, une partie du stock du bâtiment.
 - Zandoly et Socleo ne communiquent pas : à chaque vente (3 fois par semaine), les données saisies par chaque adhérent dans Zandoly sont recopiées à la main dans Socleo.
-- Socleo : nombre de clics et de connaissances nécessaires jugé excessif pour la moindre action.
+- Attente de François pour le futur outil : peu de clics, et peu de connaissances nécessaires pour les tâches courantes.
 - Compte Claude de l'employé de la coordination : abonnement à 20 €, usage quasi exclusif par l'employé de la coordination.
 
 ## À compléter

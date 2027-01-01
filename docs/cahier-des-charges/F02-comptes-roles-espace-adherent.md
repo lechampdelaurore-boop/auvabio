@@ -21,7 +21,7 @@ Tous. Administration technique et bureau pour la gestion des comptes.
 | F02-R03 | Ce qu'une ferme voit des autres fermes (mercuriale complète ? prix des autres ? planification totale du produit ?) est **décidé par le bureau** | Q-034 |
 | F02-R04 | **Abandonnée (D-231)** : la connexion est celle d'OTF. Ancienne règle : double authentification pour tous ; clé physique pour le bureau et l'administration technique (E3.1, E6.3) | fiche principale |
 | F02-R05 | Une ferme peut avoir plusieurs utilisateurs ; chacun a son propre compte (pas de compte partagé) | [S] |
-| F02-R06 | Ajouter un droit ne donne jamais plus que les droits de celui qui l'ajoute **et** passe par le rôle (pas de droits « à la carte » invisibles) | [D] piège de Socleo ; [S] |
+| F02-R06 | Ajouter un droit ne donne jamais plus que les droits de celui qui l'ajoute **et** passe par le rôle (pas de droits « à la carte » invisibles) | [D] constat de relevé ; [S] |
 | F02-R07 | Le livreur extérieur reçoit un accès limité à **une date et une tournée**, qui expire seul le lendemain | [S] ; [D] droits chargement et livraison |
 | F02-R08 | Départ d'une personne : retrait immédiat de ses accès, liste de contrôle (E3.7) | fiche principale |
 | F02-R09 | L'espace adhérent rassemble au même endroit les quatre besoins du pense-bête | [C] pense-bête |

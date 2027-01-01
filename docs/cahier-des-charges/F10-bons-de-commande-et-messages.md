@@ -30,7 +30,7 @@ Coordination et production (envoient) ; fermes (reçoivent, accusent lecture) ; 
 | F10-R08 | **Messages aux clients** : modèles « manque » (aléa), « mise à jour de la mercuriale », « changement de date », « retard de livraison » ; on fait d'abord toute la liste, puis on envoie d'un coup après relecture | [C] « faire d'abord toute la liste » ; [S] pour les modèles nouveaux |
 | F10-R09 | Un message de manque ne nomme jamais la ferme | [C] |
 | F10-R10 | Clients sous appel d'offres : le message n'est pas envoyé par la coordination ; il est préparé et transmis au commercial | [C] |
-| F10-R11 | Tout message envoyé est **conservé** (destinataire, texte, heure, état) et consultable depuis la commande ou le bon | [C] défaut de Socleo ; principe P12 |
+| F10-R11 | Tout message envoyé est **conservé** (destinataire, texte, heure, état) et consultable depuis la commande ou le bon | [C] constat de relevé ; principe P12 |
 | F10-R12 | Les adresses et numéros des destinataires sont lus dans OTF (clients) ou dans la fiche ferme ; jamais saisis ni vus par Claude | règle 5 du projet |
 
 ## 5. Données

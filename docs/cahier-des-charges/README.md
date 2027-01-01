@@ -2,7 +2,7 @@
 
 Statut : **brouillon à valider** avec l'employé de la coordination, le bureau et, pour la facturation, l'expert-comptable. Rédigé le 28/11/2026 (étape 9 de la ROADMAP, sans code, décision D-012). Ce dossier complète [la fiche principale](../cahier-des-charges-module-collectif.md), qui garde la section 1 (fiabilité et reprise après panne) et la section 2 (choix de la voie technique).
 
-Le module doit remplacer « en mieux » le duo Zandoly + Socleo pour tout ce qu'Ouvre ta ferme (OTF) ne fait pas : moins de clics, moins d'erreurs, une seule source de données. Il sert à **toute l'association et à tous ses adhérents**, jamais à une seule ferme.
+Le module doit remplacer le duo Zandoly + Socleo pour tout ce qu'Ouvre ta ferme (OTF) ne fait pas : peu de clics, peu d'erreurs, une seule source de données. Il sert à **toute l'association et à tous ses adhérents**, jamais à une seule ferme.
 
 Rappels : dépôt public, donc **aucune donnée réelle** (ni nom, ni prix, ni volume, ni client). Les exemples sont fictifs (« ferme A », « client B », « produit P »). Les procédures réelles sont à reconstituer, pas à supposer : ce qui n'est pas confirmé est marqué et renvoie à une question de la [liste des questions](questions-ouvertes.md).
 

@@ -5,10 +5,10 @@ Statut : **brouillon à valider**. Rédigé le 28/11/2026. Sources : cartes des 
 ## 1. But du module
 Le module est l'outil commun de l'association pour tout ce qui se joue **entre plusieurs fermes** : prévoir ensemble (planification), proposer chaque semaine (offres), publier ce qui est disponible (mercuriale), répartir les commandes entre les fermes, tenir le stock du bâtiment, préparer et livrer, suivre les caisses, calculer ce qui revient à chaque ferme. OTF garde ce qu'il fait déjà bien : clients, ventes, factures aux clients, encaissements, comptabilité (voir § 4).
 
-Trois reproches à corriger (notes de travail dans l'espace privé, D-234) :
-1. procédures complexes où l'erreur est facile ;
-2. trop de clics pour la moindre action ;
-3. deux outils qui ne se parlent pas, d'où une recopie à la main trois fois par semaine.
+Trois objectifs (notes de travail dans l'espace privé, D-234) :
+1. des procédures simples, où l'erreur est difficile ;
+2. peu de clics pour les tâches courantes ;
+3. une seule source de données, à la place de deux outils non reliés et d'une recopie à la main trois fois par semaine.
 
 ## 2. Acteurs et rôles
 Un rôle n'est pas une personne : une même personne peut tenir plusieurs rôles (aujourd'hui, un seul salarié reprend une grande partie des tâches des deux anciens postes). Les droits précis sont dans [F02](F02-comptes-roles-espace-adherent.md).
@@ -141,9 +141,9 @@ Chaque objet a un identifiant interne, une date de création, l'auteur, et un hi
 | N° | Principe | Source |
 |---|---|---|
 | P00 | **Principe de premier rang : conçu pour travailler vite** ; chaque tâche répétée part du nombre de gestes, avec un objectif chiffré (§ 10) | D-016 |
-| P01 | **Un écran par tâche**, dans l'ordre de la journée (« Ce matin », « Ce soir », « Réception », « Tournée »), au lieu d'un écran unique à cinq vues et vingt filtres | [C] notes de travail (espace privé, D-234) |
+| P01 | **Un écran par tâche**, dans l'ordre de la journée (« Ce matin », « Ce soir », « Réception », « Tournée ») | [C] notes de travail (espace privé, D-234) |
 | P02 | Les filtres utiles sont déjà réglés à l'ouverture (date du jour, débouché, tournée) ; on peut les changer, jamais besoin de « tout régler avant de lire » | [C] |
-| P03 | **Aucune option destructrice** : pas de « supprimer les produits absents du fichier », pas d'écrasement silencieux ; tout se corrige par une action inverse visible | [C] pièges de Socleo |
+| P03 | **Aucune option destructrice** : pas de « supprimer les produits absents du fichier », pas d'écrasement silencieux ; tout se corrige par une action inverse visible | [C] constats de relevé |
 | P04 | **Vérification avant envoi** : doublon, variante de produit, facture déjà émise, heure limite passée, quantité anormale (par exemple dix fois la moyenne) | [C] comparatif § 6 |
 | P05 | **Annuler la dernière action** pendant au moins 10 minutes, et historique consultable pour tout | [S] ; fiche principale E1.6 |
 | P06 | Quantités affichées **en colis et en kg** (ou pièces), avec le conditionnement en clair, jamais seulement une référence | [C] erreurs de colisage |

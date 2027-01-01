@@ -25,7 +25,7 @@ Coordination et commercial ; clients (leur commande type, si la boutique le perm
 | F08-R05 | Si un produit de la commande type n'est pas dans la mercuriale de la date : la ligne est marquée « non disponible » et proposée en remplacement (même produit planifiable, autre conditionnement) sans être ajoutée d'office | [S] |
 | F08-R06 | Le découpage d'une ligne entre deux fermes ne passe **pas** par une duplication de commande : il se fait dans la répartition (F09) par plusieurs attributions sur la même ligne | [C] défaut (découpage par duplication) ; [S] |
 | F08-R07 | Duplication vers un autre client ou un groupe : réservée à la coordination, avec aperçu de toutes les commandes créées avant validation | [D] ; [S] |
-| F08-R08 | Jamais de mise à jour forcée de commandes existantes par une duplication (« Forcer la mise à jour des livraisons existantes » écrase dans Socleo) | [D] piège de Socleo |
+| F08-R08 | Jamais de mise à jour forcée de commandes existantes par une duplication (« Forcer la mise à jour des livraisons existantes » écrase dans Socleo) | [D] constat de relevé |
 
 ## 5. Données
 *Commande*, *Ligne de commande* ; commande type et règle de récurrence (rattachées au *Client*).
