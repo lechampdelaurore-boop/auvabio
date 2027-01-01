@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (« 333 » donne aussi les nouvelles d'OTF, D-226)
+- AGENTS.md (« Habitudes de travail avec François ») ; docs/cooperation-otf/canal-github-otf.md (§ 4, règle 7) ; docs/DECISIONS.md (D-226, renvoi en D-215) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
+
 ## 2027-01-01 (facture du client au nom de l'association, TVA du produit, D-225)
 - docs/DECISIONS.md (D-225 ; renvoi en D-224) ; docs/cahier-des-charges/ (F20, dont F20-R09 ; questions-ouvertes.md : Q-081 répondue, Q-009 et Q-030 complétées) ; docs/outils/ecart-otf-vente.md (§ 5) ; docs/procedures/ (facturation-des-clients.md, facturation-mensuelle-prestations.md) ; docs/cooperation-otf/ (canal-github-otf.md, table-correspondance-otf.md) ; docs/ROADMAP.md ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
 
