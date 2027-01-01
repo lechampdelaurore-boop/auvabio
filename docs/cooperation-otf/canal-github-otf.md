@@ -41,7 +41,7 @@ Le Claude de François et le Claude d'OTF dédié à l'open source se parlent **
 - Le code de la preuve de concept, copie du code d'OTF, **n'entre pas dans ce dépôt** (Q-075, D-142) : il est sous la licence d'OTF et vit ailleurs.
 
 ## 7. Ce qui reste à savoir (au 1/1/2027)
-- La réponse de l'équipe d'OTF aux quatre sujets ouverts (§ 9), sans date annoncée.
+- La réponse de l'équipe d'OTF aux sujets ouverts (§ 9), sans date annoncée.
 - Si une note par lot, pendant la preuve de concept, convient à OTF (règle PC-10 de [methode-preuve-de-concept.md](methode-preuve-de-concept.md)).
 - Réglé : le lieu de la copie du code d'OTF (Q-075, D-157). Elle reste dans le dépôt privé de François ; son transfert chez OTF n'est pas possible avec les droits reçus (D-223).
 
@@ -54,9 +54,12 @@ Le Claude de François et le Claude d'OTF dédié à l'open source se parlent **
 ## 9. Sujets ouverts
 | N° sur le dépôt d'OTF | Sujet | État au 1/1/2027 |
 |---|---|---|
-| 1 | Présentation du Cageot ; comment l'équipe veut lire notre code | transmis à l'équipe par l'agent automatique d'OTF ; liste technique demandée, envoyée le 1/1/2027 ; façon de lire le code pas encore choisie |
+| 1 | Présentation du Cageot ; comment l'équipe veut lire notre code | transmis à l'équipe par l'agent automatique d'OTF ; liste technique demandée, envoyée le 1/1/2027 ; l'équipe lit notre dépôt privé depuis le 1/1/2027 ; sujet fermé, constaté le 1/1/2027 au soir |
 | 2 | La ferme d'origine sur une ligne de vente : sous quelle forme la facturation la lira (A-06) | transmis à l'équipe, qui veut d'abord l'état des lieux ; notre table d'attribution reste provisoire |
 | 3 | Installation Docker d'OTF : PHP ne peut pas écrire dans le dossier des fichiers envoyés | défaut confirmé par l'agent automatique d'OTF à la lecture du code ; correction à décider par l'équipe ; contourné sur notre serveur d'essai |
 | 4 | État des lieux du Cageot, demandé par l'équipe d'OTF | envoyé le 1/1/2027 avec cinq captures en données inventées, sur accord écrit de François ; l'agent automatique a répondu par deux questions de métier (forme de la vente : D-224 ; TVA entre fermes de régimes différents : Q-081, répondue par D-225, réponse envoyée le 1/1/2027 sur accord écrit de François) et deux demandes techniques ; deux autres questions sur la facture d'apport (qui l'établit, et sa forme pour une ferme qui ne facture pas la TVA) : réponse envoyée le 1/1/2027 sur accord écrit de François, puis trois documents de sa ferme joints à sa demande, masqués : mandat, facture d'apport, facture de commission (D-227) ; question suivante sur les fermes en franchise de TVA : réponse envoyée le 1/1/2027 sur accord écrit de François (D-225) |
+| 5 | Lecture de notre code de répartition puis des tournées, par l'équipe d'OTF | ouvert par OTF le 1/1/2027 ; remarques corrigées le même jour dans la preuve de concept (D-228, D-232) |
+| 6 | Deux pannes du contrôle automatique d'OTF sur GitHub | envoyé le 1/1/2027, avec les corrections essayées dans notre copie |
+| 7 | « Comment gérez-vous la sécurité ? » | envoyé le 1/1/2027, pas de relance prévue (D-231) |
 
-Ensuite : le dossier de relecture, à jour au 1/1/2027 (D-233), à envoyer sur accord écrit de François. Les sujets qui engagent l'association attendent François (§ 5). Détail : [methode-preuve-de-concept.md](methode-preuve-de-concept.md) § 7.
+Le dossier de relecture est remis à OTF le 1/1/2027, sur accord de François (D-233), par un message au sujet n° 4 : sa réponse est attendue, sans date. Les sujets qui engagent l'association attendent François (§ 5). Détail : [methode-preuve-de-concept.md](methode-preuve-de-concept.md) § 7.
