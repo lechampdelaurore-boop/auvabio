@@ -39,7 +39,7 @@ Ce n'est pas la facturation mensuelle des prestations aux fermes, qui a sa proc�
 ### B. Générer les factures
 6. **Cocher les commandes** à facturer, puis, dans « Sélectionnez une action », **« Générer les factures clients »** (manuel, § 6.3).
 7. Dans la fenêtre **« Clôturer les commandes »** :
-   - **Mode de facturation** : une facture globale (une seule facture par client pour toutes ses commandes de la période), une facture par bon de livraison, ou une facture par bon de commande. D'après François, le client reçoit **une seule facture par quinzaine**, avec la ferme d'origine sur chaque ligne (D-139) : c'est la facture globale ; le réglage réel : à vérifier.
+   - **Mode de facturation** : une facture globale (une seule facture par client pour toutes ses commandes de la période), une facture par bon de livraison, ou une facture par bon de commande. D'après François, le client reçoit **une seule facture par quinzaine**, avec la ferme d'origine sur chaque ligne (D-139) : c'est la facture globale. Constaté sur une vraie facture (1/1/2027, hors dépôt, D-225) : elle est au nom de l'association, regroupe plusieurs bons de livraison et nomme la ferme sur chaque ligne ; le réglage à l'écran reste à vérifier.
    - **Compte facturé**, **intitulé** (la période, par défaut), **description** (texte libre imprimé sur la facture).
    - **Date de l'opération** : elle doit respecter l'ordre des factures ; une facture ne peut pas être datée avant la précédente.
    - **Date d'échéance** : par défaut dans le paramétrage de la comptabilité, ou propre au client sur sa fiche.

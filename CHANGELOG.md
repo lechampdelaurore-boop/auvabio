@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (facture du client au nom de l'association, TVA du produit, D-225)
+- docs/DECISIONS.md (D-225 ; renvoi en D-224) ; docs/cahier-des-charges/ (F20, dont F20-R09 ; questions-ouvertes.md : Q-081 répondue, Q-009 et Q-030 complétées) ; docs/outils/ecart-otf-vente.md (§ 5) ; docs/procedures/ (facturation-des-clients.md, facturation-mensuelle-prestations.md) ; docs/cooperation-otf/ (canal-github-otf.md, table-correspondance-otf.md) ; docs/ROADMAP.md ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
+
 ## 2027-01-01 (vente pour le compte des fermes, D-224 ; état des lieux envoyé à OTF, D-223 complétée)
 - docs/DECISIONS.md (D-224 ; D-223 complétée ; renvois en D-137 et D-139) ; docs/cahier-des-charges/ (F20, dont F20-R09 et F20-R16 ; questions-ouvertes.md : Q-009 et Q-074 complétées, Q-081 ajoutée ; premiere-version.md) ; docs/outils/ecart-otf-vente.md ; docs/procedures/facturation-mensuelle-prestations.md ; docs/cooperation-otf/ (canal-github-otf.md, methode-preuve-de-concept.md, table-correspondance-otf.md) ; docs/ROADMAP.md ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
 

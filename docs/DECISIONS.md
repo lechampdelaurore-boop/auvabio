@@ -2069,7 +2069,27 @@ François, 1/1/2027, en réponse à une question d'OTF : « c'est sûr qu'on va 
 - **Ne change pas** : une seule facture au client, avec la ferme d'origine sur chaque ligne ; une facture d'apport par mois à chaque ferme ; une commission facturée avec une TVA à 20 %, dont le taux n'est pas consigné (D-031, D-139).
 - **À ne pas confondre** : le type de lot « achat-revente » du stock (F12-R02) désigne un produit que l'association a vraiment acheté. Il reste tel quel, comme le champ du même nom dans OTF.
 - **Portée** : c'est la décision de François. Rien ne dit que l'expert-comptable a validé cette forme ; son accord noté en D-031 porte sur la facturation de la prestation.
-- **Reste ouvert (Q-081)** : comment facturer quand deux fermes d'une même ligne de facture n'ont pas le même régime de TVA, et au nom de qui la facture du client est établie, l'association ou les fermes. François demande une recherche dans les textes officiels avant toute question à l'expert-comptable. Le reste de Q-009 aussi : prestation ou commission, assiette, taux, relevé négatif.
+- **Reste ouvert (Q-081)** : comment facturer quand deux fermes d'une même ligne de facture n'ont pas le même régime de TVA, et au nom de qui la facture du client est établie, l'association ou les fermes. François demande une recherche dans les textes officiels avant toute question à l'expert-comptable. Le reste de Q-009 aussi : prestation ou commission, assiette, taux, relevé négatif. **Q-081 répondue le même jour (D-225).**
 
 Raison : réponse de François ; OTF en a besoin pour fixer la forme des factures.
 Tranché par : François (1/1/2027).
+
+## D-225 — La facture du client est au nom de l'association, comme aujourd'hui ; la TVA d'une ligne vient du produit, jamais de la ferme (1/1/2027) — répond à Q-081, complète D-139 et D-224
+François, 1/1/2027 : chercher la réponse dans les textes officiels, puis la déduire de ce que l'association fait déjà, « parce que l'idée, ce serait de faire pareil ».
+- **État de départ** (vérifié le 1/1/2027) : Q-081 ouverte ; D-224 dit que l'association vend pour le compte des fermes, sans dire au nom de qui la facture du client est établie.
+- **Pratique constatée** sur de vrais documents, lus hors du dépôt (une facture de client, une facture d'apport, une facture de prestation, un export de commandes de Socleo) : la facture du client porte l'en-tête, le numéro de TVA et la suite de numéros de l'association ; la ferme est indiquée sur chaque ligne ; le taux de TVA est celui du produit, le même pour toutes les fermes d'une facture. La facture d'apport reprend le prix de vente au client. La prestation est une facture à part, TVA à 20 %, déduite du paiement de la ferme.
+- **Textes officiels** : « les intermédiaires qui vendent des produits agricoles en leur nom propre mais pour le compte des exploitants agricoles, que ceux-ci soient redevables de la taxe sur la valeur ajoutée ou non, sont soumis à la TVA sur le montant total des ventes » (BOFiP, BOI-TVA-SECT-80-10-20-50, § 60). Sur la facture du client, la pratique et ce texte concordent.
+- **Retenu, comme aujourd'hui** :
+  1. facture du client **au nom de l'association**, avec sa propre suite de numéros ;
+  2. une ligne par date de livraison, produit et ferme ; deux fermes sur un même produit font deux lignes au même prix, avec la ferme d'origine écrite sur chacune ;
+  3. le taux de TVA de la ligne vient **du produit** ; le régime de TVA de la ferme n'y change rien ;
+  4. le régime de la ferme ne joue que sur sa **facture d'apport** : TVA du produit si elle est redevable, pas de TVA si elle est au remboursement forfaitaire agricole ;
+  5. la prestation reste facturée à part, TVA à 20 % (D-031). Dans OTF, elle doit rester un **réglage** : facturée à part, ou retirée du prix de la facture d'apport. Ce point sera revu avec l'expert-comptable à la prochaine clôture des comptes (détail dans l'étude, hors du dépôt) ; il ne bloque rien.
+- **À prévoir dans OTF** : sur la fiche de chaque ferme, son régime de TVA avec sa date de début, son numéro de TVA et la date de son mandat de facturation ; sur la facture d'apport, la mention « Autofacturation » et une suite de numéros propre à chaque ferme (BOFiP, BOI-TVA-DECLA-30-20-20-10).
+- **Ne pas écrire** « au nom et pour le compte de la ferme » sur la facture du client : cette formule désigne l'autre façon de facturer, avec une TVA par ferme et un mandat par ferme.
+- **Portée** : lecture des textes par Claude et constat de la pratique ; ce n'est pas un avis professionnel. L'expert-comptable n'a pas été interrogé. Étude complète remise à François, hors du dépôt.
+- **Non vérifié** : une vraie facture qui réunit des fermes de régimes différents ; le régime de TVA de chaque ferme, à relever avant la bascule.
+- **Rien n'est envoyé à OTF** : la réponse à sa question attend l'accord écrit de François.
+
+Raison : même facture pour le client qu'aujourd'hui, une seule règle de TVA, et la forme la plus simple à faire dans OTF.
+Tranché par : François (1/1/2027, « faire pareil » qu'aujourd'hui) ; forme des lignes et points à prévoir proposés par Claude.
