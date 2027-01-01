@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-02 (essai de la facturation d'OTF, constats précisés après relecture du code)
+- docs/outils/ecart-otf-vente.md (F20-R06, § 5 : consigne, avoir, réglage) ; docs/cahier-des-charges/questions-ouvertes.md (Q-078, point pour l'expert-comptable). Aucun code, aucune donnée réelle.
+
 ## 2027-01-02 (facturation d'OTF essayée sur une copie, D-165 complétée)
 - docs/outils/ecart-otf-vente.md (§ 1, F20-R04, F20-R06, § 5) ; docs/DECISIONS.md (D-165) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Aucun code, aucune donnée réelle.
 
