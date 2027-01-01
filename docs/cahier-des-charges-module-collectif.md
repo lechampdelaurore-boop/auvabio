@@ -21,9 +21,11 @@ Règles qui s'appliquent à tout ce document : le dépôt est public, donc aucun
 ### 1.1 Pourquoi cette section
 Notre association a déjà perdu des informations lors du départ de deux cadres. Le module va porter nos stocks, nos commandes et nos tournées : une panne ou une perte de données arrêterait les chargements de camions. Nous demandons donc un niveau de fiabilité très élevé, avec plusieurs filets de sécurité indépendants.
 
-**1/1/2027 (D-230)** : ces exigences ont été écrites pour un outil hébergé par nous. Une proposition dit, pour chacune, si OTF la porte déjà, si elle est à lui demander ou si elle reste à l'association : [tri-fiabilite-securite.md](cahier-des-charges/tri-fiabilite-securite.md). Les exigences ci-dessous ne changent pas tant que la sous-étape 14.2 n'est pas faite.
+**1/1/2027 (D-231, François)** : pour la cybersécurité, nous nous en remettons à OTF, qui hébergera le Cageot. Les exigences marquées « Abandonné » ci-dessous restent pour mémoire : elles ne sont plus à tenir ni à demander. Ce qui reste à faire tient dans la liste courte de [tri-fiabilite-securite.md](cahier-des-charges/tri-fiabilite-securite.md), § 1.
 
 ### 1.2 Objectifs chiffrés (propositions à valider par le bureau)
+Abandonné (D-231), sauf la dernière ligne : charger les camions et livrer le jour même.
+
 | Mesure | Signification | Objectif proposé |
 |---|---|---|
 | Perte de données maximale | Combien de travail on accepte de ressaisir après un incident | 1 h au plus même en cas de sinistre grave (sauvegarde horaire, E6.2) ; quelques minutes avec la sauvegarde en continu ; 24 h au pire si seule la copie hors ligne reste |
@@ -36,11 +38,11 @@ Ces chiffres sont des points de départ. Plus on monte, plus c'est cher : le bur
 ### 1.3 Exigences, de la plus importante à la moins urgente
 
 **E1. Ne jamais perdre une donnée**
-- E1.1 Sauvegarde automatique chaque nuit, avec en plus un journal continu des changements pour limiter la perte à quelques minutes.
+- E1.1 **(Abandonné, D-231)** Sauvegarde automatique chaque nuit, avec en plus un journal continu des changements pour limiter la perte à quelques minutes.
 - E1.2 Règle « 3-2-1 » : au moins 3 copies, sur 2 types de supports différents, dont 1 hors du site principal. Concrètement : chez l'hébergeur, chez un deuxième fournisseur indépendant, et sur le serveur de stockage en réseau (NAS) que l'association possède déjà au bâtiment (D-074). Modèle relevé le 8/12/2026 (noté hors dépôt) : il reçoit encore les mises à jour complètes du fabricant en 2026 ; fin probable de ces mises à jour vers 2028-2030, puis correctifs de sécurité seuls pendant quelques années, à surveiller (D-079). Conditions : jamais joignable depuis Internet, mises à jour de sécurité automatiques, double authentification pour l'administration, compte « admin » d'origine désactivé, instantanés non modifiables si le modèle le permet, état des disques contrôlé chaque mois.
-- E1.3 Au moins une copie **non modifiable et non effaçable pendant 30 jours** (protection contre une fausse manipulation, un compte piraté ou un rançongiciel, c'est-à-dire un virus qui chiffre les fichiers pour réclamer de l'argent).
-- E1.4 Les copies sont chiffrées. Les clés de déchiffrement sont gardées à part, en double exemplaire, par l'association (voir E5).
-- E1.5 **Test de restauration chaque mois** sur un environnement de test, avec un compte rendu daté. Une sauvegarde jamais restaurée n'est pas une sauvegarde. Un exercice complet de reprise (tout reconstruire de zéro) au moins une fois par an.
+- E1.3 **(Abandonné, D-231)** Au moins une copie **non modifiable et non effaçable pendant 30 jours** (protection contre une fausse manipulation, un compte piraté ou un rançongiciel, c'est-à-dire un virus qui chiffre les fichiers pour réclamer de l'argent).
+- E1.4 **(Abandonné, D-231)** Les copies sont chiffrées. Les clés de déchiffrement sont gardées à part, en double exemplaire, par l'association (voir E5).
+- E1.5 **(Abandonné, D-231)** **Test de restauration chaque mois** sur un environnement de test, avec un compte rendu daté. Une sauvegarde jamais restaurée n'est pas une sauvegarde. Un exercice complet de reprise (tout reconstruire de zéro) au moins une fois par an.
 - E1.6 Historique de chaque modification (qui, quand, quoi, valeur avant et après), non effaçable, pour retrouver et annuler une erreur. Suppression « douce » : une donnée supprimée reste récupérable pendant au moins 90 jours.
 - E1.7 Avant toute reprise de données de Zandoly et Socleo : extraction complète conservée hors dépôt (D-005).
 
@@ -49,53 +51,53 @@ Ces chiffres sont des points de départ. Plus on monte, plus c'est cher : le bur
 **E2. Continuer à travailler en cas de panne**
 - E2.1 **Mode hors ligne** : le module garde sur l'appareil une copie locale des commandes, du stock et des tournées du jour et du lendemain. La saisie reste possible sans internet ; elle est renvoyée au retour de la connexion, avec une règle claire si deux personnes ont modifié la même chose (conflit signalé, jamais écrasé en silence).
 - E2.2 **Plan papier automatique** : chaque matin, et chaque fois que la préparation change, le module produit en PDF les bons de préparation, les tournées et les coordonnées utiles du jour. Le PDF est déposé sur le poste du bâtiment et envoyé par courriel à au moins deux personnes. Il suffit à charger les camions même si tout est en panne.
-- E2.3 **Autonomie vis-à-vis d'OTF** : si OTF ne répond plus ou si son quota d'appels est atteint, le module continue avec ses données propres et se resynchronise ensuite, sans doublon (échanges rejouables sans effet double). Rappel : la limite de 8 requêtes par seconde (D-024, à confirmer par écrit) et la lecture seule tant qu'OTF n'a pas autorisé l'écriture par écrit restent obligatoires.
-- E2.4 **Autonomie vis-à-vis de l'hébergeur** : une copie complète du module et de ses données peut être relancée sur un autre hébergeur ou sur une machine de l'association, avec un mode d'emploi testé (voir E5.3).
-- E2.5 Mises à jour sans coupure en période de tournées ; jamais de mise en ligne un jour de préparation sans accord du bureau ; retour en arrière possible en quelques minutes.
+- E2.3 **(Sans objet, D-231)** **Autonomie vis-à-vis d'OTF** : si OTF ne répond plus ou si son quota d'appels est atteint, le module continue avec ses données propres et se resynchronise ensuite, sans doublon (échanges rejouables sans effet double). Rappel : la limite de 8 requêtes par seconde (D-024, à confirmer par écrit) et la lecture seule tant qu'OTF n'a pas autorisé l'écriture par écrit restent obligatoires.
+- E2.4 **(Abandonné, D-231)** **Autonomie vis-à-vis de l'hébergeur** : une copie complète du module et de ses données peut être relancée sur un autre hébergeur ou sur une machine de l'association, avec un mode d'emploi testé (voir E5.3).
+- E2.5 **(Abandonné, D-231)** Mises à jour sans coupure en période de tournées ; jamais de mise en ligne un jour de préparation sans accord du bureau ; retour en arrière possible en quelques minutes.
 
 **E3. Sécurité des accès**
-- E3.1 **Double authentification** obligatoire pour tout compte (mot de passe plus code sur le téléphone ou clé de sécurité). Aucun mot de passe n'est vu ni saisi par Claude.
+- E3.1 **(Abandonné, D-231)** **Double authentification** obligatoire pour tout compte (mot de passe plus code sur le téléphone ou clé de sécurité). Aucun mot de passe n'est vu ni saisi par Claude.
 - E3.2 **Droits par rôle**, au moindre privilège : une ferme ne voit que ses propres données ; l'employé de la coordination voit ce qui sert à son travail ; le bureau voit l'ensemble ; un compte « lecture seule » existe pour les contrôles. Les droits sont vérifiés côté serveur, pas seulement à l'écran.
-- E3.3 Un jeton OTF par ferme, stocké chiffré, jamais dans le dépôt ni dans les journaux ; renouvelable en quelques minutes.
-- E3.4 Chiffrement des échanges (TLS) et des disques ; hébergement **en France ou dans l'Union européenne**, contrats conformes au RGPD ; données d'adhérents jamais partagées entre fermes.
-- E3.5 Journal des connexions et des actions sensibles (export, changement de droits), conservé au moins 12 mois ; alerte sur les comportements anormaux (nombreux échecs de connexion, export massif).
-- E3.6 Mises à jour de sécurité suivies ; analyse automatique des dépendances et des secrets avant chaque mise en ligne.
+- E3.3 **(Sans objet, D-231)** Un jeton OTF par ferme, stocké chiffré, jamais dans le dépôt ni dans les journaux ; renouvelable en quelques minutes.
+- E3.4 **(Abandonné, D-231)** Chiffrement des échanges (TLS) et des disques ; hébergement **en France ou dans l'Union européenne**, contrats conformes au RGPD ; données d'adhérents jamais partagées entre fermes.
+- E3.5 **(Abandonné, D-231)** Journal des connexions et des actions sensibles (export, changement de droits), conservé au moins 12 mois ; alerte sur les comportements anormaux (nombreux échecs de connexion, export massif).
+- E3.6 **(Abandonné, D-231)** Mises à jour de sécurité suivies ; analyse automatique des dépendances et des secrets avant chaque mise en ligne.
 - E3.7 Retrait immédiat des accès d'une personne qui quitte l'association ou son poste (liste de contrôle de départ).
 
 **E4. Surveillance et alertes**
-- E4.1 Sonde extérieure qui vérifie le site toutes les minutes ; alerte par SMS et courriel à au moins deux personnes en cas de panne.
-- E4.2 Alerte si une sauvegarde échoue, si elle n'a pas eu lieu dans les 26 h, si l'espace disque approche de la limite ou si un test de restauration n'a pas été fait.
-- E4.3 Tableau de bord d'état très simple (vert / orange / rouge) visible par le bureau.
+- E4.1 **(Abandonné, D-231)** Sonde extérieure qui vérifie le site toutes les minutes ; alerte par SMS et courriel à au moins deux personnes en cas de panne.
+- E4.2 **(Abandonné, D-231)** Alerte si une sauvegarde échoue, si elle n'a pas eu lieu dans les 26 h, si l'espace disque approche de la limite ou si un test de restauration n'a pas été fait.
+- E4.3 **(Abandonné, D-231)** Tableau de bord d'état très simple (vert / orange / rouge) visible par le bureau.
 - E4.4 **Fiche à afficher au bâtiment** : « Que faire si le logiciel ne répond plus » : une page, gros caractères, pictogrammes (volet B, ROADMAP étape 6) : 1) ouvrir le plan papier du jour, 2) appeler la personne d'astreinte, 3) noter les saisies sur papier, 4) ne pas ressaisir deux fois au retour.
 
 **E5. Ne dépendre d'aucune personne seule**
 - E5.1 Le code, les comptes d'hébergement, les noms de domaine, les sauvegardes et la documentation sont **au nom de l'association** et non d'une personne. Au moins **deux membres du bureau** peuvent agir en urgence (accès, restauration, coupure d'un compte).
-- E5.2 Accès d'urgence (« bris de glace ») : secrets conservés dans un gestionnaire de mots de passe de l'association, avec une copie papier scellée gardée par le bureau. Jamais dans le dépôt.
+- E5.2 **(Abandonné, D-231)** Accès d'urgence (« bris de glace ») : secrets conservés dans un gestionnaire de mots de passe de l'association, avec une copie papier scellée gardée par le bureau. Jamais dans le dépôt.
 - E5.3 Documentation de reprise écrite pour une personne non spécialiste : comment restaurer, comment relancer ailleurs, qui appeler. Testée par quelqu'un qui n'a pas écrit le code.
 - E5.4 **Export complet de toutes nos données à tout moment**, en tableaux simples (CSV) et formats ouverts, sans dépendre d'un fournisseur. Export testé chaque trimestre.
-- E5.5 Licence et dépôt publics (PolyForm Shield, D-004) : le code reste lisible, mais aucune donnée réelle n'y entre.
+- E5.5 **(Sans objet, D-231)** Licence et dépôt publics (PolyForm Shield, D-004) : le code reste lisible, mais aucune donnée réelle n'y entre.
 
 **E6. Mesures renforcées (ajoutées le 28/11/2026 sur demande de François)**
-- E6.1 **Deuxième serveur toujours prêt**, dans une autre ville, qui prend le relais tout seul en quelques minutes si le premier tombe. **À valider par le bureau (budget : environ deux fois l'hébergement).**
-- E6.2 **Sauvegarde toutes les heures, et si possible en continu**, au lieu d'une seule par nuit : au pire quelques minutes de saisie perdues.
-- E6.3 **Clés de sécurité physiques** (petites clés USB, environ 70 € TTC pièce) pour les comptes du bureau et de l'administrateur, à la place du code sur le téléphone. **Deux clés en tout** au départ : une pour l'administration technique, une pour un membre du bureau ; le code reste accepté pour qui n'a pas de clé, et une clé perdue se retire depuis l'autre compte (D-068, D-074).
-- E6.4 **Contrôles de sécurité avant la mise en service, sans audit extérieur payant** (D-070, 7/12/2026) : 1) analyses automatiques à chaque modification (dépendances, code, secrets oubliés) ; 2) scan d'attaque automatique du logiciel avec un outil libre (OWASP ZAP) sur l'environnement d'essai ; 3) relecture de sécurité indépendante du code par une session de Claude qui ne l'a pas écrit, avec compte rendu daté ; 4) diagnostic MonAideCyber de l'ANSSI pour l'organisation de l'association, si elle est éligible. L'audit par un professionnel extérieur (4 000 à 6 000 € HT pour un audit ciblé, 8 000 à 12 000 € pour un audit complet, prix indicatifs relevés le 7/12/2026) est écarté pour son coût ; il pourra être repris si un assureur le demande ou si d'autres groupements en partagent le coût.
+- E6.1 **(Abandonné, D-231)** **Deuxième serveur toujours prêt**, dans une autre ville, qui prend le relais tout seul en quelques minutes si le premier tombe. **À valider par le bureau (budget : environ deux fois l'hébergement).**
+- E6.2 **(Abandonné, D-231)** **Sauvegarde toutes les heures, et si possible en continu**, au lieu d'une seule par nuit : au pire quelques minutes de saisie perdues.
+- E6.3 **(Abandonné, D-231)** **Clés de sécurité physiques** (petites clés USB, environ 70 € TTC pièce) pour les comptes du bureau et de l'administrateur, à la place du code sur le téléphone. **Deux clés en tout** au départ : une pour l'administration technique, une pour un membre du bureau ; le code reste accepté pour qui n'a pas de clé, et une clé perdue se retire depuis l'autre compte (D-068, D-074).
+- E6.4 **(Abandonné, D-231)** **Contrôles de sécurité avant la mise en service, sans audit extérieur payant** (D-070, 7/12/2026) : 1) analyses automatiques à chaque modification (dépendances, code, secrets oubliés) ; 2) scan d'attaque automatique du logiciel avec un outil libre (OWASP ZAP) sur l'environnement d'essai ; 3) relecture de sécurité indépendante du code par une session de Claude qui ne l'a pas écrit, avec compte rendu daté ; 4) diagnostic MonAideCyber de l'ANSSI pour l'organisation de l'association, si elle est éligible. L'audit par un professionnel extérieur (4 000 à 6 000 € HT pour un audit ciblé, 8 000 à 12 000 € pour un audit complet, prix indicatifs relevés le 7/12/2026) est écarté pour son coût ; il pourra être repris si un assureur le demande ou si d'autres groupements en partagent le coût.
 - E6.5 **Exercice de panne deux fois par an** : on coupe le logiciel exprès et l'équipe travaille avec le plan de secours ; compte rendu daté et corrections suivies.
 - E6.6 **Copie hors ligne mensuelle** : **un seul disque**, débranché, gardé chez un membre du bureau ; une fois par mois, il est apporté au bâtiment, branché sur le serveur de stockage le temps de la copie, puis remporté. Il ne reste jamais au bâtiment. Le jour de la copie, les copies chez l'hébergeur et chez le second fournisseur restent hors d'atteinte (D-074).
 - E6.7 **4G de secours au bâtiment** (environ 10 € par mois) si la ligne internet tombe, avec bascule automatique du routeur.
 
 **E7. Conduite du service : ne jamais surprendre les utilisateurs (retour d'expérience du 30/11/2026, D-034)**
 Retour d'expérience anonymisé. Le lundi 30/11/2026, en pleine semaine de saisie des offres, un de nos outils actuels a changé d'adresse sans prévenir les fermes. Des offres saisies le matin ne se sont pas enregistrées chez certaines fermes. Ensuite, deux rapports essentiels (répartition et planification) sont tombés en panne : la page restait sur « Chargement… » sans message, alors que les données étaient intactes. Le site vitrine affichait en plus une erreur de certificat de sécurité, et aucun contact d'urgence n'était joignable. L'association a dû monter un formulaire de secours dans l'urgence. Ce sont surtout des fautes de méthode, pas de technique ; notre module ne serait pas à l'abri du même accident. Nous nous l'imposons donc, et nous l'exigerons de tout prestataire (dont OTF pour ce qu'il héberge).
-- E7.1 **Prévenir avant d'intervenir.** Tout changement visible (adresse, écran, calcul, maintenance) est annoncé aux utilisateurs concernés **au moins 7 jours avant**, par courriel et par un bandeau dans le module, avec la date, la durée prévue et ce qui change. Une intervention d'urgence (faille de sécurité) est annoncée dès qu'elle est lancée.
-- E7.2 **Calendrier protégé.** Aucune mise en ligne, changement d'adresse, migration ni maintenance planifiée pendant les créneaux de saisie des offres, de répartition, de préparation et de livraison (calendrier hebdomadaire du cadre commun § 3.1), sauf urgence de sécurité décidée par deux personnes du bureau. Les fenêtres de maintenance sont choisies hors de ces créneaux.
-- E7.3 **Tester avant et après chaque changement.** Une liste de contrôle des fonctions clés (saisie d'une offre, mercuriale, répartition, rapport de planification, bons de commande, export) est déroulée sur un environnement de test **avant** la mise en ligne, puis sur le vrai service **juste après**, avec un compte rendu daté. Chaque fonction clé a un test automatique qui tourne en continu (sonde « de bout en bout » : se connecter, ouvrir le rapport, vérifier qu'il répond). En cas d'échec après mise en ligne : retour en arrière immédiat (E2.5) avant toute analyse.
+- E7.1 **(Abandonné, D-231)** **Prévenir avant d'intervenir.** Tout changement visible (adresse, écran, calcul, maintenance) est annoncé aux utilisateurs concernés **au moins 7 jours avant**, par courriel et par un bandeau dans le module, avec la date, la durée prévue et ce qui change. Une intervention d'urgence (faille de sécurité) est annoncée dès qu'elle est lancée.
+- E7.2 **(Abandonné, D-231)** **Calendrier protégé.** Aucune mise en ligne, changement d'adresse, migration ni maintenance planifiée pendant les créneaux de saisie des offres, de répartition, de préparation et de livraison (calendrier hebdomadaire du cadre commun § 3.1), sauf urgence de sécurité décidée par deux personnes du bureau. Les fenêtres de maintenance sont choisies hors de ces créneaux.
+- E7.3 **(Abandonné, D-231)** **Tester avant et après chaque changement.** Une liste de contrôle des fonctions clés (saisie d'une offre, mercuriale, répartition, rapport de planification, bons de commande, export) est déroulée sur un environnement de test **avant** la mise en ligne, puis sur le vrai service **juste après**, avec un compte rendu daté. Chaque fonction clé a un test automatique qui tourne en continu (sonde « de bout en bout » : se connecter, ouvrir le rapport, vérifier qu'il répond). En cas d'échec après mise en ligne : retour en arrière immédiat (E2.5) avant toute analyse.
 - E7.4 **Jamais d'écran muet.** Un rapport ou une saisie qui échoue affiche un message clair en français (« ce rapport ne répond pas, voici quoi faire »), avec l'heure et un numéro d'incident ; jamais un « Chargement… » sans fin. Une saisie qui n'a pas pu être enregistrée est gardée sur l'appareil et signalée (E2.1), jamais perdue en silence.
 - E7.5 **Solution de secours prête avant d'en avoir besoin.** Pour chaque fonction critique de la semaine de saisie (offres, mercuriale, répartition), un secours est écrit, testé deux fois par an (E6.5) et affiché : formulaire d'offres de secours sur tableur, plan papier, tableau de répartition prêt à remplir. Le secours est utilisable en moins d'une heure par une personne non spécialiste. La vente (commandes des clients, bons de livraison) a aussi son secours : voir E7.11 (D-076).
 - E7.6 **Contact d'urgence joignable et page d'état.** Au moins deux personnes d'astreinte, avec un numéro de téléphone, un jour de saisie et de tournée (désignées par le bureau, § 1.7). Une **page d'état du service** publique, hébergée ailleurs que le service lui-même, indique en clair : tout va bien / incident en cours / maintenance prévue, avec l'historique des incidents. Un incident est annoncé aux utilisateurs dans l'heure, puis une explication écrite après la reprise (cause, durée, mesures prises).
-- E7.7 **Certificats, adresses et noms de domaine surveillés.** Alerte 30 jours avant l'expiration d'un certificat de sécurité ou d'un nom de domaine ; renouvellement automatique ; une ancienne adresse redirige pendant au moins 12 mois en conservant la page demandée et la connexion ; aucun site (module, vitrine, page d'état) n'affiche d'erreur de certificat.
-- E7.8 **Sortie des données à tout moment** (rappel d'E5.4), y compris **pendant** un incident : l'export des offres, du stock et des tournées se fait depuis la copie locale ou la sauvegarde, sans passer par le service en panne. Les fermes peuvent aussi exporter leurs propres données.
+- E7.7 **(Abandonné, D-231)** **Certificats, adresses et noms de domaine surveillés.** Alerte 30 jours avant l'expiration d'un certificat de sécurité ou d'un nom de domaine ; renouvellement automatique ; une ancienne adresse redirige pendant au moins 12 mois en conservant la page demandée et la connexion ; aucun site (module, vitrine, page d'état) n'affiche d'erreur de certificat.
+- E7.8 **(Abandonné, D-231)** **Sortie des données à tout moment** (rappel d'E5.4), y compris **pendant** un incident : l'export des offres, du stock et des tournées se fait depuis la copie locale ou la sauvegarde, sans passer par le service en panne. Les fermes peuvent aussi exporter leurs propres données.
 - E7.9 **Cybersécurité qui tient la route.** En plus d'E3 et E6.4 : relecture de sécurité de chaque changement avant mise en ligne (deux paires d'yeux) ; séparation des environnements (test, réel) avec des données fictives en test ; secrets jamais dans le code ; journal d'accès et alertes (E3.5) ; mise à jour des dépendances suivie ; procédure d'incident de sécurité écrite (qui coupe, qui prévient les fermes, délai de notification RGPD de 72 h à la CNIL quand des données personnelles sont touchées ⚖). Contrôles de sécurité de E6.4 avant la mise en service.
-- E7.10 **Engagements de service avec tout prestataire.** Les mêmes exigences (E7.1 à E7.8) sont demandées par écrit à OTF et à tout hébergeur : préavis de changement, contact d'urgence, page d'état, export des données, droit de sortie. Voir le projet d'accord, § 5 bis (docs/cooperation-otf/).
+- E7.10 **(Abandonné, D-231)** **Engagements de service avec tout prestataire.** Les mêmes exigences (E7.1 à E7.8) sont demandées par écrit à OTF et à tout hébergeur : préavis de changement, contact d'urgence, page d'état, export des données, droit de sortie. Voir le projet d'accord, § 5 bis (docs/cooperation-otf/).
 - E7.11 **Secours de la vente** (D-076, 7/12/2026). Si l'outil de vente tombe (Socleo aujourd'hui, OTF demain), la prise de commandes et les livraisons continuent ; la facturation attend. La grande majorité des commandes arrive par le site marchand : le secours doit donc aussi servir aux clients.
   1. **Photo du soir** : chaque soir, une copie du catalogue (avec les prix), de la liste des clients et des commandes déjà passées pour les jours suivants est faite **hors de l'outil de vente**, en lecture seule (par l'API de l'outil, la clé saisie par la personne habilitée). Elle reste dans l'espace privé de l'association, jamais dans le dépôt.
   2. **Formulaire de commande de secours pour les clients**, prêt d'avance et fermé hors incident, rempli depuis la photo du soir (produits, prix, dates de livraison). La coordination l'ouvre et envoie le lien aux clients ; chaque commande reçue est relue par la coordination avant d'être prise en compte.
@@ -107,6 +109,8 @@ Retour d'expérience anonymisé. Le lundi 30/11/2026, en pleine semaine de saisi
   Plus tard, le module pourra porter lui-même un écran « commandes de secours », hébergé ailleurs que l'outil de vente (lot de code à décider après les retours sur la maquette).
 
 ### 1.4 Scénarios de panne à prévoir (tableau de réflexion)
+Pour mémoire (D-231) : restent utiles les lignes qui parlent du plan papier, des secours de la vente, du réseau au bâtiment et de notre copie.
+
 | Scénario | Ce qui reste possible | Reprise |
 |---|---|---|
 | Outil de vente (Socleo, puis OTF) en panne | Photo du soir, formulaire de commande de secours pour les clients, bons de livraison de secours, plan papier (E7.11) | Saisie unique des commandes de secours, puis facturation |
@@ -125,6 +129,8 @@ Retour d'expérience anonymisé. Le lundi 30/11/2026, en pleine semaine de saisi
 | Certificat de sécurité ou nom de domaine expiré | Redirection de l'ancienne adresse, page d'état | Alerte 30 jours avant, renouvellement automatique (E7.7) |
 
 ### 1.5 Coût estimé (à vérifier par devis)
+Abandonné (D-231) pour l'hébergement, la surveillance, la sauvegarde horaire, les clés physiques et le deuxième serveur. Restent le disque débranché et la 4G de secours.
+
 Estimations de François et de Claude, **non vérifiées** :
 Socle (E1 à E5) :
 - Hébergement complet en France (service réel, environnement de test, sauvegardes chez un second fournisseur, surveillance) : environ 62 à 81 € HT par mois selon le niveau, d'après les tarifs publics relevés le 7/12/2026 ; le chiffre de 35 € HT par mois de D-047 ne couvrait que le service réel. L'ancien chiffre de 5 $ par mois est abandonné (D-047).
@@ -142,6 +148,8 @@ Temps de mise en place et d'exercice annuel : en bénévolat ou en maintenance, 
 Ces coûts s'ajoutent à OTF Gestion (120 € par an HT) et aux comptes Claude déjà décrits au bureau.
 
 ### 1.6 Comment on saura que c'est atteint (critères de recette)
+Abandonné (D-231), sauf l'exercice avec le seul plan papier, l'exercice de panne, l'export complet relu et l'essai des secours.
+
 - Un test de restauration réussi, daté, avec un compte rendu, avant la première mise en service.
 - Un exercice « tout est en panne » : charger les camions avec le seul plan papier.
 - Un test de coupure d'internet de 2 h avec saisie hors ligne, sans perte ni doublon.
@@ -154,6 +162,8 @@ Ces coûts s'ajoutent à OTF Gestion (120 € par an HT) et aux comptes Claude d
 - Le formulaire ou le tableau de secours des offres utilisé par une personne non spécialiste, en moins d'une heure (E7.5).
 
 ### 1.7 Points ouverts pour le bureau
+Abandonné (D-231), sauf désigner les deux personnes d'urgence (point 2) et la personne qui garde le disque (point 7).
+
 1. Valider ou ajuster les objectifs chiffrés du 1.2.
 2. Désigner les deux personnes d'urgence et l'astreinte les jours de tournée.
 3. Choisir le deuxième fournisseur de sauvegarde (la copie au bâtiment se fait sur le serveur de stockage existant, D-074).

@@ -19,7 +19,7 @@ Tous. Administration technique et bureau pour la gestion des comptes.
 | F02-R01 | Droits par rôle, vérifiés côté serveur (E3.2). Matrice de départ au § 4.1 | fiche principale E3.2 ; [S] pour la matrice |
 | F02-R02 | Un utilisateur de ferme ne voit **que les données de sa ferme** : ses offres, sa planification, ses attributions, ses bons de commande, ses relevés, ses lots, ses caisses | E3.2 |
 | F02-R03 | Ce qu'une ferme voit des autres fermes (mercuriale complète ? prix des autres ? planification totale du produit ?) est **décidé par le bureau** | Q-034 |
-| F02-R04 | Double authentification pour tous ; clé physique pour le bureau et l'administration technique (E3.1, E6.3) | fiche principale |
+| F02-R04 | **Abandonnée (D-231)** : la connexion est celle d'OTF. Ancienne règle : double authentification pour tous ; clé physique pour le bureau et l'administration technique (E3.1, E6.3) | fiche principale |
 | F02-R05 | Une ferme peut avoir plusieurs utilisateurs ; chacun a son propre compte (pas de compte partagé) | [S] |
 | F02-R06 | Ajouter un droit ne donne jamais plus que les droits de celui qui l'ajoute **et** passe par le rôle (pas de droits « à la carte » invisibles) | [D] piège de Socleo ; [S] |
 | F02-R07 | Le livreur extérieur reçoit un accès limité à **une date et une tournée**, qui expire seul le lendemain | [S] ; [D] droits chargement et livraison |

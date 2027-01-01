@@ -43,7 +43,7 @@ Trois conséquences moins visibles [C] :
 | | les contributions une à une par le parcours public (étape 12) | remplacées par le travail commun |
 | | les nouveaux lots dans `logiciel/`, dont les écrans du lot 14 ; l'hébergement et la mise en service du Cageot actuel | arrêtés : le code actuel n'est pas mis en service (D-151) |
 | | le lot 15 (factures des fermes) | fait par OTF [F] |
-| **À relire à l'étape 14** | les exigences de fiabilité et de sécurité (fiche principale § 1), le budget d'hébergement et de cybersécurité, le projet d'accord, l'API et l'assistant IA (F25), le plan de sortie | elles ont été écrites pour un outil que nous aurions hébergé nous-mêmes |
+| **À relire à l'étape 14** | les exigences de fiabilité et de sécurité (fiche principale § 1), le budget d'hébergement et de cybersécurité, le projet d'accord, l'API et l'assistant IA (F25), le plan de sortie | elles ont été écrites pour un outil que nous aurions hébergé nous-mêmes ; 1/1/2027 : cybersécurité et hébergement laissés à OTF (D-231) |
 
 ## 4. La suite en cinq phases
 | Phase | Étape de la roadmap | Quoi | Qui | Finie quand |

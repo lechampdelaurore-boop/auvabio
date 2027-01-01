@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (cybersécurité : on s'en remet à OTF, D-231)
+- docs/DECISIONS.md (D-231 ; renvois en D-010, D-034, D-070, D-074, D-230) ; docs/cahier-des-charges-module-collectif.md (§ 1, exigences marquées « Abandonné ») ; docs/cahier-des-charges/ (tri-fiabilite-securite.md, README.md, 00-cadre-commun.md § 7, F02-R04) ; docs/cooperation-otf/ (table-correspondance-otf.md, A-08 ; methode-preuve-de-concept.md ; projet-accord-collaboration.md, § 5 bis) ; docs/ROADMAP.md (9.6 et 14.2) ; AGENTS.md ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
+
 ## 2027-01-01 (feuille d'essai du Cageot)
 - docs/fiches/essai-du-cageot.html et .pdf (nouveaux) ; docs/fiches/README.md ; docs/ETAT_DU_PROJET.md (Où on en est, actions en attente). Aucun code, aucune donnée réelle.
 

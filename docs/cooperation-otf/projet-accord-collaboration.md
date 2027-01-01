@@ -102,6 +102,8 @@ Retour d'expérience du 30/11/2026 (anonymisé) : un outil actuel de l'associati
 | Page d'état | chaque partie publie l'état de ce qu'elle héberge ; incident annoncé dans l'heure, explication écrite après la reprise |
 | Sortie des données | export complet possible à tout moment, y compris pendant un incident (voir § 6) |
 | Sécurité | un jeton par ferme, journal d'accès, signalement mutuel d'une faille ou d'une fuite sans délai, notification RGPD respectée ⚖ |
+**1/1/2027 (D-231)** : de ce tableau, il reste à demander le contact d'urgence et la sortie des données, avec celles du Cageot. Les autres lignes sont abandonnées.
+
 Ces points sont à discuter avec OTF, sans rien promettre à sa place. Un juriste doit relire ce qui engage une responsabilité (§ 7).
 
 ## 6. Durée et sortie
