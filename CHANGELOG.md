@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 (ferme d'origine absente de la facture groupée d'OTF, D-165 corrigée)
+- docs/outils/ecart-otf-vente.md (§ 1 et 5) ; docs/DECISIONS.md (D-165). Aucun code, aucune donnée réelle.
+
 ## 2027-01-01 (usages à confirmer avant la bascule, D-237)
 - docs/cahier-des-charges/utilisable-a-100.md (§ 1, 3, 5 à 8) ; docs/cahier-des-charges/questions-ouvertes.md (Q-023, Q-026) ; docs/inventaire-des-taches/tableau-des-taches.md (T-02, T-09) ; docs/DECISIONS.md (D-237) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Aucun code, aucune donnée réelle.
 
