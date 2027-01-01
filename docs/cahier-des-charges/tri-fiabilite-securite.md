@@ -14,12 +14,13 @@ Statut : **décidé par François le 1/1/2027** (D-231). Pour la cybersécurité
 **À demander à OTF**, à l'étape 14 et sur accord de François ; rien n'est envoyé :
 1. Faire entrer les données du Cageot et les images de livraison dans l'archive d'une structure. Elles n'y sont pas aujourd'hui, et notre copie en dépend (E5.4).
 2. Convenir d'un contact en cas de panne un jour de livraison (E7.6).
+3. Convenir de 7 jours de préavis avant un changement visible du Cageot, et d'aucune mise en ligne pendant les saisies et les livraisons, avec un retour en arrière rapide (E2.5, E7.1, E7.2). Ces points viennent de la panne du 30/11/2026 (D-034), pas de la cybersécurité.
 
 **Dans le logiciel** : quatre règles restent, comme fonctions du Cageot et non comme exigences de cybersécurité : l'historique des modifications (E1.6), le travail sans réseau (E2.1), chaque ferme ne voit que ses données (E3.2), jamais d'écran muet (E7.4). Effacer les copies gardées sur le téléphone à la déconnexion reste à faire avant toute donnée réelle (D-228).
 
 **Les six changements proposés** au § 7 : les cinq premiers n'ont plus d'objet (double authentification, clés physiques, serveur de bascule, copie non modifiable de 30 jours, scan d'attaque). Le sixième, employer ou non les fonctions d'IA d'OTF, n'est pas une exigence : il se décidera le jour où l'association voudra s'en servir.
 
-**Compte sur les 46 exigences** : 24 abandonnées, 15 gardées dans la liste ci-dessus, 4 gardées comme fonctions du logiciel, 3 sans objet.
+**Compte sur les 46 exigences** : 21 abandonnées, 18 gardées dans les listes ci-dessus, 4 gardées comme fonctions du logiciel, 3 sans objet.
 
 ---
 
@@ -74,7 +75,7 @@ Une ligne peut mêler plusieurs acteurs : le verdict nomme celui qui en porte l'
 | E2.2 | Plan papier automatique chaque matin | **Cageot** | Pas encore écrit (F24-R05). Le logiciel prépare le document et l'envoie ; **l'association** l'imprime, le range et s'en sert |
 | E2.3 | Continuer si OTF tombe | **Sans objet** | Le Cageot sera dans OTF (D-149). Ce qui protège à la place : plan papier (E2.2), secours de la vente (E7.11), archive chez nous (E5.4) |
 | E2.4 | Relancer l'outil chez un autre hébergeur | **Association** | *Abandonné (D-231).* Le code est libre, et un guide installe l'archive d'une structure sur une machine neuve [V] `INSTALL.md`. Ce guide prévient qu'il ne convient pas à une mise en service : c'est un moyen de **relire et reprendre nos données**, pas un remplaçant immédiat. Certaines parties d'OTF ne sont pas publiées |
-| E2.5 | Pas de coupure en période de tournée, retour en arrière rapide | **À demander** | *Abandonné (D-231).* Interruptions programmées annoncées « avec un préavis raisonnable » [A] CGU art. 4. Créneaux et retour en arrière : non trouvés [N] |
+| E2.5 | Pas de coupure en période de tournée, retour en arrière rapide | **À demander** | Interruptions programmées annoncées « avec un préavis raisonnable » [A] CGU art. 4. Créneaux et retour en arrière : non trouvés [N] |
 
 ### E3. Sécurité des accès
 | N° | Exigence | Verdict | Constat et suite |
@@ -118,8 +119,8 @@ Une ligne peut mêler plusieurs acteurs : le verdict nomme celui qui en porte l'
 ### E7. Conduite du service
 | N° | Exigence | Verdict | Constat et suite |
 |---|---|---|---|
-| E7.1 | Prévenir 7 jours avant un changement visible | **À demander** | *Abandonné (D-231).* Préavis « raisonnable » pour une interruption, 60 jours pour le retrait d'une fonction de l'offre, 30 jours pour les conditions [A]. Rien de trouvé pour un écran ou un calcul qui change [N] |
-| E7.2 | Pas d'intervention pendant les créneaux de saisie et de livraison | **À demander** | *Abandonné (D-231).* Non trouvé [N]. **L'association** fournit d'abord ses créneaux, reconfirmés (Q-001) |
+| E7.1 | Prévenir 7 jours avant un changement visible | **À demander** | Préavis « raisonnable » pour une interruption, 60 jours pour le retrait d'une fonction de l'offre, 30 jours pour les conditions [A]. Rien de trouvé pour un écran ou un calcul qui change [N] |
+| E7.2 | Pas d'intervention pendant les créneaux de saisie et de livraison | **À demander** | Non trouvé [N]. **L'association** fournit d'abord ses créneaux, reconfirmés (Q-001) |
 | E7.3 | Essais avant et après chaque changement | **À demander** | *Abandonné (D-231).* OTF a de nombreux tests automatiques [V]. À demander : que nos scénarios chiffrés en fassent partie, et un essai possible avant une mise en ligne qui touche le Cageot |
 | E7.4 | Jamais d'écran muet | **OTF** | Une action qui échoue affiche un message en français [V] `main/main/view/Root.php`. Pas d'heure ni de numéro d'incident. Les écrans du Cageot suivent la même règle |
 | E7.5 | Secours prêt pour les offres, la mercuriale et la répartition | **Association** | Le formulaire d'offres de secours existe ; les deux autres sont à écrire |
@@ -139,7 +140,7 @@ Une ligne peut mêler plusieurs acteurs : le verdict nomme celui qui en porte l'
 | Charger et livrer le jour même | ne dépend pas d'OTF | reste à l'association : plan papier et exercices |
 
 ## 5. Ce qu'il faudrait demander à OTF
-**Abandonné (D-231), sauf les demandes 1 et 4.** Liste non envoyée. Elle complète les questions du dossier de relecture (journal, droits, archive, travail sans réseau) et remplace, pour la fiabilité, les questions 8 et 10 du § 2.5 de la fiche principale.
+**Abandonné (D-231), sauf les demandes 1, 4 et 5.** Liste non envoyée. Elle complète les questions du dossier de relecture (journal, droits, archive, travail sans réseau) et remplace, pour la fiabilité, les questions 8 et 10 du § 2.5 de la fiche principale.
 
 **Avant la bascule** (ces cinq points sont à régler avant de compter sur le Cageot pour livrer) :
 1. **Archive** : comment y faire entrer les données du Cageot et les images de livraison ? (E5.4)
