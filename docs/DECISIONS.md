@@ -2090,6 +2090,8 @@ François, 1/1/2027 : chercher la réponse dans les textes officiels, puis la d�
 - **Portée** : lecture des textes par Claude et constat de la pratique ; ce n'est pas un avis professionnel. L'expert-comptable n'a pas été interrogé. Étude complète remise à François, hors du dépôt.
 - **Non vérifié** : une vraie facture qui réunit des fermes de régimes différents ; le régime de TVA de chaque ferme, à relever avant la bascule.
 - **Rien n'est envoyé à OTF** : la réponse à sa question attend l'accord écrit de François. **Envoyée le même jour sur son accord ; maintenue après lecture du mandat des fermes (D-227).**
+- **Complément du 1/1/2027, franchise en base** : OTF a demandé si des fermes sont en franchise de TVA. Réponse approuvée par François et envoyée le même jour : non pour la vente des produits agricoles, où une ferme est soit redevable de la TVA, soit au remboursement forfaitaire agricole ; la franchise en base ne peut concerner que ses activités non agricoles (BOFiP, BOI-TVA-DECLA-40-10-10, § 80 et 90). Le régime de chaque ferme sera relevé avant la mise en service.
+- **Complément du 1/1/2027, expert-comptable** : François demande, par le trésorier, une réponse écrite de l'expert-comptable sur la facture du client au nom de l'association. Message rédigé ; envoi non confirmé.
 
 Raison : même facture pour le client qu'aujourd'hui, une seule règle de TVA, et la forme la plus simple à faire dans OTF.
 Tranché par : François (1/1/2027, « faire pareil » qu'aujourd'hui) ; forme des lignes et points à prévoir proposés par Claude.
