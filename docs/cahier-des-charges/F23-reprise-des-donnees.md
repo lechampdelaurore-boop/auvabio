@@ -1,6 +1,6 @@
 # F23 — Reprise des données de Zandoly et de Socleo
 
-Pour Zandoly et Le Cageot (premier chantier, D-033), le plan détaillé est dans [plan-reprise-zandoly.md](plan-reprise-zandoly.md) (D-044).
+Pour Zandoly et Le Cageot (premier chantier, D-033), le plan détaillé est dans [plan-reprise-zandoly.md](plan-reprise-zandoly.md) (D-044). Pour Socleo, il est dans [plan-reprise-socleo.md](plan-reprise-socleo.md) (D-250).
 
 Statut : **brouillon à valider**. Cette fiche tient lieu de section 6 de la fiche principale. Elle applique la décision D-005 (extraire toutes les données avant la bascule, en lecture seule, hors dépôt) et prépare la ROADMAP étape 10 bis. Marques de source : [README](README.md) § 1.2.
 
