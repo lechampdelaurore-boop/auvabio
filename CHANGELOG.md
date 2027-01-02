@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-02 (saisie d'une offre : page vide et calendrier, D-252)
+- docs/DECISIONS.md (D-252 ; D-208 et D-249 complétées) ; docs/cahier-des-charges/ (F05 : R26, R27, écran 2, T01 ; F09-R34 ; 00-cadre-commun.md ; OFF-12 du modèle des données ; scénario S05-01) ; docs/ROADMAP.md (13.2) ; docs/ETAT_DU_PROJET.md (jours fériés de 2027 confiés au bureau) et docs/ETAT_ARCHIVES.md. Le code est dans le dépôt privé (PR 112). Aucune donnée réelle.
+
 ## 2027-01-02 (site des essais installé, réponse d'OTF sur le partage d'une vente, D-251 et D-249 complétées)
 - docs/DECISIONS.md (D-249, D-251) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13) ; docs/controle-du-lundi.md ; docs/cahier-des-charges/fonctions-cote-otf.md (L-19 à L-21) ; docs/cooperation-otf/canal-github-otf.md (sujets 9 à 11). Aucun code, aucune donnée réelle.
 

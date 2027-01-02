@@ -31,7 +31,7 @@ Le lieu de livraison est toujours la plateforme principale.
 ### 2.1 Saisie par la ferme (lot 5.2, écrans 5.3)
 | N° | Situation | Résultat attendu | Couvre |
 |---|---|---|---|
-| S05-01 | Jeudi 10/12, 15 h : Anne (Alouettes, secteur Nord) choisit « lundi 14/12 » comme jour de livraison à la plateforme, puis le débouché magasin (D1) | rappel : « vous livrez la plateforme principale lundi 14/12, 7 h à 9 h ; limite des offres vendredi 11/12, 10 h ; bon de commande vendredi 11/12, 16 h » ; ses produits habituels P1, P3, P6 sont déjà listés, sans quantité | F05-T01, E-21, E-22, E-38, OFF-02, OFF-12 |
+| S05-01 | Jeudi 10/12, 15 h : Anne (Alouettes, secteur Nord) choisit « lundi 14/12 » comme jour de livraison à la plateforme, puis le débouché magasin (D1) | rappel : « vous livrez la plateforme principale lundi 14/12, 7 h à 9 h ; limite des offres vendredi 11/12, 10 h ; bon de commande vendredi 11/12, 16 h » ; aucun produit n'est listé (D-252) ; « Ajouter un produit » propose d'abord ses produits habituels P1, P3, P6 | F05-T01, E-21, E-22, E-38, OFF-02, OFF-12 |
 | S05-02 | Anne saisit 12 colis de P1 et 6 de P3, écrit « livraison vers 8 h 30 » et envoie | aucune alerte, offre « validée » sans personne ; total 18 colis, 150 kg, caisses 12 PH et 6 GB ; le champ du mot est visible sans aucun clic | F05-T01, F05-T12, OFF-03, OFF-11 |
 | S05-03 | Chloé (Combe, secteur Sud) choisit « mardi 15/12 » | deux débouchés proposés pour ce jour : magasin (D2) et restauration collective (D3) ; elle choisit D3 ; une seconde offre pour D2 est une offre à part | E-38, D-082, OFF-01 |
 | S05-04 | (suite de S05-02) Vendredi 11/12, 9 h 40 : Anne passe P1 de 12 à 14 colis | accepté ; l'offre reste « validée » | F05-T02, OFF-04 |
