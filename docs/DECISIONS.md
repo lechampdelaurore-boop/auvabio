@@ -2389,3 +2389,16 @@ OTF a envoyé une maquette : les fermes du groupement, et ce que chacune a fourn
 
 Raison : gagner du temps le soir de la répartition, et ne jamais facturer un colis sans savoir quelle ferme l'a fourni.
 Tranché par : François (2/1/2027) pour les règles et les deux envois ; OTF pour les comptes des fermes ; Claude pour la proposition sur « achat-revente ».
+
+## D-250 — Plan de reprise des données de Socleo (2/1/2027) — complète D-044, D-151 et D-205
+Demande de François (2/1/2027) : préparer le passage des données de Socleo vers Ouvretaferme. Le plan est dans docs/cahier-des-charges/plan-reprise-socleo.md ; la correspondance colonne par colonne et la liste des fiches à corriger sont hors dépôt. Travail de lecture : rien n'a été importé, rien n'a été écrit dans un outil.
+- **Produits** : ils viennent de Zandoly, Socleo complète ; les références sont les mêmes (D-158). Les produits qui servent aujourd'hui passent d'abord, les autres restent en archive.
+- **Corrections** : elles se font dans un tableau hors dépôt, pas dans Socleo, et sont remises sur le dernier export le jour de la bascule.
+- **Prix de vente** : non repris, le groupe prix les saisit. Les prix négociés en cours se relèvent et se confirment un par un.
+- **Import d'OTF** (code du 30/12/2026) : il ne porte ni la catégorie, ni le colis de base, ni la photo, ni les adresses pour les factures, ni rien du référentiel du Cageot. Il faudra un programme de reprise, essayé d'abord sur des données inventées. Une fiche de client dont l'adresse électronique existe déjà est sautée : le nombre de clients créés se contrôle.
+- **Codes d'accès de clients** : ils ne passent par aucun fichier de reprise ; une personne les ressaisit.
+- **Constat sur la preuve de concept**, lu dans le code, non rejoué à l'écran : la boutique ne calcule le prix à l'unité que pour le kilo et la pièce. Un produit vendu en botte, barquette, bouteille, sachet ou BIB y montrerait le prix du colis sous le nom de l'unité. À corriger dans un prochain chantier de code ; en attendant, ces produits se reprennent avec l'unité « pièce ». Aucun code n'est lancé.
+- **Restent à trancher** avant la répétition générale : les clients à reprendre, le débouché de quatre familles de clients, les observations internes, le jour de la bascule (Q-039). Le plan propose une réponse à chacun.
+
+Raison : savoir dès maintenant ce qui manque, pour que la bascule unique ne perde rien et que le nettoyage commence tôt.
+Tranché par : Claude (règle 4 des instructions du projet) pour la méthode, modifiable par François ; les quatre points ci-dessus attendent François, la coordination et le bureau.
