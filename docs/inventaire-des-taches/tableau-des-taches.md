@@ -35,7 +35,7 @@ Sources : **V** = vidéos des anciens cadres (septembre et octobre 2026), d'où 
 | T-16 | Ajouter à la main les lignes « transport », les frais d'emballage d'un client grossiste et les remises « bons plans » | à chaque commande concernée | Socleo | ≈ 4 % du temps mesuré, surtout pour un client grossiste (H) ; à automatiser côté OTF (L-14) | employé de la coordination | non | R (Q-024, Q-025), H | |
 | T-17 | Relation commerciale : prospection, grands comptes, appels d'offres de la restauration collective | ? | ? | ≈ 3 % du temps mesuré de la coordination, pour la prospection (H) | responsable commercial (poste encore occupé ? à confirmer) ; l'employé de la coordination prospecte aussi (H) | non | V, H | |
 | T-18 | Prix : groupe prix, délégation de l'employé de la coordination, veille des prix | ? | ? | ? | groupe prix ; employé de la coordination dans sa délégation | non | D-073 | |
-| T-19 | « Vente du jeudi » (procédure prévue à l'étape 4 ; ce qu'elle recouvre exactement n'est pas écrit) | jeudi | ? | ? | ? | non | ROADMAP étape 4 | |
+| T-19 | « Vente du jeudi » : les fermes livrent le jeudi, les clients de Puy-de-Dôme 2 le vendredi (notre lecture, à confirmer à l'entretien) ; elle enchaîne T-01, T-06, T-10 à T-14 et T-24 à T-27 | du lundi au vendredi | Zandoly, Socleo | comptée dans ces tâches | employé de la coordination, chauffeur-livreur | oui, à vérifier ([vente-du-jeudi.md](../procedures/vente-du-jeudi.md), 2/1/2027) | PB, R (Q-001, Q-002, Q-019), V | |
 
 ## 3. Stock et bâtiment
 | N° | Tâche | Quand | Outil | Durée connue | Qui aujourd'hui | Procédure écrite | Source | Ancien poste (à l'entretien) |

@@ -2317,3 +2317,14 @@ Après le format téléphone et les remarques d'OTF, toute la preuve de concept 
 
 Raison : la feuille d'essai est chez ses lecteurs, et le code a beaucoup changé depuis la dernière recette complète.
 Tranché par : Claude, dans le programme de nuit accepté par François ; aucune règle de métier nouvelle.
+
+## D-245 — La vente du jeudi : un fil conducteur, pas une onzième série de gestes (2/1/2027) — complète D-172 à D-175
+L'étape 4 gardait une procédure « vente du jeudi », dont aucune source n'écrivait ce qu'elle recouvre (T-19). Elle attendait l'entretien avec les deux membres du bureau.
+- **Lecture retenue** : c'est la vente où les fermes livrent le jeudi et où les clients de Puy-de-Dôme 2 sont livrés le vendredi. Le pense-bête et l'employé de la coordination donnent ces jours ; les commandes de novembre 2026 les confirment. Le nom lui-même reste à confirmer à l'entretien.
+- **Les gestes étaient déjà écrits** dans huit procédures. Manquaient leur ordre, leurs jours et leurs heures, et le piège des deux dates : jeudi dans Zandoly, vendredi en livraison client dans Socleo. Le document ne contient que cela et renvoie au reste.
+- **Écart trouvé** : Zandoly ferme les offres du jeudi le mardi à 14 h 30 depuis le 9 juin 2026, et non à 13 h 30 ; il ferme à la même heure celles de la transformation, attendues le lundi (Q-001). Rien n'est changé dans l'outil.
+- **Reste à demander** : quatre points ajoutés à la feuille unique des demandes. Rien n'est envoyé.
+- **Kit de l'employé de la coordination** : partie K ajoutée.
+
+Raison : recopier les gestes créerait deux versions à tenir à jour ; l'enchaînement, lui, n'était écrit nulle part.
+Tranché par : François pour le chantier (2/1/2027, « vas y ») ; Claude, par l'option recommandée, pour la lecture et la forme.

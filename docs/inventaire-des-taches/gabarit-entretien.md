@@ -53,7 +53,7 @@ Lignes où il manque un fait précis, à demander en plus :
 - **T-08, T-09** : qui tenait les documents des fermes et encaissait les adhésions ? Que sont les « commandes groupées » ?
 - **T-15** : qui règle la boutique en ligne (heures de fermeture, textes, produits affichés) ?
 - **T-17** : le poste de responsable commercial existe-t-il encore ? Sinon, qui a repris la prospection, les grands comptes et les appels d'offres ?
-- **T-19** : que recouvre la « vente du jeudi » ?
+- **T-19** : la « vente du jeudi », c'est bien celle où les fermes livrent le jeudi et les clients sont livrés le vendredi ?
 - **T-23, T-28** : qui s'occupe du bâtiment et des caisses consignées ?
 - **T-32, T-33, T-34** : qui faisait le lien avec l'expert-comptable et la banque, qui gérait les comptes et le paramétrage des outils, qui mettait à jour les ventes dans Zandoly ?
 
