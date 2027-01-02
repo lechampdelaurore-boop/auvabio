@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-02 (le jour de livraison au lieu du code de la tournée, D-252 complétée)
+- docs/DECISIONS.md (D-252) ; docs/cahier-des-charges/ (F05-R27, F26-R12) ; docs/ROADMAP.md (13.2) ; docs/ETAT_DU_PROJET.md (D-252, et D-247 notée installée). Le code est dans le dépôt privé (PR 113). Aucune donnée réelle.
+
 ## 2027-01-02 (fichier des clients pour le passage à Ouvretaferme, D-250 complétée)
 - docs/cahier-des-charges/plan-reprise-socleo.md (§ 2 et § 5) ; docs/DECISIONS.md (D-250) ; docs/ROADMAP.md (étape 10 bis) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Le fichier, le programme et la recherche des SIRET sont hors dépôt. Aucune donnée réelle.
 
