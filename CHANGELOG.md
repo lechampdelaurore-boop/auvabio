@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-02 (site des essais installé, réponse d'OTF sur le partage d'une vente, D-251 et D-249 complétées)
+- docs/DECISIONS.md (D-249, D-251) ; docs/ETAT_DU_PROJET.md ; docs/ROADMAP.md (étape 13) ; docs/controle-du-lundi.md ; docs/cahier-des-charges/fonctions-cote-otf.md (L-19 à L-21) ; docs/cooperation-otf/canal-github-otf.md (sujets 9 à 11). Aucun code, aucune donnée réelle.
+
 ## 2027-01-02 (site des essais, une liste par testeur, D-251)
 - docs/DECISIONS.md (D-251) ; AGENTS.md (commande « retours ») ; docs/controle-du-lundi.md (§ 2 bis) ; docs/ROADMAP.md (étape 13) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Le site est hors de ce dépôt. Aucune donnée réelle.
 

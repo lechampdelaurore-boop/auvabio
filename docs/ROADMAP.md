@@ -273,7 +273,7 @@ Réglage : Opus 5.6 · Élevé (à confirmer avant le lancement).
 - **1/1/2027 (D-229)** : les 60 pages du Cageot sont au format téléphone d'OTF, en cinq PR du dépôt privé (PR 92 à 96).
 - **1/1/2027 (D-232)** : les deux remarques d'OTF sur les tournées sont corrigées (PR 97 à 99, une migration). Reste : l'installation sur le serveur d'essai.
 - **2/1/2027 (D-248)** : maquettes abandonnées ; un parcours de visite en huit séances sert à François pour valider les écrans des lots 13.1 à 13.7 sur le serveur d'essai (PC-16). Ses réponses sont attendues.
-- **2/1/2027 (D-251)** : site des essais construit, hors du code du Cageot, pour recueillir l'avis de chaque testeur ; à installer sur le serveur d'essai. Deux constats de cette préparation sont à corriger : confirmation des caisses demandée sans caisse reprise, et lien absent vers un rapport pour le trésorier.
+- **2/1/2027 (D-251)** : site des essais installé sur le serveur d'essai, hors du code du Cageot, pour recueillir l'avis de chaque testeur. Deux constats de cette préparation sont à corriger : confirmation des caisses demandée sans caisse reprise, et lien absent vers un rapport pour le trésorier.
 - Découpage **proposé** le 18/12/2026 (D-149), à confirmer par François au lancement. Ordre : le socle d'abord ; ensuite ce qui supprime la recopie trois fois par semaine ; les tournées en dernier, comme dans l'ordre de D-119.
 
 | Sous-étape | Contenu | Fiches | État |
