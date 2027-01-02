@@ -263,7 +263,7 @@ Réglage : Opus 5.6 · Élevé (à confirmer avant le lancement).
 - **23/12/2026 (D-203)** : défauts 9 à 22 de la recette du 22/12 et écart du relevé sans réseau corrigés (dépôt privé, PR 55). Le jeu d'essai a aussi des livraisons le mercredi et le jeudi (PR 56).
 - **23/12/2026 (D-207)** : dossier de relecture pour OTF relu contre le code (dépôt privé, PR 57), prêt à être remis sur accord écrit de François.
 - **23/12/2026 (D-203 complétée)** : défauts 23 et 24, trouvés en contrôlant les corrections sur le serveur d'essai, corrigés (dépôt privé, PR 58). Le trésorier a un bouton « Mon espace » (PR 59).
-- **24/12/2026 (D-208)** : gestes mesurés sur trois tâches, deux défauts corrigés (dépôt privé, PR 60). Ensuite : la répartition allégée en maquette, codée après le choix de François.
+- **24/12/2026 (D-208)** : gestes mesurés sur trois tâches, deux défauts corrigés (dépôt privé, PR 60). La répartition allégée se juge sur le vrai écran, sans maquette (D-248).
 - **28/12/2026 (D-209)** : le compte d'essai reste ouvert sur l'appareil du testeur, et une saisie sans réseau ne se perd plus quand la session expire (dépôt privé, PR 61).
 - **28/12/2026 (D-210)** : le Cageot valide seul les offres sans alerte, la coordination regarde les autres (dépôt privé, PR 62). Message de confirmation corrigé pour le téléphone après la recette du serveur (PR 65), puis sur quatre autres écrans (PR 68).
 - **28/12/2026 (D-211)** : les fermes confirment les commandes de certains clients, comme une commande de stock (dépôt privé, PR 63).
@@ -272,6 +272,7 @@ Réglage : Opus 5.6 · Élevé (à confirmer avant le lancement).
 - **28/12/2026 (D-220)** : seize améliorations issues de cette recette, codées (dépôt privé, PR 70, 71 et 73 à 86, deux migrations). Quatre autres gardées pour plus tard.
 - **1/1/2027 (D-229)** : les 60 pages du Cageot sont au format téléphone d'OTF, en cinq PR du dépôt privé (PR 92 à 96).
 - **1/1/2027 (D-232)** : les deux remarques d'OTF sur les tournées sont corrigées (PR 97 à 99, une migration). Reste : l'installation sur le serveur d'essai.
+- **2/1/2027 (D-248)** : maquettes abandonnées ; un parcours de visite en huit séances sert à François pour valider les écrans des lots 13.1 à 13.7 sur le serveur d'essai (PC-16). Ses réponses sont attendues.
 - Découpage **proposé** le 18/12/2026 (D-149), à confirmer par François au lancement. Ordre : le socle d'abord ; ensuite ce qui supprime la recopie trois fois par semaine ; les tournées en dernier, comme dans l'ordre de D-119.
 
 | Sous-étape | Contenu | Fiches | État |

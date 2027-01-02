@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-02 (maquettes abandonnées, parcours de visite des écrans, D-248)
+- AGENTS.md ; docs/DECISIONS.md (D-248, D-208 corrigée) ; docs/ROADMAP.md (étape 13) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Le parcours est hors dépôt. Aucun code, aucune donnée réelle.
+
 ## 2027-01-02 (Chorus Pro : le dépôt à la main s'arrête le 1er septembre 2027, D-240 corrigée)
 - docs/DECISIONS.md (D-240) ; docs/ROADMAP.md (§ 3.17) ; docs/ETAT_DU_PROJET.md ; docs/outils/comparatif.md et otf-vente.md ; docs/procedures/facturation-des-clients.md (étape 10) ; docs/cahier-des-charges/utilisable-a-100.md (§ 5). Aucun code, aucune donnée réelle.
 
