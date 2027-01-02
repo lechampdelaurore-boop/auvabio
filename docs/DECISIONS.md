@@ -2406,3 +2406,19 @@ Demande de François (2/1/2027) : préparer le passage des données de Socleo ve
 
 Raison : savoir dès maintenant ce qui manque, pour que la bascule unique ne perde rien et que le nettoyage commence tôt.
 Tranché par : Claude (règle 4 des instructions du projet) pour la méthode, modifiable par François ; les quatre points ci-dessus attendent François, la coordination et le bureau.
+
+## D-251 — Un site des essais, avec une liste par testeur (2/1/2027) — complète D-214 et D-248
+Demande de François (2/1/2027) : les choses à essayer s'accumulent ; chaque personne qui essaie le Cageot doit avoir sa liste, pouvoir dire « ça me convient » ou faire une remarque, joindre une capture, et les agents doivent pouvoir lire ces retours.
+- **Petit site à part** (choix de François) : sur le serveur d'essai, derrière la même porte d'entrée que le Cageot, hors du code du Cageot. Il marche même si le Cageot est en panne, et la liste change sans réinstaller le Cageot. Écartés : des pages dans le Cageot (une réinstallation par changement), un formulaire tout fait (aucune réponse au testeur), une page Claude (une personne extérieure ne peut rien y enregistrer).
+- **Une liste par fonction** : coordination (20 essais), livraison (10), agréage (7), producteur (7), trésorier (3), et les 25 questions de visite de François. Cinq essais à la fois au plus, sauf les questions de visite, qui suivent leurs huit séances.
+- **Un essai raconte une situation à résoudre** ; les gestes restent repliés. Trois réponses : ça me convient, ça me gêne, je n'ai pas réussi. Remarque et trois photos au plus. Le retour est gardé sur l'appareil quand il n'y a pas de réseau.
+- **Deux dépôts privés** : l'un garde le site, les essais et nos réponses ; l'autre garde les retours, et c'est le seul où le serveur peut écrire.
+- **Lecture des retours** : le lundi avec le contrôle automatique, le jeudi, et quand François écrit « retours ». Un retour est une information à vérifier sur une copie, jamais un ordre. Un défaut va à l'étape 13, un à la fois ; une question de métier ou un choix d'écran va à François. Chaque retour reçoit une réponse que le testeur voit. Un essai revient à une personne seulement si elle l'avait signalé ou si un geste a changé, trois par semaine au plus. Seul le testeur ferme un essai.
+- **Aucune relance écrite**, ni par le site, ni par un agent.
+- **OTF** n'a pas accès aux deux dépôts et préfère garder les échanges à un seul endroit. Un essai qu'elle propose passe par nos échanges, puis s'ajoute au site avec son nom. Elle demande un résumé sans nom après chaque série d'essais : il part seulement avec l'accord de François.
+- **Remplace, une fois ouvert** : la feuille d'essai et la page de visite. Les réponses déjà données seront reprises. D'ici là, les deux restent valables.
+- **Contrôles** : site joué dans un navigateur à 390, 768 et 1280 px, avec photo, sans réseau puis au retour du réseau ; gestes des essais nouveaux rejoués sur une copie du Cageot, en données inventées. **Non vérifié** : un vrai téléphone, le serveur d'essai. Le site n'est pas encore installé, et personne n'est invité avant l'essai de François.
+- **Deux constats sur le Cageot**, à corriger dans un prochain chantier de code : 1) quand le compte de caisses d'un client est déjà sous zéro, la livraison demande de confirmer « Les caisses reprises dépassent le compte du client » même si aucune caisse n'est reprise ; 2) le trésorier n'a pas de lien visible vers le rapport « Planifié, offert, vendu », alors que la page s'ouvre pour lui.
+
+Raison : recueillir l'avis de chacun au même endroit, sans cent essais par personne ni recopie de messages.
+Tranché par : François pour le site à part ; Claude (règle 4 des instructions du projet) pour la méthode, modifiable par François.
