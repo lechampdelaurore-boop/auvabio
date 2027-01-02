@@ -2303,3 +2303,17 @@ OTF a posé deux questions sur la facturation des fermes : le taux de la commiss
 
 Raison : chaque facture garde sa correction à côté d'elle, sans attendre le mois suivant.
 Tranché par : François (1/1/2027).
+
+## D-244 — Recette du 2/1/2027 : tous les écrans rejoués, cinq points corrigés, la feuille d'essai reste juste (2/1/2027) — complète D-203, D-229 et D-242
+Après le format téléphone et les remarques d'OTF, toute la preuve de concept a été rejouée sur une copie neuve, en données inventées, dans la nuit du 1er au 2 janvier, avec l'accord de François.
+- **Joué** : chaque page de chaque rôle, à 390, 768 et 1280 px ; les gestes d'une semaine, de l'offre à la fin de tournée, travail sans réseau compris ; les panneaux du calendrier qui déplacent, avancent ou annulent une livraison ; les cinq cas de la semaine à problèmes. Aucune page en erreur, aucun débordement.
+- **Clients habituels** (PR 105) : après un jour férié, la liste des habitués sans commande regardait le nouveau jour et non le jour d'origine ; un client du mercredi livré le jeudi n'y paraissait pas.
+- **Lot tapé par ses derniers chiffres** (PR 106) : les numéros repartent de 1 chaque année, et « 3 » désigne alors deux lots. « 27-3 » trouve celui de 2027.
+- **« Chercher une page »** (PR 107) : la loupe paraissait à l'agréage, au livreur et au trésorier, à qui la page est refusée. Elle ne paraît plus.
+- **Heure limite avancée** (PR 108) : le message disait que la livraison était déplacée.
+- **Affichage** (PR 109) : une heure et un numéro de lot ne se coupent plus en fin de ligne, et deux détails d'alignement et de titre.
+- **Feuille d'essai** : ses quatorze étapes ont été rejouées sur la version corrigée. Aucun bouton ni titre cité n'a changé. Elle reste juste et n'est pas modifiée.
+- **Aucune migration.** Non vérifié : le serveur d'essai et un vrai téléphone.
+
+Raison : la feuille d'essai est chez ses lecteurs, et le code a beaucoup changé depuis la dernière recette complète.
+Tranché par : Claude, dans le programme de nuit accepté par François ; aucune règle de métier nouvelle.

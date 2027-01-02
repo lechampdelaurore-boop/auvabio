@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-02 (recette complète du Cageot, cinq points corrigés, D-244)
+- docs/DECISIONS.md (D-244) ; docs/ROADMAP.md (13.2, 13.5, 13.6) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Le code est dans le dépôt privé (PR 105 à 109, fusionnées). Aucune donnée réelle.
+
 ## 2027-01-02 (réponse d'OTF sur les clients publics, D-240 complétée)
 - docs/DECISIONS.md (D-240) ; docs/ROADMAP.md (§ 3.17) ; docs/ETAT_DU_PROJET.md ; docs/outils/otf-vente.md et comparatif.md ; docs/procedures/facturation-des-clients.md (étape 10). Aucun code, aucune donnée réelle.
 
