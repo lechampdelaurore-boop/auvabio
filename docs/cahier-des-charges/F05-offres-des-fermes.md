@@ -45,7 +45,7 @@ Fermes (saisissent) ; coordination et production (valident, corrigent, relancent
 | F05-R24 | La saisie de l'offre rappelle les colis **déjà demandés ou confirmés pour un client** ce jour-là (F12-R28) : l'offre les comprend | D-211 |
 | F05-R25 | **« Rien à offrir »** : la ferme peut répondre qu'elle n'offre rien pour une date, et revenir dessus, jusqu'à l'heure limite ; elle ne reçoit alors plus de rappel et n'est pas à appeler. Une offre envoyée remplace cette réponse | D-213 |
 | F05-R26 | **Une offre neuve s'ouvre vide** : la ferme ajoute ses produits un par un, par une recherche qui propose d'abord ses produits habituels, ou reprend sa dernière offre (R06). Un produit ajouté sans quantité est signalé, jamais retiré en silence | D-252 |
-| F05-R27 | La ferme lit le **jour de livraison des clients**, le jour où elle apporte ses produits et le débouché, jamais le code de la tournée : pour l'association, le jour de livraison et la tournée sont la même chose | D-252 |
+| F05-R27 | La ferme et la coordination lisent le **jour de livraison des clients**, le jour où la ferme apporte ses produits et le débouché, jamais le code de la tournée : pour l'association, le jour de livraison et la tournée sont la même chose. Le nom de la tournée ne sert qu'à distinguer deux livraisons du même jour | D-252 |
 
 ## 5. Données
 Crée et modifie : *Offre*, *Ligne d'offre*. Lit : *Date de vente*, *Produit*, *Débouché*, *Ferme*, *Attribution*.
