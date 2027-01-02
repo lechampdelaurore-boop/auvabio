@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-02 (semaine avec un jour férié : procédure, fiche, kit, D-246)
+- docs/procedures/semaine-avec-un-jour-ferie.md, nouveau ; docs/procedures/vente-du-jeudi.md (renvoi) ; docs/fiches/ (semaine-avec-un-jour-ferie.html et .pdf, nouveaux ; README.md) ; docs/kit-coordination/ (8-jours-feries.md, nouveau ; instructions.md, README.md) ; docs/inventaire-des-taches/tableau-des-taches.md (T-39) ; docs/DECISIONS.md (D-246) ; docs/ROADMAP.md (étapes 4, 5 et 6) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Aucun code, aucune donnée réelle.
+
 ## 2027-01-02 (procédure de la vente du jeudi, D-245)
 - docs/procedures/vente-du-jeudi.md, nouveau ; docs/procedures/mise-a-jour-de-la-mercuriale.md (jours) ; docs/kit-coordination/ (3-procedures.md, README.md) ; docs/inventaire-des-taches/ (T-19) ; docs/cahier-des-charges/questions-ouvertes.md (Q-001) ; docs/DECISIONS.md (D-245) ; docs/ROADMAP.md (étape 4) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Aucun code, aucune donnée réelle.
 

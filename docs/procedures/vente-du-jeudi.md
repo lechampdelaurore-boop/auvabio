@@ -23,7 +23,7 @@ Mener la vente de bout en bout sans sauter une étape ni se tromper de date : le
 
 ## Qui la fait, quand
 - **Qui** : l'employé de la coordination, des offres aux bons de commande ; le chauffeur-livreur, de la réception à la livraison, avec l'aide de la coordination.
-- **Quand** : du lundi au vendredi, chaque semaine. Une semaine avec un jour férié ne suit pas ce calendrier.
+- **Quand** : du lundi au vendredi, chaque semaine. Une semaine avec un jour férié ne suit pas ce calendrier : voir [Semaine avec un jour férié](semaine-avec-un-jour-ferie.md).
 - **Qui valide** : à confirmer.
 
 ## Pré-requis

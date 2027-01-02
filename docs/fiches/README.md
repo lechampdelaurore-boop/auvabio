@@ -10,6 +10,7 @@ Une page A4, gros caractères, pictogrammes, une tâche par fiche (étape 6 de l
 | [repartition-du-soir.html](repartition-du-soir.html) | docs/procedures/repartition-du-soir.md | à vérifier (idem) |
 | [mise-a-jour-de-la-mercuriale.html](mise-a-jour-de-la-mercuriale.html) | docs/procedures/mise-a-jour-de-la-mercuriale.md | à vérifier (reconstituée d'après des images seules, recoupée avec l'aide) |
 | [facturation-mensuelle-prestations.html](facturation-mensuelle-prestations.html) | docs/procedures/facturation-mensuelle-prestations.md | à vérifier ; outil Socleo aujourd'hui, OTF demain (D-093) |
+| [semaine-avec-un-jour-ferie.html](semaine-avec-un-jour-ferie.html) | docs/procedures/semaine-avec-un-jour-ferie.md | à vérifier ; règles de l'association (D-246), dates de 2027 : à refaire pour 2028 |
 | [export-socleo.html](export-socleo.html) | étape 10 bis de la roadmap, F23, carte de Socleo (espace privé, D-234), D-205 | vérifiée le 24/12/2026 pour les quatre premiers exports, à vérifier pour les longues périodes ; fiche **détaillée de quatre pages**, à suivre devant l'écran et non à afficher ; à usage unique, pour l'extraction de Socleo |
 | [essai-du-cageot.html](essai-du-cageot.html) | écrans de la preuve de concept (étape 13), joués un par un sur une copie en données inventées | feuille d'**essai** à cocher, pour la coordination et le livreur, à usage temporaire ; vérifiée le 1/1/2027 sur une copie de la version installée sur le serveur d'essai (D-229, D-232), pas encore sur un vrai téléphone |
 
