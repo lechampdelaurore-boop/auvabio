@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-02 (fichier des clients pour le passage à Ouvretaferme, D-250 complétée)
+- docs/cahier-des-charges/plan-reprise-socleo.md (§ 2 et § 5) ; docs/DECISIONS.md (D-250) ; docs/ROADMAP.md (étape 10 bis) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Le fichier, le programme et la recherche des SIRET sont hors dépôt. Aucune donnée réelle.
+
 ## 2027-01-02 (saisie d'une offre : page vide et calendrier, D-252)
 - docs/DECISIONS.md (D-252 ; D-208 et D-249 complétées) ; docs/cahier-des-charges/ (F05 : R26, R27, écran 2, T01 ; F09-R34 ; 00-cadre-commun.md ; OFF-12 du modèle des données ; scénario S05-01) ; docs/ROADMAP.md (13.2) ; docs/ETAT_DU_PROJET.md (jours fériés de 2027 confiés au bureau) et docs/ETAT_ARCHIVES.md. Le code est dans le dépôt privé (PR 112). Aucune donnée réelle.
 

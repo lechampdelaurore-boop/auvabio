@@ -18,7 +18,7 @@ Lu dans le code d'OTF du 30/12/2026, à revérifier à chaque nouvelle version.
 | Import | Ce qu'il faut savoir |
 |---|---|
 | Produits | une seule erreur arrête tout le fichier ; l'unité doit exister avant ; une référence se compose de lettres sans accent, de chiffres, du tiret et du tiret bas ; un prix au moins est obligatoire ; un second import de la même référence **remplace toutes les valeurs**, sauf l'unité |
-| Clients | le pays est obligatoire et s'écrit en toutes lettres ; le SIRET a 14 chiffres ; le groupe doit exister avant ; **une adresse électronique déjà connue fait sauter la ligne**, avec un simple avertissement ; OTF donne son propre numéro au client |
+| Clients | comme pour les produits, une seule erreur arrête tout le fichier ; le pays est obligatoire et s'écrit en toutes lettres ; une adresse commencée doit avoir une rue, un code postal et une ville ; le SIRET a 14 chiffres ; le groupe doit exister avant ; **une adresse électronique déjà connue fait sauter la ligne**, avec un simple avertissement ; OTF donne son propre numéro au client ; un client professionnel sans SIRET s'importe, mais ne peut pas recevoir de facture |
 | Prix | par produit, par client ou par groupe ; sans date de début ni de fin |
 | Comptes des tiers | 8 à 10 caractères, un seul tiers par compte |
 
@@ -77,6 +77,13 @@ Ne sont pas repris : les articles techniques (caisses, transport, frais, prestat
 | Comptes comptables courts ou partagés | le trésorier |
 
 Ordre conseillé : d'abord les clients qui ont acheté récemment, puis les autres.
+
+**Fichier des clients préparé le 2/1/2027**, hors dépôt (dossier « reprise-socleo »). Un petit programme réunit l'export de Socleo, les SIRET trouvés et les corrections notées par une personne, puis range chaque fiche dans les colonnes de l'import d'OTF.
+- Le pays n'est ajouté que si le code postal et la ville vont ensemble dans la liste officielle des communes. Un SIRET n'est repris que s'il est classé « sûr ». Rien n'est deviné : une valeur ajoutée porte son origine.
+- Chaque fiche a un état : bloquante, à relire, à compléter ou prête. Ce qui dépend du § 6 est signalé, pas tranché.
+- Les adresses électroniques et les observations ne sont pas recopiées dans le tableau, qui dit seulement où il y en a.
+- Il se refait sur un nouvel export. Une correction n'est plus appliquée si la valeur de Socleo a changé depuis ; la fiche est alors à relire. Le fichier d'import lui-même ne s'écrit que le jour de la bascule, et seulement si aucune fiche n'est bloquante ou à relire.
+- Essayé sur des fiches inventées, puis comparé à l'export relu par un autre logiciel. **Non essayé dans OTF.**
 
 ## 6. À décider avant la répétition générale
 | Question | Proposition | Qui |
