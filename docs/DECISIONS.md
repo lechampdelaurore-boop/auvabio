@@ -1867,7 +1867,7 @@ François a demandé un protocole pour gagner en ergonomie et en vitesse, pour l
 - **Premier tour, une tâche par métier** (choix de François) : l'offre d'une ferme, la répartition du soir, le relevé d'une zone de stock. Tour suivant : mercuriale, commande de stock, livraison d'un arrêt.
 - **Mesure de départ** (copie locale, 18 produits et 10 clients inventés) : offre reprise de 20 lignes dont 5 changées, 17 gestes ; offre sans reprise, 46 ; relevé de 15 lots, 36 ; répartition avec un manque, 82, dont 77 pour accepter les cartes une par une.
 - **Deux défauts trouvés et corrigés** (dépôt privé, PR 60, sans migration) : changer de zone dans un relevé, ou de jour dans une offre, perdait la saisie sans avertir ; un produit commandé sans conditionnement de référence n'apparaissait pas dans la répartition. L'écran demande maintenant une confirmation, et la répartition nomme le produit et ne se dit plus prête.
-- **Ensuite** : la répartition allégée se dessine en maquette et se code seulement après le choix de François (PC-16).
+- **Ensuite** : la répartition allégée devait se dessiner en maquette. **Remplacé le 2/1/2027 par D-248** : plus de maquette, François juge la répartition sur le vrai écran, et elle ne change qu'après son avis (PC-16).
 - **Limites** : le bouton de retour du téléphone n'est pas couvert par l'avertissement ; aucun vrai téléphone ni vraie personne n'a encore servi à la mesure.
 
 Raison : un défaut qui fait perdre une saisie passe avant la vitesse, et la répartition offre le plus gros gain des trois tâches.
@@ -2363,3 +2363,14 @@ François a demandé que la coordination règle elle-même, en général et pour
 
 Raison : les jours fériés reviennent chaque année et leur organisation repart de zéro à chaque fois ; une proposition écrite évite de la refaire, et la coordination garde la main.
 Tranché par : François (2/1/2027) pour les règles ; Claude pour la forme des écrans, et pour le jour de l'an traité comme Noël.
+
+## D-248 — Les maquettes sont abandonnées ; François juge les vrais écrans, avec un parcours de visite (2/1/2027) — complète PC-16, remplace la fin de D-208
+François ne se sert plus des maquettes : « la maquette on l'utilise plus, maintenant on est sur le serveur d'essai ».
+- **Plus aucun avis demandé sur une maquette**, répartition allégée comprise. Une idée d'écran se présente en quelques mots ou directement sur un vrai écran. Les maquettes validées (D-119, D-141) restent une référence pour les règles.
+- **Un parcours de visite** pour les lots 13.1 à 13.7, hors dépôt : huit séances de 10 à 15 minutes (durée estimée). Chacune dit quoi ouvrir, quoi essayer, puis pose deux à cinq questions avec des boutons de réponse et une remarque libre. Ce n'est pas un mode d'emploi : les explications restent dans le logiciel.
+- **Compatible avec la feuille d'essai** de la coordination et du livreur : dans la semaine normale, on regarde seulement, sauf un jour férié de novembre ; dans la semaine à problèmes, on peut appuyer, en laissant les cinq cas de la feuille.
+- **La répartition** : le parcours demande s'il faut un bouton qui accepte d'un coup toutes les cartes sans manque (mesure de D-208 : 77 gestes sur 82 pour les accepter une par une). Rien ne se code avant la réponse.
+- **Contrôle** : écrans et gestes essayés sur une copie à la version installée le 2/1/2027, en données inventées, à la date du jour et à une date décalée de dix jours ; aucune page en erreur. Non vérifié : le serveur d'essai lui-même, un vrai téléphone, l'impression.
+
+Raison : les écrans existent et s'essaient ; une maquette de plus ferait juger autre chose que ce qui servira.
+Tranché par : François (2/1/2027) pour l'abandon des maquettes et le parcours ; Claude pour sa forme.

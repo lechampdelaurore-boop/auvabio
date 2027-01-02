@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-02 (maquettes abandonnées, parcours de visite des écrans, D-248)
+- AGENTS.md ; docs/DECISIONS.md (D-248, D-208 corrigée) ; docs/ROADMAP.md (étape 13) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Le parcours est hors dépôt. Aucun code, aucune donnée réelle.
+
 ## 2027-01-02 (jours et heures des ventes réglables, jours fériés calés à l'avance, D-247)
 - docs/DECISIONS.md (D-247) ; docs/cahier-des-charges/ (F03 : R01, R02, R04, R08, R12, R13, écrans et recette ; F05-R03 ; questions-ouvertes.md, Q-001 et Q-019 ; modele-des-donnees.md ; grille-seance-essais.md) ; docs/ROADMAP.md (13.2) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Le code est dans le dépôt privé (PR 110 et 111, fusionnées). Aucune donnée réelle.
 
