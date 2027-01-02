@@ -2328,3 +2328,16 @@ L'étape 4 gardait une procédure « vente du jeudi », dont aucune source n'éc
 
 Raison : recopier les gestes créerait deux versions à tenir à jour ; l'enchaînement, lui, n'était écrit nulle part.
 Tranché par : François pour le chantier (2/1/2027, « vas y ») ; Claude, par l'option recommandée, pour la lecture et la forme.
+
+## D-246 — Semaine avec un jour férié : procédure, dates de 2027, messages types et fiche à afficher (2/1/2027) — complète D-172 et D-241
+François a demandé « un truc dédié pour les jours fériés, que ça puisse être calé à l'avance proprement ». Cette décision porte sur la documentation, à suivre avec les outils d'aujourd'hui ; l'écran du Cageot et la réponse à Q-001 sont traités à part. Réglage : Opus 5.6 · Élevé (étape 4), vérifié sur la session.
+- **Règles reprises** : celles que François a retenues pour un férié un lundi, un mardi, un jeudi ou un vendredi. Ce sont des propositions : la coordination garde, change ou annule chaque livraison. Jamais de livraison le samedi.
+- **Sans règle** : mercredi, samedi, Noël, jour de l'an, deux fériés proches. La procédure pose les choix, elle ne tranche pas. En 2027, cela touche le 1er mai, la semaine de l'Ascension et du 8 mai, le 14 juillet et les fêtes.
+- **Délais, choix de documentation** : annonce trois semaines avant, aux fermes et aux clients le même jour ; rappel deux jours ouvrés avant la première heure changée. Le minimum de 7 jours (F03-R08) reste.
+- **Constat dans Zandoly** (offres des semaines de fériés de 2026) : la date d'une offre est celle du dépôt de la ferme, et le verrouillage garde son heure habituelle, même quand une heure avancée a été annoncée. Il faut donc contrôler à la main. Rien n'est changé dans l'outil.
+- **Proposé, à confirmer** : pour un férié un jeudi, les clients du vendredi commandent jusqu'au mardi 13 h, comme l'Allier, parce que le bon de commande unique part le mardi.
+- **Non établi** : huit points ouverts à la fin de la procédure ; les principaux sont sur la feuille des questions à la coordination. Rien n'est envoyé.
+- **Kit** : fichier `8-jours-feries.md`, non chargé, à joindre quand on prépare un férié.
+
+Raison : les règles existaient sans être écrites, les annonces partaient parfois quelques jours avant, et le premier férié concerné est le lundi 29 mars 2027.
+Tranché par : François pour les règles et le chantier (2/1/2027, « on part là-dessus », puis « vas y ») ; Claude, par l'option recommandée, pour les délais et la forme.
