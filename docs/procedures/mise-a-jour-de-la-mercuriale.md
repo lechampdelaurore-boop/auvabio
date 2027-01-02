@@ -19,7 +19,7 @@ La visioconférence partage trois fenêtres en même temps :
 
 ## Qui la fait, quand
 - Qui : la personne chargée de la mise à jour de la mercuriale. Validation : à confirmer.
-- Quand : trois fois par semaine d'après la feuille de route et la carte de Zandoly (jours exacts : à confirmer). La date visible dans la vidéo est un jeudi.
+- Quand : trois fois par semaine d'après la feuille de route et la carte de Zandoly ; le lundi, le mardi et le mercredi d'après l'employé de la coordination (questionnaire du 8/12/2026, 2.9), sans dire quelle vente correspond à quel jour. La date visible dans la vidéo est un jeudi : c'est le jour où les fermes livrent, pour des clients livrés le vendredi ([La vente du jeudi](vente-du-jeudi.md)).
 
 ## Étapes probables (à confirmer)
 1. **Lire la mercuriale de Zandoly** de la date de livraison voulue (filtres date, famille, débouché).
@@ -47,7 +47,7 @@ La visioconférence partage trois fenêtres en même temps :
 | Mercuriale de gauche = Zandoly | Carte Zandoly (Mercuriale par date, famille, débouché) | Confirmé |
 | Stock lu dans Approvisionnement, colonne « Aujourd'hui » | Aide Socleo, Stock | Confirmé |
 | « Appliquer », « Valider », « Annuler » | Aucune source | Non établi |
-| Qui, quels jours précis | Feuille de route : trois fois par semaine | Non établi |
+| Qui, quels jours précis | Feuille de route : trois fois par semaine ; questionnaire (2.9) : lundi, mardi et mercredi | Dit ; vente de chaque jour non établie |
 
 ## Points ouverts
 - Rôle exact de « Appliquer » et « Valider ».

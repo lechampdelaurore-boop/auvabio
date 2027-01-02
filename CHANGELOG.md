@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-02 (procédure de la vente du jeudi, D-245)
+- docs/procedures/vente-du-jeudi.md, nouveau ; docs/procedures/mise-a-jour-de-la-mercuriale.md (jours) ; docs/kit-coordination/ (3-procedures.md, README.md) ; docs/inventaire-des-taches/ (T-19) ; docs/cahier-des-charges/questions-ouvertes.md (Q-001) ; docs/DECISIONS.md (D-245) ; docs/ROADMAP.md (étape 4) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Aucun code, aucune donnée réelle.
+
 ## 2027-01-02 (recette complète du Cageot, cinq points corrigés, D-244)
 - docs/DECISIONS.md (D-244) ; docs/ROADMAP.md (13.2, 13.5, 13.6) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Le code est dans le dépôt privé (PR 105 à 109, fusionnées). Aucune donnée réelle.
 

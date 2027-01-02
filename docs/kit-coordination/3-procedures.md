@@ -4,7 +4,7 @@ Version du 2/1/2027. La version complète (docs/procedures/ du dépôt) fait foi
 
 **Aucune procédure n'est validée** : aucune n'a été faite en entier sur nos vrais outils, donc tout est [à vérifier] à l'écran, noms de boutons compris. Sources : vidéos des anciens cadres (A à D), réponses de l'employé et captures de nos écrans (F à J), aide de Socleo.
 
-Pas encore écrites : vente du jeudi, site internet, commandes de stock aux fermes.
+Pas encore écrites : site internet, commandes de stock aux fermes.
 
 ## A. Recopie de la mercuriale de Zandoly dans Socleo, à la main
 Trois fois par semaine. Source la plus faible : les images d'une vidéo sans son. La quantité publiée est un plafond de commandes, pas un stock. Par fichier : joindre `6-recopie-mercuriale`.
@@ -109,3 +109,12 @@ L'employé, au fil de l'eau. Heures de fermeture des commandes : `0-reperes-auva
 3. Commandes › « Nouvelle commande » : client, date, filtres, pastilles, plus et moins, « Détail » ; « Commande type » si le client en a une ; ligne « Transport » si le client n'en est pas dispensé ; « Valider ».
 4. Saisie après la répartition du soir : attribuer les lignes et envoyer le complément du bon de commande à la ferme (« transmettre uniquement les nouveautés » coché) [à vérifier].
 5. Modifier : crayon au bout de la ligne (jamais une commande facturée). Commande qui revient : « Dupliquer la commande » en récurrence.
+
+## K. La vente du jeudi, dans l'ordre
+Les fermes livrent le **jeudi**, les clients le **vendredi** (Puy-de-Dôme 2). Heures : `0-reperes-auvabio`.
+**Deux dates** : jeudi dans Zandoly et en « livraison fournisseur » ; vendredi en « livraison client » dans Socleo.
+1. Lundi, puis mardi : offres des fermes. Zandoly les ferme toutes le mardi à 14 h 30, une heure après l'heure dite aux fermes [voulu ou non : inconnu].
+2. Mardi après la fermeture, ou mercredi matin [moment à vérifier] : contrôler les offres, puis A. Avant cela, le site montre les disponibilités de l'Allier.
+3. Mercredi matin : B, en regardant d'abord les commandes passées avant la mise à jour. Jusqu'à la fermeture : J pour les commandes reçues par courriel ou téléphone. Ensuite : C et les bons de commande.
+4. Jeudi : H à chaque arrivée, y compris les colis du nord de l'Allier, qui viennent par l'autre plateforme ; G (construction), puis F. Les premiers clients du vendredi sont livrés vers 6 h : préparer dès le jeudi.
+5. Vendredi : G (livraison), retours, inventaire (D) s'il est prévu.
