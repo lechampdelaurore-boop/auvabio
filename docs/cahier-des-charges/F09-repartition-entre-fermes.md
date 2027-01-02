@@ -64,6 +64,10 @@ Coordination (répartit et valide) ; commercial (prévenu pour les clients sensi
 | F09-R30 | Un produit commandé que la répartition ne sait pas compter (conditionnement de référence ou contenu du colis absent) est **nommé en tête** des cartes du jour ; la journée ne se dit pas prête tant qu'il en reste un | D-208 |
 | F09-R31 | Ce qu'une ferme a **confirmé pour un client** (F12-R28) sert ce client avant le stock, le transit et les autres fermes, et ne sert que lui ; ces colis comptent dans ce que la ferme a déjà reçu, et sont retirés de son offre du jour. Une réponse reçue après l'acceptation signale la carte comme changée ; la journée ne se dit pas prête tant qu'il reste des colis à demander ou des réponses à attendre | D-211 |
 | F09-R32 | **Vente déjà facturée** (brouillon de facture compris) : la carte du produit ne se rouvre plus, et « La ferme annule » est refusée si une de ses cartes est dans ce cas ; l'écran le dit avant le clic, avec la vente concernée. L'erreur se corrige par un avoir (F20-R05) | D-228, confirmé par François le 1/1/2027 |
+| F09-R33 | **Une validation par produit** : la répartition se calcule pour un produit, sur **toutes les commandes du jour**, puis une personne valide une seule fois pour toutes ces ventes. Jamais vente par vente ; la saisie à la main ne sert qu'à corriger | François (2/1/2027) ; D-249 |
+| F09-R34 | **Une quantité change après la répartition** : les parts déjà données restent et l'écart s'affiche « à attribuer ». Le calcul propose quelle ferme prend les colis en plus ou en moins, et une personne accepte ; les autres parts ne bougent pas. La preuve de concept signale le changement, mais fait rouvrir toute la carte | François (2/1/2027) ; D-249 ; la proposition sur le seul écart est demandée à OTF |
+| F09-R35 | **La facture attend que tout soit attribué.** Les **caisses** et le **transport** n'ont pas de ferme et ne la bloquent pas. Les **frais d'emballage** reviennent aujourd'hui à la ferme qui a fourni les colis. Un produit dont la ferme manque se voit, sur toute la période à facturer | François (2/1/2027) ; D-249 ; frais d'emballage : pratique de novembre 2026 |
+| F09-R36 | **Après la livraison**, les parts suivent la quantité vraiment livrée (colis refusés, F17-R02), avant la facture. La preuve de concept ne le fait pas (D-170) | François (2/1/2027) ; D-249 ; demandé à OTF |
 
 ## 5. Données
 Crée et modifie : *Attribution*, états des *Lignes de commande*. Lit : *Commande*, *Ligne d'offre*, *Planification*, *Lot*, *Client*, *Remise*. Prépare : *Bon de commande ferme* (F10), *Message* (F10).
@@ -83,7 +87,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - Attribution sur une variante sans lien avec le produit planifiable : refusée.
 - Lot à DLC dépassée : refusé ; DDM dépassée : alerte.
 - Deux personnes répartissent le même produit en même temps : verrou par produit planifiable, avec le nom de la personne qui le tient.
-- Commande arrivée après la validation (cas exceptionnel accepté par la coordination) : la carte du produit se rouvre et le changement est signalé, sauf si une de ses ventes est déjà facturée (F09-R32).
+- Commande arrivée après la validation (cas exceptionnel accepté par la coordination) : les parts données restent, l'écart est signalé et s'attribue à part (F09-R34), sauf si une des ventes est déjà facturée (F09-R32).
 
 ## 8. Critères de recette (données fictives)
 - F09-T01 (stock d'abord) : stock de P : lot L1 (DLC J+2, 3 colis), lot L2 (DLC J+6, 5 colis) ; demande 4 colis : L1 3 colis, L2 1 colis.
@@ -98,6 +102,8 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - F09-T10 (ferme principale) : B est marquée principale pour P le jour D ; une nouvelle commande de 2 colis de P lui est attribuée d'office.
 - F09-T11 (transparence) : avec les données de F09-T03, la ferme B ouvre « Pourquoi cette part ? » : elle voit sa planification (30), le rapport de la semaine (1,2), sa cible (36), le complément venu de ce que la ferme A ne pouvait pas fournir, et son attribution (40, plafonnée à son offre) ; elle ne voit ni le nom ni les chiffres des fermes A et C.
 - F09-T12 (baisse en cours de vente) : voir F05-T09 : le manque de 3 colis de la ferme A est proposé à la ferme B, qui a du reste ; après confirmation, les attributions de A et B sont mises à jour.
+- F09-T13 (écart seul) : P réparti, A 12 et B 8 pour 20 colis commandés ; une commande passe de 4 à 6 colis : A garde 12, B garde 8, 2 colis « à attribuer » ; la proposition ne porte que sur ces 2 colis.
+- F09-T14 (facture) : une quinzaine avec 1 colis de P sans ferme, une ligne « transport » et 3 caisses : la facture est refusée et nomme le colis de P ; une fois ce colis attribué, elle passe, sans ferme sur le transport ni sur les caisses.
 
 ## 9. Questions ouvertes
 Q-006 (règle de prorata, écarts, ferme sans planification), Q-007 (priorités et seuil), Q-008 (comptes techniques), Q-024 (bons plans).
