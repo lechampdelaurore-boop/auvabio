@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-02 (clients publics : réponse d'OTF et solution de repli après le 1er septembre 2027, D-240 complétée)
+- docs/DECISIONS.md (D-240) ; docs/ROADMAP.md (§ 3.17) ; docs/ETAT_DU_PROJET.md ; docs/outils/comparatif.md et otf-vente.md ; docs/cahier-des-charges/utilisable-a-100.md (§ 5) ; docs/cooperation-otf/canal-github-otf.md (sujet 9). Aucun code, aucune donnée réelle.
+
 ## 2027-01-02 (frais d'emballage : à la ferme qui a fourni les colis, D-249 complétée)
 - docs/DECISIONS.md (D-249) ; docs/cahier-des-charges/ (F09-R35 et T14 ; fonctions-cote-otf.md, L-14 ; utilisable-a-100.md, U-27) ; docs/cooperation-otf/canal-github-otf.md (sujet 10) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
 
