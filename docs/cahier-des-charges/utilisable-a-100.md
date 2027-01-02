@@ -180,7 +180,7 @@ Rien ne montre que l'association s'en sert : modules absents du menu consulté, 
 | S | Tournées optimisées par un partenaire, export GPX | rien ne le montre ; les tournées sont construites à la main (Q-015) |
 | S | Ordres de transport électroniques, casiers de distribution | rien ne le montre |
 | S | Passerelle des bons de commande par courriel, lus par intelligence artificielle | service payant, non signalé chez nous |
-| S | Chorus Pro | **sert très probablement** (D-237) : des clients publics sont suivis à part pour cela dans Socleo ; à confirmer auprès de la coordination, puis passe dans la liste (étape 14) ; OTF n'y envoie pas encore les factures, le dépôt à la main suffit à la bascule (D-240) ; l'aide de Socleo le dit incompatible avec la facturation pour le compte des producteurs |
+| S | Chorus Pro | **sert très probablement** (D-237) : des clients publics sont suivis à part pour cela dans Socleo ; à confirmer auprès de la coordination, puis passe dans la liste (étape 14) ; OTF n'y envoie pas encore les factures, le dépôt à la main suffit à une bascule faite avant le 1er septembre 2027, ensuite l'envoi par OTF est nécessaire (D-240) ; l'aide de Socleo le dit incompatible avec la facturation pour le compte des producteurs |
 | S | Prélèvements SEPA des clients, rapprochement bancaire par un service tiers | rien ne le montre ; OTF a sa propre banque |
 | S | Paiement en ligne des clients | rien ne le montre ; OTF l'a (Stripe, SumUp) |
 | S | Crédit du compte client, fidélité, coupons | rien ne le montre |
