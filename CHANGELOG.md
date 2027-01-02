@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-02 (jours et heures des ventes réglables, jours fériés calés à l'avance, D-247)
+- docs/DECISIONS.md (D-247) ; docs/cahier-des-charges/ (F03 : R01, R02, R04, R08, R12, R13, écrans et recette ; F05-R03 ; questions-ouvertes.md, Q-001 et Q-019 ; modele-des-donnees.md ; grille-seance-essais.md) ; docs/ROADMAP.md (13.2) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Le code est dans le dépôt privé (PR 110 et 111, fusionnées). Aucune donnée réelle.
+
 ## 2027-01-02 (semaine avec un jour férié : procédure, fiche, kit, D-246)
 - docs/procedures/semaine-avec-un-jour-ferie.md, nouveau ; docs/procedures/vente-du-jeudi.md (renvoi) ; docs/fiches/ (semaine-avec-un-jour-ferie.html et .pdf, nouveaux ; README.md) ; docs/kit-coordination/ (8-jours-feries.md, nouveau ; instructions.md, README.md) ; docs/inventaire-des-taches/tableau-des-taches.md (T-39) ; docs/DECISIONS.md (D-246) ; docs/ROADMAP.md (étapes 4, 5 et 6) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Aucun code, aucune donnée réelle.
 
