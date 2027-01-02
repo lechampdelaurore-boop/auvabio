@@ -17,7 +17,7 @@ Lu dans le code d'OTF du 30/12/2026, à revérifier à chaque nouvelle version.
 
 | Import | Ce qu'il faut savoir |
 |---|---|
-| Produits | une seule erreur arrête tout le fichier ; l'unité doit exister avant ; une référence se compose de lettres sans accent, de chiffres, du tiret et du tiret bas ; un prix au moins est obligatoire ; un second import de la même référence **remplace toutes les valeurs**, sauf l'unité |
+| Produits | une seule erreur arrête tout le fichier ; l'unité doit exister avant ; une référence se compose de lettres sans accent, de chiffres, du tiret et du tiret bas ; une colonne de prix est obligatoire, mais une case vide passe : le produit entre alors sans être vendable, et son prix se saisit ensuite [lu dans le code] ; un second import de la même référence **remplace toutes les valeurs**, sauf l'unité |
 | Clients | comme pour les produits, une seule erreur arrête tout le fichier ; le pays est obligatoire et s'écrit en toutes lettres ; une adresse commencée doit avoir une rue, un code postal et une ville ; le SIRET a 14 chiffres ; le groupe doit exister avant ; **une adresse électronique déjà connue fait sauter la ligne**, avec un simple avertissement ; OTF donne son propre numéro au client ; un client professionnel sans SIRET s'importe, mais ne peut pas recevoir de facture |
 | Prix | par produit, par client ou par groupe ; sans date de début ni de fin |
 | Comptes des tiers | 8 à 10 caractères, un seul tiers par compte |
@@ -63,7 +63,7 @@ Ne sont pas repris : les articles techniques (caisses, transport, frais, prestat
 
 **À prévoir en code, non lancé** (étapes 14 à 16, un seul chantier de code à la fois) :
 1. un programme de reprise pour les lignes 3, 4, 7, 9 et 16 du tableau, essayé d'abord sur des données inventées (F23-R11) ;
-2. les produits vendus en botte, barquette, bouteille, sachet ou BIB : la boutique du Cageot ne calcule le prix à l'unité que pour le kilo et la pièce. Pour les autres, elle prend le colis pour unité, et montrerait donc le prix du colis sous le nom de l'unité [lu dans le code, non rejoué à l'écran]. En attendant, reprendre ces produits avec l'unité « pièce ».
+2. les produits vendus en botte, barquette, bouteille, sachet ou BIB : la boutique du Cageot ne calcule le prix à l'unité que pour le kilo et la pièce. Pour les autres, elle prend le colis pour unité, et montrerait donc le prix du colis sous le nom de l'unité [lu dans le code, non rejoué à l'écran]. En attendant, reprendre ces produits avec l'unité « unité », **et non « pièce »** (corrigé le 2/1/2027) : OTF a ces deux unités, sous deux codes différents, et Le Cageot ne reconnaît que le code d'« unité », dans la boutique, le rapport de planification, la répartition et les tournées. Un produit repris en « pièce » y serait mal compté. La vraie unité est gardée à côté. Le mieux reste de corriger Le Cageot avant la reprise, car un second import ne change pas l'unité d'un produit.
 
 ## 5. À nettoyer avant la reprise
 | Sujet | Qui peut le faire |
@@ -85,10 +85,19 @@ Ordre conseillé : d'abord les clients qui ont acheté récemment, puis les autr
 - Il se refait sur un nouvel export. Une correction n'est plus appliquée si la valeur de Socleo a changé depuis ; la fiche est alors à relire. Le fichier d'import lui-même ne s'écrit que le jour de la bascule, et seulement si aucune fiche n'est bloquante ou à relire.
 - Essayé sur des fiches inventées, puis comparé à l'export relu par un autre logiciel. **Non essayé dans OTF.**
 
+**Fichiers des fermes et des produits préparés le 2/1/2027**, hors dépôt (même dossier), avec la même méthode : un état et une question écrite par fiche, l'origine de chaque valeur, un fichier de corrections à part, un programme à relancer sur les derniers exports.
+- **Rapprochement des deux outils** : une ferme ou un produit présent dans les deux y porte la même référence et le même nom. Rien n'a donc été rapproché à l'œil. Une ferme existe en deux fiches : signalée, non fusionnée.
+- **Fermes** : les adhérentes de la campagne, celles dont l'adhésion est à vérifier, celles à garder pour l'historique. Aucun des deux outils ne contient le régime de TVA, la fin du certificat bio, le compte Ouvretaferme, la date du mandat ni le secteur : à demander ou à choisir pour toutes. Des SIRET manquent ; aucune recherche n'a été faite à l'extérieur pour les fermes. Le nom court est proposé, la coordination le valide. Le régime de TVA attend le trésorier.
+- **Produits** : les colonnes de l'import d'OTF, puis le référentiel du Cageot. La caisse vient des fiches d'agréage, sinon de Socleo. Les prix ne sont pas repris. Restent surtout le produit planifiable quand il y en a plusieurs ou aucun, et la caisse de quelques produits, dont ceux de la restauration collective.
+- **Constat** : l'export de Socleo est une photo de l'hiver. Ne reprendre que les produits en ligne, en stock ou vendus le dernier mois oublierait ceux du printemps et de l'été. Le fichier compte donc aussi tout produit vendu ou offert depuis un an.
+- Contrôlés par une seconde lecture des sources, sans écart ; corrections inventées essayées sur une copie. **Non essayés dans OTF.**
+
 ## 6. À décider avant la répétition générale
 | Question | Proposition | Qui |
 |---|---|---|
 | Quels clients reprendre ? | tous les clients ouverts ; compléter d'abord ceux qui ont acheté récemment | François |
+| Quels produits reprendre ? | tout produit vendu ou offert depuis un an ; les plus anciens restent en archive | la coordination |
+| Que faire des fermes sans adhésion de l'année ? | sortie, avec une fiche gardée pour l'historique ; les cas particuliers se règlent un par un | la coordination |
 | Quel débouché pour la restauration commerciale, les supermarchés, les grossistes et les entreprises ? | la restauration commerciale avec la restauration, les supermarchés avec les magasins, le reste au cas par cas | François, avec le groupe prix |
 | Que garder des observations internes ? | ce qui sert au livreur | la coordination |
 | Quel jour basculer ? (Q-039) | juste après une facturation, un jour sans tournée, hors pleine saison | le bureau |
