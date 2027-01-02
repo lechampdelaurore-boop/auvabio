@@ -53,7 +53,7 @@ Une ligne est **couverte** quand sa fonction tourne dans Le Cageot, en données 
 |---|---|---|---|---|---|---|
 | U-09 | Fiches produits : code, nom, famille, unité, conditionnement, kilos par colis, variantes (restauration collective, transformation, palox, calibre) | Z, S | utilisée (carte de Zandoly, D-134) | en partie : produits et variantes, catégories, unités ; ni conditionnement partagé, ni débouché réservé, ni type de caisse | 13.1 | F01 |
 | U-10 | Produits planifiables et familles | Z | utilisée | en partie : les familles, OTF les a ; le produit planifiable répond en partie à l'espèce d'OTF | 13.1 | F01 |
-| U-11 | Fiches des fermes en tant que fournisseurs, avec l'option qui masque leur nom sur les documents du client | S | utilisée (fournisseurs ; option de masque citée par la répartition du matin, étape 8) | en partie : fiche ferme d'un réseau, ferme rattachée à un groupe (A-01) | 13.1 | F01 |
+| U-11 | Fiches des fermes en tant que fournisseurs, avec l'option qui masque leur nom sur les documents du client | S | utilisée (fournisseurs ; option de masque citée par la répartition du matin, étape 8) | en partie : fiche ferme d'un réseau, ferme rattachée à un groupe (A-01) ; OTF a décidé que chaque ferme aura un compte (D-249) | 13.1 | F01 |
 | U-12 | Fiches des clients : familles de clients (restauration collective, magasins, transformateurs…), groupes, adresses de livraison et de facturation | S | utilisée (Membres) | en partie : clients et groupes de clients, OTF les a ; le débouché comme groupe de clients est à convenir (A-05) | 13.1 | F01, F07 |
 | U-13 | Comptes et droits des personnes : fermes, coordination, livreurs extérieurs (droits « chargement » et « livraison »), comptable | Z, S | utilisée (T-33, D-098) | en partie : membres et rôles par structure ; pas de rôle « ferme » qui ne voit que sa ferme | 13.1 | F02 |
 | U-14 | Zones de stockage du bâtiment (chambre froide, chambre chaude, entrepôt) | S | utilisée (inventaire hebdomadaire) | ne l'a pas | 13.1 | F01, F12 |
@@ -85,7 +85,7 @@ Une ligne est **couverte** quand sa fonction tourne dans Le Cageot, en données 
 ### 3.5 Répartition entre les fermes et bons de commande
 | N° | Fonction aujourd'hui | Outil | Usage | OTF aujourd'hui | Couverte par | Fiche |
 |---|---|---|---|---|---|---|
-| U-31 | La ferme qui fournit est notée sur chaque ligne de vente ; « modifier le fournisseur » ; ferme principale d'un produit | S | utilisée (répartitions, étapes 7 et 12) | ne l'a pas : aucune ferme sur une ligne de vente (A-06) | 13.6 | F09 |
+| U-31 | La ferme qui fournit est notée sur chaque ligne de vente ; « modifier le fournisseur » ; ferme principale d'un produit | S | utilisée (répartitions, étapes 7 et 12) | ne l'a pas : aucune ferme sur une ligne de vente (A-06) ; maquette d'OTF du 2/1/2027, pas codée (D-249) | 13.6 | F09 |
 | U-32 | Mode logistique de chaque ligne : livraison directe, transit à la date réelle de la ferme, sortie de stock | S | utilisée (répartition du soir, étape 3) | ne l'a pas | 13.6 | F09, F12 |
 | U-33 | Répartir au prorata de la planification, le stock d'abord et le lot le plus ancien en premier ; arbitrer entre clients quand il manque (priorité aux clients conventionnés) | S, Z | utilisée, à la main (répartitions) | ne l'a pas | 13.6 | F09 |
 | U-34 | Manque : quantité mise à zéro avec le motif « aléa » ou « commandé en avance », produit laissé au compte de régulation | S | utilisée (répartition du matin, étapes 7 à 9) | ne l'a pas : une seule quantité par ligne, sans motif | 13.6 | F09 |

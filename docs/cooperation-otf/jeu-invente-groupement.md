@@ -22,7 +22,7 @@ Statut : **première version, 19/12/2026**, demande de François (« fais tout �
 | Fonctions allumées | planification collective, stock collectif, logistique | une case par ensemble dans `Feature` (A-02) |
 
 ## 4. Les fermes
-Les huit fermes du jeu de base. Trois ont en plus leur propre structure OTF inventée, pour essayer les deux cas de A-01 (fiche tenue par le groupement, **reliée ou non** au compte OTF de la ferme).
+Les huit fermes du jeu de base. Trois ont en plus leur propre structure OTF inventée, pour essayer les deux cas de A-01 (fiche tenue par le groupement, **reliée ou non** au compte OTF de la ferme). Depuis le 2/1/2027, OTF a décidé que chaque ferme du groupement aura un compte (D-249) : le cas « non » reste dans le jeu, mais n'existera pas dans le logiciel définitif.
 
 | Ferme | Nom court | État | Secteur | Structure OTF à elle |
 |---|---|---|---|---|

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-02 (partage d'une vente entre les fermes : réponses à la maquette d'OTF, D-249)
+- docs/DECISIONS.md (D-249, D-224 complétée) ; docs/cahier-des-charges/ (F01-R19 ; F09-R33 à R36, T13 et T14 ; F12-R02 et R13 ; F20-R02 et R09 ; 00-cadre-commun.md ; modele-des-donnees.md ; questions-ouvertes.md, Q-009 et Q-074 ; utilisable-a-100.md ; fonctions-cote-otf.md, L-14 et L-19 à L-22) ; docs/cooperation-otf/ (table-correspondance-otf.md, A-01 et A-06 ; canal-github-otf.md, sujets 8 à 10 ; jeu-invente-groupement.md ; methode-preuve-de-concept.md, PC-07) ; docs/outils/ecart-otf-vente.md ; docs/ROADMAP.md (13.6, 14.2, § 3.17) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Aucun code, aucune donnée réelle.
+
 ## 2027-01-02 (maquettes abandonnées, parcours de visite des écrans, D-248)
 - AGENTS.md ; docs/DECISIONS.md (D-248, D-208 corrigée) ; docs/ROADMAP.md (étape 13) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Le parcours est hors dépôt. Aucun code, aucune donnée réelle.
 

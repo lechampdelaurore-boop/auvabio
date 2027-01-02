@@ -120,7 +120,7 @@ Chaque objet a un identifiant interne, une date de création, l'auteur, et un hi
 | *Attribution* | la part d'une ligne de commande confiée à une ferme ou servie par un lot de stock | ligne de commande, ferme ou lot, quantité, circuit (direct, transit, sortie de stock), règle appliquée (prorata, ferme principale, choix manuel avec motif) | *Ligne de commande*, *Ferme*, *Lot* |
 | *Bon de commande ferme* | ce que la ferme doit livrer, à quelle heure, où | ferme, date et lieu de livraison, lignes, version, date d'envoi, accusé de lecture | *Attribution* |
 | *Réception* | arrivée de marchandise d'une ferme à la plateforme | ferme, date et heure, bon de commande, lignes reçues, agréage, écarts, réceptionnaire | *Lot*, *Non-conformité* |
-| *Lot* | une quantité d'un produit entrée le même jour depuis la même ferme | numéro, produit, ferme, date d'entrée, DLC ou DDM, zone, quantité initiale et restante, type (courte durée, longue conservation, achat-revente) | *Mouvement de stock* |
+| *Lot* | une quantité d'un produit entrée le même jour depuis la même ferme | numéro, produit, ferme, date d'entrée, DLC ou DDM, zone, quantité initiale et restante, type (F12-R02) | *Mouvement de stock* |
 | *Mouvement de stock* | entrée, sortie, transfert de zone, inventaire, perte, retour à la ferme | lot, type, quantité, date, motif, auteur | *Lot* |
 | *Inventaire* | un comptage daté | date, zones, lignes comptées, écarts, état (en cours, validé) | *Lot*, *Mouvement de stock* |
 | *Non-conformité* | un problème signalé (réception, stock, livraison, réclamation client) | type, gravité, produit, lot, ferme, client, photos, décision, coût et qui le porte, état | *Réception*, *Lot*, *Livraison* |
