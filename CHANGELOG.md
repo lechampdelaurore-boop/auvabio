@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-02 (frais d'emballage : à la ferme qui a fourni les colis, D-249 complétée)
+- docs/DECISIONS.md (D-249) ; docs/cahier-des-charges/ (F09-R35 et T14 ; fonctions-cote-otf.md, L-14 ; utilisable-a-100.md, U-27) ; docs/cooperation-otf/canal-github-otf.md (sujet 10) ; docs/ETAT_DU_PROJET.md. Aucun code, aucune donnée réelle.
+
 ## 2027-01-02 (plan de reprise des données de Socleo, D-250)
 - docs/cahier-des-charges/plan-reprise-socleo.md, nouveau ; docs/cahier-des-charges/ (F23-reprise-des-donnees.md et README.md, renvois) ; docs/DECISIONS.md (D-250) ; docs/ROADMAP.md (étape 10 bis, § 3.17) ; docs/ETAT_DU_PROJET.md et docs/ETAT_ARCHIVES.md. Aucun code, aucune donnée réelle.
 
