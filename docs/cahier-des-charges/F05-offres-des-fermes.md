@@ -44,6 +44,8 @@ Fermes (saisissent) ; coordination et production (valident, corrigent, relancent
 | F05-R23 | Quitter une saisie non enregistrée (autre jour, autre débouché, autre écran) demande **confirmation** ; aucune quantité tapée ne se perd sans avertissement | D-208 |
 | F05-R24 | La saisie de l'offre rappelle les colis **déjà demandés ou confirmés pour un client** ce jour-là (F12-R28) : l'offre les comprend | D-211 |
 | F05-R25 | **« Rien à offrir »** : la ferme peut répondre qu'elle n'offre rien pour une date, et revenir dessus, jusqu'à l'heure limite ; elle ne reçoit alors plus de rappel et n'est pas à appeler. Une offre envoyée remplace cette réponse | D-213 |
+| F05-R26 | **Une offre neuve s'ouvre vide** : la ferme ajoute ses produits un par un, par une recherche qui propose d'abord ses produits habituels, ou reprend sa dernière offre (R06). Un produit ajouté sans quantité est signalé, jamais retiré en silence | D-252 |
+| F05-R27 | La ferme lit le **jour de livraison des clients**, le jour où elle apporte ses produits et le débouché, jamais le code de la tournée : pour l'association, le jour de livraison et la tournée sont la même chose | D-252 |
 
 ## 5. Données
 Crée et modifie : *Offre*, *Ligne d'offre*. Lit : *Date de vente*, *Produit*, *Débouché*, *Ferme*, *Attribution*.
@@ -52,7 +54,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 
 ## 6. Écrans
 1. **Mes offres** (ferme) : par date de vente à venir, état et heure limite ; bouton « Préparer mon offre ».
-2. **Saisie d'offre** : liste des produits que la ferme offre d'habitude, déjà affichée ; une case quantité et (si R05) une case prix par ligne ; ajout d'un produit par recherche ; sous la liste, le champ « Un mot pour la coordination », toujours ouvert (F05-R11) ; bouton « Envoyer » ; total en colis et en kg.
+2. **Saisie d'offre** : calendrier par mois où seuls les jours de vente s'ouvrent, et une phrase qui dit quand les clients sont livrés et quand la ferme apporte ses produits (R27) ; liste vide à l'ouverture, encart « Ajouter un produit » (R26), boutons « Reprendre ma dernière offre » et « Rien à offrir » ; une case quantité et (si R05) une case prix par ligne, et un geste pour la retirer ; sous la liste, le champ « Un mot pour la coordination », toujours ouvert (F05-R11) ; bouton « Envoyer » ; total en colis et en kg.
 3. **Offres reçues** (coordination) : par date et débouché, une ligne par ferme : état, nombre de lignes, alertes (chaque ligne en alerte, sa raison et l'habitude de la ferme), mot de la ferme (F05-R11) ; les mots du jour sont aussi repris dans « ma journée » ; validation en un clic ou ligne par ligne ; liste des fermes sans offre.
 5. **Changer ma disponibilité** (ferme, téléphone) : la ligne, la nouvelle quantité, le motif, l'impact sur ses propres chiffres, « Envoyer en contrôle » ; **Changements à contrôler** (coordination) : impact complet (commandes prises, manque, fermes qui peuvent compenser, clients touchés), « Valider », « Refuser avec un motif », puis la nouvelle répartition et les messages proposés, à confirmer.
 4. **Consultation par produit** : pour une date, par produit planifiable, qui offre quoi, à quel prix, et le reste.
@@ -65,7 +67,7 @@ API : toutes les actions de cette fiche existent aussi dans l'API et dans le con
 - Offre d'un produit désactivé : refus.
 
 ## 8. Critères de recette (données fictives)
-- F05-T01 : la ferme A ouvre une offre pour la date D, débouché « magasin » : ses produits habituels sont déjà listés ; elle saisit 10 colis de P, proche de son habitude, et envoie : état « validée ».
+- F05-T01 : la ferme A ouvre une offre pour la date D, débouché « magasin » : aucun produit n'est listé (D-252) ; « Ajouter un produit » propose d'abord ses produits habituels ; elle ajoute P, saisit 10 colis, proche de son habitude, et envoie : état « validée ».
 - F05-T02 : la ferme A change 10 en 12 avant l'heure limite : accepté ; après l'heure limite : refusé.
 - F05-T03 : la ferme A saisit 8 colis alors que sa moyenne est 28 : demande de confirmation ; confirmée, l'offre reste « envoyée » et la coordination la voit en alerte.
 - F05-T04 : la coordination corrige le prix d'une ligne : la ferme A voit l'ancien et le nouveau prix et le motif.
