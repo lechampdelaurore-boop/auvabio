@@ -2341,3 +2341,25 @@ François a demandé « un truc dédié pour les jours fériés, que ça puisse 
 
 Raison : les règles existaient sans être écrites, les annonces partaient parfois quelques jours avant, et le premier férié concerné est le lundi 29 mars 2027.
 Tranché par : François pour les règles et le chantier (2/1/2027, « on part là-dessus », puis « vas y ») ; Claude, par l'option recommandée, pour les délais et la forme.
+
+## D-247 — Jours et heures des ventes réglables, aucune livraison le samedi, et un écran pour caler les jours fériés (2/1/2027) — complète D-164 et D-213, remplace la valeur par défaut de Q-001 sur les jours fériés
+François a demandé que la coordination règle elle-même, en général et pour une semaine à part, le début et la fin des commandes des clients, et le début et la fin des offres des fermes. Il a aussi demandé un endroit dédié aux jours fériés, réglé à l'avance, avec des routines : le Cageot propose, la coordination décide.
+- **Jamais de livraison des clients le samedi** (ni le dimanche). Une heure limite, elle, peut tomber un samedi : c'est le cas d'une fermeture des commandes (F03-R05).
+- **Quatre moments réglables, plus le bon de commande**, en jours avant la livraison et avec leur heure, dans la tournée type. Un début laissé vide garde le fonctionnement d'avant : offres ouvertes dès que la date est au calendrier, commandes ouvertes dès la publication de la mercuriale. Pour une semaine à part, tout se change sur la date de vente, avec le jour où les fermes livrent.
+- **Les règles des jours fériés ne sont plus supposées** : elles viennent des messages d'organisation envoyés de 2022 à 2026, relus dans un travail à part, hors dépôt. François les a retenues le 2/1/2027 comme propositions par défaut (« on part là-dessus »). L'ancienne valeur « avancer d'un jour » ne correspondait pas à la pratique.
+
+| Jour férié | Livraison du mardi | Livraison du jeudi | Livraison du vendredi |
+|---|---|---|---|
+| Lundi | maintenue, dépôt des fermes du lundi aussi ; offres avant le jeudi 10 h ; commandes le vendredi de 8 h à 17 h | semaine normale | semaine normale |
+| Mardi | reculée au mercredi, mêmes offres et mêmes commandes | maintenue ; offres avant le lundi 7 h ; commandes le lundi de 8 h à 13 h | maintenue ; offres avant le lundi 13 h 30 |
+| Jeudi | semaine normale | reculée au vendredi ; offres avant le lundi 13 h 30 ; dépôt le mercredi | maintenue ; offres avant le lundi 13 h 30 ; dépôt le mercredi |
+| Vendredi | maintenue ; offres du mardi suivant avant le jeudi 10 h | annulée | annulée |
+
+- **Sans routine, rien n'est inventé** : un mercredi ou un samedi férié, Noël, le jour de l'an, deux jours fériés à moins d'une semaine l'un de l'autre. La coordination choisit livraison par livraison.
+- **Dans tous les cas, la coordination garde, change ou annule**, des mois à l'avance si elle veut. Un choix peut devenir la routine de ce jour de la semaine. Une livraison annulée se rétablit tant qu'aucune boutique ne l'a proposée. Une livraison décidée ne bouge plus seule.
+- **Un jour sans livraison qui n'est pas férié**, une route fermée par exemple, s'ajoute de la même façon, avec son nom.
+- **Limites** : l'heure du dépôt des fermes ne change pas avec son jour ; le dépôt d'un mardi férié reste à choisir, l'écran le signale ; le Cageot dit qui prévenir et n'envoie rien.
+- Code dans le dépôt privé, PR 110 et 111, en données inventées, sans migration. Aucun bouton cité dans la feuille d'essai n'a changé. Non vérifié : le serveur d'essai et un vrai téléphone.
+
+Raison : les jours fériés reviennent chaque année et leur organisation repart de zéro à chaque fois ; une proposition écrite évite de la refaire, et la coordination garde la main.
+Tranché par : François (2/1/2027) pour les règles ; Claude pour la forme des écrans, et pour le jour de l'an traité comme Noël.

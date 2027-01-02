@@ -45,7 +45,7 @@ Chaque question donne la recommandation déjà écrite au cahier ; si la personn
 ### 4.1 Pour l'employé de la coordination (bloquent ou orientent le code)
 | N° | Question | Recommandation par défaut | Bloque |
 |---|---|---|---|
-| Q-001 | Le calendrier du pense-bête de février 2025 (tournées, heures limites, bons de commande, livraisons des fermes) est-il celui d'aujourd'hui ? Qu'est-ce qui a changé ? Jours fériés ? | garder le pense-bête ; jour férié : avancer d'un jour | valeurs du lot 4 (réglages, ne bloque pas le code) |
+| Q-001 | Le calendrier du pense-bête de février 2025 (tournées, heures limites, bons de commande, livraisons des fermes) est-il celui d'aujourd'hui ? Qu'est-ce qui a changé ? Jours fériés ? | garder le pense-bête ; jour férié : routines de D-247 | valeurs du lot 4 (réglages, ne bloque pas le code) |
 | nouveau | Quand une ferme livre la veille de la livraison client et que la veille tombe un dimanche, livre-t-elle le samedi ou le lundi ? | le samedi | réglage du lot 4 |
 | Q-003 | Qui valide les offres et quand ? Qui peut corriger une quantité ? | la coordination valide | lot 5 |
 | Q-005 | Que signifient les variantes de produit (RHD, TRANSFO, HL, PALOX, « avec étiquette EAN », « Conversion », botte, calibre) ? | voir la recommandation de Q-005 au cahier | lot 1 (débouchés réservés) et reprise |

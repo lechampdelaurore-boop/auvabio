@@ -221,13 +221,16 @@ Sur le téléphone seulement, pas dans la base du serveur : requêtes et photos 
 tournée type, secteur, jour relatif de livraison de la ferme, heure de début et de fin, site de livraison. Permet le cas « livraison client le mercredi, la ferme livre le jeudi » (E-22).
 
 ### Date de vente
-date, tournée type, débouché, limite des offres (instant calculé), bon de commande (instant calculé), état (ouverte, fermée, annulée, déplacée). Générée **quatre semaines à l'avance** (F03-R02, réglage) ; unicité (date, tournée type, débouché).
+date, tournée type, débouché, début (facultatif) et limite des offres, début et fin (facultatifs) des commandes des clients, bon de commande (instants calculés, réglables pour une date), jour de livraison des fermes par secteur s'il diffère de la règle, réglée à la main (oui ou non), état (ouverte, fermée, annulée, déplacée). Générée **quatre semaines à l'avance** (F03-R02, réglage) ; unicité (date, tournée type, débouché).
 
 ### Indisponibilité de ferme
 ferme, du, au, motif. Pas de rappel ni d'attribution pendant la période (F03-R07, F03-T04).
 
 ### Jour férié
-date, règle (avancer, reculer, supprimer), choisie par le bureau (F03-R08).
+date, nom, suit les routines (oui ou non), règle sans routine (choisir, avancer, reculer, supprimer) (F03-R08).
+
+### Routine d'un jour férié
+tournée type, jour de la semaine férié, écart entre le jour férié et la livraison, annulation ou décalage de la livraison, moments changés, jour de livraison des fermes par secteur ; unicité (tournée type, jour de la semaine, écart) (F03-R12).
 
 ## 7. Catalogue des actions de l'API (lots 0 à 4)
 Chaque geste d'écran correspond à une action (F25-R01, F25-T01). Colonne « Niveau » : niveau d'autorisation exigé **d'un assistant** (F25-R27 : 1 lire, 2 préparer, 3 valider, 4 engager) ; pour une personne, seul compte son rôle. Toute action d'écriture accepte le mode **simulation** (F25-R25) et une **clé de demande** (M-10).
